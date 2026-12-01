@@ -1,0 +1,74 @@
+<!doctype html>
+<html class="sunlit" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Where the Tokens Actually Go: Measuring a Claude Code Session</title><meta name="description" content="I assumed too many MCP servers were burning my Claude Code budget. Measuring an 82k-token session showed the real cost was messages re-read every turn — plus a single ticket that cost 52 million cached tokens because it was built three times."><link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/journal-where-the-tokens-go.html"><meta property="og:type" content="article"><meta property="og:title" content="Where the Tokens Actually Go: Measuring a Claude Code Session"><meta property="og:description" content="Separate what you pay every turn from what you pay once. Real numbers from a solo developer running Claude Code and Codex daily."><meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/journal-where-the-tokens-go.html"><meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/models-workflow.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./journal-article.css?v=20260813-bilingual-2"><script src="./site-config.js"></script><script defer src="/assets/site-analytics.js?v=20261030"></script>
+<link rel="stylesheet" href="sunlit.css?v=20261124b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Where the Tokens Actually Go: Measuring a Claude Code Session","datePublished":"2026-12-01","inLanguage":"en","url":"https://mm7382.github.io/pec-ai-agent-training/journal-where-the-tokens-go.html","image":"https://mm7382.github.io/pec-ai-agent-training/assets/journal/models-workflow.webp","author":{"@type":"Person","name":"Michael"},"publisher":{"@type":"Organization","name":"Michael Agent Lab","url":"https://mm7382.github.io/pec-ai-agent-training/"},"keywords":"Claude Code, token cost, context window, MCP, Codex, AI coding agents, prompt caching"}</script>
+</head>
+<body class="journal-article-page"><main class="journal-article-shell"><a class="journal-back" href="./journal.html">&larr; Back to Journal</a>
+<header class="journal-article-header"><div class="journal-article-meta"><span>Deep dive / Tool Experiment</span><time datetime="2026-12-01">2026.12.01</time></div><h1>Where the Tokens Actually Go<span class="journal-bilingual-title">Measuring a Claude Code session instead of guessing</span></h1><p class="journal-article-lede">One question in Claude Code was eating about 4% of my context window. I was sure the cause was the pile of MCP servers and connectors I had installed. I was wrong. Here is what measuring showed, and the one rule that now decides what I optimise.</p></header>
+<article class="journal-article-body">
+
+<h2>The suspect everyone blames</h2>
+<p>My setup is crowded. Claude Code writes code, Codex reviews it, and both share one knowledge base through an MCP server. On top of that the desktop app has connectors for design tools, mail, a browser extension and computer control. When a single question started costing a visible slice of the context window, the obvious move was to disconnect things.</p>
+<p>Before deleting anything, I measured one real working session instead.</p>
+
+<h2>What one 82k-token session was made of</h2>
+<ul>
+<li><strong>Messages: about 60k tokens (73%).</strong> The back-and-forth itself — my questions, the agent's answers and every tool result that landed in the conversation.</li>
+<li><strong>Fixed overhead: about 22k tokens in total.</strong> MCP tool definitions about 7.7k, skills about 6k, memory files about 4.2k, system prompt about 2.5k.</li>
+<li><strong>Deferred connectors: zero.</strong> The design, mail, browser and computer-control connectors were listed by name only. Their full definitions — about 165k tokens' worth — were never loaded, because the agent fetches a tool's schema only when it is about to use it.</li>
+</ul>
+<p>So the thing I was about to rip out cost nothing, and the expensive part was something I had not even looked at.</p>
+
+<h2>The rule: paid every turn vs. paid once</h2>
+<p>The fixed overhead is paid at the start of a session and then served from the prompt cache. Messages are different: everything that enters the conversation is re-read on every later turn. A 5,000-token tool result on turn 3 of a 40-turn session is not a 5,000-token cost. It rides along for the other 37 turns.</p>
+<p>That gives one question to ask about any token cost: <strong>is this paid once, or paid every turn?</strong> Optimise the second kind first. Almost every useful fix I found came from this split.</p>
+
+<h2>Fix 1: the search reply that was nine times too big</h2>
+<p>The biggest per-turn item was my own knowledge-base search. Each call returned eight results, and each result carried its full metadata: score breakdowns, excerpts, related links, privacy flags, timestamps and supersession chains. One search reply was over 9,000 bytes. The agent only needed a title and a one-line summary to decide what to open next.</p>
+<p>The fix was small:</p>
+<ul>
+<li>A slim result shape for search only: ID, title, path, kind, status, date, a 160-character summary and the score.</li>
+<li>Default results cut from 8 to 4.</li>
+<li>The tool description now says: read the summaries first, then fetch one full note on purpose.</li>
+</ul>
+<p>The same query went from 9,000+ bytes to about 1,560 — roughly 83% smaller. Full notes are still one call away, so nothing was lost. Because Claude Code and Codex share the same search function, both agents got the saving at once.</p>
+
+<h2>Fix 2: my own formatting rules were inflating the context</h2>
+<p>The second surprise was embarrassing. I had asked my agents to present every decision as five options, each assessed on effect, risk, cost, maintenance and fit. That made every option a small essay. Those essays were messages, so they were re-read for the rest of the session.</p>
+<p>I kept the five options and cut each one to a single line: one benefit, one cost, one recommendation. The decision quality did not drop. If I need more detail I ask, and only then is it paid for.</p>
+<p>The lesson generalises: <strong>output-format rules are a recurring cost.</strong> Every instruction that makes answers longer is multiplied by the number of turns that follow.</p>
+
+<h2>Fix 3: keep long digging out of the main conversation</h2>
+<p>Some work is long to do and short to report. Searching many files, running a test suite or reading a long log produces large intermediate output for a conclusion of a few lines. If that output lands in the main conversation, it is paid for on every later turn.</p>
+<p>Now that kind of work goes to a sub-agent with an explicit instruction: return the conclusion only, not the raw content. The main thread receives a few hundred tokens instead of tens of thousands. The sub-agent still spends tokens, but once, not on every later turn of a long session.</p>
+
+<h2>The most expensive token is the one spent on rework</h2>
+<p>Context size was not the biggest cost I found. I pulled the logs for a single feature ticket in one of my iOS projects:</p>
+<ul>
+<li>First attempt: about 99k output tokens and 21.5 million cached input tokens.</li>
+<li>Second attempt, to fix it: about 47k output and 11.2 million cached.</li>
+<li>Third attempt: about 61k output and 19.5 million cached.</li>
+<li>Total: about 207k output tokens and 52 million cached tokens over roughly two hours.</li>
+</ul>
+<p>The same ticket was built three times. The two rework runs used about 60% of the total. The root cause was not the model: the project's tests could not run locally, so the agent could not check its own work before handing it over. Each broken handoff meant another full run with a long context.</p>
+<p>Making the tests runnable and trimming their output was worth more than any prompt trick. <strong>A run that cannot verify itself will eventually be paid for twice.</strong></p>
+
+<h2>One more trap: what you store is not what you pay for</h2>
+<p>A related problem showed up on disk, not in the bill. A computer-control plugin in another agent saved every screenshot inline, as base64 text inside its session log. One log file reached 1.6 GB with only about 45,000 lines, roughly 37 KB per line, while normal conversation lines are a few hundred bytes. Monthly log growth went from 52 MB to 2.2 GB in four months. Turning off that plugin when I was not using it stopped the growth.</p>
+<p>It is not a token cost, but the habit that finds it is the same: measure the artefact, and do not trust the label.</p>
+
+<h2>A checklist you can run on your own setup</h2>
+<ol>
+<li><strong>Measure one real session before changing anything.</strong> Split it into messages, fixed overhead and deferred tools. Your guess about which is biggest is probably wrong; mine was.</li>
+<li><strong>Classify every cost as per-turn or once.</strong> Ignore the once-per-session items until the per-turn ones are fixed.</li>
+<li><strong>Put your own tools on a diet.</strong> Return summaries and let the agent fetch full content deliberately. Default result counts are usually too high.</li>
+<li><strong>Audit your formatting rules.</strong> Anything that makes every answer longer is multiplied by the session length.</li>
+<li><strong>Move long digging into sub-agents</strong> that report conclusions, not raw output.</li>
+<li><strong>Make the agent able to test its own work.</strong> Rework is the most expensive line on the bill and the one no prompt setting can fix.</li>
+<li><strong>Keep a baseline.</strong> Write down the numbers before a change, or you will never know whether it helped.</li>
+</ol>
+<p>None of this needed a new tool. It needed one habit: separate what you pay once from what you pay on every turn, and measure before you cut.</p>
+
+<div class="journal-source"><div class="journal-tags"><span>Claude Code</span><span>Token Cost</span><span>Context Window</span><span>MCP</span><span>Codex</span></div></div></article>
+<nav class="journal-related" aria-label="Related articles"><p>Keep reading</p><h2>AI agents in practice</h2><ul><li><a href="./journal-one-brain-many-agents-deep-dive.html">One Brain, Many Agents: a reviewed memory shared by Claude Code and Codex</a></li><li><a href="./journal-models-workflow.html">Models keep changing; your workflow has to hold (中文)</a></li><li><a href="./journal.html#journal-path-ai">Back to the journal</a></li></ul></nav>
+</main><script src="./tutorial-gate.js?v=20261124b"></script></body></html>
