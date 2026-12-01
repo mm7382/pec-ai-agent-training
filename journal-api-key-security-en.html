@@ -1,0 +1,76 @@
+<!doctype html>
+<html class="sunlit" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>An API Key Is Not a Setting. It Is Access. - Journal</title>
+  <meta name="description" content="A 30-minute API key safety review after a security incident: find your credentials, rotate any key in doubt, and set limits and alerts.">
+  <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/journal-api-key-security-en.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://mm7382.github.io/pec-ai-agent-training/journal-api-key-security.html">
+  <link rel="alternate" hreflang="en" href="https://mm7382.github.io/pec-ai-agent-training/journal-api-key-security-en.html">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./journal-article.css?v=20260831-api-key-security">
+  <script src="./site-config.js"></script>
+<script defer src="/assets/site-analytics.js?v=20261030"></script>
+<link rel="stylesheet" href="sunlit.css?v=20261124b">
+</head>
+<body class="journal-article-page">
+  <main class="journal-article-shell">
+    <a class="journal-back" href="./journal.html">&larr; Back to Journal</a>
+    <header class="journal-article-header">
+      <a class="journal-back" href="./journal-api-key-security.html" lang="zh-Hant">中文版 &rarr;</a>
+      <div class="journal-article-meta"><span>Learning Note</span><time datetime="2026-08-31">2026.08.31</time></div>
+      <h1>An API Key Is Not a Setting. It Is Access.</h1>
+      <p class="journal-article-lede">A practical 30-minute safety review after a security incident.</p>
+    </header>
+    <figure class="journal-storyboard">
+      <img src="./assets/journal/api-key-security.webp" alt="A desk set up for a security review, with a notebook checklist, a physical key, and a computer" width="1672" height="941">
+      <figcaption>
+        <span>01 Find every place a key may have appeared</span>
+        <span>02 Revoke and rotate when in doubt</span>
+        <span>03 Set limits, alerts, and a rotation date</span>
+      </figcaption>
+    </figure>
+    <article class="journal-article-body">
+      <h2>An API Key Is Access, Not Just Configuration</h2>
+      <p>After reading about a security incident on a cloud platform, I ran a very basic but worthwhile check. Is there a key anywhere in the website? In the Git history? Has a local configuration file been tracked by accident?</p>
+      <p>An API key is not just a line of text for connecting services. It is closer to a key that grants access. If it ends up in a public repository, a screenshot, a document, frontend code, or an environment variable on a third-party platform, someone may be able to use it to call services, burn through your quota, or even reach your data.</p>
+      <div class="journal-callout"><p>The point of this note is not to cause anxiety. It is to lay out a first-pass check that anyone can follow.</p></div>
+      <h2>Do These Three Things First</h2>
+      <ol>
+        <li><strong>Find every place a key has ever appeared.</strong> Check separately: public website source, Git repositories and their commit history, local <code>.env</code> files, cloud platform environment variables, notes, and screenshots. Do not look only at current files, because a deleted key can still live in Git history.</li>
+        <li><strong>Rotate when in doubt; do not wait for confirmed exposure.</strong> If a key was ever in a public repo or on the third-party platform involved in the incident, or you cannot be sure whether anyone has seen it, the cleanest approach is to revoke the old key, create a new one, and then disable the old one.</li>
+        <li><strong>Add usage limits and alerts.</strong> Set a budget or usage cap for paid APIs, turn on unusual-activity alerts, disable automatic top-ups you do not need, and review usage logs regularly. None of this prevents a leak, but it keeps the damage from growing unchecked.</li>
+      </ol>
+      <h2>Never Put a Key in These Places</h2>
+      <ul>
+        <li>Frontend JavaScript, HTML, public JSON, or public configuration files.</li>
+        <li>Git commits, issues, PRs, READMEs, tutorials, or chat screenshots.</li>
+        <li>Real values in <code>.env.example</code>, or a <code>.env</code> file that is not excluded by <code>.gitignore</code>.</li>
+        <li>Publicly accessible notes, spreadsheets, cloud drives, or draft posts.</li>
+      </ul>
+      <p>If a service genuinely needs to be called from the browser, route it through a backend or serverless function proxy so the server keeps the secret. Never send a long-lived key to the user's browser.</p>
+      <h2>A Reusable 30-Minute Checklist</h2>
+      <ol>
+        <li>List the API keys, tokens, databases, and bot credentials currently in use.</li>
+        <li>Search the current code and the full Git history for real keys.</li>
+        <li>Confirm <code>.env</code> is not tracked, and check <code>.gitignore</code>.</li>
+        <li>Review environment variables on every cloud deployment platform.</li>
+        <li>Revoke and recreate any key that was exposed or whose status you cannot confirm.</li>
+        <li>Set budgets, rate limits, and unusual-activity alerts.</li>
+        <li>Record each key's purpose, owner, and rotation date, but never the key itself.</li>
+      </ol>
+      <h2>Make Rotation Routine Maintenance</h2>
+      <p>Security does not mean shutting every tool down. It means managing convenience and access separately. Treat a key as access, not configuration, and treat rotation as routine maintenance rather than a fix that only starts after an incident.</p>
+      <div class="journal-source">
+        Sources and further reading: <a href="https://status.zeabur.com/incident/1037896" target="_blank" rel="noopener">Zeabur incident notice</a> · <a href="https://zeabur.com/docs/en-US/get-started/best-practices" target="_blank" rel="noopener">Zeabur security best practices</a>
+        <div class="journal-tags"><span>API Security</span><span>Credential Hygiene</span><span>Git</span><span>Cloud Security</span><span>Learning Note</span></div>
+      </div>
+    </article>
+  <!-- journal-related:ai:start -->
+<nav class="journal-related" aria-label="Related articles"><p>Keep reading</p><h2>AI Agent Practice and Learning</h2><ul><li><a href="./journal-models-workflow-en.html">Models Keep Changing. Your Workflow Should Still Hold.</a></li><li><a href="./journal-claude-codex-hooks-en.html">Making Rules Happen: Claude Code and Codex Hooks</a></li><li><a href="./journal.html#journal-path-ai">Back to Journal</a></li></ul></nav>
+<!-- journal-related:ai:end -->
+</main>
+  <script src="./tutorial-gate.js?v=20261201en"></script>
+</body>
+</html>

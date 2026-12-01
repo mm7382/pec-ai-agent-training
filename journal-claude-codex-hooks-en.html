@@ -1,0 +1,63 @@
+<!doctype html>
+<html class="sunlit" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Making Rules Happen: Claude Code and Codex Hooks - Journal</title>
+  <meta name="description" content="Hooks turn the reminders you keep repeating to an agent into working rules with a fixed trigger, a fixed scope, and a fixed response.">
+  <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/journal-claude-codex-hooks-en.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://mm7382.github.io/pec-ai-agent-training/journal-claude-codex-hooks.html">
+  <link rel="alternate" hreflang="en" href="https://mm7382.github.io/pec-ai-agent-training/journal-claude-codex-hooks-en.html">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./journal-article.css?v=20260824-hooks">
+  <script src="./site-config.js"></script>
+<script defer src="/assets/site-analytics.js?v=20261030"></script>
+<link rel="stylesheet" href="sunlit.css?v=20261124b">
+</head>
+<body class="journal-article-page">
+  <main class="journal-article-shell">
+    <a class="journal-back" href="./journal.html">&larr; Back to Journal</a>
+    <header class="journal-article-header">
+      <a class="journal-back" href="./journal-claude-codex-hooks.html" lang="zh-Hant">中文版 &rarr;</a>
+      <div class="journal-article-meta"><span>Tool Experiment</span><time datetime="2026-08-24">2026.08.24</time></div>
+      <h1>Making Rules Happen: Claude Code and Codex Hooks</h1>
+      <p class="journal-article-lede">What actually helps is not writing longer rules. It is putting a small rule at the right moment.</p>
+    </header>
+    <figure class="journal-storyboard">
+      <img src="./assets/journal/hooks-storyboard.webp" alt="Three panels: a notebook workflow, the four parts of a Hook, and a safe implementation scenario">
+      <figcaption>
+        <span>01 Put the rule at the right moment</span>
+        <span>02 Event, Matcher, Handler, Stop rule</span>
+        <span>03 Start narrow and verify</span>
+      </figcaption>
+    </figure>
+    <article class="journal-article-body">
+      <h2>Reminders Are Not Always Reliable</h2>
+      <p>An agent may forget to read the project instructions first, or forget to verify its work after editing a file. When it comes to a dangerous Git command, a reminder in the conversation is not always enough. The value of a Hook is that it turns these reminders into working rules with a fixed trigger, a fixed scope, and a fixed response.</p>
+      <h2>Every Hook Answers Four Questions</h2>
+      <ol>
+        <li><strong>Event:</strong> When does it fire? For example SessionStart, PreToolUse, PostToolUse, or Stop.</li>
+        <li><strong>Matcher:</strong> Which cases should it run for? For example only Bash, or only after Edit/Write.</li>
+        <li><strong>Handler:</strong> What should it check, or what context should it add?</li>
+        <li><strong>Stop rule:</strong> When should it allow, deny, or hand the decision to a person?</li>
+      </ol>
+      <p>These four parts make automation more predictable. The rule runs whenever it is triggered, instead of hoping the model happens to remember. The matcher narrows the scope so that slow checks do not hold up every action. The stop rule keeps the automation from turning into an endless loop.</p>
+      <h2>Start with a Safe, Narrow Scope</h2>
+      <p>I put together 15 practical scenarios, ranging from correcting project scope and privacy reminders at startup, to intercepting dangerous Git commands before a tool runs, to minimal verification after edits and quality checks on public content. The first thing worth trying is usually not complex auto-repair, but two kinds of narrow Hooks:</p>
+      <ul>
+        <li>On PreToolUse/Bash, intercept <code>git reset --hard</code>, force pushes, or destructive cleanup and hand them back for human confirmation.</li>
+        <li>On Stop, check that any public content changed in this turn keeps its sources, has sensitive data removed, and passes a basic layout check.</li>
+      </ul>
+      <div class="journal-callout"><p>A Hook is not about letting the agent do more on its own. It is about making it stop more reliably at the points it must not forget, check its work, or hand the decision back to a person.</p></div>
+      <h2>Claude Code and Codex Settings Are Not Interchangeable</h2>
+      <p>The two share similar concepts, but their configuration and supported capabilities cannot simply be copied from one to the other. When I implement Hooks, I first check each tool's official documentation, then start with a local command handler that makes no external network calls. Existing settings stay in place; a new Hook is first verified with simulated input, then reviewed and trusted by a person.</p>
+      <p>Starting with one narrow matcher usually shows the value more clearly than building a whole rule set at once.</p>
+      <div class="journal-source"><div class="journal-tags"><span>Claude Code</span><span>Codex</span><span>Hooks</span><span>Agent Workflow</span><span>Safety</span></div></div>
+    </article>
+  <!-- journal-related:ai:start -->
+<nav class="journal-related" aria-label="Related articles"><p>Keep reading</p><h2>AI Agent Practice and Learning</h2><ul><li><a href="./journal-api-key-security-en.html">An API Key Is Not a Setting. It Is Access.</a></li><li><a href="./journal-ai-device-open-platform.html">The Next AI Device Should Be a Platform That Keeps Growing</a></li><li><a href="./journal.html#journal-path-ai">Back to Journal</a></li></ul></nav>
+<!-- journal-related:ai:end -->
+</main>
+  <script src="./tutorial-gate.js?v=20261201en"></script>
+</body>
+</html>

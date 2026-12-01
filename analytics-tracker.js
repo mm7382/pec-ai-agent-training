@@ -205,10 +205,11 @@
     `;
     const footer = document.createElement("footer");
     footer.className = "mal-privacy-notice";
-    const text = document.createTextNode("本站使用匿名流量資料了解熱門內容與使用趨勢，資料保留 15 天。 ");
+    const noticeEn = /^en\b/i.test(document.documentElement.lang || "");
+    const text = document.createTextNode(noticeEn ? "This site uses anonymous traffic data to see which content is popular; data is kept for 15 days. " : "本站使用匿名流量資料了解熱門內容與使用趨勢，資料保留 15 天。 ");
     const link = document.createElement("a");
     link.href = window.location.pathname.includes("/pec-training/") ? "../privacy.html" : "./privacy.html";
-    link.textContent = "隱私說明";
+    link.textContent = noticeEn ? "Privacy" : "隱私說明";
     footer.append(text, link);
     document.head.append(style);
     document.body.append(footer);

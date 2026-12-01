@@ -1,0 +1,97 @@
+<!doctype html>
+<html class="sunlit" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Models Keep Changing. Your Workflow Should Still Hold. - Journal</title>
+  <meta name="description" content="New models arrive fast. What actually compounds is how you measure tasks, set permission boundaries, and verify results.">
+  <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/journal-models-workflow-en.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://mm7382.github.io/pec-ai-agent-training/journal-models-workflow.html">
+  <link rel="alternate" hreflang="en" href="https://mm7382.github.io/pec-ai-agent-training/journal-models-workflow-en.html">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./journal-article.css?v=20260905-models-workflow">
+  <script src="./site-config.js"></script>
+  <style>
+    @media (max-width: 620px) {
+      .journal-storyboard--cover img,
+      .journal-storyboard--cover figcaption { width: 100%; }
+    }
+  </style>
+<script defer src="/assets/site-analytics.js?v=20261030"></script>
+<link rel="stylesheet" href="sunlit.css?v=20261124b">
+</head>
+<body class="journal-article-page">
+  <main class="journal-article-shell">
+    <a class="journal-back" href="./journal.html">&larr; Back to Journal</a>
+    <header class="journal-article-header">
+      <a class="journal-back" href="./journal-models-workflow.html" lang="zh-Hant">中文版 &rarr;</a>
+      <div class="journal-article-meta"><span>Learning Note</span><time datetime="2026-09-05">2026.09.05</time></div>
+      <h1>Models Keep Changing. Your Workflow Should Still Hold.</h1>
+      <p class="journal-article-lede">Do not rush to rebuild your way of working just because a model's name or score has changed. First measure how a job actually gets done, decide what you can hand over, and decide who verifies the result.</p>
+    </header>
+    <figure class="journal-storyboard journal-storyboard--cover">
+      <img src="./assets/journal/models-workflow.webp" alt="A three-step flow sketched in a notebook, a laptop, and a magnifying glass, representing measuring the task, setting boundaries, and verifying the result" width="1672" height="941">
+      <figcaption>
+        <span>01 Measure the whole task, not only the price</span>
+        <span>02 Set the agent boundary first</span>
+        <span>03 Verify the result, not only the claim</span>
+      </figcaption>
+    </figure>
+    <article class="journal-article-body">
+      <h2>Models Update Fast. What Needs to Change Is Your Workflow</h2>
+      <p>Over the past few days I have seen another wave of new models, leaderboards, and demo videos. The agents in them click through interfaces, fix their own mistakes, and finish the whole flow on their own. It looks impressive.</p>
+      <p>But I think the question worth asking is not “is it stronger than the last one?” It is: <strong>does the workflow I already have become more reliable because of it?</strong></p>
+      <p>I do not want to treat a model as a tool that is simply better at chatting, nor as a colleague that needs no supervision. A closer description: it can carry a piece of work much further for me, but I still have to lay out the runway first.</p>
+
+      <h2>First: Do Not Look Only at Unit Price; Look at How the Job Gets Done</h2>
+      <p>I used to look at token prices first and assume a cheaper model meant savings. But if it keeps taking detours on the same task, revising back and forth, and leaves me spending a lot of time cleaning up at the end, a low unit price is not real savings.</p>
+      <p>These days I would rather track four numbers:</p>
+      <ul>
+        <li>How many steps does it take from start to delivery?</li>
+        <li>How much model cost did it take, and how much human time?</li>
+        <li>How many parts of the result need to be fixed afterward?</li>
+        <li>The next time a similar task comes up, can I reuse this approach?</li>
+      </ul>
+      <p>If a new model removes a lot of back-and-forth, or tightens “build, run, inspect, fix” into a shorter loop, it is worth trying. Conversely, for summaries, translations, or one-shot questions, you do not necessarily need to switch to the strongest, most expensive model.</p>
+
+      <h2>Second: Stronger Capability Must Not Mean Runaway Permissions</h2>
+      <p>Once an agent can operate a browser, a terminal, or a working folder, the first thing to think about is not how much it can do, but <strong>what it should never touch</strong>.</p>
+      <ol>
+        <li><strong>It may do on its own:</strong> organize files, create drafts, run tests, compile results.</li>
+        <li><strong>It may do, but only in an isolated environment:</strong> modify code, create new files, test external integrations.</li>
+        <li><strong>A person must confirm:</strong> sending messages, publishing publicly, touching production data, using keys, or changing settings that cannot be undone.</li>
+      </ol>
+      <p>This is not distrust of AI. It is placing trust in the right place. The more capable the tool, the more it deserves clear boundaries, least privilege, and a record you can go back and review.</p>
+
+      <h2>Third: Verification Matters More Than the Prompt</h2>
+      <p>We used to spend a lot of time figuring out how to make prompts longer and more precise. Now that agents can push the work forward on their own, the question that really matters is gradually becoming: <strong>what counts as done?</strong></p>
+      <p>I write down the acceptance criteria before letting the agent start. For example:</p>
+      <ul>
+        <li>Does the output match the existing format?</li>
+        <li>Did it change any files it should not have touched?</li>
+        <li>Were the tests actually run, and are the results reproducible?</li>
+        <li>If it got something wrong, can I easily roll it back?</li>
+      </ul>
+      <div class="journal-callout"><p>I do not need to watch it line by line, but I will not just take its word that it is “done.” I want results I can verify.</p></div>
+      <p>This is also the value people still cannot skip: not finishing every step, but judging whether the result is truly usable.</p>
+
+      <h2>Four Small Things You Can Do Tonight</h2>
+      <ol>
+        <li>Pick a task you do every week and record its current time, steps, and cost.</li>
+        <li>Choose a low-risk version and let an agent complete it once in a separate folder or test environment.</li>
+        <li>Before it starts, write down three rules for what it must not do.</li>
+        <li>Before it finishes, write down three acceptance checks for how you will know it did the job right.</li>
+      </ol>
+      <p>You do not need to switch tools every time a model is updated. What actually compounds is the workflow, boundaries, and judgment you build up over time. Next month the model names will change again, but those things will still be in your hands.</p>
+      <div class="journal-source">
+        Sources and further reading: <a href="https://openai.com/index/gpt-6-astra/" target="_blank" rel="noopener">OpenAI: GPT-6 Astra</a> · <a href="https://developers.openai.com/api/docs/guides/latest-model" target="_blank" rel="noopener">OpenAI model guidance</a> · <a href="https://arcprize.org/blog/arc-agi-3-launch" target="_blank" rel="noopener">ARC Prize: ARC-AGI-3</a>
+        <div class="journal-tags"><span>AI Agents</span><span>Workflow</span><span>Evaluation</span><span>Safety</span><span>Learning Note</span></div>
+      </div>
+    </article>
+  <!-- journal-related:ai:start -->
+<nav class="journal-related" aria-label="Related articles"><p>Keep reading</p><h2>AI Agent Practice and Learning</h2><ul><li><a href="./journal-astra-pcb-layout.html">Agents Can Check a Schematic. What About PCB Layout?</a></li><li><a href="./journal-api-key-security-en.html">An API Key Is Not a Setting. It Is Access.</a></li><li><a href="./journal.html#journal-path-ai">Back to Journal</a></li></ul></nav>
+<!-- journal-related:ai:end -->
+</main>
+  <script src="./tutorial-gate.js?v=20261201en"></script>
+</body>
+</html>

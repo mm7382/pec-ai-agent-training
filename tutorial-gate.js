@@ -10,7 +10,7 @@
   function loadAnalyticsTracker() {
     if (window.MALAnalytics || document.querySelector("script[data-mal-analytics]")) return;
     const script = document.createElement("script");
-    script.src = `${rootPrefix()}analytics-tracker.js?v=20260804-d1`;
+    script.src = `${rootPrefix()}analytics-tracker.js?v=20261201en`;
     script.dataset.malAnalytics = "true";
     document.head.append(script);
   }
@@ -38,21 +38,22 @@
       if (theme) document.head.append(theme);
     }
 
+    const en = /^en\b/i.test(document.documentElement.lang || "");
     const links = [
-      ["GitHub 熱門 Skill", `${prefix}github-skills.html`],
-      ["AI Agent 熱門新聞", `${prefix}ai-agent-daily.html`],
-      ["Local Agent 熱門", `${prefix}local-agent-radar.html`],
-      ["OpenClaw 使用案例", `${prefix}openclaw-cases.html`],
-      ["YouTube AI 影片精選", `${prefix}ai-video-library.html`],
-      ["Hermes Agent 資料庫", `${prefix}hermes-agent-resources.html`],
-      ["AI 大神", `${prefix}ai-gods.html`],
-      ["所有教材", `${prefix}tutorial-library.html`],
-      ["學習日誌", `${prefix}journal.html`],
+      [en ? "Popular GitHub Skills" : "GitHub 熱門 Skill", `${prefix}github-skills.html`],
+      [en ? "AI Agent News" : "AI Agent 熱門新聞", `${prefix}ai-agent-daily.html`],
+      [en ? "Local Agent Radar" : "Local Agent 熱門", `${prefix}local-agent-radar.html`],
+      [en ? "OpenClaw Use Cases" : "OpenClaw 使用案例", `${prefix}openclaw-cases.html`],
+      [en ? "AI Video Picks" : "YouTube AI 影片精選", `${prefix}ai-video-library.html`],
+      [en ? "Hermes Agent Resources" : "Hermes Agent 資料庫", `${prefix}hermes-agent-resources.html`],
+      [en ? "AI Leaders" : "AI 大神", `${prefix}ai-gods.html`],
+      [en ? "All Tutorials" : "所有教材", `${prefix}tutorial-library.html`],
+      [en ? "Journal" : "學習日誌", `${prefix}journal.html`],
     ];
 
     const nav = document.createElement("header");
     nav.className = "training-site-nav";
-    nav.setAttribute("aria-label", "網站導覽");
+    nav.setAttribute("aria-label", en ? "Site navigation" : "網站導覽");
 
     const brand = document.createElement("a");
     brand.className = "training-site-brand";
@@ -61,7 +62,7 @@
 
     const primary = document.createElement("nav");
     primary.className = "training-primary-links";
-    primary.setAttribute("aria-label", "主要分頁");
+    primary.setAttribute("aria-label", en ? "Main pages" : "主要分頁");
 
     const home = document.createElement("a");
     home.href = homePath();
@@ -79,7 +80,7 @@
     explore.className = "training-explore-menu";
     const summary = document.createElement("summary");
     summary.textContent = "Explore";
-    summary.setAttribute("aria-label", "開啟分頁選單");
+    summary.setAttribute("aria-label", en ? "Open page menu" : "開啟分頁選單");
     const panel = document.createElement("div");
     panel.className = "training-explore-panel";
     for (const [label, href] of links) {
@@ -98,16 +99,16 @@
     about.textContent = "About";
     const works = document.createElement("a");
     works.href = prefix + "works.html";
-    works.textContent = "作品";
+    works.textContent = en ? "Works" : "作品";
     const worlds = document.createElement("a");
     worlds.href = prefix + "worlds.html";
-    worlds.textContent = "AI 世界";
+    worlds.textContent = en ? "AI Worlds" : "AI 世界";
     const services = document.createElement("a");
     services.href = `${prefix}services.html`;
-    services.textContent = "技術合作";
+    services.textContent = en ? "Services" : "技術合作";
     const returning = document.createElement("a");
     returning.href = "https://mm7382.github.io/future-world/";
-    returning.textContent = "回來以後";
+    returning.textContent = en ? "After the Return" : "回來以後";
     primary.append(home, worlds, works, returning, learning, journal, about, services, explore);
 
     nav.append(brand, primary);
