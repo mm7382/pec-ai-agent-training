@@ -1,0 +1,68 @@
+<!doctype html>
+<html class="sunlit" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One Brain, Many Agents: A Reviewed Memory Shared by Claude Code and Codex</title><meta name="description" content="How I run one user-owned, reviewed knowledge base that Claude Code, Codex and other local agents all query through the same MCP server — with real numbers from 7,600 queries and 1,100 review decisions."><link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/journal-one-brain-many-agents-deep-dive.html"><meta property="og:type" content="article"><meta property="og:title" content="One Brain, Many Agents: A Reviewed Memory Shared by Claude Code and Codex"><meta property="og:description" content="A user-owned Markdown brain, one MCP server, hybrid search, and a review gate — plus the mistakes that taught me the most."><meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/journal-one-brain-many-agents-deep-dive.html"><meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/one-brain-many-agents.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./journal-article.css?v=20260813-bilingual-2"><script src="./site-config.js"></script><script defer src="/assets/site-analytics.js?v=20261030"></script>
+<link rel="stylesheet" href="sunlit.css?v=20261124b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"One Brain, Many Agents: A Reviewed Memory Shared by Claude Code and Codex","datePublished":"2026-12-01","inLanguage":"en","url":"https://mm7382.github.io/pec-ai-agent-training/journal-one-brain-many-agents-deep-dive.html","image":"https://mm7382.github.io/pec-ai-agent-training/assets/journal/one-brain-many-agents.webp","author":{"@type":"Person","name":"Michael"},"publisher":{"@type":"Organization","name":"Michael Agent Lab","url":"https://mm7382.github.io/pec-ai-agent-training/"},"keywords":"AI agents, shared memory, MCP, Claude Code, Codex, knowledge base, RAG"}</script>
+</head>
+<body class="journal-article-page"><main class="journal-article-shell"><a class="journal-back" href="./journal.html">&larr; Back to Journal</a>
+<header class="journal-article-header"><div class="journal-article-meta"><span>Deep dive / Tool Experiment</span><time datetime="2026-12-01">2026.12.01</time></div><h1>One Brain, Many Agents<span class="journal-bilingual-title">A reviewed memory shared by Claude Code, Codex and my other agents</span></h1><p class="journal-article-lede">I use several AI agents every day. For months each of them started every session knowing nothing about me. This is how I fixed that with one small, user-owned knowledge base — and the numbers after four months of real use.</p></header>
+<figure class="journal-storyboard"><img src="./assets/journal/one-brain-many-agents.webp" alt="Three panels: scattered notes, one shared knowledge base, several agents querying it" width="1774" height="887"><figcaption><span>01 Each agent starts without context</span><span>02 A reviewed shared brain</span><span>03 Authorized access across agents</span></figcaption></figure>
+<article class="journal-article-body">
+
+<h2>The problem is not model intelligence</h2>
+<p>My daily setup is Claude Code for implementation, Codex for review and acceptance checks, an orchestrator agent that runs scheduled jobs, and a chat bot on my phone. Each one is capable. None of them remembered that I had already decided which search engine to use, why a refactor was rejected last month, or that I want options presented as exactly five one-line choices.</p>
+<p>Built-in "memory" features did not solve it. They are per-tool, they store whatever the chat happened to contain, and I could not audit or correct them. What I wanted was closer to a team wiki: one place, owned by me, that every agent reads from — and that no agent can quietly pollute.</p>
+
+<h2>The architecture is deliberately boring</h2>
+<p>The whole brain is a folder of Markdown files plus about 1,100 lines of Node.js. Its only runtime dependencies are the MCP SDK and <code>zod</code>.</p>
+<ul>
+<li><strong>Storage:</strong> plain Markdown notes with a few metadata lines — ID, kind, status, source date, confidence, who reviewed it, and what it supersedes. It opens fine in Obsidian, diffs fine in git, and survives any tool change.</li>
+<li><strong>One MCP server, every agent:</strong> Claude Code and Codex both launch the same stdio MCP server; Claude Code falls back to a CLI if MCP is unavailable. Because every client goes through one <code>searchBrain()</code>, a ranking fix lands for all agents at once. Machines on my private network reach it over an HTTP variant that binds only to the private interface and requires a bearer token.</li>
+<li><strong>Eleven small tools:</strong> <code>brain_search</code>, <code>brain_get</code> (one full note), <code>brain_context</code> (a bounded bundle of notes), <code>brain_links</code> (neighbours in the graph), <code>brain_remember</code> (propose knowledge), <code>brain_rehearse</code> (pre-decision scenarios) and a few status tools.</li>
+</ul>
+
+<h2>Hybrid search, with recency set to zero</h2>
+<p>Search is a weighted mix: keyword overlap ×2, lexical similarity ×6, vector similarity ×12, knowledge-graph proximity ×3 and source trust ×2, plus small title and path boosts. Vectors come from <code>bge-m3</code> running locally in Ollama, so nothing leaves the machine. If Ollama is down, a circuit breaker drops the vector term after three failures for 60 seconds and search keeps working on the other signals.</p>
+<p>The weight I am proudest of is the one set to zero: <strong>recency</strong>. A file's modified time is not the date a decision became valid. Instead, notes carry explicit <code>validFrom</code> / <code>validUntil</code> dates and <code>supersedes</code> / <code>contradictedBy</code> links, and agents can ask for <code>temporal=current</code> or a historical <code>asOf</code> date. "Newest file wins" caused real wrong answers before this.</p>
+
+<h2>Agents can propose, never publish</h2>
+<p>This is the part that made the brain trustworthy. <code>brain_remember</code> never edits the wiki. It drops a candidate into an inbox. A separate review step then decides:</p>
+<ul>
+<li>High-confidence items that pass the safety filter may be approved automatically.</li>
+<li>Anything flagged as needing human review waits for me.</li>
+<li>An import filter hard-blocks credentials, private keys, bearer tokens, JWTs, known token formats, company-confidential material, and raw chat transcripts.</li>
+</ul>
+<p>Across more than 1,100 recorded review decisions: 345 auto-approved, 408 approved by a person, 169 rejected, 100 merged into existing notes, 83 turned into updates, and 5 deleted. Roughly one candidate in seven was rejected — exactly the noise that would otherwise have become "memory."</p>
+<p>I am honest about the limit: the rules about what may be stored are routing policy for the agents, not file-level permission isolation. The filter enforces the dangerous categories in code; the rest relies on the agents following instructions and on review.</p>
+
+<h2>Answers must admit when they don't know</h2>
+<p>Every search returns an evidence label. <code>insufficient</code> means the agent must say there is no record instead of guessing. <code>conflicting</code> means it must show both sources and let me choose. <code>retrieved</code> means "candidate only" — the agent has to open the full note with <code>brain_get</code> before relying on a specific claim.</p>
+<p>Deciding "was anything actually found?" turned out to be subtle. A hybrid total score always produces a winner, because ranking is relative. So the gate uses the absolute vector score: a hit counts if the top similarity is at least 0.55, or at least 0.50 with a clear lead over the runner-up. In my logs, real hits sit around 0.60–0.73 and misses around 0.45–0.47.</p>
+
+<h2>The numbers after four months</h2>
+<ul>
+<li>790 reviewed notes: 282 know-how, 106 reference knowledge, 87 decisions, 61 skills, 12 SOPs and the rest in profile and project areas.</li>
+<li>A knowledge graph of 962 nodes and 5,972 edges.</li>
+<li>7,609 logged queries since August. Of the 6,251 that were not self-tests, 547 (8.8%) found nothing useful — and each miss is logged as a candidate gap to fill.</li>
+<li>The local vector index is about 28 MB; embedding runs in batches of 20 (ten documents in 1.9 s on a 16 GB machine) with a 3-second query timeout.</li>
+</ul>
+
+<h2>Mistakes that taught me the most</h2>
+<p><strong>My "semantic" search had no vectors.</strong> A function named <code>semanticScore()</code> was doing string overlap. The embedding model was configured but never called. Measuring fixed it: on a test query, content vectors scored 0.568 for the right note versus 0.469 for a distractor, while title-only vectors could barely separate them (0.433 vs 0.370). Embed the content, not just the titles.</p>
+<p><strong>I blamed the wrong thing for token cost.</strong> I assumed having many MCP servers connected was expensive. Measuring one 82k-token session showed messages were about 73% of it, while fixed overhead (tools, skills, memory, system prompt) was about 22k and paid once. Deferred tool definitions did not count at all. The real cost was oversized search replies that got re-read every turn. Trimming one search response from over 9,000 bytes to about 1,560 (and the default result count from 8 to 4) did more than disconnecting anything. Separate "paid every turn" from "paid once."</p>
+<p><strong>The review queue silently filled up.</strong> The code that explained an approval and the code that granted it used different confidence thresholds, so qualifying items were held forever with a plausible-looking reason.</p>
+<p><strong>The safety filter rejected good notes.</strong> It matched words like "session" in the file name rather than the content, so legitimate know-how about session handling was stuck. Filters need tests on false positives, not just false negatives.</p>
+<p><strong>The pipeline captured heartbeats, not knowledge.</strong> Early on, agents logged that they had run, not what they had learned. The rule now: after solving and verifying a real problem, submit the root cause, the verified fix, the failed attempts and the source — never the whole conversation.</p>
+
+<h2>If you want to build one</h2>
+<ol>
+<li>Start with Markdown and one MCP server. Every agent you add later gets the brain for free.</li>
+<li>Make writes go through review. An agent that can write straight into memory will eventually write something wrong with full confidence.</li>
+<li>Track validity explicitly; never let file dates decide which decision is current.</li>
+<li>Return an evidence label with every answer, and make "no record" an acceptable answer.</li>
+<li>Log misses. The 8.8% of empty searches is my best list of what to write next.</li>
+</ol>
+<p>None of this needs a vector database, a cloud account or a framework. It needs a boundary: the person owns the memory, agents borrow it.</p>
+
+<div class="journal-source"><div class="journal-tags"><span>Shared Memory</span><span>MCP</span><span>Claude Code</span><span>Codex</span><span>Knowledge Management</span></div></div></article>
+<nav class="journal-related" aria-label="Related articles"><p>Keep reading</p><h2>AI agents in practice</h2><ul><li><a href="./journal-one-brain-many-agents.html">One Brain, Many Agents — the short version (中文 / English)</a></li><li><a href="./journal-pageindex-rag.html">Next-generation RAG: more than more chunks</a></li><li><a href="./journal.html#journal-path-ai">Back to the journal</a></li></ul></nav>
+</main><script src="./tutorial-gate.js?v=20261124b"></script></body></html>
