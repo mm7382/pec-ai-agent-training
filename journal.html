@@ -74,20 +74,60 @@
     .journal-press { grid-template-columns: minmax(0, 1fr); }
     .journal-press-copy { padding: clamp(16px, 3.5vw, 30px); }
   }
-  html.sunlit .journal-page .journal-feature {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: stretch;
-    gap: 0;
-    min-height: 0;
-    margin: 22px 0;
-    border: 0;
-    border-block: 1px solid #46372a;
-    background: #f8ecd6;
+  .journal-feature-list {
+    margin-block: clamp(18px, 3vw, 34px);
+    border-block: 1px solid #c4ab89;
   }
-  html.sunlit .journal-page .journal-feature-copy { padding: clamp(12px, 1.6vw, 23px); }
-  html.sunlit .journal-page .journal-feature h2 { margin: 3px 0; font: 750 clamp(19px, 2.3vw, 32px)/1.2 "Songti TC", Georgia, serif; }
-  html.sunlit .journal-page .journal-feature-copy > p { margin-block: 5px; }
-  html.sunlit .journal-page .journal-feature-copy > a { margin-top: 4px; color: var(--press-red); }
+  html.sunlit .journal-page .journal-feature {
+    display: grid;
+    grid-template-columns: clamp(76px, 15vw, 162px) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(12px, 2vw, 26px);
+    min-height: 0;
+    margin: 0;
+    padding: clamp(12px, 1.8vw, 22px) 0;
+    border: 0;
+    background: transparent;
+  }
+  html.sunlit .journal-page .journal-feature + .journal-feature {
+    border-top: 1px solid #c4ab89;
+  }
+  .journal-feature-thumb { display: block; border-radius: 4px; overflow: hidden; }
+  .journal-feature-thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background: #e0c7a3;
+  }
+  html.sunlit .journal-page .journal-feature-copy { min-width: 0; padding: 0; }
+  .journal-feature-copy .journal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: baseline;
+    gap: .2rem .65rem;
+    margin: 0;
+  }
+  html.sunlit .journal-page .journal-feature h2 {
+    margin: .2em 0;
+    font: 750 clamp(17px, 2.15vw, 27px)/1.3 "Songti TC", Georgia, serif;
+  }
+  .journal-feature h2 a {
+    color: var(--press-ink);
+    text-decoration: none;
+  }
+  .journal-feature h2 a:hover, .journal-feature h2 a:focus-visible {
+    color: var(--press-red);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  html.sunlit .journal-page .journal-feature-copy > p {
+    margin: 0;
+    font-size: clamp(.84rem, 1.5vw, 1rem);
+    line-height: 1.55;
+  }
   .journal-page .journal-shell { padding-bottom: 24px; }
   .journal-contents > h2 {
     margin: 0;
@@ -195,18 +235,25 @@
       </div>
       <img class="journal-press-art" src="./assets/journal/agentic-rd-lucy-rain.svg" width="1200" height="675" alt="Lucy 在雨窗旁畫畫" fetchpriority="high">
     </header>
-    <article class="journal-feature" id="xpeng-iron-review"><div class="journal-feature-copy"><div class="journal-meta"><span>科技觀察・工程心得</span><time datetime="2026-11-27">2026.11.27</time></div><h2><a href="./journal-xpeng-iron-review.html">小鵬 IRON 走上台之後，我更想看它怎麼上班</a></h2><p>從語音、觸覺到重心，我把小鵬展示的進展，和還沒看到的驗收數據分開看。</p></div></article>
+    <div class="journal-feature-list">
+    <article class="journal-feature" id="xpeng-iron-review">
+      <a class="journal-feature-thumb" href="./journal-xpeng-iron-review.html" tabindex="-1" aria-hidden="true"><img src="https://ml.globenewswire.com/Resource/Download/f14ee1c2-6792-4a86-85a9-e3b36071c2a6/picture3.jpg" loading="lazy" decoding="async" alt=""></a>
+      <div class="journal-feature-copy"><div class="journal-meta"><span>科技觀察・工程心得</span><time datetime="2026-11-27">2026.11.27</time></div><h2><a href="./journal-xpeng-iron-review.html">小鵬 IRON 走上台之後，我更想看它怎麼上班</a></h2><p>從語音、觸覺到重心，我把小鵬展示的進展，和還沒看到的驗收數據分開看。</p></div></article>
 
-    <article class="journal-feature" id="ai-transformation-lighthouse"><div class="journal-feature-copy"><div class="journal-meta"><span>工作方法・訪談心得</span><time datetime="2026-11-27">2026.11.27</time></div><h2><a href="./journal-ai-transformation-lighthouse.html">AI 要怎麼真的走進一家公司？從燈塔專案談起</a></h2><p>看完商周訪談後，我從 CEO 和工程師兩個角度，想了一遍怎麼把個人省下的時間，變成公司量得到的成果。</p><a href="./journal-ai-transformation-lighthouse.html">閱讀專題</a></div></article>
+    <article class="journal-feature" id="ai-transformation-lighthouse">
+      <a class="journal-feature-thumb" href="./journal-ai-transformation-lighthouse.html" tabindex="-1" aria-hidden="true"><img src="./assets/journal/ai-transformation-lighthouse.webp" loading="lazy" decoding="async" alt=""></a>
+      <div class="journal-feature-copy"><div class="journal-meta"><span>工作方法・訪談心得</span><time datetime="2026-11-27">2026.11.27</time></div><h2><a href="./journal-ai-transformation-lighthouse.html">AI 要怎麼真的走進一家公司？從燈塔專案談起</a></h2><p>看完商周訪談後，我從 CEO 和工程師兩個角度，想了一遍怎麼把個人省下的時間，變成公司量得到的成果。</p></div></article>
 
     <article class="journal-feature" id="learning-notes">
+      <a class="journal-feature-thumb" href="./journal-plm-agent-for-rd.html" tabindex="-1" aria-hidden="true"><img src="./assets/journal/models-workflow.webp" loading="lazy" decoding="async" alt=""></a>
+      
       <div class="journal-feature-copy">
         <div class="journal-meta"><span>工具實驗 Tool Experiment</span><time datetime="2026-08-20">2026.08.20</time></div>
-        <h2>高價值的 RD 時間，不該消耗在料號、BOM 和 ECN<span class="journal-en" data-language-secondary="">高價值的研發時間，不該消耗在料號、物料清單與工程變更。</span></h2>
-        <p>保留既有 PLM，讓受控的 Agent 處理重複系統操作，把工程師的注意力留給設計與判斷。<span class="journal-intro-en">保留 PLM 為正式資料來源，讓受控的 Agent 處理重複操作。</span></p>
-        <a href="./journal-plm-agent-for-rd.html">閱讀全文 Read article <span aria-hidden="true">→</span></a>
+        <h2><a href="./journal-plm-agent-for-rd.html">高價值的 RD 時間，不該消耗在料號、BOM 和 ECN</a><span class="journal-en" data-language-secondary="">高價值的研發時間，不該消耗在料號、物料清單與工程變更。</span></h2>
+        <p>保留既有 PLM，讓受控的 Agent 處理重複系統操作，把工程師的注意力留給設計與判斷。<span class="journal-intro-en" data-language-secondary>保留 PLM 為正式資料來源，讓受控的 Agent 處理重複操作。</span></p>
       </div>
     </article>
+    </div>
 
     <section class="journal-contents" aria-labelledby="journal-contents-title">
       <h2 id="journal-contents-title">目錄</h2>
