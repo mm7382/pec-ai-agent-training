@@ -17,7 +17,7 @@
   <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <script src="./site-config.js?v=20260711-resource-library"></script>
-<script defer src="/assets/site-analytics.js?v=20261202-c2"></script>
+<script defer src="/assets/site-analytics.js?v=20261202-shared-nav"></script>
 <style>[data-language-secondary]{display:none!important}</style><script>window.SitePageTranslations={dictionary:{"日誌總覽":{"zh":"日誌總覽","en":"Journal overview"},"全部紀錄":{"zh":"全部紀錄","en":"All entries"},"近期工具實驗":{"zh":"近期工具實驗","en":"Recent tool experiments"},"AI Agent 實作與學習":{"zh":"AI Agent 實作與學習","en":"AI agent practice and learning"},"工程思維與工作方法":{"zh":"工程思維與工作方法","en":"Engineering and work methods"},"主要分頁":{"zh":"主要分頁","en":"Main navigation"},"全部作品":{"zh":"全部作品","en":"All works"},"資源總覽":{"zh":"資源總覽","en":"Learning overview"},"本站介紹":{"zh":"本站介紹","en":"About Future Lab"},"合作介紹":{"zh":"合作介紹","en":"Collaboration overview"},"聯絡方式":{"zh":"聯絡方式","en":"Contact"},"時來・紫微":{"zh":"時來・紫微","en":"Shilai Zi Wei"},"古裝留影":{"zh":"古裝留影","en":"Period Costume Portraits"},"未來實驗室｜2027 運勢與 AI 自主世界":{"zh":"未來實驗室｜2027 運勢與 AI 自主世界","en":"Future Lab | 2027 Forecasts and Autonomous AI Worlds"},"易見・紫微 App":{"zh":"易見・紫微 App","en":"YiJian & Zi Wei Apps"},"易見・2027 年度指南 ↗":{"zh":"易見・2027 年度指南 ↗","en":"YiJian · 2027 annual guide ↗"},"探索紫微 ↗":{"zh":"探索紫微 ↗","en":"Explore Zi Wei ↗"},"進入世界 ↗":{"zh":"進入世界 ↗","en":"Enter the worlds ↗"},"未來世界":{"zh":"未來世界","en":"Future World"},"開發中 ↗":{"zh":"開發中 ↗","en":"In development ↗"},"易見學習首頁":{"zh":"易見學習首頁","en":"YiJian learning home"},"易見 2027 年度易經指南":{"zh":"易見 2027 年度易經指南","en":"YiJian 2027 annual guide"},"從易經互動課入門，也能排出自己的紫微命盤。":{"zh":"從易經互動課入門，也能排出自己的紫微命盤。","en":"Learn the I Ching through interactive lessons or create your own Zi Wei chart."},"觀察 AI 角色如何生活、分工，並一起建造聚落。":{"zh":"觀察 AI 角色如何生活、分工，並一起建造聚落。","en":"Watch AI residents live, coordinate their work, and build settlements together."},"隱私說明":{"zh":"隱私說明","en":"Privacy"},"新":{"zh":"新","en":"N"},"近 30 天有更新":{"zh":"近 30 天有更新","en":"Updated in the past 30 days"}}};</script><script defer src="assets/site-languages.js?v=20261125"></script><link rel="stylesheet" href="sunlit.css?v=20261124b">
   <style>
     #site-tour {
@@ -226,6 +226,7 @@
       <li><a href="https://mm7382.github.io/future-world/" data-returning-link data-content-updated="2026-11-30">回來以後</a></li>
       <li><a href="yijian-app.html">易見・2027 年度指南</a></li>
       <li><a href="ziwei-app.html">時來・紫微</a></li>
+      <li><a href="https://mm7382.github.io/learn/2027-ziwei-year-guide.html">時來・紫微 2027 年度指南</a></li>
       <li><a href="costume.html">古裝留影</a></li>
     </ul>
   </details>
@@ -246,6 +247,7 @@
       <li><a href="journal.html#journal-path-ai">AI Agent 實作與學習</a></li>
       <li><a href="journal.html#journal-path-engineering">工程思維與工作方法</a></li>
       <li><a href="journal.html#tool-experiments">近期工具實驗</a></li>
+      <li><a href="journal.html#reflections">個人反思</a></li>
     </ul>
   </details>
   <details class="lab-nav-dropdown">
@@ -264,61 +266,6 @@
   </details>
 </nav>
 </header>
-<script>
-  (() => {
-    const nav = document.querySelector('.lab-main-nav');
-    const today = Date.now();
-    const recentPeriod = 30 * 86400000;
-    function isRecent(date) {
-      if (!date) return false;
-      const time = Date.parse(date.length === 10 ? date + 'T00:00:00+08:00' : date);
-      const age = today - time;
-      return age >= 0 && age < recentPeriod;
-    }
-    for (const link of nav.querySelectorAll('[data-content-updated]')) {
-      const sectionBadge = link.closest('.lab-nav-dropdown').querySelector('summary .lab-work-update');
-      function showUpdate() {
-        sectionBadge.hidden = false;
-        if (!link.querySelector('.lab-work-update')) link.append(sectionBadge.cloneNode(true));
-      }
-      if (isRecent(link.dataset.contentUpdated)) showUpdate();
-      const feed = link.dataset.updatesFrom;
-      if (!feed) continue;
-      fetch(feed).then(response => {
-        if (!response.ok) return;
-        if (feed.endsWith('.json')) {
-          return response.json().then(data => {
-            if (isRecent(data.updatedAt) || isRecent(data.generatedAt)) showUpdate();
-          });
-        }
-        return response.text().then(html => {
-          const entries = new DOMParser().parseFromString(html, 'text/html').querySelectorAll('main time[datetime]');
-          if ([...entries].some(entry => isRecent(entry.dateTime))) showUpdate();
-        });
-      }).catch(() => {});
-    }
-    const closeMenus = (except) => {
-      for (const menu of nav.querySelectorAll('.lab-nav-dropdown[open]')) {
-        if (menu !== except) menu.open = false;
-      }
-    };
-    nav.addEventListener('toggle', (event) => {
-      if (event.target.matches('.lab-nav-dropdown[open]')) closeMenus(event.target);
-    }, true);
-    document.addEventListener('click', (event) => {
-      if (!event.target.closest('.lab-nav-dropdown')) closeMenus();
-    });
-    document.addEventListener('focusin', (event) => {
-      closeMenus(event.target.closest('.lab-nav-dropdown'));
-    });
-    nav.addEventListener('keydown', (event) => {
-      const menu = event.target.closest('.lab-nav-dropdown[open]');
-      if (event.key !== 'Escape' || !menu) return;
-      menu.open = false;
-      menu.querySelector('summary').focus();
-    });
-  })();
-</script>
 <main>
   <div class="cabinet">
     <section id="site-tour" aria-labelledby="site-tour-title">
