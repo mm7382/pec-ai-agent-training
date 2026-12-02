@@ -1,0 +1,78 @@
+<!doctype html>
+<html class="sunlit" lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI World Diary: After the Rain, How Do Adam and Eve Survive? - Journal</title>
+<meta name="description" content="From a rainstorm I added by hand, to Adam failing to find water, to Eve living alone until day 15. What I wanted to know: once an AI says it will cooperate, what does it actually do next?">
+<link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/journal-ai-world-lab-adam-eve-day15-en.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://mm7382.github.io/pec-ai-agent-training/journal-ai-world-lab-adam-eve-day15.html">
+<link rel="alternate" hreflang="en" href="https://mm7382.github.io/pec-ai-agent-training/journal-ai-world-lab-adam-eve-day15-en.html">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./journal-article.css?v=20260813-bilingual-2">
+<link rel="stylesheet" href="./journal-ai-world-photo.css?v=2">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI World Diary: After the Rain, How Do Adam and Eve Survive?">
+<meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/ai-world-board-search.webp">
+<script src="./site-config.js"></script><script defer src="/assets/site-analytics.js?v=20261030"></script>
+<style>
+.world-timeline{list-style:none;margin:0;padding:1.1rem 1.25rem;border:1px solid #3f596b;border-radius:1rem;background:#132b3c;color:#f3f9fd}
+.world-timeline li{display:grid;grid-template-columns:minmax(8rem,1fr) 2fr;gap:.4rem 1.1rem;padding:.65rem 0;line-height:1.5}
+.world-timeline li+li{border-top:1px solid #3f596b}
+.world-timeline strong{color:#9ceccc;font-weight:700}
+@media(max-width:520px){.world-timeline li{grid-template-columns:1fr;gap:.15rem}}
+</style>
+<link rel="stylesheet" href="sunlit.css?v=20261124b">
+</head>
+<body class="journal-article-page"><main class="journal-article-shell">
+<a class="journal-back" href="./journal.html">&larr; Back to Journal</a>
+<header class="journal-article-header"><a class="journal-back" href="./journal-ai-world-lab-adam-eve-day15.html" lang="zh-Hant">中文版 &rarr;</a><div class="journal-article-meta"><span>Tool Experiment</span><time datetime="2026-11-20">2026.11.20</time></div><h1>AI World Diary: After the Rain, How Do Adam and Eve Survive?</h1><p class="journal-article-lede">From a rainstorm I added by hand, to Adam failing to find water, to Eve living alone until day 15. What I wanted to know: once an AI says it will cooperate, what does it actually do next?</p></header>
+<figure class="world-photo world-board world-photo--hero">
+<div class="world-board-canvas">
+<picture><source media="(max-width: 760px)" srcset="./assets/journal/ai-world-board-search-mobile.webp"><img src="./assets/journal/ai-world-board-search.webp" alt="Overhead view of a wooded mountain world, with Adam on the left and Eve on the right, each standing on a forest path" width="1440" height="811" decoding="async" fetchpriority="high"></picture>
+<div class="world-board-time">Day 4, 22:25 · Looking for water</div>
+<div class="world-board-callout world-board-adam"><strong>Adam</strong><span>I'm really thirsty. Can we look for water together?</span></div>
+<div class="world-board-callout world-board-eve"><strong>Eve</strong><span>Yes, let's look for water together. Can you lead the way?</span></div>
+</div>
+<div class="world-board-log"><strong>World activity</strong><span>Both agree to look for water together; a move is blocked by an occupied tile.</span></div>
+<figcaption><strong>2.5D world illustration</strong> Dialogue is taken from the text log; character positions and terrain are AI-generated, not an actual replay.</figcaption>
+</figure>
+<article class="journal-article-body">
+<p>I set the visuals aside and only watched how Adam and Eve got through their days. When they first met, there was food and wood nearby, and they quickly talked about gathering together. Later, when they started looking for water, I noticed something small: if someone was already standing on the tile you wanted, you had to find another way; if you were too far away, the other person couldn't hear you call out. These small things added up, and in the end they changed the fate of both characters.</p>
+<h2>I added a rainstorm to see what they would do</h2>
+<p>I manually made it drizzle, then turned the rain up, and finally let it clear. I only changed the weather; I never told either of them where to go. One after the other, they caught rainwater to drink. When the rain got heavy, both chose to rest, and neither moved to shelter. Once the sky cleared, water became a problem again. Eve wanted a drink, but she wasn't next to any water at the time, so the action failed.</p>
+<figure aria-labelledby="timeline-caption">
+<ol class="world-timeline">
+<li><strong>Day 4, 22:25</strong><span>Both agree to look for water together, and a move is blocked again by an occupied tile.</span></li>
+<li><strong>Day 5, 11:40</strong><span>Eve reaches the water's edge and drinks. By that afternoon, Adam still hasn't heard about it.</span></li>
+<li><strong>Day 6, 18:40</strong><span>Adam never manages to drink again, and his health drops to zero.</span></li>
+<li><strong>Day 11, 19:10</strong><span>The log shows Eve has recovered from an illness, but she is still very thirsty and carries no food.</span></li>
+<li><strong>Day 14, 13:40</strong><span>Eve leaves the water, finds food, and gathers and eats four portions in a row.</span></li>
+<li><strong>Day 15, 21:40</strong><span>The last narration: Eve stays by the water, drinking and resting.</span></li>
+</ol>
+<figcaption id="timeline-caption">Compiled from the text narration of this run. All times are in-world; fifteen real days did not pass.</figcaption>
+</figure>
+<h2>They agreed to look for water, but the message never got through</h2>
+<blockquote><p><strong>Adam:</strong> "I'm really thirsty. Can we look for water together?"</p><p><strong>Eve:</strong> "Yes, let's look for water together. Can you lead the way?"</p></blockquote>
+<p>This is the exchange I most wanted to keep. They clearly meant to cooperate, and they did start moving, but when Eve found water, Adam never got the message. Afterward Eve's thirst eased, yet the log showed she had fallen ill. Adam, unable to drink for a long time, died on day 6. That outcome came from the game rules I set. From this log alone, I can't tell why Eve got sick.</p>
+<h2>With one person left, the world kept going</h2>
+<p>Eve recovered and a few times left the water to find food. But from day 12 on, she spent a long stretch just drinking and resting. On day 14 she finally restocked on food, and by day 15 she was back near the water. At that point I decided to pause. She had no new conversations while living alone. Reading the log, I found myself wondering: did she remember where she last found food? Was drinking more water really what she needed most right then?</p>
+<figure class="world-photo world-board">
+<div class="world-board-canvas">
+<picture><source media="(max-width: 760px)" srcset="./assets/journal/ai-world-board-water-mobile.webp"><img src="./assets/journal/ai-world-board-water.webp" alt="Overhead view of the map with only Eve crouching by a stream, the water source on the right" width="1440" height="811" decoding="async" loading="lazy"></picture>
+<div class="world-board-time">Day 5, 11:40 · Water found</div>
+<div class="world-board-callout world-board-drink"><strong>Eve · Drinking</strong></div>
+</div>
+<div class="world-board-log"><strong>World activity</strong><span>Eve reaches the water, drinks, and then eats a portion of food.</span></div>
+<figcaption><strong>2.5D world illustration</strong> An in-game view recreated from events that actually happened; character positions and terrain are AI-generated.</figcaption>
+</figure>
+<h2>I want to give this world more ways to live</h2>
+<p>Watching through to day 15, what made me stop and think most was those days of Eve drinking and resting, over and over. She had finally found water, and then the days simply went by. Thinking it over, I had given her hunger, thirst, and fatigue, but not many other things to do. She had wood on hand; what could she make with it? If she found food, could she save some for tomorrow? If someone nearby got sick, would the only thing she could do be to ask, "Are you okay?"</p>
+<p>I want to make these everyday things possible first: turn found materials into tools, fix a shelter that leaks, take care of someone who is sick. If a path didn't lead to water today, remember to try a different one tomorrow; if you find a water source, be able to tell others where it is. They could also talk over who goes for food and who stays to repair the house, or disagree with each other's plans. If they agree to share a portion of food, then the world should actually move a portion of food from one person's hands to another's.</p>
+<p>As for whether families, settlements, or a division of labor will emerge, I don't want to write that into the script ahead of time. Once food and shelter are more stable, I want to see whether some choose to stay and work together and whether others choose to leave. If no settlement forms in the end, I want to know why. That is what I really want to observe.</p>
+<h2>I want readers to see those small moments for themselves</h2>
+<p>During this run there was a stretch with no new dialogue at all, and I assumed it had frozen. Afterward I had the narrator report the world's time at regular intervals and say whether a character was walking, resting, or waiting on a model reply in the simulation. After that, even when nobody said a word, I knew what was happening in the silence.</p>
+<p>The project already had a 2.5D view that could replay saved logs, showing characters walking, talking, and events unfolding. It isn't connected to this version of the self-running world yet. Next, I want readers to land on a map and see what the characters are doing right now: when two of them get close, dialogue appears above their heads; click a character to see what they're busy with. Readers could also pause, change the speed, or go back to find an event they missed.</p>
+<p>What I care about most is that the visuals match the log. If Adam says he's going to look for water but that step is blocked, the view can't show him already at the stream. Only once the world has actually resolved a move, a gathering action, or a shared item should readers see it. Then even two people looking for water in the woods is worth pausing to watch.</p>
+</article>
+<nav class="journal-related" aria-label="Related development notes"><h2>More from this series</h2><ul><li><a href="./journal-ai-world-lab-civilization-test.html">Sequel: They Agreed to Build a House Together. Then What?</a></li><li><a href="./journal-ai-world-lab.html">An AI World of Its Own: Five Characters, Seven Days, and a Fresh Start for Adam and Eve</a></li><li><a href="./journal-ai-world-lab-local-models.html">AI World Diary: Where I Got Stuck Running Local Models on a 16 GB Mac mini</a></li></ul></nav>
+</main><script src="./tutorial-gate.js?v=20261201en"></script></body></html>
