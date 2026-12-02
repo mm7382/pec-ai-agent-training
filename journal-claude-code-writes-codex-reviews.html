@@ -1,0 +1,70 @@
+<!doctype html>
+<html class="sunlit" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude Code Writes, Codex Reviews: A Two-Agent Workflow That Doesn't Fight</title><meta name="description" content="Claude Code vs Codex is the wrong question. I use both on my iOS apps: one writes the code, the other only judges it. Here is the division of work, the handoff format and the failures that shaped it."><link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/journal-claude-code-writes-codex-reviews.html"><meta property="og:type" content="article"><meta property="og:title" content="Claude Code Writes, Codex Reviews: A Two-Agent Workflow That Doesn't Fight"><meta property="og:description" content="One agent writes, one agent judges, and neither edits the other's work. A practical Claude Code + Codex workflow from a solo app developer."><meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/journal-claude-code-writes-codex-reviews.html"><meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/ai-code-review-depth.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./journal-article.css?v=20260813-bilingual-2"><script src="./site-config.js"></script><script defer src="/assets/site-analytics.js?v=20261030"></script>
+<link rel="stylesheet" href="sunlit.css?v=20261124b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Claude Code Writes, Codex Reviews: A Two-Agent Workflow That Doesn't Fight","datePublished":"2026-12-02","inLanguage":"en","url":"https://mm7382.github.io/pec-ai-agent-training/journal-claude-code-writes-codex-reviews.html","image":"https://mm7382.github.io/pec-ai-agent-training/assets/journal/ai-code-review-depth.webp","author":{"@type":"Person","name":"Michael"},"publisher":{"@type":"Organization","name":"Michael Agent Lab","url":"https://mm7382.github.io/pec-ai-agent-training/"},"keywords":"Claude Code, Codex, Claude Code vs Codex, AI code review, AI coding agents, multi-agent workflow, acceptance testing"}</script>
+</head>
+<body class="journal-article-page"><main class="journal-article-shell"><a class="journal-back" href="./journal.html">&larr; Back to Journal</a>
+<header class="journal-article-header"><div class="journal-article-meta"><span>Deep dive / Workflow</span><time datetime="2026-12-02">2026.12.02</time></div><h1>Claude Code Writes, Codex Reviews<span class="journal-bilingual-title">A two-agent workflow that doesn't fight</span></h1><p class="journal-article-lede">People keep asking whether Claude Code or Codex is better. On my own iOS apps I stopped choosing. One agent writes the code; the other only judges it, and neither is allowed to touch the other's work. Here is how the split works, what a handoff looks like, and the failures that taught me the rules.</p></header>
+<article class="journal-article-body">
+
+<h2>Why one agent is not enough</h2>
+<p>A single coding agent grades its own homework. It writes a feature, runs the checks it thinks of, and reports success. The problem is not that it lies; it is that the same model that made an assumption is the one checking whether the assumption holds. Blind spots survive the review because the reviewer has the same blind spots.</p>
+<p>Two agents from different vendors, trained differently, disagree in useful ways. But only if their roles are separated. When both can edit the code, you get the opposite of review: two authors overwriting each other, double the tokens and nobody clearly responsible for the result.</p>
+
+<h2>The split: one writes, one judges</h2>
+<p>Since late September 2026 this is the default for my app projects:</p>
+<ul>
+<li><strong>Me and Codex:</strong> we discuss only product direction, the spec, risks and acceptance criteria. Codex acts as a coach, not a coder.</li>
+<li><strong>Claude Code:</strong> writes all the code, fixes it, runs its own tests and keeps the handoff notes up to date.</li>
+<li><strong>Codex again, as the independent reviewer:</strong> when a ticket is done, it checks a fixed scope and gives each item one verdict: PASS, FAIL or "needs discussion".</li>
+<li><strong>Me:</strong> product decisions, testing on a real device, anything that needs an account, and the final release.</li>
+</ul>
+<p>The rule that makes it work: <strong>the reviewer never edits code.</strong> It returns verdicts, not patches. If Codex could "just fix it", I would lose the independent check the whole setup exists for.</p>
+<p>The roles are not tied to the brand. On one game project I flipped them: Codex led spec, code and daily tests, and Claude Code did a single read-only final review once the release candidate was frozen. The principle is the same — one author, one judge — and it avoided the trap of both agents rewriting the same code in parallel.</p>
+
+<h2>What a FAIL has to contain</h2>
+<p>A verdict of "this looks wrong" sends the writer on a hunt, and hunts are expensive. So a FAIL must include three things:</p>
+<ol>
+<li><strong>Where:</strong> the file and line.</li>
+<li><strong>What kind of defect:</strong> the implementation drifted from the spec, the plan itself needs updating, or the evidence or documentation is wrong.</li>
+<li><strong>The pass condition:</strong> exactly what has to be true for the item to pass next time.</li>
+</ol>
+<p>The defect type turned out to matter more than I expected. "The code is wrong" and "the spec was wrong" need different fixes, and mixing them up makes the writer change correct code to match a wrong plan.</p>
+<p>Re-reviews are narrow: only the failed items and whatever they touch. An item is skipped on re-review only if the related code, spec, dependencies and evidence are all unchanged — a bumped version number alone is not proof that nothing changed.</p>
+
+<h2>Keep the handoff small</h2>
+<p>The handoff message between the agents is a pointer, not a payload. It names the review document and the question numbers, and stays around 1–2 KB. No pasted source code, no pasted test output. The reviewer opens the files itself.</p>
+<p>There is exactly one active review document per topic. New findings are appended as new sections; when a judgement is overturned it is marked "withdrawn", not deleted, so the history of why something changed survives. This also keeps the token bill down: large pasted content in a conversation is paid for again on every later turn.</p>
+
+<h2>A real review: three FAILs that were not bugs</h2>
+<p>One of my apps turns rules from classical Chinese almanac texts into daily suggestions. Codex failed several items in one module, and none of them were code bugs:</p>
+<ul>
+<li><strong>Behaviour changed, labels didn't.</strong> A rule's input was changed, but the ruleset version, the rule version, the documentation and the warning shown to users were not all updated together. Four places disagreed.</li>
+<li><strong>A claim pointed the wrong way.</strong> The notes said skipping one check made the rule narrower. It actually made it broader — it matched more cases, not fewer.</li>
+<li><strong>An inference was presented as the source.</strong> A conclusion drawn from the text was written up as if the text said it.</li>
+</ul>
+<p>A single agent reviewing itself would almost certainly have passed all three, because the code did what the author intended. The reviewer's job was to check the claims around the code, and that is where the errors were.</p>
+<p>One more finding from that review changed how I write tests. An assertion that a list of results was empty did not prove the rule worked, because the list would also have been empty for unrelated reasons. The fix was a control case: the same input on a day the rule should not trigger must produce results. Only then does an empty list mean something. After three rounds of review all six items passed.</p>
+
+<h2>Automating the handoff without letting agents drive each other</h2>
+<p>At first I copied every verdict from one window to the other by hand. I did not want one agent remote-controlling the other's app, and I did not want extra sessions spawned in the background.</p>
+<p>The solution is a small local mailbox inside the project's git folder, outside version control and off the network. Codex publishes a verdict tied to a specific commit; a content hash stops duplicates. Claude Code waits on the mailbox with its own monitor. On PASS it moves to the next ticket; on FAIL it fixes only the listed items. Nothing is pushed or released automatically — those steps stay with me.</p>
+
+<h2>What it costs, and why it is still cheaper</h2>
+<p>Two agents cost more per ticket than one. But the expensive line on my bill is rework. In one measured case a single ticket was built three times, and the two rework runs used about 60% of its total tokens because the agent could not verify its own work. An independent reviewer with clear pass conditions catches problems while the context is still fresh, instead of after a second full rebuild.</p>
+
+<h2>A checklist to try it</h2>
+<ol>
+<li><strong>Pick an author and a judge per project.</strong> Never let both edit the same code.</li>
+<li><strong>Agree on acceptance criteria before any code is written.</strong> The reviewer judges against them, not against taste.</li>
+<li><strong>Every FAIL names a location, a defect type and a pass condition.</strong></li>
+<li><strong>Re-review only what changed</strong>, and decide "unchanged" from code, spec and evidence, not version numbers.</li>
+<li><strong>Keep handoffs as pointers</strong>: a document path and item numbers, not pasted content.</li>
+<li><strong>Tests need a control case</strong>, or an empty result proves nothing.</li>
+<li><strong>Keep the human gate</strong> for device tests, accounts and release.</li>
+</ol>
+<p>Claude Code versus Codex is the wrong comparison. The useful question is which one writes and which one is allowed to say no.</p>
+
+<div class="journal-source"><div class="journal-tags"><span>Claude Code</span><span>Codex</span><span>AI Code Review</span><span>Multi-Agent Workflow</span><span>Acceptance Testing</span></div></div></article>
+<nav class="journal-related" aria-label="Related articles"><p>Keep reading</p><h2>AI agents in practice</h2><ul><li><a href="./journal-where-the-tokens-go.html">Where the tokens actually go: measuring a Claude Code session</a></li><li><a href="./journal-one-brain-many-agents-deep-dive.html">One Brain, Many Agents: a reviewed memory shared by Claude Code and Codex</a></li><li><a href="./journal-ai-code-review-depth-en.html">AI code review depth</a></li><li><a href="./journal.html#journal-path-ai">Back to the journal</a></li></ul></nav>
+</main><script src="./tutorial-gate.js?v=20261201en"></script></body></html>
