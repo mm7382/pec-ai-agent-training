@@ -1,0 +1,58 @@
+<!doctype html>
+<html class="sunlit" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>"Too Many Open Files" on macOS: When an MCP Server Ate the System File Table</title><meta name="description" content="Every build and test on my Mac started failing at once. The project was fine. A background MCP server launched by my coding agent had opened more than 61,000 files and was exhausting the system-wide limit. How I found it in four commands."><link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/journal-mcp-server-file-descriptor-leak.html"><meta property="og:type" content="article"><meta property="og:title" content="&quot;Too Many Open Files&quot; on macOS: When an MCP Server Ate the System File Table"><meta property="og:description" content="Builds and tests failed everywhere. The cause was a background MCP server holding 61,000+ open files. Four commands to find the culprit, and why ulimit -n was the wrong place to look."><meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/journal-mcp-server-file-descriptor-leak.html"><meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/models-workflow.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./journal-article.css?v=20260813-bilingual-2"><script src="./site-config.js"></script><script defer src="/assets/site-analytics.js?v=20261030"></script>
+<link rel="stylesheet" href="sunlit.css?v=20261124b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"\"Too Many Open Files\" on macOS: When an MCP Server Ate the System File Table","datePublished":"2026-12-02","inLanguage":"en","url":"https://mm7382.github.io/pec-ai-agent-training/journal-mcp-server-file-descriptor-leak.html","image":"https://mm7382.github.io/pec-ai-agent-training/assets/journal/models-workflow.webp","author":{"@type":"Person","name":"Michael"},"publisher":{"@type":"Organization","name":"Michael Agent Lab","url":"https://mm7382.github.io/pec-ai-agent-training/"},"keywords":"too many open files macOS, kern.num_files, kern.maxfiles, file descriptor leak, MCP server, Codex, Claude Code, xcodebuild fails, lsof"}</script>
+</head>
+<body class="journal-article-page"><main class="journal-article-shell"><a class="journal-back" href="./journal.html">&larr; Back to Journal</a>
+<header class="journal-article-header"><div class="journal-article-meta"><span>Deep dive / Troubleshooting</span><time datetime="2026-12-02">2026.12.02</time></div><h1>"Too Many Open Files" on macOS<span class="journal-bilingual-title">When a background MCP server ate the system file table</span></h1><p class="journal-article-lede">One morning every build and test on my Mac mini failed — Xcode builds, Node scripts, npm. Nothing in the code had changed. The cause turned out to be a process I never started by hand: an MCP server that my coding agent had launched in the background, holding more than 61,000 open files.</p></header>
+<article class="journal-article-body">
+
+<h2>The symptom: everything breaks at once</h2>
+<p>When one project fails, you look at that project. When every project fails at the same moment with errors about opening files, the problem is almost never in the code. It is in the machine. That was the first useful clue.</p>
+<p>My setup runs several AI coding agents. Some of them start MCP servers — small helper programs that give the agent extra tools — automatically, in the background. You do not see them in the Dock, and you do not think about them until one misbehaves.</p>
+
+<h2>The wrong turn: ulimit -n</h2>
+<p>"Too many open files" sends most people, including me, straight to <code>ulimit -n</code>. On my machine it returned 1,048,576. That is the per-process limit, and it was nowhere near being hit by any one build.</p>
+<p>The real limit was a different one. macOS also has a <strong>system-wide</strong> cap on open files shared by every process:</p>
+<ul>
+<li><code>kern.maxfiles</code> — the system-wide maximum (122,880 on my machine).</li>
+<li><code>kern.num_files</code> — how many are open right now (68,642 when the failures started).</li>
+</ul>
+<p>One process with a very high per-process limit can quietly fill most of the system table. Every other program then fails to open files, even though none of them is doing anything wrong.</p>
+
+<h2>Finding the culprit in four commands</h2>
+<ol>
+<li><strong>Is the system table nearly full?</strong><br><code>sysctl kern.maxfiles kern.num_files</code></li>
+<li><strong>Which process holds the most files?</strong><br><code>lsof | awk '{print $2}' | sort | uniq -c | sort -rn | head -5</code></li>
+<li><strong>Who started it?</strong><br><code>ps -o ppid,command -p &lt;pid&gt;</code>, then follow the parent upward.</li>
+<li><strong>What kind of files are leaking?</strong><br><code>lsof -p &lt;pid&gt; | awk '{print $5}' | sort | uniq -c</code></li>
+</ol>
+<p>The answers were unambiguous. One child process held 61,446 file descriptors; 61,431 of them were regular files. The same file appeared over and over — one file was open 120 times. That is the signature of a leak: files opened and never closed.</p>
+<p>Following the parent chain led to a code-indexing MCP server. The Codex desktop app had launched it from my agent configuration, and it was indexing a large folder under my Documents directory. The other instances of the same server were fine, with a dozen to thirty-odd open files each. Only the one indexing that large path had run away.</p>
+
+<h2>The fix, and what it does not fix</h2>
+<p>Killing that one indexing child process was enough. Its parent exited with it, and the coding agent itself kept running. <code>kern.num_files</code> dropped from 68,642 to 7,194, and builds and tests worked again immediately.</p>
+<p>That is a stop-gap, not a cure. The agent will start the server again the next time it calls one of its tools, and it may leak again. I have not yet verified a permanent fix. The three options I am weighing:</p>
+<ul>
+<li>Disable that MCP server in the agent's configuration when I am not using it.</li>
+<li>Point it at a much smaller folder instead of a whole Documents tree.</li>
+<li>Upgrade or reinstall the tool and check whether a newer version still leaks.</li>
+</ul>
+<p>I am describing what I observed with the version I had installed. I have not traced the leak inside the tool's source, so I am not claiming where exactly it comes from.</p>
+
+<h2>Two different problems on the same morning</h2>
+<p>The same day, my 16 GB machine had also run out of memory earlier, which crashed an agent session. It was tempting to blame the build failures on that too. They were unrelated: memory was fine by then, and the file table was the bottleneck. Measuring the specific resource — not the one that failed last time — kept me from fixing the wrong thing.</p>
+
+<h2>What I changed in how I work</h2>
+<ol>
+<li><strong>When everything fails at once, check the machine before the code.</strong> Shared limits produce failures that look like unrelated bugs.</li>
+<li><strong>Know which limit you are reading.</strong> <code>ulimit -n</code> is per process. <code>kern.num_files</code> against <code>kern.maxfiles</code> is the whole system.</li>
+<li><strong>Remember what your agents start.</strong> MCP servers launched by coding agents are real processes with real resource use, running whether you are looking or not.</li>
+<li><strong>Keep indexing scopes small.</strong> A tool told to index an entire home folder has a lot of files to mishandle.</li>
+<li><strong>Write the diagnosis down.</strong> I saved the four commands as a note my agents can search, so the next time this happens the first step is measuring, not guessing.</li>
+</ol>
+<p>The broader lesson is the same one I keep relearning with AI tooling: the agent is not just the chat window. It is every process it starts on your machine.</p>
+
+<div class="journal-source"><div class="journal-tags"><span>macOS</span><span>MCP</span><span>Codex</span><span>Troubleshooting</span><span>AI Coding Agents</span></div></div></article>
+<nav class="journal-related" aria-label="Related articles"><p>Keep reading</p><h2>AI agents in practice</h2><ul><li><a href="./journal-where-the-tokens-go.html">Where the tokens actually go: measuring a Claude Code session</a></li><li><a href="./journal-why-claude-code-felt-dumber.html">Why Claude Code felt dumber than Codex (it wasn't the model)</a></li><li><a href="./journal-one-brain-many-agents-deep-dive.html">One Brain, Many Agents: a shared MCP memory</a></li><li><a href="./journal.html#journal-path-ai">Back to the journal</a></li></ul></nav>
+</main><script src="./tutorial-gate.js?v=20261201en"></script></body></html>
