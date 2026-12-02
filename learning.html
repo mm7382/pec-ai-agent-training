@@ -9,7 +9,7 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=20260724-home-about">
   <script src="./site-config.js?v=20260711-resource-library"></script>
-<script defer src="/assets/site-analytics.js?v=20261030"></script>
+<script defer src="/assets/site-analytics.js?v=20261202-shared-nav"></script>
 <style>[data-language-secondary]{display:none!important}</style><script defer src="assets/site-languages.js?v=20261125"></script><link rel="stylesheet" href="sunlit.css?v=20261124b">
 <link rel="stylesheet" href="campaign.css">
   <link rel="stylesheet" href="learning-reading-room.css">
@@ -30,7 +30,17 @@
   </script>
   <style>
     .reading-room-page .reading-hero { min-height: clamp(285px, 44vw, 610px); padding: clamp(21px, 4.8vw, 68px) 12px clamp(20px, 3vw, 42px); gap: 16px; }
-    html.sunlit .reading-room-page .reading-hero h1 { font-size: clamp(2rem, 5.9vw, 4.8rem); animation: none; }
+    .reading-room-page .reading-hero h1 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .reading-room-page .reading-hero .reading-search { grid-row: 2; }
     .reading-room-page .reading-tasks { padding-block: 16px 9px; }
     .reading-room-page .reading-tasks h2 { margin: 0 0 12px; font-size: clamp(1.1rem, 3vw, 1.85rem); }
     .reading-room-page .reading-task-links { gap: 8px; }
