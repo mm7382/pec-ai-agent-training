@@ -1,0 +1,66 @@
+<!doctype html>
+<html class="sunlit" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Why Claude Code Felt Dumber Than Codex on My Machine (It Wasn't the Model)</title><meta name="description" content="For months Claude Code kept building things I didn't ask for while Codex on the same Mac behaved. The cause was not model quality. It was a missing rule in my own instruction files, and a skill router with no enforcement."><link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/journal-why-claude-code-felt-dumber.html"><meta property="og:type" content="article"><meta property="og:title" content="Why Claude Code Felt Dumber Than Codex on My Machine (It Wasn't the Model)"><meta property="og:description" content="Same Mac, same person, two agents. The difference came from my own instruction files, not the models. What I compared, what I fixed, and how to check your setup."><meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/journal-why-claude-code-felt-dumber.html"><meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/hooks-editorial-cover.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./journal-article.css?v=20260813-bilingual-2"><script src="./site-config.js"></script><script defer src="/assets/site-analytics.js?v=20261030"></script>
+<link rel="stylesheet" href="sunlit.css?v=20261124b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Why Claude Code Felt Dumber Than Codex on My Machine (It Wasn't the Model)","datePublished":"2026-12-02","inLanguage":"en","url":"https://mm7382.github.io/pec-ai-agent-training/journal-why-claude-code-felt-dumber.html","image":"https://mm7382.github.io/pec-ai-agent-training/assets/journal/hooks-editorial-cover.webp","author":{"@type":"Person","name":"Michael"},"publisher":{"@type":"Organization","name":"Michael Agent Lab","url":"https://mm7382.github.io/pec-ai-agent-training/"},"keywords":"Claude Code, Codex, Claude Code vs Codex, CLAUDE.md, AGENTS.md, Claude Code skills not triggering, UserPromptSubmit hook, AI coding agents"}</script>
+</head>
+<body class="journal-article-page"><main class="journal-article-shell"><a class="journal-back" href="./journal.html">&larr; Back to Journal</a>
+<header class="journal-article-header"><div class="journal-article-meta"><span>Deep dive / Troubleshooting</span><time datetime="2026-12-02">2026.12.02</time></div><h1>Why Claude Code Felt Dumber Than Codex<span class="journal-bilingual-title">It wasn't the model. It was my own instruction files.</span></h1><p class="journal-article-lede">For months I had the same complaint: Claude Code builds the wrong thing, fast. Codex, on the same Mac and with the same person giving instructions, mostly did what I meant. I assumed one model was simply better. When I finally compared the two setups side by side, the gap was in files I had written myself.</p></header>
+<article class="journal-article-body">
+
+<h2>The symptom</h2>
+<p>The pattern was consistent. I would describe a task to Claude Code and it would start editing files right away. The result was often reasonable code that solved a slightly different problem from the one I had in mind. Codex, given similar requests, tended to ask questions first, propose options and only start once we had agreed on something.</p>
+<p>It is easy to turn that into a verdict about the models. Before doing that, I compared what each agent was actually told at the start of every session.</p>
+
+<h2>What I compared</h2>
+<p>Both agents read a personal instruction file on startup: <code>AGENTS.md</code> for Codex and <code>CLAUDE.md</code> for Claude Code. I had written both over time, and I assumed they said roughly the same thing. They did not.</p>
+<ul>
+<li><strong>Codex had a hard gate.</strong> Its file contained a section saying: if no specific skill fits the task, do not implement. Run a discussion loop first, and only change anything once there is a clear decision, a spec, a ticket breakdown or an explicit go-ahead.</li>
+<li><strong>Claude Code had only style rules.</strong> Its file covered tone (explain simply, offer five options when I need to decide) and "test before claiming something works". Nothing said to stop and discuss before acting. So, reasonably, it acted.</li>
+</ul>
+<p>The comparison turned up more gaps:</p>
+<ul>
+<li>Codex had a rule to search code structurally with a code-graph tool before guessing; Claude Code had no such rule, so it fell back to keyword searches.</li>
+<li>Codex was told not to ask me whether things should be renamed; Claude Code kept asking.</li>
+<li>Codex had 71 skills installed, Claude Code 21. The missing ones were exactly the phase-gate skills: clarify into a spec, split a spec into tickets, implement one ticket.</li>
+</ul>
+<p>In other words, I had given one agent a process and the other a personality. The one with the process looked smarter.</p>
+
+<h2>Fix 1: add the missing gate</h2>
+<p>Of the options I considered, I chose the smallest: add only the gate, not a full copy of the other setup. Two new sections went into <code>CLAUDE.md</code>:</p>
+<ul>
+<li><strong>Discuss before implementing.</strong> Code changes, architecture decisions, refactors, config changes, moving or deleting files and publishing all need a clear decision first.</li>
+<li><strong>Three exceptions</strong>, so the gate does not become friction: read-only checks, a task where I have already named the exact action and target in this message, and the necessary next steps of work I have already approved. Approval covers that piece of work only; it does not stretch to the next one.</li>
+<li><strong>Don't proactively ask about renaming.</strong></li>
+</ul>
+<p>One detail worth knowing: the instruction file is loaded when a session starts. Editing it mid-session changes nothing until the next session.</p>
+
+<h2>Fix 2: instructions are not enforcement</h2>
+<p>The second problem was subtler. My <code>CLAUDE.md</code> already said "route every non-trivial request through the skill router first". In practice Claude Code often went through a whole session without loading a single skill. Twice in one day I asked it to "give me options" and it never entered the discussion skill built for exactly that.</p>
+<p>When I looked, the router had no teeth. There were no hooks configured at all, so routing depended entirely on the model remembering a paragraph in a long file. Worse, routing was never measured on the Claude side: every logged routing event came from Codex, so the gap was invisible in my reports. Codex was not perfect either — its own measured hit rate for the discussion skill was only 2 out of 6 in the same period.</p>
+<p>The fix was a <code>UserPromptSubmit</code> hook: a small script that runs on every message before the model sees it.</p>
+<ul>
+<li>It checks the message for trigger phrases such as "give me options", "compare", "help me decide" or "clarify first". On a match it injects the full text of the discussion skill into the context.</li>
+<li>Phrases like "last time", "did we decide" or "is there a record" inject a reminder to search my knowledge base first, and to say plainly when nothing is found.</li>
+<li>The trigger list is deliberately broad. A false trigger costs a few hundred tokens; a missed one costs a wrong implementation.</li>
+<li>It only reads the message to match keywords, then discards it. It writes nothing to disk and makes no network calls.</li>
+</ul>
+<p>I tested it against a nine-case matrix — each trigger alone, both together, and three ordinary edit requests that must stay silent — and all nine passed.</p>
+<p>One trap while testing: piping JSON into the hook with <code>echo</code> in zsh failed with a parse error, because zsh's built-in <code>echo</code> expands <code>\n</code> into real newlines. That looked exactly like a bug in the hook. Using <code>printf</code>, or passing input from a script, fixed it. The tool was wrong, not the code.</p>
+
+<h2>What changed afterwards</h2>
+<p>Since the gate went in, Claude Code opens most tasks by saying which workflow it chose and whether it can start yet, and it asks before building. I have not run a formal before-and-after benchmark, so I will not claim a number. The visible change is in the order of work: a decision comes first, then the edit.</p>
+
+<h2>Check your own setup</h2>
+<ol>
+<li><strong>Diff your instruction files.</strong> Put your <code>CLAUDE.md</code> and <code>AGENTS.md</code> side by side. Look for rules one agent has and the other doesn't — especially rules about when <em>not</em> to act.</li>
+<li><strong>Separate style from process.</strong> Tone rules make answers nicer. Gate rules change what the agent does. If one file only has style, expect that agent to act first and ask later.</li>
+<li><strong>Write exceptions into the gate.</strong> Read-only work and explicitly specified edits should not need a discussion, or you will start ignoring the gate yourself.</li>
+<li><strong>Enforce what matters with hooks.</strong> A rule the model must remember is a suggestion. A hook that runs on every message is a mechanism.</li>
+<li><strong>Measure both sides.</strong> If only one agent's behaviour is logged, the other one's failures are invisible.</li>
+<li><strong>Start a new session after editing instructions.</strong></li>
+</ol>
+<p>Before you conclude that one coding agent is dumber than another, check what each one is told. Mine were not running the same race.</p>
+
+<div class="journal-source"><div class="journal-tags"><span>Claude Code</span><span>Codex</span><span>CLAUDE.md</span><span>Hooks</span><span>Agent Workflow</span></div></div></article>
+<nav class="journal-related" aria-label="Related articles"><p>Keep reading</p><h2>AI agents in practice</h2><ul><li><a href="./journal-claude-code-writes-codex-reviews.html">Claude Code writes, Codex reviews: a two-agent workflow</a></li><li><a href="./journal-claude-codex-hooks-en.html">Making rules happen: Claude Code and Codex hooks</a></li><li><a href="./journal-where-the-tokens-go.html">Where the tokens actually go: measuring a Claude Code session</a></li><li><a href="./journal.html#journal-path-ai">Back to the journal</a></li></ul></nav>
+</main><script src="./tutorial-gate.js?v=20261201en"></script></body></html>
