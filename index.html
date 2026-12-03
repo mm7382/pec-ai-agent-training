@@ -301,7 +301,10 @@
         <img class="cabinet-world-art" src="assets/campaign/cabinet-world.webp" width="768" height="746" alt="">
         <div class="cabinet-caption">
           <h1 id="cabinet-world-title">AI 自主世界</h1>
-          <a href="worlds.html">進入世界 ↗</a>
+          <div class="cabinet-actions">
+            <a href="/ai-world/egypt-story/" id="cabinet-nile-story">先看尼羅河故事</a>
+            <a href="worlds.html">進入世界 ↗</a>
+          </div>
         </div>
       </div>
       <p class="cabinet-copy">觀察 AI 角色如何生活、分工，並一起建造聚落。</p>
@@ -310,6 +313,15 @@
   </div>
     <script>
       (() => {
+        const nileStory = document.getElementById('cabinet-nile-story');
+        function updateNileStory() {
+          const lang = window.SiteLanguage?.language || new URLSearchParams(location.search).get('lang') || document.documentElement.lang;
+          const isEnglish = /^en/i.test(lang);
+          nileStory.href = isEnglish ? '/ai-world/egypt-story/en/' : '/ai-world/egypt-story/';
+          nileStory.textContent = isEnglish ? 'Start with the Nile story' : '先看尼羅河故事';
+        }
+        updateNileStory();
+        document.addEventListener('site-language-change', updateNileStory);
         const section=document.getElementById('site-tour');
         const video=document.getElementById('site-tour-video');
         const playButton=section.querySelector('[data-play]');
