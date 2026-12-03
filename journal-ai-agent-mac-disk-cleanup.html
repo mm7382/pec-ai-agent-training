@@ -1,0 +1,79 @@
+<!doctype html>
+<html class="sunlit" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>I Let an AI Agent Clean My Mac's Disk. Folder Names Lied.</title><meta name="description" content="My Mac's free space dropped from 47 GB to 23 GB in eight days, so I let an AI coding agent help clean it. It nearly deleted a live cache whose folder name said Legacy. The safety rules that kept it from deleting live data, and what I reclaimed."><link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/journal-ai-agent-mac-disk-cleanup.html"><meta property="og:type" content="article"><meta property="og:title" content="I Let an AI Agent Clean My Mac's Disk. Folder Names Lied."><meta property="og:description" content="A folder named Legacy was a live cache. A cleanup guard silently found zero links. Session logs full of screenshots. Safety rules for letting an AI agent free up Mac storage without deleting live data."><meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/journal-ai-agent-mac-disk-cleanup.html"><meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/models-workflow.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./journal-article.css?v=20260813-bilingual-2"><script src="./site-config.js"></script><script defer src="/assets/site-analytics.js?v=20261030"></script>
+<link rel="stylesheet" href="sunlit.css?v=20261124b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"I Let an AI Agent Clean My Mac's Disk. Folder Names Lied.","datePublished":"2026-12-03","inLanguage":"en","url":"https://mm7382.github.io/pec-ai-agent-training/journal-ai-agent-mac-disk-cleanup.html","image":"https://mm7382.github.io/pec-ai-agent-training/assets/journal/models-workflow.webp","author":{"@type":"Person","name":"Michael"},"publisher":{"@type":"Organization","name":"Michael Agent Lab","url":"https://mm7382.github.io/pec-ai-agent-training/"},"keywords":"Mac storage full, free up disk space macOS, Xcode DerivedData, AI agent disk cleanup, symlink, find -xtype macOS, launchd PATH, APFS df du, Claude Code, Codex"}</script>
+</head>
+<body class="journal-article-page"><main class="journal-article-shell"><a class="journal-back" href="./journal.html">&larr; Back to Journal</a>
+<header class="journal-article-header"><div class="journal-article-meta"><span>Deep dive / Troubleshooting</span><time datetime="2026-12-03">2026.12.03</time></div><h1>I Let an AI Agent Clean My Mac's Disk<span class="journal-bilingual-title">Folder names lied, and a safety check silently checked nothing</span></h1><p class="journal-article-lede">My Mac mini's free space fell from 47 GB to 23 GB in eight days. I asked an AI coding agent to help find what was safe to delete. It found plenty, and it also nearly removed a cache that was in active use, because the folder's name said <em>Legacy</em>. These are the rules that came out of it.</p></header>
+<article class="journal-article-body">
+
+<h2>Why the disk filled up so fast</h2>
+<p>Developer machines do not fill up evenly. They fill up in bursts, from tools that write large files and never clean up after themselves. On my machine there were three:</p>
+<ul>
+<li><strong>Game builds.</strong> Each iOS build from Unity left a full 1.1 GB copy instead of replacing the last one. Fifteen builds in a week added up fast.</li>
+<li><strong>Agent session logs with screenshots inside.</strong> One AI agent's screen-control feature saved every screenshot into its session log as embedded image text. A single log file reached 1.6 GB, averaging 37 KB per line.</li>
+<li><strong>Temporary build folders</strong> that nobody ever deleted.</li>
+</ul>
+<p>None of this is exotic. If you build apps or run AI agents on a Mac, you probably have some version of all three.</p>
+
+<h2>Rule 1: The AI proposes, a human approves</h2>
+<p>The agent never deletes on its own judgment. Before every cleanup it lists what it wants to remove, how big it is, and what could go wrong, and I choose. It also checks a written list of folders that must never be deleted: agent conversation histories, local AI models, voice training data, and every active project folder.</p>
+<p>That list matters more than any clever script. Most of the things that hurt to lose look exactly like clutter.</p>
+
+<h2>Rule 2: Never trust a folder's name</h2>
+<p>We wrote a cleaner for the external drive that removed folders whose names contained words like <code>old</code>, <code>retained</code> or <code>Legacy</code>, after seven days. It sounded safe.</p>
+<p>Then the checks found a folder called <code>UvLegacy</code>. Its name said "old". In reality, a Python package cache pointed straight at it through a symlink, and 35,996 files had been written into it in the previous seven days. A name-only rule would have deleted a cache that was in daily use.</p>
+<p>The same thing happened in a batch of old migration copies. Nine of ten really were leftovers. The tenth looked identical but was the live workspace of one of my agents. Two symlinks pointed at it.</p>
+<p>So the cleaner now deletes a folder only when it passes four checks at once:</p>
+<ol>
+<li>It is not in a protected area.</li>
+<li><strong>No symlink anywhere points into it.</strong></li>
+<li>Nothing inside it was written in the last seven days.</li>
+<li>No running process has it open (<code>lsof</code>).</li>
+</ol>
+
+<h2>Rule 3: Test scheduled scripts the way the scheduler runs them</h2>
+<p>Check 2, "no symlink points into it", turned out to be the hardest to get right. It took three attempts.</p>
+<ul>
+<li><strong>Not deep enough.</strong> The links that protected the game builds sat four folders deep. A search limited to three levels never saw them.</li>
+<li><strong>Linked folders are not followed.</strong> Many of my project folders are themselves symlinks, and <code>find</code> does not walk into them by default.</li>
+<li><strong>The version of find changed.</strong> The fix for that uses <code>find -L ... -xtype l</code>. In my terminal it worked and found 1,560 links. But macOS's built-in <code>/usr/bin/find</code> does not support <code>-xtype</code>. When the script ran from the scheduler (launchd), the PATH contained only the system folders, so it used the built-in <code>find</code>. That version printed an error and returned zero links.</li>
+</ul>
+<p>The third one is the dangerous kind of bug. The safety check did not crash. It reported "no links found", which reads as "everything is safe to delete". My manual test passed only because my interactive shell found a different <code>find</code> first.</p>
+<p>The fix was to avoid both <code>-L</code> and <code>-xtype</code>: first list every symlink with a plain <code>find -type l</code>, then resolve the ones that point to folders with <code>readlink -f</code> and scan those too. It now collects about 1,776 live link targets in roughly 100 seconds. The script also logs that count, so if it ever drops to single digits I know the guard is broken before anything is deleted.</p>
+<p>The lesson: <strong>run a scheduled script with <code>/bin/bash</code> and a minimal PATH before trusting it.</strong> Your terminal is not the environment it will run in.</p>
+
+<h2>Rule 4: A running cleaner is not proof it covers your disk</h2>
+<p>I already had a nightly job that cleared Xcode's DerivedData when space ran low. Its logs said it had reclaimed "about 0 GB" two days in a row. It was working exactly as written. It just measured free space on the internal disk, while the disk that was filling up was the external one.</p>
+<p>For every cleanup job, check two things separately: which folders it actually touches, and which disk its "is space low?" check looks at.</p>
+
+<h2>Rule 5: Read the handoff note before deleting builds</h2>
+<p>Old builds can be rebuilt, so they feel safe to delete. But "old" depends on which one is current. Before removing 17 GB of game builds, the agent read the project's handoff note, which said in plain words which build was the latest and that everything older was obsolete. It kept that one and removed the rest. The build folder went from 18 GB to 1.1 GB.</p>
+<p>Then we fixed the cause: the existing nightly cleaner had simply never included that build folder. One added line now keeps the three newest builds plus anything from the last two days.</p>
+
+<h2>Rule 6: Shrink, verify, then replace</h2>
+<p>The session logs with embedded screenshots could not simply be deleted; they are conversation history. Instead, a small script replaced each embedded image with a short placeholder, then compared the old and new files line by line to confirm every piece of text was identical, and only then swapped the new file in. Logs still being written were skipped. That recovered 5.25 GB across 98 files with no failures.</p>
+<p>The root fix was turning off the screen-control feature that produced the screenshots when I was not using it.</p>
+
+<h2>Rule 7: Trust du, not df</h2>
+<p>On APFS, free space does not update the moment you delete. <code>df</code> can lag for a while. <code>du</code> on the folder you removed is the real proof that the delete worked. If space still does not come back, check for files that are deleted but still held open (<code>lsof | grep deleted</code>) and for local snapshots (<code>tmutil listlocalsnapshots /</code>).</p>
+
+<h2>What it added up to</h2>
+<p>The first round recovered about 22 GB. A later round on the external drive, after a file-by-file comparison of old migration backups, took it from 250 GB used to 158 GB. After each round, the agent confirmed that every agent workspace still opened and my shared knowledge base still answered queries.</p>
+<p>Two things did not go as planned, and I think they are worth saying. A safety hook I had set up for the agent blocked it from running <code>rm -rf</code> on the temporary folder, so I cleared that myself (a restart also does it). And on one occasion about 25 GB of lost space was never explained, because the areas it was probably in needed permissions the agent did not have. I did not guess.</p>
+
+<h2>A short checklist</h2>
+<ol>
+<li>Keep a written "never delete" list, and make the agent check it first.</li>
+<li>Judge a folder by what points to it and when it was last written, not by its name.</li>
+<li>Check for open files with <code>lsof</code> before deleting.</li>
+<li>Test scheduled cleanup scripts under <code>/bin/bash</code> with the scheduler's PATH.</li>
+<li>Confirm which disk a cleanup job measures.</li>
+<li>Read the project's notes to find the current build before removing old ones.</li>
+<li>Verify with <code>du</code>, then check that your tools still work.</li>
+</ol>
+<p>An AI agent is good at finding large files. Deciding which large files are still alive is the part that needs rules.</p>
+
+<div class="journal-source"><div class="journal-tags"><span>macOS</span><span>Disk Space</span><span>Claude Code</span><span>Codex</span><span>Troubleshooting</span><span>AI Coding Agents</span></div></div></article>
+<nav class="journal-related" aria-label="Related articles"><p>Keep reading</p><h2>AI agents in practice</h2><ul><li><a href="./journal-mcp-server-file-descriptor-leak.html">"Too many open files" on macOS: when an MCP server ate the file table</a></li><li><a href="./journal-where-the-tokens-go.html">Where the tokens actually go: measuring a Claude Code session</a></li><li><a href="./journal-claude-codex-hooks-en.html">Making rules happen: Claude Code and Codex hooks</a></li><li><a href="./journal.html#journal-path-ai">Back to the journal</a></li></ul></nav>
+</main><script src="./tutorial-gate.js?v=20261201en"></script></body></html>
