@@ -194,6 +194,7 @@
     .cabinet-screens { display:flex; justify-content:center; gap:.65rem; margin-top:1.2rem; }
     .cabinet-screens img { height:clamp(138px,12vw,210px); width:auto; border:2px solid #b79a62; border-radius:5px; box-shadow:0 6px 14px #030810; }
     .cabinet-drawer { grid-column:1/-1; min-height:clamp(135px,15vw,260px); display:flex; gap:1rem; align-items:center; padding:2rem 8vw; color:#fff3dc; text-decoration:none; background-image:linear-gradient(90deg,#09111ce8,transparent 58%),url('assets/campaign/cabinet-drawer.webp'); }
+    #christmas-home-feature {background-image:linear-gradient(90deg,#271416f5,#27141694 62%,#2714164d),url('christmas-letter/cover.webp');background-position:center 47%;}
     .cabinet-drawer span { margin:0; }.cabinet-drawer small { font:500 1rem system-ui; }
     @media(max-width:900px) {
       .cabinet {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;}
@@ -309,10 +310,23 @@
       </div>
       <p class="cabinet-copy">觀察 AI 角色如何生活、分工，並一起建造聚落。</p>
     </section>
+    <a class="cabinet-drawer" href="christmas-letter/" id="christmas-home-feature" data-user-content>
+      <span>聖誕襪裡的信</span><small>看 24 秒平安夜序幕</small>
+    </a>
     <a class="cabinet-drawer" href="https://mm7382.github.io/future-world/"><span>未來世界</span><small>開發中 ↗</small></a>
   </div>
     <script>
       (() => {
+        const christmasFeature = document.getElementById('christmas-home-feature');
+        function updateChristmasFeature() {
+          const lang = window.SiteLanguage?.language || new URLSearchParams(location.search).get('lang') || document.documentElement.lang;
+          const english = /^en/i.test(lang);
+          christmasFeature.href = 'christmas-letter/?lang=' + (english ? 'en' : 'zh-Hant');
+          christmasFeature.firstElementChild.textContent = english ? 'The Letter in the Christmas Stocking' : '聖誕襪裡的信';
+          christmasFeature.lastElementChild.textContent = english ? 'Watch the 24-second Christmas Eve prologue' : '看 24 秒平安夜序幕';
+        }
+        updateChristmasFeature();
+        document.addEventListener('site-language-change', updateChristmasFeature);
         const nileStory = document.getElementById('cabinet-nile-story');
         function updateNileStory() {
           const lang = window.SiteLanguage?.language || new URLSearchParams(location.search).get('lang') || document.documentElement.lang;

@@ -82,7 +82,7 @@
   </script>
   <script defer src="../assets/site-languages.js?v=20261125"></script>
   <script defer src="../future-lab-nav.js?v=20261203-christmas"></script>
-  <script defer src="/assets/site-analytics.js?v=20261202-privacy"></script>
+  <script defer src="/assets/site-analytics.js?v=20261203-public-stories"></script>
 </head>
 <body class="christmas-film">
   <header class="lab-header"><a class="lab-brand" href="../index.html">未來實驗室</a><nav aria-label="主要分頁"><a href="../index.html">首頁</a><a href="../works.html" aria-current="page">作品</a></nav></header>
@@ -124,6 +124,21 @@
         </div>
       </article>
       <div class="christmas-endnote post-outro"><span aria-hidden="true">✧</span><span>無對白動畫</span><span aria-hidden="true">✧</span></div>
+      <p style="text-align:center"><a id="christmas-line-share" href="https://line.me/R/share?text=%E5%85%84%E5%A6%B9%E5%AE%88%E5%9C%A8%E6%B2%99%E7%99%BC%E4%B8%8A%EF%BC%8C%E6%83%B3%E8%A6%AA%E7%9C%BC%E7%9C%8B%E8%A6%8B%E8%81%96%E8%AA%95%E8%80%81%E4%BA%BA%E3%80%82%E3%80%8A%E8%81%96%E8%AA%95%E8%A5%AA%E8%A3%A1%E7%9A%84%E4%BF%A1%E3%80%8B24%20%E7%A7%92%E7%84%A1%E5%B0%8D%E7%99%BD%E5%BA%8F%E5%B9%95%E3%80%82%0Ahttps%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fchristmas-letter%2F%3Futm_source%3Dline%26utm_medium%3Dmessaging%26utm_campaign%3Dchristmas_prologue" target="_blank" rel="noopener noreferrer">用 LINE 分享序幕</a></p>
+      <script>
+        (() => {
+          const share = document.getElementById('christmas-line-share');
+          const chinese = share.getAttribute('href');
+          const english = "https://line.me/R/share?text=Two%20siblings%20stay%20up%20to%20catch%20a%20glimpse%20of%20Santa.%20Watch%20the%2024-second%20Christmas%20Eve%20prologue.%0Ahttps%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fchristmas-letter%2F%3Futm_source%3Dline%26utm_medium%3Dmessaging%26utm_campaign%3Dchristmas_prologue%26lang%3Den";
+          function updateShare() {
+            const isEnglish = document.documentElement.lang.startsWith('en');
+            share.href = isEnglish ? english : chinese;
+            share.textContent = isEnglish ? 'Share the prologue on LINE' : '用 LINE 分享序幕';
+          }
+          updateShare();
+          document.addEventListener('site-language-change', updateShare);
+        })();
+      </script>
     </div>
   </main>
   <script>

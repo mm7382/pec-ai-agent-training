@@ -87,6 +87,7 @@
 
         'AI 自主世界｜未來實驗室': { zh: 'AI 自主世界｜未來實驗室', en: 'Autonomous AI Worlds | 未來實驗室' },
         '雅特蘭提斯': { zh: '雅特蘭提斯', en: 'Atlantis' },
+        '看尼羅河故事': { zh: '看尼羅河故事', en: 'Read the Nile story' },
         '古埃及': { zh: '古埃及', en: 'Ancient Egypt' },
         '伊甸園': { zh: '伊甸園', en: 'Eden' },
         '進入世界': { zh: '進入世界', en: 'Enter world' },
@@ -135,6 +136,7 @@
         <div class="world-scene-copy">
           <h2 id="egypt-title">古埃及</h2>
           <div class="world-scene-actions">
+            <a href="/ai-world/egypt-story/" id="egypt-intro-link">看尼羅河故事</a>
             <a href="https://mm7382.github.io/ai-world/egypt/">進入世界</a>
             <a href="https://mm7382.github.io/ai-world/egypt/#history">居民決策紀錄</a>
           </div>
@@ -152,5 +154,15 @@
       </section>
     </div>
   </main>
+<script>
+  (() => {
+    const link = document.getElementById('egypt-intro-link');
+    function updateLink() {
+      link.href = document.documentElement.lang.startsWith('en') ? '/ai-world/egypt-story/en/' : '/ai-world/egypt-story/';
+    }
+    updateLink();
+    document.addEventListener('site-language-change', updateLink);
+  })();
+</script>
 </body>
 </html>
