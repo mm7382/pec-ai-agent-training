@@ -1,0 +1,24 @@
+.film-journal .journal-article-shell h1{font-size:clamp(2.05rem,5.75vw,3.9rem);overflow-wrap:anywhere;text-wrap:balance}
+.film-journal .film-journal-figure{margin:2rem 0;background:#fffdf7;border:1px solid #d9ceba;overflow:hidden}
+.film-journal .film-journal-figure img{width:100%;height:auto;display:block}
+.film-journal .film-journal-figure figcaption{padding:.65rem clamp(.8rem,3vw,1.3rem);font-size:.9rem;line-height:1.65;color:#564737;border-top:1px solid #ede4d4}
+.film-journal .journal-article-body .film-journal-figure{margin-block:2.15rem 2.5rem}
+.film-journal .journal-source a{overflow-wrap:anywhere}
+.film-journal .film-journal-langs{display:flex;gap:.25rem;justify-content:flex-end}
+.film-journal .film-journal-langs a{color:inherit;text-decoration:none;padding:.43rem .58rem;font-size:.87rem;border:1px solid transparent;border-radius:4px}
+.film-journal .film-journal-langs a[aria-current]{background:#ead5ac;color:#1b241b;border-color:#ead5ac}
+.film-journal .film-journal-langs a:focus-visible{outline:2px solid #ecc989;outline-offset:3px}
+@media(max-width:720px){.film-journal .journal-article-shell>.film-journal-figure{margin-inline:20px}.film-journal .journal-article-lede{font-size:1.14rem}.film-journal .film-journal-figure figcaption{font-size:.8rem}}
+.film-journal .film-journal-video{margin:2rem 0 2.5rem;border:1px solid #d9ceba;background:#221d17;overflow:hidden;color:#4a3930}
+.film-journal .film-journal-video :is(video,iframe){width:100%;aspect-ratio:16/9;height:auto;display:block;border:0}
+.film-journal .film-journal-video figcaption{padding:.6rem 1rem;background:#fffdf7;font-size:.89rem;line-height:1.6}
+.film-journal .film-journal-video a{color:#28574e;text-underline-offset:.16em}
+.film-journal .film-journal-lead-video{margin-top:clamp(1.4rem,4vw,2.5rem);margin-bottom:1rem;max-width:880px}
+.film-journal .film-journal-lead-video + .film-journal-figure{margin-top:1rem;max-width:880px}
+@media(max-width:720px){.film-journal .journal-article-shell>.film-journal-lead-video{margin-inline:20px}}
+.film-journal .film-journal-deck{margin:.95rem 0 0;color:#635244;font-size:1.04rem;line-height:1.75;max-width:44rem}
+.film-journal .journal-article-shell>.film-journal-figure{max-width:880px}
+.film-journal .film-journal-equivalent{max-width:880px;padding:.75rem 1rem;margin:1rem 0 1.4rem;background:#fffdf7;color:#514035;border:1px solid #d9ceba;font-size:.95rem;line-height:1.6}
+.film-journal .film-journal-equivalent summary{cursor:pointer;color:#28574e;font-weight:600}
+.film-journal .film-journal-equivalent p{margin:.5rem 0}
+@media(max-width:720px){.film-journal .film-journal-equivalent{margin-inline:20px}}
