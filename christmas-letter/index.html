@@ -74,7 +74,7 @@
     '平安夜序幕': {zh:'平安夜序幕', en:'Christmas Eve prologue'},
     '那年平安夜，兄妹守在沙發上，想親眼看見聖誕老人。': {zh:'那年平安夜，兄妹守在沙發上，想親眼看見聖誕老人。', en:'One Christmas Eve, a brother and sister wait on the sofa, hoping to catch a glimpse of Santa.'},
     '平安夜，哥哥與妹妹在客廳裝飾聖誕樹': {zh:'平安夜，哥哥與妹妹在客廳裝飾聖誕樹',en:'A brother and sister decorate the Christmas tree in the living room.'},
-    '24 秒 · 拉開故事序幕': {zh:'24 秒 · 拉開故事序幕',en:'24 seconds · The story begins'},
+    '40 秒 · 已公開前五鏡': {zh:'40 秒 · 已公開前五鏡',en:'40 seconds · First five shots'},
     '無對白動畫': {zh:'無對白動畫', en:'Wordless animation'},
     '影片集': {zh:'影片集', en:'Film collection'},
     '返回作品集': {zh:'返回作品集',en:'Back to portfolio'}
@@ -110,7 +110,7 @@
           <section class="post-strip" aria-labelledby="film-entry-title">
             <div class="christmas-frame">
               <video controls playsinline preload="metadata" poster="cover.webp" aria-label="平安夜序幕" id="christmas-player">
-                <source src="christmas-eve-prologue.mp4" type="video/mp4">
+                <source src="christmas-eve-first-five.mp4" type="video/mp4">
               </video>
               <button type="button" class="christmas-play" aria-label="播放平安夜序幕" aria-controls="christmas-player" hidden>
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>
@@ -118,18 +118,18 @@
             </div>
             <div class="post-caption">
               <h2 id="film-entry-title"><span class="post-reel" aria-hidden="true">01 /</span><span>平安夜序幕</span></h2>
-              <p>24 秒 · 拉開故事序幕</p>
+              <p>40 秒 · 已公開前五鏡</p>
             </div>
           </section>
         </div>
       </article>
       <div class="christmas-endnote post-outro"><span aria-hidden="true">✧</span><span>無對白動畫</span><span aria-hidden="true">✧</span></div>
-      <p style="text-align:center"><a id="christmas-line-share" href="https://line.me/R/share?text=%E5%85%84%E5%A6%B9%E5%AE%88%E5%9C%A8%E6%B2%99%E7%99%BC%E4%B8%8A%EF%BC%8C%E6%83%B3%E8%A6%AA%E7%9C%BC%E7%9C%8B%E8%A6%8B%E8%81%96%E8%AA%95%E8%80%81%E4%BA%BA%E3%80%82%E3%80%8A%E8%81%96%E8%AA%95%E8%A5%AA%E8%A3%A1%E7%9A%84%E4%BF%A1%E3%80%8B24%20%E7%A7%92%E7%84%A1%E5%B0%8D%E7%99%BD%E5%BA%8F%E5%B9%95%E3%80%82%0Ahttps%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fchristmas-letter%2F%3Futm_source%3Dline%26utm_medium%3Dmessaging%26utm_campaign%3Dchristmas_prologue" target="_blank" rel="noopener noreferrer">用 LINE 分享序幕</a></p>
+      <p style="text-align:center"><a id="christmas-line-share" href="https://line.me/R/share?text=%E5%85%84%E5%A6%B9%E5%AE%88%E5%9C%A8%E6%B2%99%E7%99%BC%E4%B8%8A%EF%BC%8C%E6%83%B3%E8%A6%AA%E7%9C%BC%E7%9C%8B%E8%A6%8B%E8%81%96%E8%AA%95%E8%80%81%E4%BA%BA%E3%80%82%E3%80%8A%E8%81%96%E8%AA%95%E8%A5%AA%E8%A3%A1%E7%9A%84%E4%BF%A1%E3%80%8B40%20%E7%A7%92%E7%84%A1%E5%B0%8D%E7%99%BD%E5%BA%8F%E5%B9%95%E3%80%82%0Ahttps%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fchristmas-letter%2F%3Futm_source%3Dline%26utm_medium%3Dmessaging%26utm_campaign%3Dchristmas_prologue" target="_blank" rel="noopener noreferrer">用 LINE 分享序幕</a></p>
       <script>
         (() => {
           const share = document.getElementById('christmas-line-share');
           const chinese = share.getAttribute('href');
-          const english = "https://line.me/R/share?text=Two%20siblings%20stay%20up%20to%20catch%20a%20glimpse%20of%20Santa.%20Watch%20the%2024-second%20Christmas%20Eve%20prologue.%0Ahttps%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fchristmas-letter%2F%3Futm_source%3Dline%26utm_medium%3Dmessaging%26utm_campaign%3Dchristmas_prologue%26lang%3Den";
+          const english = "https://line.me/R/share?text=Two%20siblings%20stay%20up%20to%20catch%20a%20glimpse%20of%20Santa.%20Watch%20the%2040-second%20Christmas%20Eve%20prologue.%0Ahttps%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fchristmas-letter%2F%3Futm_source%3Dline%26utm_medium%3Dmessaging%26utm_campaign%3Dchristmas_prologue%26lang%3Den";
           function updateShare() {
             const isEnglish = document.documentElement.lang.startsWith('en');
             share.href = isEnglish ? english : chinese;
