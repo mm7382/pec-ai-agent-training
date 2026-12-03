@@ -1,0 +1,79 @@
+<!doctype html>
+<html class="sunlit" lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>讓 AI 幫我清 Mac 硬碟：資料夾名字會騙人</title><meta name="description" content="Mac 可用空間 8 天從 47 GB 掉到 23 GB，我讓 AI 幫忙清硬碟，它差點刪掉一個名字叫 Legacy、其實每天都在用的快取。讓 AI 清硬碟又不誤刪的 7 條規則。"><link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/journal-ai-agent-mac-disk-cleanup-zh.html"><link rel="alternate" hreflang="zh-Hant" href="https://mm7382.github.io/pec-ai-agent-training/journal-ai-agent-mac-disk-cleanup-zh.html"><link rel="alternate" hreflang="en" href="https://mm7382.github.io/pec-ai-agent-training/journal-ai-agent-mac-disk-cleanup.html"><meta property="og:type" content="article"><meta property="og:title" content="讓 AI 幫我清 Mac 硬碟：資料夾名字會騙人"><meta property="og:description" content="名字寫著 Legacy 的資料夾其實是現役快取；安全檢查默默找到 0 筆；對話紀錄塞滿截圖。讓 AI 清 Mac 硬碟又不誤刪的規則。"><meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/journal-ai-agent-mac-disk-cleanup-zh.html"><meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/models-workflow.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./journal-article.css?v=20260813-bilingual-2"><script src="./site-config.js"></script><script defer src="/assets/site-analytics.js?v=20261030"></script>
+<link rel="stylesheet" href="sunlit.css?v=20261124b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"讓 AI 幫我清 Mac 硬碟：資料夾名字會騙人","datePublished":"2026-12-03","inLanguage":"zh-Hant","url":"https://mm7382.github.io/pec-ai-agent-training/journal-ai-agent-mac-disk-cleanup-zh.html","image":"https://mm7382.github.io/pec-ai-agent-training/assets/journal/models-workflow.webp","author":{"@type":"Person","name":"Michael"},"publisher":{"@type":"Organization","name":"Michael Agent Lab","url":"https://mm7382.github.io/pec-ai-agent-training/"},"keywords":"Mac 硬碟空間不足, Mac 清理硬碟, Xcode DerivedData, AI 清理硬碟, symlink, launchd, APFS df du, Claude Code, Codex"}</script>
+</head>
+<body class="journal-article-page"><main class="journal-article-shell"><a class="journal-back" href="./journal.html">&larr; 回到學習日誌 Back to Journal</a>
+<header class="journal-article-header"><a class="journal-back" href="./journal-ai-agent-mac-disk-cleanup.html" lang="en">Read in English &rarr;</a><div class="journal-article-meta"><span>深入實作 / 疑難排解</span><time datetime="2026-12-03">2026.12.03</time></div><h1>讓 AI 幫我清 Mac 硬碟<span class="journal-bilingual-title">資料夾名字會騙人，安全檢查還默默什麼都沒查</span></h1><p class="journal-article-lede">我的 Mac mini 可用空間 8 天內從 47 GB 掉到 23 GB。我請 AI 寫程式助手幫忙找出哪些東西可以安全刪除。它找到很多，但也差點刪掉一個每天都在用的快取，只因為那個資料夾的名字裡有 <em>Legacy</em>（舊的）。以下是這次留下來的規則。</p></header>
+<article class="journal-article-body">
+
+<h2>硬碟為什麼滿得這麼快</h2>
+<p>開發用的電腦不是慢慢變滿，而是一陣一陣暴增，來源通常是那些會寫大檔案、卻從不自己收拾的工具。我的電腦上有三個：</p>
+<ul>
+<li><strong>遊戲出包。</strong>Unity 每出一次 iOS 包，就留下一份完整的 1.1 GB，不會覆蓋上一份。一週出了 15 次，很快就堆起來。</li>
+<li><strong>夾帶截圖的 AI 對話紀錄。</strong>某個 AI 工具的「操控螢幕」功能，把每張截圖直接塞進對話紀錄檔。單一紀錄檔長到 1.6 GB，平均每行 37 KB。</li>
+<li><strong>沒人刪的出包暫存資料夾。</strong></li>
+</ul>
+<p>這些都不稀奇。只要你在 Mac 上做 App 或跑 AI 工具，大概三種都有。</p>
+
+<h2>規則 1：AI 提案，人來決定</h2>
+<p>AI 從不自己判斷就刪。每次清理前，它都先列出想刪什麼、多大、可能出什麼事，由我來選。它也會先查一份寫好的「絕對不能刪」清單：AI 的對話紀錄、本機 AI 模型、語音訓練資料，以及每一個正在用的專案資料夾。</p>
+<p>這份清單比任何厲害的程式都重要。最痛的損失，往往長得跟垃圾一模一樣。</p>
+
+<h2>規則 2：不要相信資料夾的名字</h2>
+<p>我們替外接硬碟寫了一支清潔程式：名字裡有 <code>old</code>、<code>retained</code>、<code>Legacy</code> 這類字的資料夾，放滿 7 天就刪。聽起來很安全。</p>
+<p>結果檢查時發現一個叫 <code>UvLegacy</code> 的資料夾。名字說它是舊的，實際上一個 Python 套件快取透過捷徑（symlink）直接指向它，過去 7 天還寫進了 35,996 個檔案。只看名字的規則，會把每天在用的快取刪掉。</p>
+<p>一批舊的搬家副本也發生同樣的事。10 個裡有 9 個真的是殘留，第 10 個看起來一模一樣，卻是我某個 AI 助手正在用的工作資料夾，有兩條捷徑指著它。</p>
+<p>所以現在清潔程式只會在一個資料夾<strong>同時</strong>通過四道檢查時才刪：</p>
+<ol>
+<li>不在保護區內。</li>
+<li><strong>沒有任何捷徑指向它。</strong></li>
+<li>裡面 7 天內沒有被寫入。</li>
+<li>沒有正在執行的程式開著它（用 <code>lsof</code> 查）。</li>
+</ol>
+
+<h2>規則 3：排程程式要用排程的方式測</h2>
+<p>第 2 道「沒有捷徑指向它」最難做對，前後試了三次。</p>
+<ul>
+<li><strong>找得不夠深。</strong>保護遊戲出包的捷徑藏在第 4 層，只找 3 層的搜尋看不到。</li>
+<li><strong>捷徑資料夾不會被走進去。</strong>我很多專案資料夾本身就是捷徑，<code>find</code> 預設不會跟進去。</li>
+<li><strong>用到的 find 版本變了。</strong>為此改用 <code>find -L ... -xtype l</code>，在我的終端機裡跑得好好的，找到 1,560 條。但 macOS 內建的 <code>/usr/bin/find</code> 不支援 <code>-xtype</code>。程式由排程器（launchd）啟動時，PATH 只有系統資料夾，用到的就是內建版本：它印出一行錯誤，然後回報 0 條。</li>
+</ul>
+<p>第三個是最危險的那種錯。安全檢查沒有當掉，而是回報「沒找到任何捷徑」，聽起來就像「全部都可以刪」。我手動測試會過，只是因為互動式終端機先找到另一個版本的 <code>find</code>。</p>
+<p>最後的解法是兩個都不用：先用最單純的 <code>find -type l</code> 列出所有捷徑，再把指向資料夾的用 <code>readlink -f</code> 解出真實位置、補掃一輪。現在大約 100 秒能收集到約 1,776 個現役捷徑目標。程式也會把這個數字寫進紀錄，哪天掉到個位數，就知道防護壞了，不用等到誤刪才發現。</p>
+<p>教訓：<strong>排程程式要先用 <code>/bin/bash</code> 加最精簡的 PATH 跑過，才能相信它。</strong>你的終端機不是它真正執行的環境。</p>
+
+<h2>規則 4：清潔程式在跑，不代表它管得到你那顆硬碟</h2>
+<p>我本來就有一支每晚執行、空間不足時清掉 Xcode DerivedData 的程式。它的紀錄連續兩天寫著「回收約 0 GB」。它完全照寫的方式在運作，只是它看的是內接硬碟的可用空間，而真正變滿的是外接那顆。</p>
+<p>每支清潔程式都要分開確認兩件事：它實際清哪些資料夾，以及它判斷「空間不夠了嗎」時看的是哪顆硬碟。</p>
+
+<h2>規則 5：刪舊版之前，先讀交接筆記</h2>
+<p>舊的出包可以重做，所以感覺刪了也沒關係。但「舊」取決於哪一份是現在在用的。刪掉 17 GB 遊戲出包前，AI 先讀了專案的交接筆記，上面白紙黑字寫著哪份是最新版、更早的都已作廢。它只留那一份，其餘刪掉，出包資料夾從 18 GB 變成 1.1 GB。</p>
+<p>接著修根本原因：原本每晚的清潔程式根本沒把這個資料夾列進去。加一行之後，現在會自動保留最新 3 份加上 2 天內的出包。</p>
+
+<h2>規則 6：先瘦身、驗證，再替換</h2>
+<p>夾帶截圖的對話紀錄不能直接刪，那是對話歷史。做法是用小程式把每張內嵌圖片換成一小段佔位文字，再把新舊檔逐行比對，確認文字完全一樣，才把新檔換上去；還在寫入中的紀錄一律跳過。這樣 98 個檔案、0 失敗，回收 5.25 GB。</p>
+<p>根本解法是：沒在用的時候，把會產生截圖的螢幕操控功能關掉。</p>
+
+<h2>規則 7：相信 du，不要相信 df</h2>
+<p>在 APFS 上，刪完檔案後可用空間不會馬上更新，<code>df</code> 可能會延遲一陣子。對刪掉的資料夾跑 <code>du</code>，才是真的刪成功的證據。空間一直沒回來的話，檢查有沒有「已刪除但還被開著」的檔案（<code>lsof | grep deleted</code>），以及本機快照（<code>tmutil listlocalsnapshots /</code>）。</p>
+
+<h2>結果</h2>
+<p>第一輪回收約 22 GB。後來外接硬碟又清了一輪，先把舊的搬家備份逐檔比對過，用量從 250 GB 降到 158 GB。每一輪結束後，AI 都會確認每個 AI 助手的工作資料夾還打得開，我的共用知識庫也還能正常查詢。</p>
+<p>有兩件事沒照計畫走，我覺得值得說出來。我替 AI 設的安全攔截機制擋下了它對暫存資料夾執行 <code>rm -rf</code>，所以那部分是我自己清的（重開機也會自動清）。另外有一次，約 25 GB 消失的空間始終沒查出去哪了，因為它可能所在的位置需要 AI 沒有的權限。我沒有用猜的。</p>
+
+<h2>簡短檢查清單</h2>
+<ol>
+<li>寫一份「絕對不能刪」清單，讓 AI 每次先查。</li>
+<li>判斷資料夾看「有什麼指向它」和「最後何時被寫入」，不看名字。</li>
+<li>刪除前用 <code>lsof</code> 確認沒有程式開著它。</li>
+<li>排程清理程式用 <code>/bin/bash</code> 和排程器的 PATH 測過。</li>
+<li>確認清理程式量的是哪顆硬碟。</li>
+<li>刪舊版前，先看專案筆記確認哪份是現用版。</li>
+<li>用 <code>du</code> 驗證，再確認你的工具都還能用。</li>
+</ol>
+<p>AI 很會找出大檔案。要判斷哪些大檔案還「活著」，才是需要規則的部分。</p>
+
+<div class="journal-source"><div class="journal-tags"><span>macOS</span><span>硬碟空間</span><span>Claude Code</span><span>Codex</span><span>疑難排解</span><span>AI 程式助手</span></div></div></article>
+<nav class="journal-related" aria-label="延伸閱讀 Related articles"><p>接著讀 <span lang="en">/ Keep reading</span></p><h2>AI Agent 實作與學習</h2><ul><li><a href="./journal-claude-codex-hooks.html">讓規則真的發生：Claude Code 與 Codex Hooks</a></li><li><a href="./journal-api-key-security.html">API Key 不是設定，是權限</a></li><li><a href="./journal-ai-agent-mac-disk-cleanup.html" lang="en">English version: I let an AI agent clean my Mac's disk</a></li><li><a href="./journal.html#journal-path-ai">回到學習日誌</a></li></ul></nav>
+</main><script src="./tutorial-gate.js?v=20261124b"></script></body></html>
