@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>聖誕襪裡的信｜未來實驗室</title>
+  <meta name="description" content="那年平安夜，兄妹守在沙發上，想親眼看見聖誕老人。一部沒有對白的聖誕動畫短片。">
+  <meta property="og:title" content="聖誕襪裡的信｜未來實驗室">
+  <meta property="og:description" content="那年平安夜，兄妹守在沙發上，想親眼看見聖誕老人。">
+  <meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/christmas-letter/cover.webp">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/christmas-letter/">
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="../campaign.css">
+  <link rel="stylesheet" href="/assets/future-lab-c2.css?v=20261202">
+  <link rel="stylesheet" href="christmas.css">
+  <script>
+  window.SitePageTranslations = { paths: ['/pec-ai-agent-training/christmas-letter/', '/pec-ai-agent-training/christmas-letter/index.html'], dictionary: {
+    '聖誕襪裡的信｜未來實驗室': {zh:'聖誕襪裡的信｜未來實驗室', en:'A Letter in the Stocking | Future Lab'},
+    '聖誕襪裡的信': {zh:'聖誕襪裡的信', en:'A Letter in the Stocking'},
+    '影像故事': {zh:'影像故事', en:'Film stories'},
+    '播放平安夜序幕': {zh:'播放平安夜序幕',en:'Play the Christmas Eve prologue'},
+    '平安夜序幕': {zh:'平安夜序幕', en:'Christmas Eve prologue'},
+    '那年平安夜，兄妹守在沙發上，想親眼看見聖誕老人。': {zh:'那年平安夜，兄妹守在沙發上，想親眼看見聖誕老人。', en:'One Christmas Eve, a brother and sister wait on the sofa, hoping to catch a glimpse of Santa.'},
+    '平安夜，哥哥與妹妹在客廳裝飾聖誕樹': {zh:'平安夜，哥哥與妹妹在客廳裝飾聖誕樹',en:'A brother and sister decorate the Christmas tree in the living room.'},
+    '24 秒 · 拉開故事序幕': {zh:'24 秒 · 拉開故事序幕',en:'24 seconds · The story begins'},
+    '無對白動畫': {zh:'無對白動畫', en:'Wordless animation'},
+    '影片集': {zh:'影片集', en:'Film collection'},
+    '返回作品集': {zh:'返回作品集',en:'Back to portfolio'}
+  }};
+  </script>
+  <script defer src="../assets/site-languages.js?v=20261125"></script>
+  <script defer src="../future-lab-nav.js?v=20261203-christmas"></script>
+  <script defer src="/assets/site-analytics.js?v=20261202-privacy"></script>
+</head>
+<body class="christmas-film">
+  <header class="lab-header"><a class="lab-brand" href="../index.html">未來實驗室</a><nav aria-label="主要分頁"><a href="../index.html">首頁</a><a href="../works.html" aria-current="page">作品</a></nav></header>
+  <main id="main-content" class="christmas-main">
+    <div class="christmas-snow" aria-hidden="true"></div>
+    <div class="christmas-topline">
+      <a href="../works.html"><span aria-hidden="true">←</span> <span>返回作品集</span></a>
+      <span class="christmas-edition">WINTER FILMS / 01</span>
+    </div>
+    <section class="christmas-letter" aria-labelledby="film-title">
+      <div class="christmas-letter-copy">
+        <p class="christmas-kicker"><span aria-hidden="true">✦</span><span>影像故事</span></p>
+        <h1 id="film-title">聖誕襪裡的信</h1>
+        <p class="christmas-teaser">那年平安夜，兄妹守在沙發上，想親眼看見聖誕老人。</p>
+        <span class="christmas-rule" aria-hidden="true"></span>
+      </div>
+      <section class="christmas-screen" aria-labelledby="film-entry-title">
+        <div class="christmas-frame">
+          <video controls playsinline preload="metadata" poster="cover.webp" aria-label="平安夜序幕" id="christmas-player">
+            <source src="christmas-eve-prologue.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="christmas-play" aria-label="播放平安夜序幕" aria-controls="christmas-player" hidden>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>
+          </button>
+        </div>
+        <div class="christmas-screen-copy">
+          <div><p class="christmas-eyebrow"><span>影片集</span><span aria-hidden="true"> / 01</span></p><h2 id="film-entry-title">平安夜序幕</h2></div>
+          <p class="christmas-state">24 秒 · 拉開故事序幕</p>
+        </div>
+      </section>
+    </section>
+    <div class="christmas-endnote"><span aria-hidden="true">✧</span><span>無對白動畫</span><span aria-hidden="true">✧</span></div>
+  </main>
+  <script>
+    (() => {
+      const video = document.getElementById('christmas-player');
+      const play = document.querySelector('.christmas-play');
+      if (!video || !play || !video.canPlayType('video/mp4')) return;
+      play.hidden = false;
+      play.addEventListener('click', () => {
+        video.play().catch(() => { play.hidden = true; video.focus(); });
+      });
+      video.addEventListener('play', () => {
+        if (document.activeElement === play) video.focus();
+        play.hidden = true;
+      });
+      video.addEventListener('ended', () => { play.hidden = false; });
+    })();
+  </script>
+</body>
+</html>

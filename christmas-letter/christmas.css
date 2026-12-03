@@ -1,0 +1,40 @@
+.christmas-film {margin:0;background:#172a24;color:#fff2d7}
+.christmas-film .christmas-main {max-width:none;position:relative;isolation:isolate;min-height:75vh;margin:0;padding:clamp(1rem,3.2vw,2.5rem) max(5vw,1rem) 2.5rem;box-sizing:border-box;background:radial-gradient(ellipse at 74% 27%,#415443 0,transparent 46%),radial-gradient(ellipse at 7% 88%,#382724 0,transparent 46%),#172a24}
+.christmas-snow {position:absolute;z-index:-1;pointer-events:none;inset:0;background-image:radial-gradient(circle,#c6ae77 0 1px,transparent 1.7px),radial-gradient(circle,#e5e7ce 0 1px,transparent 1.8px);background-size:43px 53px,87px 107px;background-position:4px 2px,13px 23px;opacity:.25;mask-image:linear-gradient(black,transparent)}
+.christmas-topline {display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 auto 1.35rem;max-width:1260px;color:#f4e0ad}
+.christmas-topline a {color:inherit;text-decoration:underline;text-underline-offset:.28em;padding:.35em .1em;font-weight:600}
+.christmas-topline a:focus-visible {outline:2px solid #ffecaa;outline-offset:5px}
+.christmas-edition {font-family:Georgia,serif;font-size:.73rem;letter-spacing:.16em}
+.christmas-letter {position:relative;display:grid;grid-template-columns:minmax(17.5rem,.8fr) minmax(0,1.55fr);align-items:center;gap:clamp(1.7rem,4.25vw,4.6rem);isolation:isolate;max-width:1260px;margin-inline:auto;padding:clamp(1.6rem,4.2vw,4.5rem);box-sizing:border-box;box-shadow:0 1.4rem 3.7rem #0a0e0ac2;color:#36231a;background:radial-gradient(ellipse at 80% 40%,#fff5dc 5%,transparent 70%),repeating-linear-gradient(118deg,#ede0c14d 0 1px,transparent 1px 5px),#f5e5bd}
+.christmas-letter:before,.christmas-letter:after {content:"";position:absolute;pointer-events:none;inset:.55rem;border:1px solid #9c784766;z-index:-1}
+.christmas-letter:after {inset:.8rem;border-color:#9c784735}
+.christmas-letter-copy {min-width:0}
+.christmas-kicker,.christmas-eyebrow {display:flex;align-items:center;gap:.65rem;color:#74302d;font-weight:700;font-size:.78rem;letter-spacing:.15em;margin:0 0 .9rem}
+.christmas-kicker [aria-hidden="true"] {font-size:1rem;color:#8b602f}
+.christmas-film .christmas-letter h1 {color:#542726;font-weight:700;line-height:1.12;font-size:clamp(2.4rem,4.35vw,4.95rem);letter-spacing:.035em;margin:0}
+.christmas-teaser {max-width:23rem;margin:1.15rem 0 0;line-height:1.85;color:#493127;font-size:clamp(1rem,1.45vw,1.19rem)}
+.christmas-rule {display:block;width:4rem;height:.22rem;margin-top:1.7rem;background:repeating-linear-gradient(-45deg,#882f2c 0 5px,transparent 5px 8px)}
+.christmas-screen {min-width:0}
+.christmas-frame {position:relative;box-sizing:border-box;aspect-ratio:16 / 9;background:#281b17;box-shadow:0 .7rem 1.7rem #592d293a;outline:1px solid #705437;outline-offset:-1px;border:.42rem solid #37251e;padding:.25rem}
+.christmas-frame img,.christmas-frame video {width:100%;height:100%;object-fit:contain;display:block;background:#251a16}
+.christmas-screen-copy {display:flex;justify-content:space-between;align-items:flex-end;gap:.65rem 1rem;flex-wrap:wrap;margin-top:1.1rem}
+.christmas-eyebrow {margin:0 0 .3rem;gap:.2rem}
+.christmas-film .christmas-screen h2 {line-height:1.2;margin:0;font-size:clamp(1.15rem,2vw,1.65rem);color:#3c2822}
+.christmas-state {margin:0;font-size:.86rem;color:#594438;line-height:1.5}
+.christmas-endnote {display:flex;align-items:center;justify-content:center;gap:.75rem;margin:1.7rem 0 0;color:#e1c695;font-size:.85rem;letter-spacing:.12em}
+@media (max-width:950px) {.christmas-letter {grid-template-columns:minmax(14rem,.85fr) minmax(0,1.65fr)}}
+@media (max-width:700px) {
+ .christmas-film .christmas-main {padding-inline:1rem}
+ .christmas-letter {grid-template-columns:minmax(0,1fr);gap:1.2rem;padding:1.5rem}
+ .christmas-film .christmas-letter h1 {font-size:clamp(2rem,8vw,3.35rem)}
+ .christmas-kicker {margin-bottom:.6rem}
+ .christmas-teaser {margin-top:.85rem}
+ .christmas-rule {margin-top:1rem}
+ .christmas-frame {border-width:.25rem;padding:.13rem}
+ .christmas-screen-copy {margin-top:.75rem}
+}
+.christmas-play:not([hidden]) {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(3.2rem,7vw,4.7rem);aspect-ratio:1;border:1px solid #ffdc9f;border-radius:50%;background:#3c211ddd;color:#fff0c8;box-shadow:0 .35rem 1.9rem #08050396;cursor:pointer;pointer-events:auto;transition:background .2s ease}
+.christmas-play svg {margin-inline-start:.12rem}
+.christmas-play:hover {background:#692f29}
+.christmas-play:focus-visible {outline:3px solid #fff0c8;outline-offset:4px}
+@media (prefers-reduced-motion:reduce) {.christmas-play {transition:none}}
