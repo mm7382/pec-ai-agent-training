@@ -4,7 +4,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"\"Too Many Open Files\" on macOS: When an MCP Server Ate the System File Table","datePublished":"2026-12-02","inLanguage":"en","url":"https://mm7382.github.io/pec-ai-agent-training/journal-mcp-server-file-descriptor-leak.html","image":"https://mm7382.github.io/pec-ai-agent-training/assets/journal/models-workflow.webp","author":{"@type":"Person","name":"Michael"},"publisher":{"@type":"Organization","name":"Michael Agent Lab","url":"https://mm7382.github.io/pec-ai-agent-training/"},"keywords":"too many open files macOS, kern.num_files, kern.maxfiles, file descriptor leak, MCP server, Codex, Claude Code, xcodebuild fails, lsof"}</script>
 </head>
 <body class="journal-article-page"><main class="journal-article-shell"><a class="journal-back" href="./journal.html">&larr; Back to Journal</a>
-<header class="journal-article-header"><div class="journal-article-meta"><span>Deep dive / Troubleshooting</span><time datetime="2026-12-02">2026.12.02</time></div><h1>"Too Many Open Files" on macOS<span class="journal-bilingual-title">When a background MCP server ate the system file table</span></h1><p class="journal-article-lede">One morning every build and test on my Mac mini failed — Xcode builds, Node scripts, npm. Nothing in the code had changed. The cause turned out to be a process I never started by hand: an MCP server that my coding agent had launched in the background, holding more than 61,000 open files.</p></header>
+<header class="journal-article-header"><div class="journal-article-meta"><span>Deep dive / Troubleshooting</span><time datetime="2026-12-02">2026.12.02</time></div><h1>"Too Many Open Files" on macOS<span class="journal-bilingual-title">When a background MCP server ate the system file table</span></h1><p class="journal-article-lede">One morning every build and test on my Mac mini failed — Xcode builds, Node scripts, npm. Nothing in the code had changed. The cause turned out to be a process I never started by hand: an MCP server that my coding agent had launched in the background, holding more than 61,000 open files.</p>
+<p><a href="#macos-diagnostic-commands">Jump to the four macOS diagnostic commands</a></p></header>
 <article class="journal-article-body">
 
 <h2>The symptom: everything breaks at once</h2>
@@ -20,7 +21,7 @@
 </ul>
 <p>One process with a very high per-process limit can quietly fill most of the system table. Every other program then fails to open files, even though none of them is doing anything wrong.</p>
 
-<h2>Finding the culprit in four commands</h2>
+<h2 id="macos-diagnostic-commands" tabindex="-1">Finding the culprit in four commands</h2>
 <ol>
 <li><strong>Is the system table nearly full?</strong><br><code>sysctl kern.maxfiles kern.num_files</code></li>
 <li><strong>Which process holds the most files?</strong><br><code>lsof | awk '{print $2}' | sort | uniq -c | sort -rn | head -5</code></li>
