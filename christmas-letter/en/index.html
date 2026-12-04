@@ -33,130 +33,66 @@
   <link rel="alternate" hreflang="en" href="https://mm7382.github.io/pec-ai-agent-training/christmas-letter/en/">
   <link rel="alternate" hreflang="x-default" href="https://mm7382.github.io/pec-ai-agent-training/christmas-letter/">
   <link rel="icon" href="../../favicon.svg">
-  <link rel="stylesheet" href="../../campaign.css">
-  <link rel="stylesheet" href="/assets/future-lab-c2.css?v=20261202">
-  <link rel="stylesheet" href="../christmas.css">
-  <style>
-  /* Christmas Eve post, a single continuous composition from postmark to player. */
-  .christmas-film {background:#111c18;color:#f8e2ba}
-  .christmas-film .christmas-main {padding:clamp(1rem,2.5vw,2.2rem) max(1rem,5vw) 3.3rem;overflow:hidden;background:radial-gradient(ellipse at 56% 49%,#344137 0,transparent 68%),#111c18}
-  .postdesk {width:min(100%,1120px);margin:auto}
-  .christmas-topline {margin:0 0 clamp(1.4rem,3vw,2.55rem);color:#f0d6a5}
-  .post-index {font:600 .67rem/1.4 ui-monospace,monospace;letter-spacing:.17em;text-align:right;color:#e7c78b}
-  .post-index span {display:inline-block;margin-left:.65em;color:#ff948c}
-  .postcard {position:relative;isolation:isolate;margin:0 0 2rem;color:#2d251d}
-  .postcard::before {content:"";position:absolute;z-index:-1;inset:1.5rem 1rem -.85rem;transform:rotate(-2deg);border-radius:.22rem;border:1px solid #e08b77;background:linear-gradient(164deg,transparent 46%,#f39d8472 46.2%,transparent 46.6%),linear-gradient(196deg,transparent 46%,#f39d8463 46.2%,transparent 46.6%),linear-gradient(135deg,#9b3444,#541d2c);box-shadow:0 1.7rem 3.5rem #0008}
-  .post-paper {position:relative;background:#f5e8ca;border-radius:.18rem;overflow:hidden;box-shadow:0 .55rem 1.4rem #0003}
-  .post-paper::before {content:"";position:absolute;inset:0;pointer-events:none;opacity:.27;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23865830' opacity='.35' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
-  .post-paper::after {content:"";display:block;height:.46rem;background:repeating-linear-gradient(-52deg,#8a303c 0 13px,#f5e8ca 13px 23px,#22614e 23px 36px,#f5e8ca 36px 46px)}
-  .post-head {position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem;padding:clamp(1.3rem,3vw,2.25rem) clamp(1.55rem,5vw,4.2rem) 1rem}
-  .post-eyebrow {display:flex;align-items:center;gap:.6em;margin:0 0 .56rem;font-size:.72rem;font-weight:700;color:#743641;letter-spacing:.2em}
-  .post-eyebrow svg {width:.86rem;height:.86rem;flex:none;fill:currentColor}
-  .christmas-film .postcard h1 {color:#4f1e2b;line-height:1.09;letter-spacing:.04em;font-size:clamp(2.1rem,6.7vw,5.9rem);margin:0;text-wrap:balance}
-  html[lang="en"] .christmas-film .postcard h1 {font-family:Georgia,serif;font-size:clamp(2rem,5.5vw,5.1rem);letter-spacing:-.041em}
-  .post-teaser {margin:.65rem 0 0;line-height:1.65;color:#46392b;font-size:clamp(.95rem,1.5vw,1.1rem);max-width:48rem}
-  .postmark {width:clamp(5.1rem,15vw,10.6rem);height:auto;transform:rotate(8deg);color:#823044}
-  .post-strip {position:relative;margin:0 clamp(.85rem,3.1vw,2.65rem) 1.15rem;padding:1rem clamp(.55rem,1.5vw,1.1rem) .9rem;border-radius:.14rem;background:#231d1b;color:#fff1d1;box-shadow:0 .4rem .85rem #4a2c2f48}
-  .post-strip::before,.post-strip::after {content:"";position:absolute;pointer-events:none;height:5px;left:.7rem;right:.7rem;background:repeating-linear-gradient(90deg,#e9d6aa 0 10px,transparent 10px 23px);opacity:.82}
-  .post-strip::before {top:.35rem}
-  .post-strip::after {bottom:.3rem}
-  .post-strip .christmas-frame {aspect-ratio:16/9;max-height:65vh;padding:0;border:0;outline:0;box-shadow:none;border-radius:.1rem;overflow:hidden;background:#140f0e}
-  .post-strip .christmas-frame video {object-fit:contain;background:#150e0e}
-  .post-strip .christmas-play:not([hidden]) {width:clamp(3.7rem,9.3vw,6.3rem);background:radial-gradient(circle at 37% 24%,#a74550,#792234 62%,#4f1320);outline:2px solid #f2a58d9e;outline-offset:-.5rem;box-shadow:0 0 0 3px #661d32,0 .6rem 1.4rem #190812a8;border:1px solid #ffd7a4;color:#ffedcd;transform:translate(-50%,-50%) rotate(-7deg)}
-  .post-strip .christmas-play:hover {background:#ae4853}
-  .post-strip .christmas-play:focus-visible {outline:3px solid #fff3c7;outline-offset:5px}
-  .post-strip .christmas-play svg {width:clamp(1.1rem,3vw,1.75rem);height:auto;transform:rotate(7deg)}
-  .post-caption {position:relative;display:flex;justify-content:space-between;align-items:center;gap:.6rem 1rem;flex-wrap:wrap;padding:.65rem 0 .2rem}
-  .christmas-film .post-caption h2 {font-size:clamp(1rem,1.75vw,1.3rem);color:#fff1d1;margin:0;line-height:1.2}
-  .post-caption p {margin:0;color:#ead4ad;font-size:.8rem}
-  .post-reel {color:#edb978;font:.73rem ui-monospace,monospace;margin-inline-end:.45rem}
-  .christmas-next {display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.25rem;padding:.65rem 1rem .25rem}
-  .christmas-next a {display:inline-flex;align-items:center;min-height:44px;color:#f0d5a6;text-underline-offset:.2em}
-  .christmas-next a:focus-visible {outline:2px solid #f0d5a6;outline-offset:.2rem}
-  .christmas-next [lang="en"],html[data-site-language="en"] .christmas-next [lang="zh-Hant"] {display:none!important}
-  html[data-site-language="en"] .christmas-next [lang="en"] {display:inline!important}
-  .post-outro {color:#f0d5a6;font-size:.8rem;text-align:center;letter-spacing:.16em}
-  @media (max-width:700px) {
-    .christmas-film .christmas-main {padding-inline:clamp(.65rem,3.25vw,1.1rem)}
-    .christmas-topline {margin-bottom:1.05rem}
-    .post-head {padding:1.32rem .94rem .72rem;gap:.22rem}
-    .post-teaser {grid-column:1/-1;margin:0;padding-top:.18rem}
-    .postmark {width:clamp(3.05rem,13vw,5.1rem)}
-    .christmas-film .postcard h1 {font-size:clamp(1.75rem,7.7vw,3.2rem);text-wrap:pretty}
-    html[lang="en"] .christmas-film .postcard h1 {font-size:clamp(1.78rem,7.7vw,3rem)}
-    .post-eyebrow {font-size:.64rem;letter-spacing:.12em}
-    .post-index {font-size:.6rem}
-    .post-strip {margin-inline:.55rem}
-    .postcard::before {inset:1.25rem .5rem -.52rem;transform:rotate(-1.8deg)}
-    .post-caption {gap:.3rem}
-  }
-  @media (prefers-reduced-motion:reduce) {.post-strip .christmas-play {transition:none}}
-  </style>
-  <script defer src="../../future-lab-nav.js?v=20261203-christmas"></script>
+  <link rel="stylesheet" href="../snow-window.css?v=20261204">
   <script defer src="/assets/site-analytics.js?v=20261204-christmas-short"></script>
 </head>
-<body class="christmas-film">
-  <header class="lab-header"><a class="lab-brand" href="../../index.html?lang=en">Future Lab</a><nav aria-label="Main"><a href="../../index.html?lang=en">Home</a><a href="../../works.html?lang=en" aria-current="page">Works</a><a href="../" hreflang="zh-Hant" lang="zh-Hant">中文</a></nav></header>
-  <main id="main-content" class="christmas-main">
-    <div class="christmas-snow" aria-hidden="true"></div>
-    <div class="postdesk">
-      <div class="christmas-topline">
-        <a href="../../works.html?lang=en"><span aria-hidden="true">←</span> <span>Back to portfolio</span></a>
-        <div class="post-index" aria-hidden="true">CHRISTMAS EVE POST <span>✦</span></div>
-      </div>
-      <article class="postcard" aria-labelledby="film-title">
-        <div class="post-paper">
-          <header class="post-head">
-            <div>
-              <p class="post-eyebrow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1l2.3 8.7L23 12l-8.7 2.3L12 23l-2.3-8.7L1 12l8.7-2.3z"/></svg><span>Christmas Eve post</span></p>
-              <h1 id="film-title">A Letter in the Stocking</h1>
-            </div>
-            <svg class="postmark" viewBox="0 0 170 147" aria-hidden="true">
-          <defs><pattern id="post-weave" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0l5 5m0-5L0 5" stroke="#fff7de" stroke-width=".45" opacity=".37"/></pattern></defs>
-          <g transform="translate(17 7)"><rect x="6" y="6" width="96" height="123" rx="2" fill="#9b3544" stroke="#9b3544" stroke-width="9" stroke-dasharray="1 6" stroke-linecap="round"/><rect x="8" y="8" width="92" height="119" rx="2" fill="#9b3544"/><path fill="url(#post-weave)" d="M8 8h92v119H8z"/><rect x="15" y="15" width="78" height="105" rx="1" fill="none" stroke="#f8e3b1"/><path d="m53 29 4 8 9 2-7 6 1 9-7-4-8 4 2-9-7-6 9-2z" fill="#ffe1a1"/><path d="m53 48-18 21h8L26 86h13l-19 16h67L68 86h13L64 69h8Z" fill="#f5dfb0"/><path d="M53 99v12" stroke="#f5dfb0" stroke-width="5"/><g fill="#ffe1a1"><circle cx="34" cy="58" r="2"/><circle cx="77" cy="59" r="2"/><circle cx="26" cy="76" r="2"/><circle cx="80" cy="76" r="2"/></g></g>
-          <g fill="none" stroke="currentColor" opacity=".73" stroke-width="1.6" transform="translate(107 95) rotate(-12)"><circle r="31"/><circle r="26" stroke-dasharray="1 2"/><path d="M29-12c9-7 15 7 27 0m-26 6c9-7 15 7 27 0m-26 6c9-7 15 7 27 0m-27 6c9-7 15 7 27 0"/></g><g fill="#712536" font-family="monospace" font-size="12" font-weight="700" text-anchor="middle"><text x="107" y="94">DEC</text><text x="107" y="108">24</text></g>
-        </svg>
-            <p class="post-teaser">One Christmas Eve, a brother and sister wait on the sofa, hoping to catch a glimpse of Santa.</p>
-          </header>
-          <section class="post-strip" aria-labelledby="film-entry-title">
-            <div class="christmas-frame">
-              <video controls playsinline preload="metadata" poster="../cover.webp" aria-label="Christmas Eve prologue" id="christmas-player">
-                <source src="../christmas-eve-first-five.mp4" type="video/mp4">
-              </video>
-              <button type="button" class="christmas-play" aria-label="Play the Christmas Eve prologue" aria-controls="christmas-player" hidden>
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>
-              </button>
-            </div>
-            <div class="post-caption">
-              <h2 id="film-entry-title"><span class="post-reel" aria-hidden="true">01 /</span><span>Christmas Eve prologue</span></h2>
-              <p>40 seconds · First five shots</p>
-            </div>
-          </section>
-        </div>
-      </article>
-      <div class="christmas-endnote post-outro"><span aria-hidden="true">✧</span><span>Wordless animation</span><span aria-hidden="true">✧</span></div>
-      <nav class="christmas-next" aria-label="More from Future Lab">
-        <a href="/future-world/?lang=en">Explore Upon Returning</a>
-        <a href="../../journal.html?lang=en">Read the daily journal</a>
-        <a href="../press.html#english" data-user-content>Press notes and cover</a>
+<body>
+  <main class="film-hero" aria-labelledby="film-title">
+    <picture class="film-window" aria-hidden="true">
+      <source media="(max-width: 700px) and (orientation: portrait)" srcset="../snow-window-mobile.webp">
+      <img src="../snow-window.webp" alt="" width="1440" height="1024" fetchpriority="high">
+    </picture>
+    <header class="film-header">
+      <a class="film-brand" href="../../index.html?lang=en">Future Lab</a>
+      <nav aria-label="Main navigation">
+        <a href="../../works.html?lang=en">Back to portfolio</a>
+        <a class="film-lang" href="../?lang=zh-Hant" lang="zh-Hant">繁中</a>
       </nav>
-    </div>
+    </header>
+    <section class="film-intro">
+      <h1 id="film-title">A Letter in the Stocking</h1>
+      <p class="film-runtime">40-second prologue · Wordless animation</p>
+      <a class="film-play" href="../christmas-eve-first-five.mp4">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg>
+        <span>Play prologue</span>
+      </a>
+    </section>
   </main>
+  <nav class="film-footer" aria-label="More from Future Lab">
+    <a href="/future-world/?lang=en">Explore Upon Returning</a>
+    <a href="../../journal.html?lang=en">Journal</a>
+    <a href="../press.html#english">Press kit</a>
+    
+  </nav>
+  <dialog class="film-dialog" aria-labelledby="film-dialog-title">
+    <header class="film-dialog-header">
+      <h2 id="film-dialog-title">Christmas Eve prologue</h2>
+      <form method="dialog">
+        <button class="film-close" type="submit" autofocus>Close</button>
+      </form>
+    </header>
+    <video controls playsinline preload="none" poster="../cover.webp" src="../christmas-eve-first-five.mp4" aria-labelledby="film-dialog-title"></video>
+    <p class="film-fallback" hidden><a href="../christmas-eve-first-five.mp4">Open video file</a></p>
+  </dialog>
   <script>
-    (() => {
-      const video = document.getElementById('christmas-player');
-      const play = document.querySelector('.christmas-play');
-      if (!video || !play || !video.canPlayType('video/mp4')) return;
-      play.hidden = false;
-      play.addEventListener('click', () => {
-        video.play().catch(() => { play.hidden = true; video.focus(); });
+    const play = document.querySelector('.film-play');
+    const dialog = document.querySelector('.film-dialog');
+    const video = dialog.querySelector('video');
+    const fallback = dialog.querySelector('.film-fallback');
+
+    if (typeof dialog.showModal === 'function') {
+      play.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        dialog.showModal();
+        video.play().catch(() => { fallback.hidden = false; });
       });
-      video.addEventListener('play', () => {
-        if (document.activeElement === play) video.focus();
-        play.hidden = true;
+      dialog.addEventListener('close', () => {
+        video.pause();
+        play.focus();
       });
-      video.addEventListener('ended', () => { play.hidden = false; });
-    })();
+      video.addEventListener('error', () => { fallback.hidden = false; });
+    }
   </script>
 </body>
 </html>
