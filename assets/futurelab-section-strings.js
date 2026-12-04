@@ -1,4 +1,5 @@
 window.FutureLabSectionStrings = {
+  "未來實驗室 / 工程觀察": {"zh":"未來實驗室 / 工程觀察","en":"Future Lab / Engineering Notes"},
   "01 / 從重新擺放與佈線開始，而不是只替現有 layout 換個說法。": {
     "zh": "01 / 從重新擺放與佈線開始，而不是只替現有 layout 換個說法。",
     "en": "01 / Start with repositioning and routing, not just changing the wording of the existing layout."
