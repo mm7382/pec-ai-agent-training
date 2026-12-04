@@ -1,0 +1,81 @@
+<!doctype html>
+<html class="sunlit" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>I Told My AI Agents to Talk to Me Like I'm Five</title><meta name="description" content="My AI coding agents wrote long, accurate, unreadable reports. I made them explain everything like I'm five, cap every reply at 150 characters, and give me a menu instead of open questions. The rules, why each one exists, and what it cost."><link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/journal-ai-agent-explain-like-im-five.html"><meta property="og:type" content="article"><meta property="og:title" content="I Told My AI Agents to Talk to Me Like I'm Five"><meta property="og:description" content="Plain words first, a hard length cap, and decisions as a short menu. Communication rules for working with AI agents every day, from a solo developer running Claude Code and Codex."><meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/journal-ai-agent-explain-like-im-five.html"><meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/models-workflow.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./journal-article.css?v=20260813-bilingual-2"><script src="./site-config.js"></script><script defer src="/assets/site-analytics.js?v=20261030"></script>
+<link rel="stylesheet" href="sunlit.css?v=20261124b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"I Told My AI Agents to Talk to Me Like I'm Five","datePublished":"2026-12-04","inLanguage":"en","url":"https://mm7382.github.io/pec-ai-agent-training/journal-ai-agent-explain-like-im-five.html","image":"https://mm7382.github.io/pec-ai-agent-training/assets/journal/models-workflow.webp","author":{"@type":"Person","name":"Michael"},"publisher":{"@type":"Organization","name":"Michael Agent Lab","url":"https://mm7382.github.io/pec-ai-agent-training/"},"keywords":"explain like I'm five, ELI5 prompt, AI agent communication, Claude Code CLAUDE.md, AI response length, decision options, prompt rules, Codex"}</script>
+</head>
+<body class="journal-article-page"><main class="journal-article-shell"><a class="journal-back" href="./journal.html">&larr; Back to Journal</a>
+<header class="journal-article-header"><div class="journal-article-meta"><span>Deep dive / Workflow</span><time datetime="2026-12-04">2026.12.04</time></div><h1>I Told My AI Agents to Talk to Me Like I'm Five<span class="journal-bilingual-title">Plain words, a hard length cap, and a menu instead of a question</span></h1><p class="journal-article-lede">My coding agents were never wrong in an obvious way. Their reports were accurate, complete and almost impossible to act on. Over four months I rewrote how they talk to me, one rule at a time. These are the rules, why each one exists, and the one that saved more than readability.</p></header>
+<article class="journal-article-body">
+
+<h2>The problem was not intelligence</h2>
+<p>I run Claude Code and Codex on one Mac, every day, across several apps and a shared knowledge base. A typical report after a fix used to look like this: what the agent investigated, three hypotheses, the file paths it touched, a diff summary, a table of test results, a paragraph of caveats, and finally a question with no options attached.</p>
+<p>Everything in it was true. But I had to read the whole thing to find the two facts I needed: <em>what happened</em> and <em>what do you want from me</em>. When you work with agents all day, that reading becomes the bottleneck. The agent is fast; the human reading its output is not.</p>
+
+<h2>Rule 1: Explain it like I'm five</h2>
+<p>In August I gave every agent one instruction that sits above all others: explain everything so a five-year-old could follow it. Start with what happened and what you did, in everyday comparisons, without jargon. If a technical term is unavoidable, explain it in one plain sentence.</p>
+<p>Two exceptions keep it practical. Tool names, package names and commands stay exactly as they are, because a "translated" command is a wrong command. And if I ask "how did you do that?", the agent answers that one point in detail, and only that one.</p>
+<p>The first version said "plain summary first, technical details at the end". It did not survive. The agents simply moved the wall of text to the bottom, and the replies got longer.</p>
+
+<h2>Rule 2: Delete the details section entirely</h2>
+<p>A month later I changed "move the details to the end" to "do not include a details section at all". No commands, file paths, config snippets, parameter lists or tables in the report, and no heading called "technical details".</p>
+<p>What remains is four things: what happened, what was done, whether it was verified, and the result. Everything else is available on request. It turns out I almost never request it.</p>
+
+<h2>Rule 3: A hard length cap the agent must count</h2>
+<p>"Be concise" does not work. Every model believes it is already concise. What worked was a number: <strong>no reply over 150 characters</strong> (I read in Traditional Chinese, where 150 characters carry roughly what 80 to 100 English words do). Headings, bullets and tables all count. Hiding a long text inside a table or a list does not get around it.</p>
+<p>The most useful part of that rule is the escape hatch: if something does not fit, the agent must split it across turns or ask whether I want it expanded. It may not quietly raise the limit. A cap with an exception for "important" things is not a cap.</p>
+<p>The rule also bans process narration: what the agent discovered along the way, how hard it was, what it first assumed. Those sentences feel like transparency but they are mostly noise. Only the conclusion and its verification status stay.</p>
+
+<h2>Rule 4: Never ask me an open question</h2>
+<p>An open question like "how would you like to proceed?" hands the thinking back to me. So whenever the agent needs a decision from me, it must give options instead:</p>
+<ul>
+<li><strong>One decision at a time.</strong> Never two questions joined by "and".</li>
+<li><strong>Five genuinely different strategies,</strong> not five variations of one idea.</li>
+<li><strong>One line each:</strong> a benefit and a cost, nothing more.</li>
+<li><strong>One marked as recommended,</strong> with a one-sentence reason.</li>
+<li><strong>Clickable when possible.</strong> Claude Code has a question card I can answer with one tap. It holds four options, so the fifth goes in the text, and the agent mentions that limit once.</li>
+</ul>
+<p>The menu does something an open question cannot: it forces the agent to do the comparison before asking. Half the time I just pick the recommendation. The other half, seeing the alternatives side by side is exactly what I needed.</p>
+
+<h2>Rule 5: The format rule that was costing money</h2>
+<p>The five options originally came with five assessments each: effect, risk, cost, maintenance and fit. Every option was a small essay. In September I measured a working session and found that these essays were one of the biggest causes of context growth. They were messages, so they were re-read on every later turn for the rest of the session.</p>
+<p>I kept five options and cut each one to one line. Decision quality did not drop. If I need more, I ask, and only then is it paid for. I wrote up the measurement in <a href="./journal-where-the-tokens-go.html">Where the tokens actually go</a>; the short version is that <strong>any rule that makes every answer longer is multiplied by the number of turns that follow</strong>. Readability and cost pointed in the same direction.</p>
+
+<h2>Rule 6: Say what you checked, separately from what you think</h2>
+<p>Short replies have a risk: "done" can hide "I think it is done". So the rule is explicit. Anything that was not actually run, read or compared may not be described as finished or "should work". Verified and unverified items are reported separately, every time.</p>
+<p>Short makes this easier, not harder. In a 150-character reply, "verified" and "not verified yet" are impossible to bury.</p>
+
+<h2>Rule 7: First sentence says what, why, and whether it can start</h2>
+<p>Every task opens with one sentence that names the workflow the agent picked, why it fits this particular task, and whether it is allowed to start yet. "I'm using the debugging workflow because the error only appears under the scheduler; I'll only read files until you approve a fix."</p>
+<p>That sentence is the cheapest review I do all day. If the agent misunderstood the task, I see it before a single file changes.</p>
+
+<h2>How I keep the rules from fading</h2>
+<p>Rules written once in a long instruction file fade as a session gets longer. Two things keep them alive:</p>
+<ul>
+<li><strong>The rules live in one shared place.</strong> Both agents read the same global instruction file and the same knowledge base, so Claude Code and Codex talk to me the same way.</li>
+<li><strong>A hook repeats the key reminders on every message.</strong> A small script attached to each prompt re-injects the short version: discuss before changing things, protect secrets, keep the reply short. I described the setup in <a href="./journal-claude-codex-hooks-en.html">Making rules happen with hooks</a>.</li>
+</ul>
+<p>Each rule also carries its date and the reason it exists. When an agent hits an edge case, the reason tells it what the rule was for, which works better than a longer rule.</p>
+
+<h2>What it costs</h2>
+<p>It is not free, and it is worth saying where it hurts.</p>
+<ul>
+<li><strong>Some answers need two turns.</strong> A complicated diagnosis cannot fit in 150 characters, so I sometimes have to ask a follow-up I would not have needed before.</li>
+<li><strong>Simplifying can drop nuance.</strong> A five-year-old analogy is sometimes slightly wrong. When it matters, I ask for the exact version.</li>
+<li><strong>Agents slip.</strong> Long, complex tasks still produce the occasional over-long reply. The counting rule catches most of them, not all.</li>
+</ul>
+<p>I would make the same trade again. The time I lose to an occasional follow-up is far less than the time I used to spend reading reports I did not need.</p>
+
+<h2>A starter version you can paste</h2>
+<p>If you want to try this with your own agent, start smaller than I did. This is enough to feel the difference in a day:</p>
+<ol>
+<li>Explain what happened and what you did in plain language, as if to a five-year-old. Keep tool names and commands unchanged.</li>
+<li>Do not include a technical details section. I will ask if I want details.</li>
+<li>Keep every reply under 100 words. Count before sending. If it does not fit, ask whether to expand.</li>
+<li>When you need a decision, ask one question with three to five options, one line each, and mark one as recommended.</li>
+<li>State separately what you verified and what you did not.</li>
+</ol>
+<p>The surprising part is not that short answers are easier to read. It is that asking for them made the agent do more of the thinking before it spoke.</p>
+
+<div class="journal-source"><div class="journal-tags"><span>AI Coding Agents</span><span>Claude Code</span><span>Codex</span><span>Prompting</span><span>Workflow</span></div></div></article>
+<nav class="journal-related" aria-label="Related articles"><p>Keep reading</p><h2>AI agents in practice</h2><ul><li><a href="./journal-where-the-tokens-go.html">Where the tokens actually go: measuring a Claude Code session</a></li><li><a href="./journal-claude-codex-hooks-en.html">Making rules happen: Claude Code and Codex hooks</a></li><li><a href="./journal-one-brain-many-agents-deep-dive.html">One Brain, Many Agents: a reviewed memory shared by Claude Code and Codex</a></li><li><a href="./journal.html#journal-path-ai">Back to the journal</a></li></ul></nav>
+</main><script src="./tutorial-gate.js?v=20261201en"></script></body></html>
