@@ -4,7 +4,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Claude Code Writes, Codex Reviews: A Two-Agent Workflow That Doesn't Fight","datePublished":"2026-12-02","inLanguage":"en","url":"https://mm7382.github.io/pec-ai-agent-training/journal-claude-code-writes-codex-reviews.html","image":"https://mm7382.github.io/pec-ai-agent-training/assets/journal/ai-code-review-depth.webp","author":{"@type":"Person","name":"Michael"},"publisher":{"@type":"Organization","name":"Michael Agent Lab","url":"https://mm7382.github.io/pec-ai-agent-training/"},"keywords":"Claude Code, Codex, Claude Code vs Codex, AI code review, AI coding agents, multi-agent workflow, acceptance testing"}</script>
 </head>
 <body class="journal-article-page"><main class="journal-article-shell"><a class="journal-back" href="./journal.html">&larr; Back to Journal</a>
-<header class="journal-article-header"><div class="journal-article-meta"><span>Deep dive / Workflow</span><time datetime="2026-12-02">2026.12.02</time></div><h1>Claude Code Writes, Codex Reviews<span class="journal-bilingual-title">A two-agent workflow that doesn't fight</span></h1><p class="journal-article-lede">People keep asking whether Claude Code or Codex is better. On my own iOS apps I stopped choosing. One agent writes the code; the other only judges it, and neither is allowed to touch the other's work. Here is how the split works, what a handoff looks like, and the failures that taught me the rules.</p></header>
+<header class="journal-article-header"><div class="journal-article-meta"><span>Deep dive / Workflow</span><time datetime="2026-12-02">2026.12.02</time></div><h1>Claude Code Writes, Codex Reviews<span class="journal-bilingual-title">A two-agent workflow that doesn't fight</span></h1><p class="journal-article-lede">People keep asking whether Claude Code or Codex is better. On my own iOS apps I stopped choosing. One agent writes the code; the other only judges it, and neither is allowed to touch the other's work. Here is how the split works, what a handoff looks like, and the failures that taught me the rules.</p><p><a href="#review-template">Jump to the copy-ready review template · 跳到驗收模板</a></p></header>
 <article class="journal-article-body">
 
 <h2>Why one agent is not enough</h2>
@@ -64,6 +64,49 @@
 <li><strong>Keep the human gate</strong> for device tests, accounts and release.</li>
 </ol>
 <p>Claude Code versus Codex is the wrong comparison. The useful question is which one writes and which one is allowed to say no.</p>
+
+
+<section id="review-template" aria-labelledby="review-template-title">
+<h2 id="review-template-title">Copy-ready AI code review template</h2>
+<p>Use one copy per ticket. Fill in the acceptance criteria before implementation, then give the finished handoff to a separate reviewer.</p>
+<textarea id="review-handoff" readonly rows="15" aria-label="English code review template" style="box-sizing:border-box;width:100%;padding:.75em;font:inherit;color:inherit;background:transparent;border:1px solid;border-radius:.4em;resize:vertical">Ticket and expected behavior:
+Base commit → commit to review:
+Changed files or diff:
+
+Acceptance criteria:
+- [ ] Expected result for the main case:
+- [ ] Expected result for a control case:
+- [ ] Existing behavior to preserve:
+
+Author evidence (command, result, and remaining gaps):
+
+Reviewer: inspect the named commit and return one verdict per criterion.
+PASS: cite the evidence.
+FAIL: give the file and line, defect type, and exact condition for passing.
+BLOCKED: name the missing evidence or decision.
+Keep the review read-only. After a fix, recheck affected criteria and dependencies.</textarea>
+<div lang="zh-Hant">
+<h3>繁中版｜AI 程式碼驗收模板</h3>
+<p>每張工單用一份。開工前先約定驗收條件，完成後交給另一個 Agent 獨立審查。</p>
+<textarea id="review-handoff-zh" readonly rows="15" aria-label="繁體中文程式碼驗收模板" style="box-sizing:border-box;width:100%;padding:.75em;font:inherit;color:inherit;background:transparent;border:1px solid;border-radius:.4em;resize:vertical">工單與預期行為：
+基準 commit → 待審 commit：
+變更檔案或 diff：
+
+驗收條件：
+- [ ] 主要案例的預期結果：
+- [ ] 對照案例的預期結果：
+- [ ] 必須保留的既有行為：
+
+實作者提供的證據（指令、結果、尚未涵蓋的範圍）：
+
+審查者僅讀取指定 commit，逐項回覆：
+通過：指出驗收證據。
+未通過：附檔案與行號、缺陷類型、重新通過的具體條件。
+待確認：列出缺少的證據或待決事項。
+修正後複查受影響的條件與依賴。</textarea>
+</div>
+<p><a href="./learning.html?lang=en">Continue with the AI Agent training materials</a> · <a lang="zh-Hant" href="./learning.html?lang=zh-Hant">前往繁中 AI Agent 教材</a></p>
+</section>
 
 <div class="journal-source"><div class="journal-tags"><span>Claude Code</span><span>Codex</span><span>AI Code Review</span><span>Multi-Agent Workflow</span><span>Acceptance Testing</span></div></div></article>
 <nav class="journal-related" aria-label="Related articles"><p>Keep reading</p><h2>AI agents in practice</h2><ul><li><a href="./journal-where-the-tokens-go.html">Where the tokens actually go: measuring a Claude Code session</a></li><li><a href="./journal-one-brain-many-agents-deep-dive.html">One Brain, Many Agents: a reviewed memory shared by Claude Code and Codex</a></li><li><a href="./journal-why-claude-code-felt-dumber.html">Why Claude Code felt dumber than Codex (it wasn't the model)</a></li><li><a href="./journal-ai-code-review-depth-en.html">AI code review depth</a></li><li><a href="./journal.html#journal-path-ai">Back to the journal</a></li></ul></nav>
