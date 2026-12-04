@@ -1,0 +1,87 @@
+// Build RSS feeds for the Journal so readers, blog directories and AI assistants can follow updates.
+// Output: journal-feed.xml (all languages) and journal-feed-en.xml (English only).
+// Date order: JSON-LD datePublished > article:published_time > first <time datetime> > first git commit.
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+
+const root = new URL("../", import.meta.url);
+const SITE = "https://mm7382.github.io/pec-ai-agent-training/";
+const LIMIT = 50;
+
+const decode = (s) =>
+  s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
+    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const pick = (html, re) => (html.match(re) || [])[1];
+
+function gitDate(file) {
+  try {
+    const out = execFileSync("git", ["log", "--diff-filter=A", "--follow", "--format=%aI", "--", file],
+      { cwd: root, encoding: "utf8" }).trim().split("\n").filter(Boolean);
+    return out.at(-1);
+  } catch { return undefined; }
+}
+
+const items = [];
+for (const file of readdirSync(root)) {
+  if (!/^journal-.+\.html$/.test(file)) continue;
+  const html = readFileSync(new URL(file, root), "utf8");
+  if (/<meta[^>]+name="robots"[^>]+noindex/i.test(html)) continue;
+  const title = pick(html, /<title>([^<]+)<\/title>/);
+  const link = pick(html, /<link[^>]+rel="canonical"[^>]+href="([^"]+)"/) || SITE + file;
+  if (!title) continue;
+  const date =
+    pick(html, /"datePublished"\s*:\s*"([^"]+)"/) ||
+    pick(html, /article:published_time"\s+content="([^"]+)"/) ||
+    pick(html, /<time[^>]+datetime="([^"]+)"/) ||
+    gitDate(file);
+  const when = new Date(date);
+  if (!date || isNaN(when)) continue;
+  items.push({
+    title: decode(title).replace(/\s+[-|｜]\s+(Future Lab|未來實驗室)$/, "").trim(),
+    link,
+    description: decode(pick(html, /<meta[^>]+name="description"[^>]+content="([^"]*)"/) || ""),
+    lang: pick(html, /<html[^>]*\slang="([^"]+)"/) || "zh-Hant",
+    when,
+  });
+}
+items.sort((a, b) => b.when - a.when || a.link.localeCompare(b.link));
+
+function feed(list, { file, title, description, language }) {
+  const body = list.slice(0, LIMIT).map((i) => `    <item>
+      <title>${esc(i.title)}</title>
+      <link>${esc(i.link)}</link>
+      <guid isPermaLink="true">${esc(i.link)}</guid>
+      <pubDate>${i.when.toUTCString()}</pubDate>
+      <description>${esc(i.description)}</description>
+    </item>`).join("\n");
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${esc(title)}</title>
+    <link>${SITE}journal.html</link>
+    <atom:link href="${SITE}${file}" rel="self" type="application/rss+xml"/>
+    <description>${esc(description)}</description>
+    <language>${language}</language>
+    <lastBuildDate>${(list[0]?.when ?? new Date(0)).toUTCString()}</lastBuildDate>
+${body}
+  </channel>
+</rss>
+`;
+  writeFileSync(new URL(file, root), xml);
+  console.log(`${file}: ${Math.min(list.length, LIMIT)} items`);
+}
+
+feed(items, {
+  file: "journal-feed.xml",
+  title: "Future Lab Journal (Michael Chuang)",
+  description: "Daily notes on building with AI agents, the AI Worlds experiment and stories about the future. English and Traditional Chinese.",
+  language: "zh-Hant",
+});
+feed(items.filter((i) => i.lang.startsWith("en")), {
+  file: "journal-feed-en.xml",
+  title: "Future Lab Journal (English)",
+  description: "Notes on building with AI agents, the AI Worlds experiment and stories about the future, by Michael Chuang.",
+  language: "en",
+});

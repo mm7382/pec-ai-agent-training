@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Future Lab Journal (English)</title>
+    <link>https://mm7382.github.io/pec-ai-agent-training/journal.html</link>
+    <atom:link href="https://mm7382.github.io/pec-ai-agent-training/journal-feed-en.xml" rel="self" type="application/rss+xml"/>
+    <description>Notes on building with AI agents, the AI Worlds experiment and stories about the future, by Michael Chuang.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>I Told My AI Agents to Talk to Me Like I'm Five</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-ai-agent-explain-like-im-five.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-ai-agent-explain-like-im-five.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>My AI coding agents wrote long, accurate, unreadable reports. I made them explain everything like I'm five, cap every reply at 150 characters, and give me a menu instead of open questions. The rules, why each one exists, and what it cost.</description>
+    </item>
+    <item>
+      <title>When the Future Becomes a Memory</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-dienach-3906-en.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-dienach-3906-en.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>I dreamed of the future and wrote After Coming Back. Only later did I find something familiar in Dienach’s diary.</description>
+    </item>
+    <item>
+      <title>I Let an AI Agent Clean My Mac's Disk. Folder Names Lied.</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-ai-agent-mac-disk-cleanup.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-ai-agent-mac-disk-cleanup.html</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>My Mac's free space dropped from 47 GB to 23 GB in eight days, so I let an AI coding agent help clean it. It nearly deleted a live cache whose folder name said Legacy. The safety rules that kept it from deleting live data, and what I reclaimed.</description>
+    </item>
+    <item>
+      <title>AI makes filmmaking easier. Why might real performers matter more?</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-ai-films-human-stories-en.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-ai-films-human-stories-en.html</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>There will be more films. As making one stops requiring a whole crew and a big budget, I’m more curious about who finally gets to start and what makes an audience stay.</description>
+    </item>
+    <item>
+      <title>Claude Code Writes, Codex Reviews: A Two-Agent Workflow That Doesn't Fight</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-claude-code-writes-codex-reviews.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-claude-code-writes-codex-reviews.html</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Claude Code vs Codex is the wrong question. I use both on my iOS apps: one writes the code, the other only judges it. Here is the division of work, the handoff format and the failures that shaped it.</description>
+    </item>
+    <item>
+      <title>"Too Many Open Files" on macOS: When an MCP Server Ate the System File Table</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-mcp-server-file-descriptor-leak.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-mcp-server-file-descriptor-leak.html</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Every build and test on my Mac started failing at once. The project was fine. A background MCP server launched by my coding agent had opened more than 61,000 files and was exhausting the system-wide limit. How I found it in four commands.</description>
+    </item>
+    <item>
+      <title>Why Claude Code Felt Dumber Than Codex on My Machine (It Wasn't the Model)</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-why-claude-code-felt-dumber.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-why-claude-code-felt-dumber.html</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>For months Claude Code kept building things I didn't ask for while Codex on the same Mac behaved. The cause was not model quality. It was a missing rule in my own instruction files, and a skill router with no enforcement.</description>
+    </item>
+    <item>
+      <title>One Brain, Many Agents: A Reviewed Memory Shared by Claude Code and Codex</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-one-brain-many-agents-deep-dive.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-one-brain-many-agents-deep-dive.html</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How I run one user-owned, reviewed knowledge base that Claude Code, Codex and other local agents all query through the same MCP server — with real numbers from 7,600 queries and 1,100 review decisions.</description>
+    </item>
+    <item>
+      <title>Where the Tokens Actually Go: Measuring a Claude Code Session</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-where-the-tokens-go.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-where-the-tokens-go.html</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>I assumed too many MCP servers were burning my Claude Code budget. Measuring an 82k-token session showed the real cost was messages re-read every turn — plus a single ticket that cost 52 million cached tokens because it was built three times.</description>
+    </item>
+    <item>
+      <title>How Does AI Become Part of a Company? Start with a Lighthouse Project</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-ai-transformation-lighthouse-en.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-ai-transformation-lighthouse-en.html</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <description>After watching the Business Weekly interview, I looked at how CEOs and engineers can turn time saved by individuals into results a company can measure.</description>
+    </item>
+    <item>
+      <title>The Pyramid I Kept Waiting For</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-pyramid-building-en.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-pyramid-building-en.html</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+      <description>The stones were still in the code, and the pyramid was still in the progress reports. I had already asked several times: can I see it yet?</description>
+    </item>
+    <item>
+      <title>AI World Diary: After the Rain, How Do Adam and Eve Survive? - Journal</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-ai-world-lab-adam-eve-day15-en.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-ai-world-lab-adam-eve-day15-en.html</guid>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+      <description>From a rainstorm I added by hand, to Adam failing to find water, to Eve living alone until day 15. What I wanted to know: once an AI says it will cooperate, what does it actually do next?</description>
+    </item>
+    <item>
+      <title>AI World Diary: Where I Got Stuck Running Local Models on a 16 GB Mac mini - Journal</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-ai-world-lab-local-models-en.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-ai-world-lab-local-models-en.html</guid>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+      <description>I tried gpt-oss 20B, Qwen 8B, and Qwen 9B. I only wanted to save on API costs, but the harder question turned out to be this: once a model replies, can the characters keep making decisions that move things forward over a long run?</description>
+    </item>
+    <item>
+      <title>An AI World of Its Own: Five Characters, Seven Days, and a Fresh Start for Adam and Eve - Journal</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-ai-world-lab-en.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-ai-world-lab-en.html</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Notes from AIWorldLab, a text-only simulation: from a fixed-turn, seven-day run with five characters to a two-person world driven by physical needs and events.</description>
+    </item>
+    <item>
+      <title>After the Apps Launched: Downloads Are Slow, Updates Continue - Journal</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-apps-after-launch-en.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-apps-after-launch-en.html</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Yijian 1.0.5 and Shilai Zi Wei Dou Shu 1.0.3 are now live in Taiwan. The versions keep moving forward, but the download numbers still have to be faced.</description>
+    </item>
+    <item>
+      <title>Costume Portraits: Many Iterations, Then a Gemini Integration - Journal</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-costume-photo-gemini-en.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-costume-photo-gemini-en.html</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>From choosing a photo and a costume to connecting Gemini: notes on the costume portrait app's progress and on what the full generation flow has and has not been verified to do.</description>
+    </item>
+    <item>
+      <title>The Future World Skybridge: Why I Paused Once It Could Move Forward - Journal</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-future-world-skybridge-en.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-future-world-skybridge-en.html</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+      <description>A three-viewpoint walkthrough can already move forward and back, but continuous image quality and mobile acceptance are not there yet. Notes on what we tried and traded off from November 8 to 12.</description>
+    </item>
+    <item>
+      <title>Models Keep Changing. Your Workflow Should Still Hold. - Journal</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-models-workflow-en.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-models-workflow-en.html</guid>
+      <pubDate>Sat, 05 Sep 2026 00:00:00 GMT</pubDate>
+      <description>New models arrive fast. What actually compounds is how you measure tasks, set permission boundaries, and verify results.</description>
+    </item>
+    <item>
+      <title>An API Key Is Not a Setting. It Is Access. - Journal</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-api-key-security-en.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-api-key-security-en.html</guid>
+      <pubDate>Mon, 31 Aug 2026 00:00:00 GMT</pubDate>
+      <description>A 30-minute API key safety review after a security incident: find your credentials, rotate any key in doubt, and set limits and alerts.</description>
+    </item>
+    <item>
+      <title>Making Rules Happen: Claude Code and Codex Hooks - Journal</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-claude-codex-hooks-en.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-claude-codex-hooks-en.html</guid>
+      <pubDate>Mon, 24 Aug 2026 00:00:00 GMT</pubDate>
+      <description>Hooks turn the reminders you keep repeating to an agent into working rules with a fixed trigger, a fixed scope, and a fixed response.</description>
+    </item>
+    <item>
+      <title>AI Code Review Depth - Journal</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-ai-code-review-depth-en.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-ai-code-review-depth-en.html</guid>
+      <pubDate>Wed, 05 Aug 2026 00:00:00 GMT</pubDate>
+      <description>For AI-generated code, review depth should scale with risk.</description>
+    </item>
+    <item>
+      <title>Next-Generation RAG Is More Than More Chunks - Journal</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-pageindex-rag-en.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-pageindex-rag-en.html</guid>
+      <pubDate>Fri, 24 Jul 2026 00:00:00 GMT</pubDate>
+      <description>Searching a large knowledge base should not stop at paragraphs that look similar. It should follow the document structure to the pages and evidence that are actually relevant.</description>
+    </item>
+  </channel>
+</rss>
