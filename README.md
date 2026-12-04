@@ -1,6 +1,12 @@
 # 未來實驗室 / Future Lab
 
-## 從 GitHub 開始 / Start here
+## 近期作品與每日日記 / Recent work and daily journal
+
+- **聖誕襪裡的信 / The Letter in the Christmas Stocking** · 40 秒無對白序幕 / 40-second dialogue-free prologue. [繁中](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/?lang=zh-Hant) · [English](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/?lang=en)
+- **回來以後 / Upon Returning** · 從三種視角探索未來城市 / Explore a future city through three perspectives. [進入作品 / Enter the story](https://mm7382.github.io/future-world/)
+- **每日創作日記 / Daily journal** · 未來世界、科技新聞與影片觀察 / Reflections on the future, tech news, and films. [繁中](https://mm7382.github.io/pec-ai-agent-training/journal.html?lang=zh-Hant) · [English](https://mm7382.github.io/pec-ai-agent-training/journal.html?lang=en)
+
+## AI 教材與技術專案 / AI learning and technical projects
 
 - **Claude Code × Codex 驗收模板 / AI code review template**：每張工單填寫驗收條件與測試證據，交給另一個 Agent 獨立審查。Copy the bilingual handoff and review template. [打開模板 / Open the template](https://mm7382.github.io/pec-ai-agent-training/journal-claude-code-writes-codex-reviews.html#review-template)
 
