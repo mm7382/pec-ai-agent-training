@@ -34,6 +34,8 @@
     font-family: "Songti TC", "Noto Serif TC", "Noto Serif CJK TC", Georgia, serif;
   }
   .journal-press-copy { min-width: 0; padding: clamp(20px, 3vw, 44px); }
+  html:not([data-site-language="en"]) .ai-disclosure [lang="en"],
+  html[data-site-language="en"] .ai-disclosure [lang="zh-Hant"] { display: none; }
   .journal-press-art { display: block; width: 100%; height: auto; }
   .journal-press-name p { margin: 0 0 4px; font-weight: 700; font-size: .95rem; }
   html.sunlit .journal-page .journal-press-name h1 {
@@ -234,7 +236,7 @@
           <a href="#journal-path-ai-title">實作筆記</a>
           <a href="#recentNotesTitle">全部文章</a>
         </nav>
-        <p class="ai-disclosure" style="margin:.5rem 0 1rem;font-size:.9em;opacity:.8"><span lang="zh-Hant">寫作方式：這些筆記來自我自己的專案與實驗；草稿、翻譯與潤稿大量使用 AI 助理（Claude、Codex），主題與是否發表由我決定。</span> <span lang="en">How this is made: notes from my own projects, drafted, translated and edited with heavy help from AI assistants (Claude and Codex); I choose the topics and decide what gets published.</span></p>
+        <p class="ai-disclosure" style="margin:.5rem 0 1rem;font-size:.9em;opacity:.8"><span lang="zh-Hant">寫作方式：這些筆記來自我自己的專案與實驗；草稿、翻譯與潤稿大量使用 AI 助理（Claude、Codex），主題與是否發表由我決定。</span><span lang="en">How this is made: notes from my own projects, drafted, translated and edited with heavy help from AI assistants (Claude and Codex); I choose the topics and decide what gets published.</span></p>
         <h2 class="journal-press-title"><a href="./journal-agentic-rd-robot-mind.html">AI 什麼都能做之後，我想把它放進機器人的腦袋</a></h2>
         <a class="journal-press-read" href="./journal-agentic-rd-robot-mind.html">閱讀文章 <span aria-hidden="true">↗</span></a>
       </div>
