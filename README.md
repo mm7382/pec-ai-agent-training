@@ -2,6 +2,8 @@
 
 ## 從 GitHub 開始 / Start here
 
+- **Claude Code × Codex 驗收模板 / AI code review template**：每張工單填寫驗收條件與測試證據，交給另一個 Agent 獨立審查。Copy the bilingual handoff and review template. [打開模板 / Open the template](https://mm7382.github.io/pec-ai-agent-training/journal-claude-code-writes-codex-reviews.html#review-template)
+
 - **AI Agent 教材 / AI agent learning**：從工具入門到能驗收的工作流程。Start with the tools and build toward workflows you can test. [繁中](https://mm7382.github.io/pec-ai-agent-training/learning.html?lang=zh-Hant&utm_source=github&utm_medium=referral&utm_campaign=training_readme) · [English](https://mm7382.github.io/pec-ai-agent-training/learning.html?lang=en&utm_source=github&utm_medium=referral&utm_campaign=training_readme)
 - **AI 自主世界 / Autonomous AI Worlds**：從公開存檔看角色如何生活、分工與建造。Explore how AI characters live, coordinate, and build through published snapshots. [繁中](https://mm7382.github.io/pec-ai-agent-training/worlds.html?lang=zh-Hant&utm_source=github&utm_medium=referral&utm_campaign=training_readme) · [English](https://mm7382.github.io/pec-ai-agent-training/worlds.html?lang=en&utm_source=github&utm_medium=referral&utm_campaign=training_readme) · [雅特蘭提斯回放 / Atlantis replay (繁中)](https://mm7382.github.io/ai-world/atlantis/?utm_source=github&utm_medium=referral&utm_campaign=training_readme#settlement-record)
 - **伊甸園決策回放 / Eden decision replay**：先猜 AI 居民遇到路障、缺木材和喝不到水時會怎麼做，再對照模擬存檔。Try three decisions, then compare your answers with the saved run. [繁中](https://mm7382.github.io/pec-ai-agent-training/eden-decision-replay.html?utm_source=github&utm_medium=referral&utm_campaign=training_readme) · [English](https://mm7382.github.io/pec-ai-agent-training/eden-decision-replay-en.html?utm_source=github&utm_medium=referral&utm_campaign=training_readme)
