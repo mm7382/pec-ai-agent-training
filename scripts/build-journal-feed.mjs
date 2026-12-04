@@ -76,12 +76,12 @@ ${body}
 feed(items, {
   file: "journal-feed.xml",
   title: "Future Lab Journal (Michael Chuang)",
-  description: "Daily notes on building with AI agents, the AI Worlds experiment and stories about the future. English and Traditional Chinese.",
+  description: "Daily notes on building with AI agents, the AI Worlds experiment and stories about the future. English and Traditional Chinese. Drafted, translated and edited with heavy help from AI assistants (Claude and Codex); topics and publishing decisions are Michael's own.",
   language: "zh-Hant",
 });
 feed(items.filter((i) => i.lang.startsWith("en")), {
   file: "journal-feed-en.xml",
   title: "Future Lab Journal (English)",
-  description: "Notes on building with AI agents, the AI Worlds experiment and stories about the future, by Michael Chuang.",
+  description: "Notes on building with AI agents, the AI Worlds experiment and stories about the future, by Michael Chuang. Drafted, translated and edited with heavy help from AI assistants (Claude and Codex); topics and publishing decisions are Michael's own.",
   language: "en",
 });
