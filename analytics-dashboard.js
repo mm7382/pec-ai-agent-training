@@ -153,6 +153,18 @@
     document.querySelector("#updatedAt").textContent = `更新 ${formatTime(data.generatedAt)}`;
     renderTrend(data.trend);
     renderPopular(data.topPages);
+    const pages = data.topPages || [];
+    for (const [id, path] of [
+      ["#skybridgeClicksZh", "/pec-ai-agent-training/journal-dienach-3906.html"],
+      ["#skybridgeClicksEn", "/pec-ai-agent-training/journal-dienach-3906-en.html"],
+    ]) {
+      const metric = document.querySelector(id);
+      const row = pages.find((page) => page.path === path);
+      if (metric) {
+        metric.textContent = Number.isFinite(row?.outboundClicks) ? formatNumber(row.outboundClicks) : "—";
+      }
+    }
+
     renderCampaigns(data.linkedinCampaigns);
     renderSearchList("#searchTerms", data.searchTerms, "searches", "目前沒有搜尋資料。");
     renderSearchList("#zeroResultSearches", data.zeroResultSearches, "zeroResults", "目前沒有零結果搜尋。");
