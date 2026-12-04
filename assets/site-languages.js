@@ -5,8 +5,15 @@ const PAGE_PATHS=["/yijian-web/cast/index.html", "/yijian-web/cast/", "/yijian-w
 /* One page-local translation bundle; shared preference across public pages. */
 (()=>{'use strict';
 const normalize=s=>String(s??'').replace(/\s+/g,' ').trim(), key='mal.siteLanguage.v1';
-const pageData=window.SitePageTranslations||{}, dictionary={...DICTIONARY,...pageData.dictionary}, routes=pageData.nativeRoutes||{};
+const pageData=window.SitePageTranslations||{}, dictionary={...DICTIONARY,...window.FutureLabSectionStrings,...pageData.dictionary}, routes={...window.FutureLabSectionRoutes,...pageData.nativeRoutes};
 let current='zh-Hant';try{const q=new URL(location.href).searchParams.get('lang');current=(q||localStorage.getItem(key))==='en'?'en':'zh-Hant'}catch{}
+const nativePage=window.FutureLabSectionRoutes?.[location.pathname];
+if(nativePage){
+ const url=new URL(location.href);
+ const requested=url.searchParams.get('lang');
+ if(!requested){current=document.documentElement.lang==='en'?'en':'zh-Hant';}
+ else if(nativePage[current]!==url.pathname&&nativePage[current]+'index.html'!==url.pathname){url.pathname=nativePage[current];location.replace(url.href);return;}
+}
 const pairs=new Map(),templates=[];
 for(const [source,p] of Object.entries(dictionary)){if(!p||!p.en||!p.zh)continue;for(const s of [source,p.zh,p.en])pairs.set(normalize(s),p);
  const s=normalize(source);if(/\$\{|\{[\w]+\}/.test(s)&&!/[<>]/.test(s)){let end=0,pattern='^',tokens=[];const re=/\$\{[^}]+\}|\{[\w]+\}/g;let m;while((m=re.exec(s))){pattern+=s.slice(end,m.index).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(.+?)';tokens.push(m[0]);end=re.lastIndex}pattern+=s.slice(end).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$';if(tokens.length&&(p.en.match(/\$\{[^}]+\}|\{[\w]+\}/g)||[]).every(t=>tokens.includes(t))&&tokens.every(t=>p.en.includes(t))&&/[A-Za-z\u3400-\u9fff]/.test(s.replace(/\$\{[^}]+\}|\{[\w]+\}/g,'')))try{templates.push({re:new RegExp(pattern),tokens,p,specificity:s.length-tokens.join('').length})}catch{}}

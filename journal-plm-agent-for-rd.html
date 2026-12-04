@@ -10,14 +10,17 @@
   <script src="./site-config.js"></script>
 <script defer src="/assets/site-analytics.js?v=20261030"></script>
 <link rel="stylesheet" href="sunlit.css?v=20261124b">
-</head>
+<script defer src="/pec-ai-agent-training/assets/futurelab-section-journal.js"></script><script defer src="/pec-ai-agent-training/assets/futurelab-section-strings.js?v=20261204"></script><script defer src="/pec-ai-agent-training/assets/site-languages.js?v=20261204-languages"></script><style>
+html:not([data-site-language="en"]) :is(.journal-english, .journal-bilingual-title[lang="en"], .journal-intro-en[lang="en"], .journal-storyboard small[lang="en"], .journal-related [lang="en"]) {display:none}
+html[data-site-language="en"] :is(.journal-native-pair, .journal-native-title) {display:none}
+</style></head>
 <body class="journal-article-page">
   <main class="journal-article-shell">
     <a class="journal-back" href="./journal.html">&larr; 回到學習日誌 Back to Journal</a>
     <header class="journal-article-header">
       <div class="journal-article-meta"><span>工具實驗 / Tool Experiment</span><time datetime="2026-08-20">2026.08.20</time></div>
-      <h1>高價值的 RD 時間，不該消耗在料號、BOM 和 ECN<span class="journal-bilingual-title" lang="en">High-Value R&amp;D Time Should Not Be Spent on Part Numbers, BOMs, and ECNs</span></h1>
-      <p class="journal-article-lede">PLM 的紀錄很重要，但重複的系統操作不一定要由 RD 親自完成。<span class="journal-intro-en" lang="en">PLM records matter, but engineers may not need to perform every repeated system transaction themselves.</span></p>
+      <h1><span class="journal-native-title" lang="zh-Hant">高價值的 RD 時間，不該消耗在料號、BOM 和 ECN</span><span class="journal-bilingual-title" lang="en">High-Value R&amp;D Time Should Not Be Spent on Part Numbers, BOMs, and ECNs</span></h1>
+      <p class="journal-article-lede"><span class="journal-native-title" lang="zh-Hant">PLM 的紀錄很重要，但重複的系統操作不一定要由 RD 親自完成。</span><span class="journal-intro-en" lang="en">PLM records matter, but engineers may not need to perform every repeated system transaction themselves.</span></p>
     </header>
 
     <figure class="journal-storyboard">
@@ -25,7 +28,7 @@
       <figcaption><span>工程工作與資料整理情境示意</span></figcaption>
     </figure>
 
-    <article class="journal-article-body">
+    <article class="journal-article-body"><div class="journal-native-pair" lang="zh-Hant">
       <span class="journal-language-label">中文版 Chinese version</span>
       <p>一位硬體工程師正在實驗室檢查 PCBA。量測做到一半，他停下來處理料號申請；接著更新 BOM、準備 DCN 或 ECN，再登入 PLM 找表單、確認欄位、補附件、選流程。</p>
       <p>每一件事都有必要。問題在於，工程師的一天就這樣被切成很多小段。</p>
@@ -61,7 +64,7 @@
       <p>這個方案仍在開發中。我最在意的不是 Agent 能不能把表單填完，而是它能否在保留權限、稽核與責任邊界的前提下，讓工程師減少重複操作。</p>
       <p><strong>你覺得 RD 應該自己操作 PLM 嗎？</strong></p>
 
-      <section class="journal-english" lang="en" aria-label="English version">
+      </div><section class="journal-english" lang="en" aria-label="English version">
         <span class="journal-language-label">English version</span>
         <p>A hardware engineer is reviewing a PCBA in the lab. Halfway through the work, he stops to request a part number, update the BOM, prepare an engineering change, attach files, and submit the PLM workflow.</p>
         <p>Every record matters. The problem is the interruption.</p>

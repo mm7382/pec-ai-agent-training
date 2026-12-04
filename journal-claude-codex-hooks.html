@@ -12,24 +12,27 @@
   <script src="./site-config.js"></script>
 <script defer src="/assets/site-analytics.js?v=20261030"></script>
 <link rel="stylesheet" href="sunlit.css?v=20261124b">
-</head>
+<script defer src="/pec-ai-agent-training/assets/futurelab-section-journal.js"></script><script defer src="/pec-ai-agent-training/assets/futurelab-section-strings.js?v=20261204"></script><script defer src="/pec-ai-agent-training/assets/site-languages.js?v=20261204-languages"></script><style>
+html:not([data-site-language="en"]) :is(.journal-english, .journal-bilingual-title[lang="en"], .journal-intro-en[lang="en"], .journal-storyboard small[lang="en"], .journal-related [lang="en"]) {display:none}
+html[data-site-language="en"] :is(.journal-native-pair, .journal-native-title) {display:none}
+</style></head>
 <body class="journal-article-page">
   <main class="journal-article-shell">
     <a class="journal-back" href="./journal.html">&larr; 回到學習日誌 Back to Journal</a>
     <header class="journal-article-header"><a class="journal-back" href="./journal-claude-codex-hooks-en.html" lang="en">Read in English &rarr;</a>
       <div class="journal-article-meta"><span>工具實驗 / Tool Experiment</span><time datetime="2026-08-24">2026.08.24</time></div>
-      <h1>讓規則真的發生：Claude Code 與 Codex Hooks<span class="journal-bilingual-title" lang="en">Making Rules Happen: Claude Code and Codex Hooks</span></h1>
-      <p class="journal-article-lede">真正有用的，不是把規則寫得越長越好，而是把規則放在對的時機。<span class="journal-intro-en" lang="en">The useful lesson is not to write longer rules. It is to put a small rule at the right moment.</span></p>
+      <h1><span class="journal-native-title" lang="zh-Hant">讓規則真的發生：Claude Code 與 Codex Hooks</span><span class="journal-bilingual-title" lang="en">Making Rules Happen: Claude Code and Codex Hooks</span></h1>
+      <p class="journal-article-lede"><span class="journal-native-title" lang="zh-Hant">真正有用的，不是把規則寫得越長越好，而是把規則放在對的時機。</span><span class="journal-intro-en" lang="en">The useful lesson is not to write longer rules. It is to put a small rule at the right moment.</span></p>
     </header>
     <figure class="journal-storyboard">
       <img src="./assets/journal/hooks-storyboard.webp" alt="筆記本工作流、Hook 四個元件與安全實作情境的三段視覺">
       <figcaption>
-        <span>01 把規則放在正確時機<small lang="en">Put the rule at the right moment</small></span>
-        <span>02 Event、Matcher、Handler、Stop rule<small lang="en">Four parts of a Hook</small></span>
-        <span>03 從窄範圍開始驗證<small lang="en">Start narrow and verify</small></span>
+        <span><span class="journal-native-title" lang="zh-Hant">01 把規則放在正確時機</span><small lang="en">Put the rule at the right moment</small></span>
+        <span><span class="journal-native-title" lang="zh-Hant">02 Event、Matcher、Handler、Stop rule</span><small lang="en">Four parts of a Hook</small></span>
+        <span><span class="journal-native-title" lang="zh-Hant">03 從窄範圍開始驗證</span><small lang="en">Start narrow and verify</small></span>
       </figcaption>
     </figure>
-    <article class="journal-article-body">
+    <article class="journal-article-body"><div class="journal-native-pair" lang="zh-Hant">
       <span class="journal-language-label">中文版 Chinese version</span>
       <h2>提醒不一定可靠</h2>
       <p>Agent 可能忘記先讀專案規則，也可能在改完檔案後忘記驗證；遇到危險的 Git 指令，單靠對話提醒也不一定可靠。Hook 的價值，就是把這些提醒變成固定時機、固定範圍、固定回應的工作規則。</p>
@@ -51,7 +54,7 @@
       <h2>Claude Code 與 Codex 不能照抄設定</h2>
       <p>兩者的概念相近，但設定方式與支援能力不能直接照抄。實作時，我會先查各自的官方文件，再以本機、無外部網路的 command handler 開始；既有設定保留，新的 Hook 先用模擬輸入驗證，再由人審閱與信任。</p>
       <p>從一個窄 Matcher 開始，通常比一次建立一整套規則更容易看出價值。</p>
-      <section class="journal-english" lang="en" aria-label="English version">
+      </div><section class="journal-english" lang="en" aria-label="English version">
         <span class="journal-language-label">English version</span>
         <h2>Reminders Are Not Always Reliable</h2>
         <p>An agent may forget to read project instructions, skip a check after editing a file, or run a risky command even after a reminder. A Hook turns that reminder into a rule with a fixed event, scope, response, and stop condition.</p>

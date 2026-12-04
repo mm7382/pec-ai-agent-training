@@ -12,24 +12,27 @@
   <script src="./site-config.js"></script>
 <script defer src="/assets/site-analytics.js?v=20261030"></script>
 <link rel="stylesheet" href="sunlit.css?v=20261124b">
-</head>
+<script defer src="/pec-ai-agent-training/assets/futurelab-section-journal.js"></script><script defer src="/pec-ai-agent-training/assets/futurelab-section-strings.js?v=20261204"></script><script defer src="/pec-ai-agent-training/assets/site-languages.js?v=20261204-languages"></script><style>
+html:not([data-site-language="en"]) :is(.journal-english, .journal-bilingual-title[lang="en"], .journal-intro-en[lang="en"], .journal-storyboard small[lang="en"], .journal-related [lang="en"]) {display:none}
+html[data-site-language="en"] :is(.journal-native-pair, .journal-native-title) {display:none}
+</style></head>
 <body class="journal-article-page">
   <main class="journal-article-shell">
     <a class="journal-back" href="./journal.html">&larr; 回到學習日誌 Back to Journal</a>
     <header class="journal-article-header"><a class="journal-back" href="./journal-api-key-security-en.html" lang="en">Read in English &rarr;</a>
       <div class="journal-article-meta"><span>學習札記 / Learning Note</span><time datetime="2026-08-31">2026.08.31</time></div>
-      <h1>API Key 不是設定，是權限<span class="journal-bilingual-title" lang="en">An API Key Is Not a Setting. It Is Access.</span></h1>
-      <p class="journal-article-lede">一次事件後的 30 分鐘安全盤點。<span class="journal-intro-en" lang="en">A practical 30-minute safety review after a security event.</span></p>
+      <h1><span class="journal-native-title" lang="zh-Hant">API Key 不是設定，是權限</span><span class="journal-bilingual-title" lang="en">An API Key Is Not a Setting. It Is Access.</span></h1>
+      <p class="journal-article-lede"><span class="journal-native-title" lang="zh-Hant">一次事件後的 30 分鐘安全盤點。</span><span class="journal-intro-en" lang="en">A practical 30-minute safety review after a security event.</span></p>
     </header>
     <figure class="journal-storyboard">
       <img src="./assets/journal/api-key-security.webp" alt="筆記本檢查清單、實體鑰匙與電腦的安全盤點桌面" width="1672" height="941">
       <figcaption>
-        <span>01 找出 key 曾出現的地方<small lang="en">Find every place a key may have appeared</small></span>
-        <span>02 有疑慮就撤銷並重建<small lang="en">Revoke and rotate when in doubt</small></span>
-        <span>03 設上限、通知與輪替日期<small lang="en">Set limits, alerts, and a rotation date</small></span>
+        <span><span class="journal-native-title" lang="zh-Hant">01 找出 key 曾出現的地方</span><small lang="en">Find every place a key may have appeared</small></span>
+        <span><span class="journal-native-title" lang="zh-Hant">02 有疑慮就撤銷並重建</span><small lang="en">Revoke and rotate when in doubt</small></span>
+        <span><span class="journal-native-title" lang="zh-Hant">03 設上限、通知與輪替日期</span><small lang="en">Set limits, alerts, and a rotation date</small></span>
       </figcaption>
     </figure>
-    <article class="journal-article-body">
+    <article class="journal-article-body"><div class="journal-native-pair" lang="zh-Hant">
       <span class="journal-language-label">中文版 Chinese version</span>
       <h2>API Key 是權限，不只是設定</h2>
       <p>看到一則雲端平台的資安事件後，我做了一次很基本但很值得的檢查：網站裡有沒有 key？Git 歷史裡有沒有？本機設定檔有沒有被不小心追蹤？</p>
@@ -61,7 +64,7 @@
       </ol>
       <h2>把輪替變成日常維護</h2>
       <p>安全不是把工具全部停掉，而是把「方便」和「權限」分開管理。把 key 當成權限，而不是設定；把輪替當成日常維護，而不是事故後才開始的補救。</p>
-      <section class="journal-english" lang="en" aria-label="English version">
+      </div><section class="journal-english" lang="en" aria-label="English version">
         <span class="journal-language-label">English version</span>
         <h2>An API Key Is Access, Not Just Configuration</h2>
         <p>After reading about a cloud security incident, I did a basic but worthwhile review. Is there a key in the website? In Git history? Is a local configuration file being tracked by mistake?</p>

@@ -261,6 +261,7 @@
       .cabinet-world .cabinet-caption h1 {font-size:clamp(1.65rem,4.35vw,3rem);}
     }
     @media(max-width:620px) {
+      body.cinema > main {flex-direction:column; align-items:stretch; width:100%;}
       .cabinet {grid-template-columns:minmax(0,1fr);}
       #site-tour {padding:clamp(54px,16vw,92px) .85rem 1.15rem;}
       #site-tour .tour-actions {justify-content:flex-start;}
@@ -270,7 +271,16 @@
       .cabinet-screens {width:100%;gap:.5rem;}
       .cabinet-screens img {box-sizing:border-box;width:calc(50% - .25rem);max-width:126px;min-width:0;height:auto;object-fit:contain;}
       .cabinet-world-frame,.cabinet-caption {min-width:0;}
+      .cabinet-world-frame {grid-template-columns:minmax(0,1fr);}
+      .cinema .lab-nav-dropdown {min-width:0;}
+      .cinema .lab-header {position:relative; grid-template-columns:minmax(0,1fr) max-content;}
+      .cinema .lab-header .lab-main-nav {position:static; width:100%; grid-area:2 / 1 / 3 / -1;}
+      body.cinema .lab-header .lab-nav-dropdown > .lab-nav-options {inset-inline:0!important;width:auto!important;min-width:0!important;max-width:100%;box-sizing:border-box;}
       .cabinet-app {min-height:300px;padding:1.25rem 1rem;}
+      .cabinet-app .cabinet-caption {width:100%;}
+      .cinema .lab-header .site-language-bar {grid-area:1 / 2;max-width:100%;padding-inline:0;}
+      .cinema .lab-header .site-language-bar button {min-width:44px;min-height:44px;}
+      .cabinet .cabinet-copy {overflow-wrap:anywhere;}
     }
 </style><link id="future-lab-typography" rel="stylesheet" href="/assets/future-lab-c2.css?v=20261202" referrerpolicy="no-referrer">
 <link rel="alternate" type="application/rss+xml" title="Future Lab Journal" href="https://mm7382.github.io/pec-ai-agent-training/journal-feed.xml">
