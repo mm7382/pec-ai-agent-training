@@ -490,7 +490,7 @@ html body.atelier-journal .journal-press-index a { color:#541722; text-decoratio
 .atelier:not(.atelier-index) :is(.reading-hero,.atelier-portfolio h1,
  .world-intro,.atelier-journal-masthead,.about-welcome,.workshop-hall,.app-exhibit-inner,
  .lab-split,.film-intro,.privacy-hero) { position:relative; isolation:isolate; }
-.atelier:not(.atelier-index) :is(.reading-hero,.atelier-portfolio h1,
+.atelier:not(.atelier-index) :where(.reading-hero,.atelier-portfolio h1,
  .world-intro,.atelier-journal-masthead,.about-welcome,.workshop-hall,.app-exhibit-inner,
  .lab-split,.film-intro,.privacy-hero)::before {
   content:""; position:absolute; inset-inline-end:0; top:0; z-index:-1;
