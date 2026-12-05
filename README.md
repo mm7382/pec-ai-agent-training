@@ -2,9 +2,9 @@
 
 ## 近期作品與每日日記 / Recent work and daily journal
 
-- **聖誕襪裡的信 / The Letter in the Christmas Stocking** · 40 秒無對白序幕 / 40-second dialogue-free prologue. [繁中](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/?lang=zh-Hant) · [English](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/?lang=en)
+- **聖誕襪裡的信 / A Letter in the Stocking** · 前九鏡，72 秒無對白序幕 / Watch the first nine shots in a 72-second wordless prologue. [繁中](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/) · [English](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/en/) · [編輯資料 / Press kit](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/press.html)
 - **回來以後 / Upon Returning** · 從三種視角探索未來城市 / Explore a future city through three perspectives. [進入作品 / Enter the story](https://mm7382.github.io/future-world/)
-- **每日創作日記 / Daily journal** · 未來世界、科技新聞與影片觀察 / Reflections on the future, tech news, and films. [繁中](https://mm7382.github.io/pec-ai-agent-training/journal.html?lang=zh-Hant) · [English](https://mm7382.github.io/pec-ai-agent-training/journal.html?lang=en)
+- **每日創作日記 / Daily journal** · 未來世界、科技新聞與影片觀察 / Reflections on the future, tech news, and films. [繁中](https://mm7382.github.io/pec-ai-agent-training/journal.html?lang=zh-Hant) · [English](https://mm7382.github.io/pec-ai-agent-training/journal.html?lang=en) · [RSS](https://mm7382.github.io/pec-ai-agent-training/journal-feed.xml) · [English RSS](https://mm7382.github.io/pec-ai-agent-training/journal-feed-en.xml)
 
 ## AI 教材與技術專案 / AI learning and technical projects
 
