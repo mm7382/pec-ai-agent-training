@@ -230,8 +230,8 @@
 #christmas-letter-behind-scenes [data-christmas-lang="en"],
 html[data-site-language="en"] #christmas-letter-behind-scenes [data-christmas-lang="zh-Hant"] { display:none }
 html[data-site-language="en"] #christmas-letter-behind-scenes [data-christmas-lang="en"] { display:inline }
-html:not([data-site-language="en"]) #i-swear-beyond-words [lang="en"],
-html[data-site-language="en"] #i-swear-beyond-words [lang="zh-Hant"] { display:none !important }
+html:not([data-site-language="en"]) :is(#i-swear-beyond-words,#studying-with-lucy) [lang="en"],
+html[data-site-language="en"] :is(#i-swear-beyond-words,#studying-with-lucy) [lang="zh-Hant"] { display:none !important }
 </style>
 <link rel="stylesheet" href="/pec-ai-agent-training/christmas-atelier.css?v=20261205-exhibits">
 </head>
@@ -264,6 +264,13 @@ html[data-site-language="en"] #i-swear-beyond-words [lang="zh-Hant"] { display:n
         <p class="ai-disclosure" style="margin:.5rem 0 1rem;font-size:.9em;opacity:.8"><span lang="zh-Hant">寫作方式：這些筆記來自我自己的專案與實驗；草稿、翻譯與潤稿大量使用 AI 助理（Claude、Codex），主題與是否發表由我決定。</span><span lang="en">How this is made: notes from my own projects, drafted, translated and edited with heavy help from AI assistants (Claude and Codex); I choose the topics and decide what gets published.</span></p>
     <h2 class="atelier-journal-continuation" data-user-content><span lang="zh-Hant">繼續閱讀</span><span lang="en">Keep reading</span></h2>
     <div class="journal-feature-list">
+
+    <article class="journal-feature" id="studying-with-lucy" data-user-content>
+      <a class="journal-feature-thumb" href="./journal-studying-with-lucy.html" tabindex="-1" aria-hidden="true"><img src="./assets/journal/lucy-study-portrait.webp" alt="" width="1100" height="618" loading="lazy" decoding="async"></a>
+      <div class="journal-feature-copy"><div class="journal-meta"><span lang="zh-Hant">家庭日誌・AI 陪練</span><span lang="en">Family Journal · Studying with AI</span><time datetime="2026-12-06">2026.12.06</time></div>
+      <h2><a lang="zh-Hant" href="./journal-studying-with-lucy.html">從兩盆植物，到六隻小豬</a><a lang="en" href="./journal-studying-with-lucy-en.html">From Two Plants to Six Little Pigs</a></h2>
+      <p><span lang="zh-Hant">我本來只是想讓孩子認識 AI。後來，Lucy 陪他們複習自然、練英文拼字，睡前還把三隻小豬講成了六隻。</span><span lang="en">I started out wanting my kids to get to know AI. Then Lucy helped them review science and spell English words. At bedtime, the Three Little Pigs turned into six.</span></p></div>
+    </article>
 
     <article class="journal-feature" id="i-swear-beyond-words" data-user-content>
       <a class="journal-feature-thumb" href="./journal-i-swear-beyond-words.html" tabindex="-1" aria-hidden="true"><img src="https://www.sonyclassics.com/assets/img/films/iswear/photos/large/13.jpg" width="640" height="432" alt="" loading="lazy" decoding="async"></a>
