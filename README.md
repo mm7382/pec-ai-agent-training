@@ -8,7 +8,7 @@
 
 ## AI 教材與技術專案 / AI learning and technical projects
 
-- **跨 Agent 共用記憶 / Shared memory for Claude Code and Codex** · 可直接複製的 Markdown 筆記格式，附三項驗收檢查。A copyable Markdown note and three checks for a human-reviewed memory workflow. [開啟範本 / Open the template](https://mm7382.github.io/pec-ai-agent-training/journal-one-brain-many-agents-deep-dive.html#reviewed-memory-template)
+- **跨 Agent 共用記憶 / Shared memory for Claude Code and Codex** · 可直接複製的 Markdown 筆記格式，附三項驗收檢查。A copyable Markdown note and three checks for a human-reviewed memory workflow. [繁中範本](https://mm7382.github.io/pec-ai-agent-training/journal-one-brain-many-agents.html#shared-memory-template-zh) · [English template](https://mm7382.github.io/pec-ai-agent-training/journal-one-brain-many-agents-deep-dive.html#reviewed-memory-template)
 
 - **Claude Code × Codex 驗收模板 / AI code review template**：每張工單填寫驗收條件與測試證據，交給另一個 Agent 獨立審查。Copy the bilingual handoff and review template. [打開模板 / Open the template](https://mm7382.github.io/pec-ai-agent-training/journal-claude-code-writes-codex-reviews.html#review-template)
 
