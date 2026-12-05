@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Agent 實作工具包｜Claude Code × Codex 工作流範本</title>
+  <meta name="description" content="免費下載三份 Markdown 範本，寫清楚任務、獨立審查程式碼、讓 Claude Code 與 Codex 共用經人工審核的記憶。提供繁中與英文。">
+  <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/ai-agent-workflow-kit.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Future Lab">
+  <meta property="og:title" content="AI Agent Workflow Kit · Free Markdown Templates">
+  <meta property="og:description" content="Three starter templates for a task brief, independent code review, and reviewed memory in Claude Code and Codex. Available in English and Traditional Chinese.">
+  <meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/ai-agent-workflow-kit.html">
+  <meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/one-brain-many-agents.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script defer src="/assets/site-analytics.js?v=20261205-chimes"></script>
+  <style>
+    body { margin: 0; background: #f7efdf; color: #292627; font: 1.05rem/1.65 system-ui, sans-serif; }
+    main { box-sizing: border-box; width: min(100%, 69rem); margin: 0 auto; padding: clamp(1.1rem, 5vw, 4rem); }
+    nav { display: flex; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+    section { padding-block: clamp(1.5rem, 4vw, 3rem); }
+    section + section { border-top: 1px solid #ac9482; }
+    h1, h2 { line-height: 1.2; text-wrap: balance; }
+    .heading { font-size: clamp(2rem, 6vw, 3.6rem); margin: 0; }
+    a { color: #722036; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: .2rem; }
+    .download { display: inline-flex; align-items: center; min-height: 44px; padding: .15rem .95rem; background: #722036; color: #fff7e8; border-radius: .25rem; font-weight: 650; }
+    ol { padding-inline-start: 1.35rem; }
+    li + li { margin-top: .65rem; }
+    #english { scroll-margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="頁面導覽">
+      <a href="./index.html">未來實驗室 · Future Lab</a>
+      <a href="#english" lang="en">English</a>
+    </nav>
+    <section aria-labelledby="title">
+      <h1 class="heading" id="title">AI Agent 實作工具包</h1>
+      <p>用 Claude Code、Codex 或其他程式助理做小型專案時，先定義任務，再驗收結果，最後把通過審核的決策留下來。</p>
+      <a class="download" href="./ai-agent-workflow-kit-zh-hant.md" download>下載繁中 Markdown</a>
+      <ol>
+        <li><a href="./pec-training/task-definition-brief.html#template">任務摘要</a>。開工前寫下目標、背景、素材、邊界和完成定義。</li>
+        <li><a href="./journal-claude-code-writes-codex-reviews.html#review-template">獨立程式碼審查</a>。把指定 commit 和測試證據交給另一個 Agent 逐項驗收。</li>
+        <li><a href="./journal-one-brain-many-agents.html?lang=zh-Hant#shared-memory-template-zh">審核式共用記憶</a>。用三個情境確認兩個 Agent 都只採用已核准的決策。</li>
+      </ol>
+    </section>
+    <section lang="en" id="english" aria-labelledby="english-title">
+      <h2 class="heading" id="english-title">AI Agent Workflow Kit</h2>
+      <p>Three Markdown templates for Claude Code, Codex, or another coding assistant. Scope a task, verify the result independently, and keep a record of the decisions someone has reviewed.</p>
+      <a class="download" href="./ai-agent-workflow-kit-en.md" download>Download English Markdown</a>
+      <ol>
+        <li><a href="./pec-training/task-definition-brief.html?lang=en#template">Task brief</a>. Write down the goal, context, sources, boundaries, and what counts as done.</li>
+        <li><a href="./journal-claude-code-writes-codex-reviews.html#review-template">Independent code review</a>. Give a second agent the exact commit and test evidence to check.</li>
+        <li><a href="./journal-one-brain-many-agents-deep-dive.html#reviewed-memory-template">Reviewed shared memory</a>. Run three checks to see whether both agents use approved decisions.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
