@@ -6,6 +6,7 @@
 <body class="journal-article-page"><main class="journal-article-shell"><a class="journal-back" href="./journal.html">&larr; Back to Journal</a>
 <header class="journal-article-header"><div class="journal-article-meta"><span>Deep dive / Workflow</span><time datetime="2026-12-04">2026.12.04</time></div><h1>I Told My AI Agents to Talk to Me Like I'm Five<span class="journal-bilingual-title">Plain words, a hard length cap, and a menu instead of a question</span></h1><p class="journal-article-lede">My coding agents were never wrong in an obvious way. Their reports were accurate, complete and almost impossible to act on. Over four months I rewrote how they talk to me, one rule at a time. These are the rules, why each one exists, and the one that saved more than readability.</p></header>
 <article class="journal-article-body">
+<p><a href="#starter-rules">Jump to the starter rules</a></p>
 
 <h2>The problem was not intelligence</h2>
 <p>I run Claude Code and Codex on one Mac, every day, across several apps and a shared knowledge base. A typical report after a fix used to look like this: what the agent investigated, three hypotheses, the file paths it touched, a diff summary, a table of test results, a paragraph of caveats, and finally a question with no options attached.</p>
@@ -65,7 +66,7 @@
 </ul>
 <p>I would make the same trade again. The time I lose to an occasional follow-up is far less than the time I used to spend reading reports I did not need.</p>
 
-<h2>A starter version you can paste</h2>
+<h2 id="starter-rules" tabindex="-1">A starter version you can paste</h2>
 <p>If you want to try this with your own agent, start smaller than I did. This is enough to feel the difference in a day:</p>
 <ol>
 <li>Explain what happened and what you did in plain language, as if to a five-year-old. Keep tool names and commands unchanged.</li>
