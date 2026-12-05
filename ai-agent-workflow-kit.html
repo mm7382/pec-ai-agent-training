@@ -14,7 +14,8 @@
   <meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/one-brain-many-agents.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <script defer src="/assets/site-analytics.js?v=20261205-chimes"></script>
+  <script defer src="./assets/share-article.js?v=workflow-share"></script>
+  <script defer src="/assets/site-analytics.js?v=workflow-share"></script>
   <style>
     body { margin: 0; background: #f7efdf; color: #292627; font: 1.05rem/1.65 system-ui, sans-serif; }
     main { box-sizing: border-box; width: min(100%, 69rem); margin: 0 auto; padding: clamp(1.1rem, 5vw, 4rem); }
@@ -28,6 +29,8 @@
     .download { display: inline-flex; align-items: center; min-height: 44px; padding: .15rem .95rem; background: #722036; color: #fff7e8; border-radius: .25rem; font-weight: 650; }
     ol { padding-inline-start: 1.35rem; }
     li + li { margin-top: .65rem; }
+    .share-controls button { min-height: 44px; padding: .35rem .7rem; font: inherit; color: #722036; border: 1px solid #722036; border-radius: .25rem; background: transparent; cursor: pointer; }
+    .share-controls [role="status"]:empty { display: none; }
     #english { scroll-margin-top: 1rem; }
   </style>
 </head>
@@ -47,6 +50,10 @@
         <li><a href="./journal-claude-code-writes-codex-reviews.html#review-template">獨立程式碼審查</a>。把指定 commit 和測試證據交給另一個 Agent 逐項驗收。</li>
         <li><a href="./journal-one-brain-many-agents.html?lang=zh-Hant#shared-memory-template-zh">審核式共用記憶</a>。用三個情境確認兩個 Agent 都只採用已核准的決策。</li>
       </ol>
+    <div class="share-controls" data-share-article data-share-campaign="workflow_kit" data-share-title="AI Agent 實作工具包" data-copied="已複製分享連結。" data-fallback="可從網址列複製本頁連結。">
+      <button type="button" hidden>分享工具包</button>
+      <span role="status"></span>
+    </div>
     </section>
     <section lang="en" id="english" aria-labelledby="english-title">
       <h2 class="heading" id="english-title">AI Agent Workflow Kit</h2>
@@ -58,6 +65,10 @@
         <li><a href="./journal-claude-code-writes-codex-reviews.html#review-template">Independent code review</a>. Give a second agent the exact commit and test evidence to check.</li>
         <li><a href="./journal-one-brain-many-agents-deep-dive.html#reviewed-memory-template">Reviewed shared memory</a>. Run three checks to see whether both agents use approved decisions.</li>
       </ol>
+    <div class="share-controls" data-share-article data-share-campaign="workflow_kit" data-share-title="AI Agent Workflow Kit" data-share-fragment="english" data-copied="Link copied." data-fallback="Copy the link from your address bar.">
+      <button type="button" hidden>Share the kit</button>
+      <span role="status"></span>
+    </div>
     </section>
   </main>
 </body>

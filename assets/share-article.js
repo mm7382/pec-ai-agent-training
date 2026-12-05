@@ -7,13 +7,15 @@ document.querySelectorAll('[data-share-article]').forEach((controls) => {
   const url = new URL(canonical.href);
   url.searchParams.set('utm_source', 'reader_share');
   url.searchParams.set('utm_medium', 'referral');
-  url.searchParams.set('utm_campaign', 'eden_field_notes');
+  url.searchParams.set('utm_campaign', controls.dataset.shareCampaign || 'eden_field_notes');
+  if (controls.dataset.shareLanguage === 'en') url.searchParams.set('lang', 'en');
+  if (controls.dataset.shareFragment) url.hash = controls.dataset.shareFragment;
   button.hidden = false;
   button.addEventListener('click', async () => {
     status.textContent = '';
     try {
       if (navigator.share) {
-        await navigator.share({ title: document.querySelector('h1')?.textContent ?? document.title, url: url.href });
+        await navigator.share({ title: controls.dataset.shareTitle || (document.querySelector('h1')?.textContent ?? document.title), url: url.href });
       } else {
         await navigator.clipboard.writeText(url.href);
         status.textContent = controls.dataset.copied;

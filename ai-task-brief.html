@@ -14,7 +14,8 @@
   <meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/one-brain-many-agents.webp">
   <meta name="twitter:card" content="summary_large_image">
   <script defer src="./ai-task-brief.js"></script>
-  <script defer src="/assets/site-analytics.js?v=20261205-chimes"></script>
+  <script defer src="./assets/share-article.js?v=workflow-share"></script>
+  <script defer src="/assets/site-analytics.js?v=workflow-share"></script>
   <style>
     :root { color-scheme: light; --paper: #f8f0e2; --ink: #23252a; --line: #b5a38e; --accent: #741f37; }
     * { box-sizing: border-box; }
@@ -34,6 +35,7 @@
     button { min-height: 44px; padding: .45rem .8rem; border: 1px solid var(--accent); border-radius: .25rem; background: transparent; color: var(--accent); font: 600 1rem system-ui; cursor: pointer; }
     #brief-download { background: var(--accent); color: #fff9ee; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: .18rem; }
+    .share-controls [role="status"]:empty { display: none; }
     #brief-status { min-height: 1.55em; }
     @media (max-width: 720px) { .workspace { grid-template-columns: 1fr; } #brief-output { min-height: 18rem; } }
   </style>
@@ -47,6 +49,14 @@
   <h1><span data-copy="zh">AI 任務交辦產生器</span><span data-copy="en">AI Task Brief Builder</span></h1>
   <p><span data-copy="zh">填寫已知內容，就能產生可交給 Claude Code、Codex 或同事的 Markdown 摘要。填寫內容留在這個頁面。</span><span data-copy="en">Turn what you know into a Markdown brief for Claude Code, Codex, or a teammate. The text you enter stays on this page.</span></p>
   <noscript><p><a href="./ai-agent-workflow-kit.html">請使用可下載的 Markdown 範本 · Download the Markdown template</a></p></noscript>
+    <div class="share-controls" data-share-article data-share-campaign="ai_task_brief" data-share-title="AI 任務交辦產生器" data-copy="zh" data-copied="已複製分享連結。" data-fallback="可從網址列複製本頁連結。">
+      <button type="button" hidden>分享這個工具</button>
+      <span role="status"></span>
+    </div>
+    <div class="share-controls" data-share-article data-share-campaign="ai_task_brief" data-share-title="AI Task Brief Builder" data-share-language="en" data-copy="en" data-copied="Link copied." data-fallback="Copy the link from your address bar.">
+      <button type="button" hidden>Share this tool</button>
+      <span role="status"></span>
+    </div>
   <div class="workspace">
     <section class="panel" aria-labelledby="brief-fields">
       <h2 id="brief-fields"><span data-copy="zh">任務資料</span><span data-copy="en">Task details</span></h2>
