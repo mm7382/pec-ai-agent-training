@@ -295,3 +295,189 @@ html body.atelier.atelier :is(.atelier-button,.atelier-destinations a,.atelier-q
   .atelier-index .atelier-tracker h2 { font-size:clamp(2rem,3.65vw,4.6rem); }
   .atelier-index .atelier-tracker figure img { mask-image:linear-gradient(90deg,transparent,#000 17%); }
 }
+
+/* Individual exhibition layouts. The home page has its own layout above. */
+.atelier:not(.atelier-index) {
+  --exhibit-wine:#541722;
+  --exhibit-paper:#f8eee0;
+  --exhibit-rule:#b28a56;
+  --exhibit-space:clamp(1.25rem,4.8vw,4.5rem);
+}
+html body.atelier:not(.atelier-index) :is(.lab-traffic-footer,.film-footer) {
+  background:#380b12; color:#fff1da; border-top:1px solid var(--exhibit-rule);
+}
+html body.atelier:not(.atelier-index) :is(.lab-traffic-footer,.film-footer) a { color:inherit; }
+html body.atelier:not(.atelier-index) :is(h1,h2,h3) { text-wrap:balance; }
+
+/* The work gallery uses two picture-led rows followed by the two app entries. */
+.atelier-works .atelier-portfolio {
+  width:min(100% - 2 * var(--exhibit-space),78rem); color:var(--exhibit-wine);
+}
+.atelier-works .atelier-portfolio h1 { font-size:clamp(2.8rem,7.4vw,6rem); }
+.atelier-works .atelier-works-grid { gap:clamp(1.4rem,4vw,3.4rem); }
+.atelier-works .atelier-works-grid article { padding-bottom:1.35rem; }
+.atelier-works .atelier-works-grid img { aspect-ratio:1.54; }
+.atelier-works .atelier-works-grid p { color:#4c3630; margin:.4rem 0 .7rem; }
+.atelier-works .atelier-works-grid article:nth-last-child(-n+2) { border-top:1px solid var(--exhibit-rule); }
+.atelier-works .atelier-works-grid a:hover img { opacity:.94; }
+
+/* Large introductory world, then two illustrated world entrances. */
+.atelier-worlds .world-intro {
+  background:radial-gradient(ellipse at 87% 20%,#793324,#48101a 57%);
+  border-block-end:1px solid var(--exhibit-rule);
+}
+.atelier-worlds .world-showcase { max-width:88rem; margin:auto; }
+.atelier-worlds .world-scene-featured { border:1px solid #cdb38d; }
+.atelier-worlds .world-scene-featured img { aspect-ratio:1.68; }
+.atelier-worlds .world-scene-actions a + a { background:transparent; color:#561722; }
+
+/* The reading room places the search and task links on the paper surface. */
+html body.atelier-learning .reading-hero {
+  min-height:0; grid-template-rows:auto auto;
+  background:linear-gradient(90deg,#f8eee0 20%,#f8eee0ee 45%,#f8eee015 91%),url("assets/campaign/reading-room.webp") 74% 58%/cover;
+  padding:clamp(1.75rem,5.4vw,4.7rem) var(--exhibit-space);
+  border-color:var(--exhibit-rule);
+}
+html body.atelier-learning .reading-hero h1 { font-size:clamp(2.6rem,6vw,5.6rem); }
+html body.atelier-learning .reading-search { width:min(100%,34rem); }
+.atelier-learning .reading-tasks { display:grid; gap:1rem; padding-block:1.6rem; }
+.atelier-learning .reading-shortcuts { grid-row:1; justify-content:flex-start; margin:0; }
+.atelier-learning .reading-task-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; }
+html body.atelier-learning .reading-task-links a {
+  display:block; padding:.95rem 1rem; color:#521923; background:transparent;
+  border:0; border-bottom:1px solid #c7aa82; text-align:start;
+}
+.atelier-learning .reading-task-links a:nth-child(even) { border-inline-start:1px solid #c7aa82; }
+html body.atelier-learning .reading-panel { background:transparent; box-shadow:none; border-color:#c8a778; }
+html body.atelier-learning .reading-panel h2 { color:#541722; border-bottom:1px solid #b28a56; padding-bottom:.5rem; }
+
+/* Journal masthead, seasonal spread and article index. */
+.atelier-journal-masthead {
+  text-align:center; padding:clamp(2.4rem,6vw,5.4rem) 1rem 1.65rem;
+  border-bottom:1px solid #b28a56; color:#541722;
+}
+.atelier-journal-masthead h1 { margin:0; font-size:clamp(2.9rem,7vw,6rem); }
+.atelier-journal-masthead p { margin:.65rem auto 0; color:#493331; }
+html.sunlit body.atelier-journal .journal-feature#christmas-letter-behind-scenes {
+  align-items:center; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:clamp(1.2rem,4vw,3.6rem); padding:clamp(1.5rem,4vw,3.6rem) 0;
+  border:0; background:transparent;
+}
+.atelier-journal #christmas-letter-behind-scenes .journal-feature-thumb img {
+  aspect-ratio:1.24; object-fit:cover;
+}
+html.sunlit body.atelier-journal #christmas-letter-behind-scenes h2 a {
+  font-size:clamp(1.8rem,3.8vw,3.65rem); line-height:1.2; color:#541722;
+}
+html body.atelier-journal .atelier-journal-read a {
+  display:inline-block; padding:.65rem .95rem; background:#541722; color:#fff4df; text-decoration:none;
+}
+html body.atelier-journal .journal-press-index { padding:.7rem 0; border-block:1px solid #b28a56; }
+.atelier-journal .atelier-journal-continuation { margin:2rem 0 .7rem; padding-bottom:.6rem; border-bottom:1px solid #b28a56; }
+@media (min-width:900px) {
+  .atelier-journal .journal-feature-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem 2rem; }
+  html.sunlit body.atelier-journal .journal-feature-list .journal-feature {
+    grid-template-columns:minmax(0,1fr); padding:1rem 0; background:transparent;
+  }
+  .atelier-journal .journal-feature-list .journal-feature-thumb img { aspect-ratio:1.8; }
+}
+
+/* The invitation and contact instructions use independent reading surfaces. */
+html body.atelier-about .about-welcome {
+  width:min(100%,83rem); margin:auto; align-items:center;
+  border-bottom:1px solid #b28a56; padding-block:clamp(2.4rem,7vw,6rem);
+}
+html body.atelier-about .about-engraving {
+  min-height:clamp(16rem,36vw,34rem); object-fit:cover; border:5px double #a77c45;
+}
+html body.atelier-about .about-purpose h1 { color:#541722; font-size:clamp(2.4rem,5.3vw,5.2rem); }
+html body.atelier-about .about-purpose p { max-width:32ch; line-height:1.85; }
+html body.atelier-about .about-purpose .about-actions a:first-child { background:#541722; color:#fff6df; }
+html body.atelier-services .workshop-hall {
+  display:block; background:var(--exhibit-paper); color:#541722;
+  padding:0; isolation:isolate; overflow:hidden;
+}
+html body.atelier-services .workshop-art { height:clamp(13rem,30vw,25rem); }
+html body.atelier-services .workshop-hall::after {
+  height:clamp(13rem,30vw,25rem); background:linear-gradient(90deg,#351019ee,#4e132277 60%,transparent);
+}
+html body.atelier-services .workshop-copy {
+  max-width:none; padding:clamp(1.6rem,4.5vw,4rem) var(--exhibit-space);
+}
+html body.atelier-services .workshop-contact { width:100%; margin-top:clamp(5rem,12vw,11rem); }
+html body.atelier-services .workshop-note {
+  width:min(100%,62rem); margin:1.05rem auto 0; background:transparent; border:0;
+}
+html body.atelier-services .workshop-note h2 { font-size:clamp(1.7rem,3.4vw,3rem); color:#541722; }
+html body.atelier-services .workshop-note ol { margin:1rem 0; }
+html body.atelier-services .workshop-note li { padding:.75rem .3rem; }
+
+/* App shop windows use the real screens with product-specific composition. */
+html body.atelier-yijian-app .app-exhibit { max-width:81rem; margin:auto; }
+html body.atelier-yijian-app .app-exhibit-inner {
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:auto auto auto auto auto auto; gap: .65rem clamp(1.5rem,5vw,5rem);
+}
+.atelier-yijian-app .app-exhibit-inner > div,
+.atelier-yijian-app .app-exhibit-showcase { display:contents; }
+.atelier-yijian-app .app-exhibit-inner h1 { grid-area:1 / 1; align-self:end; }
+.atelier-yijian-app .app-exhibit-inner .app-lead { grid-area:2 / 1; align-self:center; }
+.atelier-yijian-app .app-exhibit-inner .app-exhibit-actions:first-of-type { grid-area:3 / 1; align-self:start; }
+.atelier-yijian-app .app-exhibit-inner h2 { grid-area:4 / 2; align-self:end; border-top:1px solid #b28a56; padding-top:1.3rem; }
+.atelier-yijian-app .app-exhibit-inner h2 + p { grid-area:5 / 2; }
+.atelier-yijian-app .app-exhibit-inner .app-exhibit-actions:last-of-type { grid-area:6 / 2; align-self:start; }
+html body.atelier-yijian-app .app-exhibit-showcase img {
+  display:block; width:min(74%,17rem); max-height:33rem; height:auto; margin:auto;
+  border:1px solid #aa8050; border-radius:.6rem; box-shadow:0 1rem 2rem #53162322;
+}
+.atelier-yijian-app .app-exhibit-showcase img:first-child { grid-area:1 / 2 / 4 / 3; }
+.atelier-yijian-app .app-exhibit-showcase img:last-child { grid-area:4 / 1 / 7 / 2; margin-block:1.4rem; }
+html body.atelier-ziwei-app .app-exhibit-inner { grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); }
+html body.atelier-ziwei-app .app-exhibit-showcase { background:transparent; border:0; box-shadow:none; margin:0; }
+html body.atelier-ziwei-app .app-exhibit-showcase img:last-child { border:1px solid #b28a56; }
+.atelier-ziwei-app .app-exhibit-inner h2 { margin-top:1.25rem; padding-top:1.1rem; border-top:1px solid #b28a56; }
+
+html body.atelier-costume .lab-split { gap:clamp(1rem,4vw,3.4rem); max-width:85rem; margin:auto; }
+html body.atelier-costume .lab-split > div { padding:0; }
+.atelier-costume .lab-film {
+  max-width:85rem; margin:auto; grid-template-columns:repeat(3,minmax(0,1fr));
+  padding:var(--exhibit-space); border-top:1px solid #b28a56;
+}
+.atelier-costume .lab-film img { aspect-ratio:1.37; object-fit:cover; }
+
+/* Cinema framing and a legible, paper-based privacy index. */
+html body.atelier-film .film-intro h1 { font-size:clamp(2.7rem,7vw,6.4rem); }
+html body.atelier-film .film-intro { padding-bottom:clamp(2rem,5vw,4rem); }
+html body.atelier-film .film-runtime { color:#ffe8cb; }
+html body.atelier-film .film-footer { background:#f8eee0; color:#541722; padding-block:1.5rem; }
+html body.atelier-privacy .privacy-shell { max-width:78rem; }
+html body.atelier-privacy .privacy-hero { background:#f0dfc6; border:1px solid #b28a56; padding:var(--exhibit-space); }
+html body.atelier-privacy .privacy-index { background:transparent; border:0; border-inline-end:1px solid #b28a56; }
+html body.atelier-privacy .privacy-index a { color:#541722; border-color:#c8aa82; }
+html body.atelier-privacy .privacy-index a:hover { background:#f0dfc6; }
+html body.atelier-privacy .privacy-content section { background:transparent; border:0; border-bottom:1px solid #c8aa82; padding:0 0 1rem; }
+html body.atelier-privacy .privacy-content h2 { color:#541722; }
+
+@media (max-width:720px) {
+  html.sunlit body.atelier-journal .journal-feature#christmas-letter-behind-scenes,
+  html body.atelier-yijian-app .app-exhibit-inner,html body.atelier-ziwei-app .app-exhibit-inner { grid-template-columns:minmax(0,1fr); }
+  .atelier-yijian-app .app-exhibit-inner > :is(div,figure) > * { grid-area:auto !important; }
+  .atelier-yijian-app .app-exhibit-inner h2 { margin-top:1rem; }
+  .atelier-learning .reading-shortcuts { flex-wrap:wrap; }
+  .atelier-costume .lab-film { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  html body.atelier-privacy .privacy-index { border-inline-end:0; }
+  html body.atelier-services .workshop-contact { margin-top:3rem; }
+}
+html body.atelier-about :is(.about-welcome,.about-engraving) { box-sizing:border-box; min-width:0; }
+@media (max-width:720px) {
+  .atelier-yijian-app .app-exhibit-inner h1 { grid-area:1 / 1 !important; }
+  .atelier-yijian-app .app-exhibit-inner .app-lead { grid-area:2 / 1 !important; }
+  .atelier-yijian-app .app-exhibit-inner .app-exhibit-actions:first-of-type { grid-area:3 / 1 !important; }
+  .atelier-yijian-app .app-exhibit-showcase img:first-child { grid-area:4 / 1 !important; }
+  .atelier-yijian-app .app-exhibit-inner h2 { grid-area:5 / 1 !important; }
+  .atelier-yijian-app .app-exhibit-inner h2 + p { grid-area:6 / 1 !important; }
+  .atelier-yijian-app .app-exhibit-inner .app-exhibit-actions:last-of-type { grid-area:7 / 1 !important; }
+  .atelier-yijian-app .app-exhibit-showcase img:last-child { grid-area:8 / 1 !important; }
+}
+html.sunlit body.atelier-journal .atelier-journal-masthead h1 { animation:none; color:#541722; }
+html body.atelier-journal .journal-press-index a { color:#541722; text-decoration:underline; }
