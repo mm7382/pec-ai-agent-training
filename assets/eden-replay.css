@@ -26,3 +26,8 @@ figure img{display:block;width:100%;height:auto}
 figcaption{padding:.7rem 1rem;font-size:.92rem}
 .replay-end{margin-top:1.3rem}
 @media(max-width:760px){.replay-grid{grid-template-columns:1fr}}
+.replay-round{margin-block:1rem;padding:1rem;border:1px solid #425863;border-radius:12px}
+.replay-round p{margin:0 0 .65rem}
+.replay-round p:empty{display:none}
+.replay-choices button[aria-disabled=true]{cursor:default}
+.replay-choices button[aria-disabled=true]:not([aria-pressed=true]):hover{background:#101e26;color:#f4edda;border-color:#7b9298}
