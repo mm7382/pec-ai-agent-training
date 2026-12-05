@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 任務交辦產生器｜免費 Markdown 範本｜未來實驗室</title>
+  <meta name="description" content="填寫目標、背景、資料來源、限制及驗收條件，將 AI 任務交辦摘要複製或下載成 Markdown。免登入，輸入內容留在瀏覽器。">
+  <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/ai-task-brief.html">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Task Brief Builder · Future Lab">
+  <meta property="og:description" content="Draft, copy, or download a five-part Markdown task brief for Claude Code, Codex, or a teammate.">
+  <meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/ai-task-brief.html">
+  <meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/one-brain-many-agents.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <script defer src="./ai-task-brief.js"></script>
+  <script defer src="/assets/site-analytics.js?v=20261205-chimes"></script>
+  <style>
+    :root { color-scheme: light; --paper: #f8f0e2; --ink: #23252a; --line: #b5a38e; --accent: #741f37; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+    html:not([lang="en"]) [data-copy="en"], html[lang="en"] [data-copy="zh"] { display: none; }
+    main { width: min(100%, 76rem); margin: 0 auto; padding: clamp(1rem, 4vw, 3rem); }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    nav, .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem; }
+    .actions { justify-content: start; }
+    h1 { font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1.05; margin: 1.5rem 0 .4rem; }
+    h2 { font-size: 1.25rem; margin-top: 0; }
+    .workspace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1.5rem; }
+    .panel { min-width: 0; padding: clamp(1rem, 2vw, 1.5rem); background: #fffaf0; border: 1px solid var(--line); border-radius: .5rem; }
+    label { display: block; margin: .8rem 0 .3rem; font-weight: 600; }
+    textarea { display: block; width: 100%; padding: .6rem; border: 1px solid #a58f78; border-radius: .25rem; background: #fdf5e8; font: inherit; color: inherit; resize: vertical; }
+    #brief-output { min-height: 22rem; margin-bottom: .8rem; font: .9rem/1.55 ui-monospace, monospace; }
+    button { min-height: 44px; padding: .45rem .8rem; border: 1px solid var(--accent); border-radius: .25rem; background: transparent; color: var(--accent); font: 600 1rem system-ui; cursor: pointer; }
+    #brief-download { background: var(--accent); color: #fff9ee; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: .18rem; }
+    #brief-status { min-height: 1.55em; }
+    @media (max-width: 720px) { .workspace { grid-template-columns: 1fr; } #brief-output { min-height: 18rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="Future Lab">
+    <a href="./ai-agent-workflow-kit.html"><span data-copy="zh">← AI Agent 實作工具包</span><span data-copy="en" lang="en">← AI Agent Workflow Kit</span></a>
+    <button type="button" id="brief-language"><span data-copy="zh" lang="en">English</span><span data-copy="en" lang="zh-Hant">繁體中文</span></button>
+  </nav>
+  <h1><span data-copy="zh">AI 任務交辦產生器</span><span data-copy="en">AI Task Brief Builder</span></h1>
+  <p><span data-copy="zh">填寫已知內容，就能產生可交給 Claude Code、Codex 或同事的 Markdown 摘要。填寫內容留在這個頁面。</span><span data-copy="en">Turn what you know into a Markdown brief for Claude Code, Codex, or a teammate. The text you enter stays on this page.</span></p>
+  <noscript><p><a href="./ai-agent-workflow-kit.html">請使用可下載的 Markdown 範本 · Download the Markdown template</a></p></noscript>
+  <div class="workspace">
+    <section class="panel" aria-labelledby="brief-fields">
+      <h2 id="brief-fields"><span data-copy="zh">任務資料</span><span data-copy="en">Task details</span></h2>
+      <label for="brief-goal"><span data-copy="zh">目標與交付物</span><span data-copy="en">Goal and deliverable</span></label>
+      <textarea id="brief-goal" rows="2" maxlength="4000" data-brief-field></textarea>
+      <label for="brief-context"><span data-copy="zh">背景</span><span data-copy="en">Context</span></label>
+      <textarea id="brief-context" rows="2" maxlength="4000" data-brief-field></textarea>
+      <label for="brief-sources"><span data-copy="zh">資料來源</span><span data-copy="en">Sources</span></label>
+      <textarea id="brief-sources" rows="2" maxlength="4000" data-brief-field></textarea>
+      <label for="brief-boundaries"><span data-copy="zh">限制與不可更動事項</span><span data-copy="en">Boundaries</span></label>
+      <textarea id="brief-boundaries" rows="2" maxlength="4000" data-brief-field></textarea>
+      <label for="brief-acceptance"><span data-copy="zh">驗收條件</span><span data-copy="en">Acceptance criteria</span></label>
+      <textarea id="brief-acceptance" rows="2" maxlength="4000" data-brief-field></textarea>
+    </section>
+    <section class="panel" aria-labelledby="brief-preview">
+      <h2 id="brief-preview"><span data-copy="zh">Markdown 預覽</span><span data-copy="en">Markdown preview</span></h2>
+      <textarea id="brief-output" aria-labelledby="brief-preview" readonly></textarea>
+      <div class="actions">
+        <button type="button" id="brief-download"><span data-copy="zh">下載 Markdown</span><span data-copy="en">Download Markdown</span></button>
+        <button type="button" id="brief-copy"><span data-copy="zh">複製</span><span data-copy="en">Copy</span></button>
+      </div>
+      <p id="brief-status" role="status"></p>
+    </section>
+  </div>
+</main>
+</body>
+</html>
