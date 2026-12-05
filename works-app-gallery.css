@@ -1,0 +1,33 @@
+/* App previews on the work index; the product pages keep their own styles. */
+.atelier-works .atelier-works-grid .app-exhibit {border-top:0;padding-top:0;scroll-margin-top:6rem}
+.atelier-works .app-exhibit-link:focus-visible {outline:.17rem solid #5b2923;outline-offset:.34rem}
+.atelier-works .app-exhibit-art {
+  position:relative;isolation:isolate;display:block;width:100%;aspect-ratio:1.54;
+  margin:0;overflow:hidden;border-radius:.35rem;background-color:var(--app-base);
+  background-image:var(--app-stage);background-size:cover;background-position:center;
+}
+.app-exhibit--yijian {--app-base:#b19069;--app-stage:url("assets/campaign/yijian-gallery-stage.webp");--app-edge:#3c3127}
+.app-exhibit--ziwei {--app-base:#211322;--app-stage:url("assets/campaign/ziwei-gallery-stage.webp");--app-edge:#5b4858}
+.app-exhibit-art::after {
+  position:absolute;z-index:1;inset:0;content:"";pointer-events:none;
+  box-shadow:inset 0 0 0 1px #fff4dc40,inset 0 -2rem 4rem #1b142347;
+}
+.atelier-works .atelier-works-grid .app-device {
+  padding:0;display:block;position:absolute;width:auto;height:84%;aspect-ratio:auto;object-fit:contain;
+  border:clamp(2px,.45vw,6px) solid var(--app-edge);border-radius:clamp(.65rem,2.2vw,1.65rem);
+  background:var(--app-edge);box-shadow:0 .85rem 1.7rem #10101ab3; transition:transform .25s ease;
+}
+.atelier-works .app-device--back {left:28%;top:12%;transform:rotate(-12deg) scale(.84);transform-origin:center;z-index:1}
+.atelier-works .app-device--front {left:46%;top:7%;transform:rotate(8deg);z-index:2;}
+.atelier-works .app-exhibit--ziwei .app-device--back {left:46%;transform:rotate(11deg) scale(.85)}
+.atelier-works .app-exhibit--ziwei .app-device--front {left:28%;transform:rotate(-7deg)}
+.atelier-works .atelier-works-grid .app-exhibit a:hover img {opacity:1}
+.atelier-works .app-exhibit .app-exhibit-tag {display:block;min-height:1.1em;margin-top:1rem;color:#754d33;font-size:.72rem;letter-spacing:.13em;font-weight:700}
+.atelier-works .app-exhibit-tag span {display:inline}
+.atelier-works .app-exhibit .app-exhibit-tag + h2 {margin:.3rem 0}
+.atelier-works .app-exhibit .app-exhibit-cta {display:inline-block;margin:.3rem 0;font-size:.85rem;font-weight:700;text-decoration:underline;text-underline-offset:.25em}
+.atelier-works .app-exhibit .app-exhibit-cta span {display:inline}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .atelier-works .app-exhibit--yijian a:hover .app-device--front {transform:translateY(-3%) rotate(5deg)}
+  .atelier-works .app-exhibit--ziwei a:hover .app-device--front {transform:translateY(-3%) rotate(-4deg)}
+}
