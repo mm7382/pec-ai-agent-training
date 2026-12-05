@@ -48,6 +48,8 @@
     .reading-room-page .reading-task-links a { min-height: 42px; padding: 5px 8px; }
     .reading-room-page .reading-shortcuts { margin-top: 12px; padding-block: 7px; gap: 5px 12px; }
     .reading-room-page .reading-shortcuts a { padding: 4px 10px; font-size: 1rem; }
+    html:not([lang="en"]) .reading-memory-link[lang="en"],
+    html[lang="en"] .reading-memory-link[lang="zh-Hant"] { display: none; }
     .reading-room-page .reading-shortcuts a[aria-expanded=true] { background: #24353f; color: #fff0d1; text-decoration: none; }
     .reading-room-page .reading-content, .reading-room-page .reading-library-stack { display: block; }
     .reading-room-page .reading-panel[hidden] { display: none; }
@@ -87,6 +89,8 @@
         <a href="#reading-latest" aria-controls="reading-latest">最新教材 <span aria-hidden="true">→</span></a>
         <a href="#reading-catalog" aria-controls="reading-catalog">教材目錄 <span aria-hidden="true">→</span></a>
         <a href="#learningRadar" aria-controls="learningRadar">AI 學習雷達 <span aria-hidden="true">→</span></a>
+        <a class="reading-memory-link" lang="zh-Hant" href="./journal-one-brain-many-agents.html?lang=zh-Hant#shared-memory-template-zh" data-fixed-home data-user-content>共用記憶範本 <span aria-hidden="true">→</span></a>
+        <a class="reading-memory-link" lang="en" href="./journal-one-brain-many-agents-deep-dive.html#reviewed-memory-template" data-fixed-home data-user-content>Shared memory template <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
