@@ -71,6 +71,8 @@
     .about-actions a { display: inline-flex; align-items: center; gap: .6em; min-height: 43px; padding: 7px 14px; border: 1px solid #d7ac71; color: #fff0d5; text-decoration: none; font-weight: 650; }
     .about-actions .about-enter { background: #efcf99; color: #142337; border-color: #efcf99; }
     .about-actions a:hover { background: #f8dfb9; color: #11233a; }
+    html:not([lang="en"]) .about-actions .about-kit[lang="en"],
+    html[lang="en"] .about-actions .about-kit[lang="zh-Hant"] { display: none; }
     .about-actions a:focus-visible { outline: 2px solid #f8dfb9; outline-offset: 4px; }
     @media (max-width: 680px) {
       .about-welcome { padding: 0; min-height: 0; }
@@ -93,6 +95,8 @@
         <div class="about-actions">
           <a class="about-enter" href="https://mm7382.github.io/future-world/">走進未來世界 <span aria-hidden="true">↗</span></a>
           <a href="./services.html#project-contact">一起創作 <span aria-hidden="true">→</span></a>
+          <a class="about-kit" href="./ai-agent-workflow-kit.html" lang="zh-Hant" data-user-content>免費 AI 工具包 <span aria-hidden="true">→</span></a>
+          <a class="about-kit" href="./ai-agent-workflow-kit.html#english" lang="en" data-user-content>Free AI workflow kit <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
