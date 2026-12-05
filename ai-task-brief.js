@@ -38,8 +38,10 @@
   const output = document.getElementById('brief-output');
   const status = document.getElementById('brief-status');
   const exampleButton = document.getElementById('brief-example');
-  const url = new URL(window.location.href);
-  let language = url.searchParams.get('lang') === 'en' ? 'en' : 'zh-Hant';
+  const requestedLanguage = new URL(window.location.href).searchParams.get('lang');
+  let language = requestedLanguage === 'en' || requestedLanguage === 'zh-Hant'
+    ? requestedLanguage
+    : document.documentElement.lang;
 
   function render() {
     const copy = translations[language];
@@ -59,8 +61,11 @@
 
   document.getElementById('brief-language').addEventListener('click', () => {
     language = language === 'en' ? 'zh-Hant' : 'en';
-    url.searchParams.set('lang', language);
-    window.history.replaceState(null, '', url);
+    const filename = language === 'en' ? 'ai-task-brief-en.html' : 'ai-task-brief.html';
+    const destination = new URL(window.location.href);
+    destination.pathname = new URL(filename, destination).pathname;
+    destination.searchParams.delete('lang');
+    window.history.replaceState(null, '', destination);
     setLanguage();
   });
 

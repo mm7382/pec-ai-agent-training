@@ -4,7 +4,7 @@ document.querySelectorAll('[data-share-article]').forEach((controls) => {
   const canonical = document.querySelector('link[rel="canonical"]');
   if (!button || !status || !canonical) return;
   if (!navigator.share && !navigator.clipboard?.writeText) return;
-  const url = new URL(canonical.href);
+  const url = new URL(controls.dataset.shareUrl || canonical.href, canonical.href);
   url.searchParams.set('utm_source', 'reader_share');
   url.searchParams.set('utm_medium', 'referral');
   url.searchParams.set('utm_campaign', controls.dataset.shareCampaign || 'eden_field_notes');
