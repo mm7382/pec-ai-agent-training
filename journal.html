@@ -224,6 +224,9 @@
 <link rel="alternate" type="application/rss+xml" title="Future Lab Journal" href="https://mm7382.github.io/pec-ai-agent-training/journal-feed.xml">
 <link rel="alternate" type="application/rss+xml" title="Future Lab Journal (English)" href="https://mm7382.github.io/pec-ai-agent-training/journal-feed-en.xml">
 <style>
+.journal-subscriptions { display:flex; flex-wrap:wrap; justify-content:center; column-gap:1rem; margin-top:.65rem; }
+.journal-subscriptions a { display:inline-flex; align-items:center; min-height:44px; color:#541722; text-decoration:underline; text-underline-offset:.18em; }
+.journal-subscriptions a:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
 #christmas-letter-behind-scenes [data-christmas-lang="en"],
 html[data-site-language="en"] #christmas-letter-behind-scenes [data-christmas-lang="zh-Hant"] { display:none }
 html[data-site-language="en"] #christmas-letter-behind-scenes [data-christmas-lang="en"] { display:inline }
@@ -235,6 +238,10 @@ html[data-site-language="en"] #christmas-letter-behind-scenes [data-christmas-la
     <header class="atelier-journal-masthead" data-user-content>
       <h1 id="journal-title"><span lang="zh-Hant">學習日誌</span><span lang="en">Learning journal</span></h1>
       <p><span lang="zh-Hant">製作過程、工程思考與日常觀察。</span><span lang="en">Making things, thinking through engineering and noticing the everyday.</span></p>
+      <nav class="journal-subscriptions" aria-label="RSS">
+        <a href="./journal-feed.xml" type="application/rss+xml"><span lang="zh-Hant">訂閱雙語日誌 RSS</span><span lang="en">Bilingual journal RSS</span></a>
+        <a href="./journal-feed-en.xml" type="application/rss+xml"><span lang="zh-Hant">英文日誌 RSS</span><span lang="en">English journal RSS</span></a>
+      </nav>
     </header>
     <article class="journal-feature" id="christmas-letter-behind-scenes" data-user-content>
       <div class="journal-feature-thumb"><img src="./christmas-letter/cover.webp" alt="" width="1600" height="900" fetchpriority="high"></div>
