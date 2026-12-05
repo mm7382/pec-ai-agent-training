@@ -11,6 +11,17 @@ if (replay && round) {
   const score = round.querySelector('[data-round-score]');
   const reset = round.querySelector('[data-round-reset]');
   const guesses = new Map();
+  const share = replay.querySelector('[data-round-share]');
+  const shareButton = share?.querySelector('button');
+  const shareLabel = shareButton?.textContent;
+
+  function showShareResult(result) {
+    if (!shareButton) return;
+    share.dataset.shareText = result;
+    share.dataset.shareCampaign = result ? 'eden_replay_result' : 'eden_field_notes';
+    shareButton.textContent = result ? share.dataset.shareResultLabel : shareLabel;
+    share.querySelector('[role="status"]').textContent = '';
+  }
 
   for (const { choices, answer, feedback } of questions) {
     choices.hidden = false;
@@ -33,6 +44,7 @@ if (replay && round) {
           .replace('{matches}', String(hits))
           .replace('{total}', String(questions.length));
         reset.hidden = false;
+        showShareResult(score.textContent);
       }
     });
   }
@@ -48,6 +60,7 @@ if (replay && round) {
       answer.open = false;
     }
     score.textContent = '';
+    showShareResult('');
     hint.hidden = false;
     reset.hidden = true;
     questions[0].choices.querySelector('button').focus();
