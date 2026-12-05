@@ -285,8 +285,9 @@
 </style><link id="future-lab-typography" rel="stylesheet" href="/assets/future-lab-c2.css?v=20261202" referrerpolicy="no-referrer">
 <link rel="alternate" type="application/rss+xml" title="Future Lab Journal" href="https://mm7382.github.io/pec-ai-agent-training/journal-feed.xml">
 <link rel="alternate" type="application/rss+xml" title="Future Lab Journal (English)" href="https://mm7382.github.io/pec-ai-agent-training/journal-feed-en.xml">
+<link rel="stylesheet" href="/pec-ai-agent-training/christmas-atelier.css?v=20261205">
 </head>
-<body class="cinema"><header class="lab-header"><a href="index.html" class="lab-brand">未來實驗室</a><nav aria-label="主要分頁" class="lab-main-nav">
+<body class="cinema atelier atelier-index"><header class="lab-header"><a href="index.html" class="lab-brand">未來實驗室</a><nav aria-label="主要分頁" class="lab-main-nav">
   <a aria-current="page" href="index.html">首頁</a>
   <details class="lab-nav-dropdown">
     <summary><span>作品</span><span class="lab-work-update" title="近 30 天有更新" aria-label="近 30 天有更新" hidden>新</span></summary>
@@ -337,13 +338,30 @@
 </nav>
 </header>
 <main>
+<section class="atelier-hero" data-user-content aria-labelledby="atelier-title">
+  <div class="atelier-copy">
+    <h1 id="atelier-title"><span lang="zh-Hant">我看見的未來，邀你一起走進來。</span><span lang="en">Come explore the future I see.</span></h1>
+    <p><span lang="zh-Hant">透過故事、影像與 AI 實驗，分享對未來生活的想像。</span><span lang="en">Stories, films and AI experiments about what life could be like in the future.</span></p>
+    <a href="/future-world/" class="atelier-button" data-user-content><span lang="zh-Hant">走進未來世界</span><span lang="en">Step into the future</span></a>
+  </div>
+  <img width="1536" height="1024" src="assets/campaign/christmas-fir.webp" alt="" fetchpriority="high">
+</section>
+<section class="atelier-tracker" data-user-content aria-labelledby="atelier-tracker-title">
+  <div class="atelier-copy">
+    <h2 id="atelier-tracker-title"><span lang="zh-Hant">聖誕老人到哪裡了？</span><span lang="en">Where is Santa?</span></h2>
+    <p><span lang="zh-Hant">NORAD 於 12 月 24 日展開追蹤。即時行程以官方網站為準。</span><span lang="en">NORAD tracks Santa on December 24. Visit its official site for the latest location.</span></p>
+    <a href="https://www.noradsanta.org/" class="atelier-button" data-user-content><span lang="zh-Hant">前往 NORAD 官方追蹤 ↗</span><span lang="en">Open the official NORAD tracker ↗</span></a>
+  </div>
+  <img width="1536" height="1024" src="assets/campaign/christmas-globe.webp" alt="" loading="lazy">
+</section>
+
   <section class="home-featured" aria-labelledby="home-featured-title">
     <h2 id="home-featured-title" data-user-content><span lang="zh-Hant">近期作品與日記</span><span lang="en">Recent work and journal</span></h2>
     <div class="home-featured-grid">
       <a class="home-featured-card" id="christmas-home-feature" href="christmas-letter/?lang=zh-Hant" data-user-content>
         <img src="christmas-letter/cover.webp" alt="" decoding="async" fetchpriority="high">
         <h3><span lang="zh-Hant">聖誕襪裡的信</span><span lang="en">The Letter in the Christmas Stocking</span></h3>
-        <p><span lang="zh-Hant">看 40 秒平安夜序幕。兄妹守在沙發上，等著聖誕老人。</span><span lang="en">Watch the 40-second Christmas Eve prologue. Two siblings stay up hoping to see Santa.</span></p>
+        <p><span lang="zh-Hant">觀看平安夜的無對白動畫序幕。兄妹守在沙發上，等著聖誕老人。</span><span lang="en">Watch the wordless Christmas Eve prologue. Two siblings stay up hoping to see Santa.</span></p><span class="atelier-card-action"><span lang="zh-Hant">播放序幕</span><span lang="en">Watch the prologue</span></span>
       </a>
       <a class="home-featured-card" href="/future-world/" data-user-content>
         <img src="/future-world/lm-city.webp" alt="" decoding="async">
@@ -353,7 +371,7 @@
       <a class="home-featured-card" id="journal-home-feature" href="journal.html?lang=zh-Hant" data-user-content>
         <img src="assets/journal/dienach-memory-hero.webp" alt="" decoding="async">
         <h3><span lang="zh-Hant">每日創作日記</span><span lang="en">Daily journal</span></h3>
-        <p><span lang="zh-Hant">讀最新日記，看看我怎麼想像未來，以及我對科技新聞和影片的看法。</span><span lang="en">Read my latest entries on how I imagine the future, the tech news I follow, and the films I watch.</span></p>
+        <p><span lang="zh-Hant">讀最新日記，看看我怎麼想像未來，以及我對科技新聞和影片的看法。</span><span lang="en">Read my latest entries on how I imagine the future, the tech news I follow, and the films I watch.</span></p><span class="atelier-card-action"><span lang="zh-Hant">閱讀日誌</span><span lang="en">Read the journal</span></span>
       </a>
     </div>
   </section>
@@ -389,7 +407,7 @@
       <div class="cabinet-world-frame">
         <img class="cabinet-world-art" src="assets/campaign/cabinet-world.webp" width="768" height="746" alt="">
         <div class="cabinet-caption">
-          <h1 id="cabinet-world-title">AI 自主世界</h1>
+          <h2 id="cabinet-world-title">AI 自主世界</h2>
           <div class="cabinet-actions">
             <a href="/ai-world/egypt-story/" id="cabinet-nile-story">先看尼羅河故事</a>
             <a href="worlds.html">進入世界 ↗</a>
