@@ -1,0 +1,56 @@
+<!doctype html>
+<html class="sunlit" lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>怎麼把 AI 交辦寫成可驗收的任務？</title>
+  <meta name="description" content="用「修好手機版選單」示範五欄 AI 任務交辦範本：目標、背景、資料來源、限制、驗收條件。附免費 Markdown 產生器。">
+  <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/journal-ai-task-brief-example.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://mm7382.github.io/pec-ai-agent-training/journal-ai-task-brief-example.html">
+  <link rel="alternate" hreflang="en" href="https://mm7382.github.io/pec-ai-agent-training/journal-ai-task-brief-example-en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="怎麼把 AI 交辦寫成可驗收的任務？">
+  <meta property="og:description" content="用「修好手機版選單」示範五欄 AI 任務交辦範本：目標、背景、資料來源、限制、驗收條件。附免費 Markdown 產生器。">
+  <meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/journal-ai-task-brief-example.html">
+  <meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/voice-brief-agent.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./journal-article.css?v=20260813-bilingual-2">
+  <link rel="stylesheet" href="./sunlit.css?v=20261124b">
+  <script defer src="/assets/site-analytics.js?v=workflow-share"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "怎麼把 AI 交辦寫成可驗收的任務？", "description": "用「修好手機版選單」示範五欄 AI 任務交辦範本：目標、背景、資料來源、限制、驗收條件。附免費 Markdown 產生器。", "datePublished": "2026-12-06", "inLanguage": "zh-Hant", "url": "https://mm7382.github.io/pec-ai-agent-training/journal-ai-task-brief-example.html", "image": "https://mm7382.github.io/pec-ai-agent-training/assets/journal/voice-brief-agent.webp", "publisher": {"@type": "Organization", "name": "Future Lab", "url": "https://mm7382.github.io/pec-ai-agent-training/"}}</script>
+</head>
+<body class="journal-article-page">
+  <main class="journal-article-shell">
+    <a class="journal-back" href="./journal.html?lang=zh-Hant#recent-notes">&larr; 返回學習日誌</a>
+    <a class="journal-back" href="./journal-ai-task-brief-example-en.html" lang="en" hreflang="en">Read in English</a>
+    <header class="journal-article-header">
+      <div class="journal-article-meta"><span>AI 工作流程</span><time datetime="2026-12-06">2026.12.06</time></div>
+      <h1>怎麼把 AI 交辦寫成可驗收的任務？</h1>
+      <p class="journal-article-lede">「幫我修好手機版選單」只說了要改哪裡。用五個欄位補上重現方式、工作範圍和通過條件，Claude Code 或 Codex 就有一份可以執行、也可以回報驗收結果的任務。</p>
+    </header>
+    <article class="journal-article-body">
+      <h2>原本的交辦</h2>
+      <blockquote><p>幫我修好手機版選單。</p></blockquote>
+      <p>以下是假設案例。平板和桌機的導覽正常，手機窄螢幕上的選單按鈕沒有反應。</p>
+      <h2>改成五欄任務</h2>
+      <dl>
+        <dt><strong>目標與交付物</strong></dt>
+        <dd>修正手機版首頁的導覽選單，讓選單可以正常開啟與關閉。</dd>
+        <dt><strong>背景</strong></dt>
+        <dd>平板與桌機可正常使用，只有窄螢幕上的選單按鈕沒有反應。</dd>
+        <dt><strong>資料來源</strong></dt>
+        <dd>參考首頁 HTML、導覽列 JavaScript，以及目前的導覽測試。</dd>
+        <dt><strong>限制與不可更動事項</strong></dt>
+        <dd>保留現有連結與頁面內容，沿用既有樣式。</dd>
+        <dt><strong>驗收條件</strong></dt>
+        <dd>在 390px 寬度下確認可開關選單、點擊連結；在桌面寬度下確認既有導覽仍可用。</dd>
+      </dl>
+      <h2>怎麼看交付結果</h2>
+      <p>請 Agent 回報實際驗證了哪些操作、各自的結果，以及還有哪些項目沒有跑。例如，若只測了 390px 的瀏覽器視窗，桌面導覽仍待確認。</p>
+      <p>點「填入範例」，就能把這五欄帶進表單。把案例換成手邊的任務，再複製 Markdown。</p>
+      <p><a href="./ai-task-brief.html?lang=zh-Hant&amp;utm_source=journal&amp;utm_medium=internal&amp;utm_campaign=task_brief_example">開啟免費 AI 任務交辦產生器</a></p>
+    </article>
+  </main>
+</body>
+</html>

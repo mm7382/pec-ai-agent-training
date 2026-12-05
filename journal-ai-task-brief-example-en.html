@@ -1,0 +1,56 @@
+<!doctype html>
+<html class="sunlit" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Write an AI Task Brief You Can Verify</title>
+  <meta name="description" content="Turn “fix the mobile menu” into a five-field task brief for Claude Code or Codex, with concrete acceptance checks and a free Markdown builder.">
+  <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/journal-ai-task-brief-example-en.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://mm7382.github.io/pec-ai-agent-training/journal-ai-task-brief-example.html">
+  <link rel="alternate" hreflang="en" href="https://mm7382.github.io/pec-ai-agent-training/journal-ai-task-brief-example-en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Write an AI Task Brief You Can Verify">
+  <meta property="og:description" content="Turn “fix the mobile menu” into a five-field task brief for Claude Code or Codex, with concrete acceptance checks and a free Markdown builder.">
+  <meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/journal-ai-task-brief-example-en.html">
+  <meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/voice-brief-agent.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./journal-article.css?v=20260813-bilingual-2">
+  <link rel="stylesheet" href="./sunlit.css?v=20261124b">
+  <script defer src="/assets/site-analytics.js?v=workflow-share"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to Write an AI Task Brief You Can Verify", "description": "Turn “fix the mobile menu” into a five-field task brief for Claude Code or Codex, with concrete acceptance checks and a free Markdown builder.", "datePublished": "2026-12-06", "inLanguage": "en", "url": "https://mm7382.github.io/pec-ai-agent-training/journal-ai-task-brief-example-en.html", "image": "https://mm7382.github.io/pec-ai-agent-training/assets/journal/voice-brief-agent.webp", "publisher": {"@type": "Organization", "name": "Future Lab", "url": "https://mm7382.github.io/pec-ai-agent-training/"}}</script>
+</head>
+<body class="journal-article-page">
+  <main class="journal-article-shell">
+    <a class="journal-back" href="./journal.html?lang=en#recent-notes">&larr; Back to the journal</a>
+    <a class="journal-back" href="./journal-ai-task-brief-example.html" lang="zh-Hant" hreflang="zh-Hant">閱讀繁體中文版</a>
+    <header class="journal-article-header">
+      <div class="journal-article-meta"><span>AI workflow</span><time datetime="2026-12-06">2026.12.06</time></div>
+      <h1>How to Write an AI Task Brief You Can Verify</h1>
+      <p class="journal-article-lede">“Fix the mobile menu” identifies the area to change. Add the conditions that reproduce the problem, the scope of the change, and the checks a coding agent can run before handing it back.</p>
+    </header>
+    <article class="journal-article-body">
+      <h2>The original request</h2>
+      <blockquote><p>Fix the menu on mobile.</p></blockquote>
+      <p>In this example, navigation works on tablets and desktops. The menu button does nothing on a narrow screen.</p>
+      <h2>The five-field task brief</h2>
+      <dl>
+        <dt><strong>Goal and deliverable</strong></dt>
+        <dd>Fix the home page navigation so the menu opens and closes on small screens.</dd>
+        <dt><strong>Context</strong></dt>
+        <dd>Navigation works on tablets and desktops. The menu button does not respond at narrow widths.</dd>
+        <dt><strong>Sources</strong></dt>
+        <dd>Use the home page HTML, navigation JavaScript, and existing navigation tests.</dd>
+        <dt><strong>Boundaries</strong></dt>
+        <dd>Keep the current links, page content, and styling.</dd>
+        <dt><strong>Acceptance criteria</strong></dt>
+        <dd>At 390px wide, verify that the menu opens, closes, and follows links. Also verify that desktop navigation still works.</dd>
+      </dl>
+      <h2>Review the result</h2>
+      <p>Ask the agent to name the checks it ran, the result of each check, and any checks still pending. A test at a 390px viewport leaves the desktop navigation check open.</p>
+      <p>Choose “Load example” to fill in the five fields. Replace the example with your own task, then copy the Markdown.</p>
+      <p><a href="./ai-task-brief.html?lang=en&amp;utm_source=journal&amp;utm_medium=internal&amp;utm_campaign=task_brief_example">Open the free AI Task Brief Builder</a></p>
+    </article>
+  </main>
+</body>
+</html>
