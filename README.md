@@ -8,6 +8,8 @@
 
 ## AI 教材與技術專案 / AI learning and technical projects
 
+- **AI 任務交辦產生器 / AI Task Brief Builder** · 填寫目標、背景、來源、限制與驗收條件，複製 Markdown 交辦。Create a five-field brief for a coding agent and copy it as Markdown. [繁中工具](https://mm7382.github.io/pec-ai-agent-training/ai-task-brief.html?lang=zh-Hant&utm_source=github&utm_medium=referral&utm_campaign=training_readme) · [English tool](https://mm7382.github.io/pec-ai-agent-training/ai-task-brief.html?lang=en&utm_source=github&utm_medium=referral&utm_campaign=training_readme) · [繁中範例](https://mm7382.github.io/pec-ai-agent-training/journal-ai-task-brief-example.html?utm_source=github&utm_medium=referral&utm_campaign=training_readme) · [English example](https://mm7382.github.io/pec-ai-agent-training/journal-ai-task-brief-example-en.html?utm_source=github&utm_medium=referral&utm_campaign=training_readme)
+
 - **AI Agent 實作工具包 / AI Agent Workflow Kit** · 三份可下載的 Markdown 範本：任務摘要、程式碼審查、共用記憶。Three downloadable templates for scoping, review, and shared memory. [繁中](https://mm7382.github.io/pec-ai-agent-training/ai-agent-workflow-kit.html) · [English](https://mm7382.github.io/pec-ai-agent-training/ai-agent-workflow-kit.html#english)
 
 - **跨 Agent 共用記憶 / Shared memory for Claude Code and Codex** · 可直接複製的 Markdown 筆記格式，附三項驗收檢查。A copyable Markdown note and three checks for a human-reviewed memory workflow. [繁中範本](https://mm7382.github.io/pec-ai-agent-training/journal-one-brain-many-agents.html#shared-memory-template-zh) · [English template](https://mm7382.github.io/pec-ai-agent-training/journal-one-brain-many-agents-deep-dive.html#reviewed-memory-template)
