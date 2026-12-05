@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&display=swap");
+
 html body.atelier {
   --atelier-wine: #4c141d;
   --atelier-deep: #310d15;
@@ -121,3 +123,175 @@ html body.atelier:is(.cinema,.lab-page,.journal-page,.reading-room-page,.about-p
 .atelier-index .lab-header .lab-main-nav { row-gap: .2rem; }
 .atelier-index #christmas-home-feature :is(h3,p) { color: inherit; }
 .atelier-index .home-featured-card:has(img[src*="lm-city"]) p { color: var(--atelier-ink); }
+
+/* Christmas exhibition layouts */
+body.atelier {
+  --atelier-serif: Georgia,"Songti TC","Noto Serif TC",serif;
+  --atelier-gutter: clamp(1.4rem,5vw,5rem);
+  --atelier-rule: #b58b53;
+}
+html body.atelier.atelier .lab-header {
+  background: #380b12;
+  padding: .65rem var(--atelier-gutter);
+}
+html body.atelier.atelier .lab-header .lab-brand {
+  color: #fff1d9; font: 600 clamp(1.35rem,2.7vw,2.65rem)/1.2 var(--atelier-serif);
+}
+html body.atelier .lab-header :is(nav a,summary) { font-family: var(--atelier-serif); }
+html body.atelier .lab-header .site-language-bar { background: transparent; }
+@media (min-width: 1100px) {
+  html body.atelier.atelier .lab-header {
+    display: grid; grid-template-columns: max-content minmax(0,1fr) max-content;
+    align-items: center; column-gap: clamp(1rem,3vw,3.6rem);
+  }
+  html body.atelier.atelier .lab-header > nav:first-of-type { grid-column: 2; grid-row: 1; margin: 0; }
+  html body.atelier.atelier .lab-header > .site-language-bar { grid-column: 3; grid-row: 1; }
+}
+.atelier-index .atelier-hero {
+  position: relative; isolation: isolate; grid-template-columns: minmax(0,1fr);
+  min-height: clamp(22rem,31vw,39rem); background: #420d14;
+}
+.atelier-index .atelier-hero::after {
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  background: linear-gradient(90deg,#370a11 0%,#4c1219 32%,#420d14bb 49%,transparent 72%);
+}
+.atelier-index .atelier-hero > img {
+  position: absolute; z-index: -2; right: 0; top: 0;
+  width: 64%; height: 100%; object-fit: cover; object-position: 65% 44%;
+}
+.atelier-index .atelier-hero .atelier-copy {
+  width: min(59%,60rem); padding: clamp(2.2rem,5vw,5rem) var(--atelier-gutter);
+}
+.atelier-index .atelier-hero h1 { font-size: clamp(2.55rem,5.1vw,5.6rem); }
+.atelier-index .atelier-copy p { font-size: clamp(1.02rem,1.5vw,1.43rem); }
+.atelier-index .atelier-button {
+  border-radius: 0; font-family: var(--atelier-serif); letter-spacing: .03em;
+  padding-inline: clamp(1rem,2vw,2.2rem); font-size: clamp(1rem,1.4vw,1.35rem);
+}
+.atelier-index .atelier-tracker {
+  position: relative; isolation: isolate; display: grid;
+  grid-template-columns: minmax(0,1.03fr) minmax(0,1fr);
+  margin: clamp(1rem,2vw,2rem); max-width: none;
+  border: 3px double var(--atelier-rule); background: #f3e3cc;
+  overflow: hidden;
+}
+.atelier-index .atelier-tracker .atelier-copy { padding: clamp(1.4rem,4vw,4.25rem); }
+.atelier-index .atelier-tracker h2 { font-size: clamp(2rem,4.8vw,5rem); text-wrap: balance; }
+.atelier-index .atelier-tracker .atelier-eyebrow {
+  color: #74501f; font: 650 clamp(.9rem,1.5vw,1.25rem)/1.5 var(--atelier-serif);
+  letter-spacing: .13em; margin: 0 0 .8rem;
+}
+.atelier-tracker-date { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem; margin-block:1rem; color:#571823; }
+.atelier-tracker-date strong { padding:.2rem .65rem; background:#52121c; color:#ffe6a7; border-radius:2rem; }
+.atelier-tracker-date > span { border-inline-start:1px solid #91623a; padding-inline-start:.8rem; }
+.atelier-index .atelier-tracker small { display:block; margin-top:.65rem; color:#46342d; }
+.atelier-index .atelier-tracker figure { align-self:stretch; position:relative; margin:0; min-height:17rem; }
+.atelier-index .atelier-tracker figure img { display:block; width:100%; height:100%; object-fit:cover; }
+.atelier-index .atelier-tracker figcaption {
+  position:absolute; bottom:.6rem; right:.6rem; background:#f9eddb;
+  padding:.2rem .45rem; color:#392520; font-size:.75rem;
+}
+.atelier-film-feature {
+  display:grid; grid-template-columns:minmax(0,1.07fr) minmax(0,.93fr);
+  align-items:center; gap:clamp(1rem,4vw,4rem); padding:clamp(1.25rem,3.5vw,3rem) var(--atelier-gutter);
+  background: #4a1019; color: #fff1db;
+}
+.atelier-film-feature > img { width:100%; height:auto; display:block; border:1px solid #b98c57; }
+.atelier-film-feature .atelier-copy { padding:1rem 0; border-top:1px solid var(--atelier-gold); }
+.atelier-film-feature h2,.atelier-explore h2 { font:600 clamp(2rem,4.1vw,4.5rem)/1.14 var(--atelier-serif); margin:0; }
+.atelier-explore { padding:clamp(1.4rem,3.5vw,3rem) var(--atelier-gutter) 0; color:#4c141d; }
+.atelier-explore h2 { border-bottom:1px solid var(--atelier-rule); padding-bottom:.5rem; margin-bottom:1rem; }
+.atelier-explore-grid { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:clamp(1rem,3vw,2rem); }
+.atelier-city { display:block; }
+.atelier-city img { width:100%;height:auto;display:block; }
+.atelier-city-label { position:absolute; width:1px;height:1px; clip-path:inset(50%); overflow:hidden; }
+.atelier-destinations { display:grid; align-content:stretch; border-left:1px solid var(--atelier-rule); padding-left:clamp(1rem,3vw,2rem); }
+.atelier-destinations a { display:flex; align-items:center; min-height:44px; color:#561521; font:600 clamp(1.4rem,3.2vw,3rem)/1.2 var(--atelier-serif); text-decoration:none; }
+.atelier-destinations a + a { border-top:1px solid var(--atelier-rule); }
+.atelier-quicklinks { display:flex; justify-content:center; flex-wrap:wrap; gap:.5rem 1.8rem; border-top:1px solid var(--atelier-rule); margin-top:1.5rem; padding:.6rem 0; }
+.atelier-quicklinks a,.atelier-tour summary { color:#5b1521; font-family:var(--atelier-serif); padding:.35rem 0; }
+.atelier-tour { padding:0 var(--atelier-gutter) 1rem; }
+.atelier-tour summary { cursor:pointer; width:fit-content; margin:auto; }
+html body.atelier-index .atelier-tour #site-tour { width:min(100%,48rem); max-width:none; height:auto; margin:1rem auto; color:#392520; background:transparent; }
+.atelier-tour .tour-video { display:block; width:100%; height:auto; max-height:28rem; }
+html body.atelier-index .home-meta { background:#380b12; color:#fff1d9; }
+html body.atelier-index .home-meta a { color:inherit; }
+
+/* Project gallery, learning and reading pages share paper, wine and brass. */
+.atelier-portfolio { margin-top:0; padding-top:clamp(2rem,5vw,4.5rem); }
+.atelier-portfolio h1 { margin:0 0 clamp(1.65rem,4vw,3.4rem); padding-bottom:1rem; border-bottom:1px solid var(--atelier-rule); }
+.atelier-works-grid article:nth-last-child(-n+2) { border-top:1px solid var(--atelier-rule); padding-top:.35rem; }
+html body.atelier-worlds .world-intro { padding-inline:var(--atelier-gutter); }
+.atelier-worlds .world-showcase { padding:0 var(--atelier-gutter) 2rem; gap:clamp(1rem,3vw,2.6rem); }
+html body.atelier-worlds .world-scene { display:grid; min-height:0; align-items:stretch; border-bottom:1px solid var(--atelier-rule); }
+.atelier-worlds .world-scene::before { display:none; }
+.atelier-worlds .world-scene img { position:static; z-index:auto; height:auto; aspect-ratio:16/9; }
+.atelier-worlds .world-scene-featured { grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); align-items:center; }
+.atelier-worlds .world-scene-copy { align-self:center; padding:clamp(1rem,2.5vw,2.5rem); }
+.atelier-worlds .world-scene h2 { color:#571823; font-size:clamp(1.65rem,3vw,3.6rem); }
+.atelier-worlds .world-scene h2::before { background:var(--atelier-rule); }
+html body.atelier-worlds .world-scene-actions a { background:#571421; border-color:#571421; color:#fff1db; }
+html body.atelier-learning .reading-hero {
+  background:linear-gradient(90deg,#f8eddf 15%,#f8eddfeb 45%,#f8eddf38 100%),url("assets/campaign/reading-room.webp") 72% center/cover;
+  justify-items:start; min-height:0; padding:clamp(2rem,5vw,4.5rem) var(--atelier-gutter);
+}
+html body.atelier-learning .reading-hero h1 { color:#4c141d; text-shadow:none; text-align:start; }
+html body.atelier-learning .reading-search { border-radius:0; box-shadow:none; }
+html body.atelier-learning .reading-search :is(input,button) { border-radius:0; }
+.atelier-learning .reading-tasks { border-block:1px solid var(--atelier-rule); }
+html body.atelier-journal .journal-press { background:#f3e7d5; color:#4c141d; border-color:var(--atelier-rule); }
+html.sunlit body.atelier-journal .journal-feature#christmas-letter-behind-scenes {
+  padding:clamp(1rem,2.5vw,2rem); background:#f0dfc6; border:1px solid var(--atelier-rule);
+}
+html body.atelier-about .about-engraving { border:1px solid var(--atelier-rule); }
+html body.atelier-about .about-welcome { padding:var(--atelier-gutter); gap:clamp(1rem,3vw,3rem); }
+html body.atelier-about .about-purpose { padding:0; }
+html body.atelier-services .workshop-hall { padding:var(--atelier-gutter); }
+html body.atelier-services .workshop-copy { padding:0; max-width:47rem; }
+html.sunlit body.atelier-services .workshop-copy h1 { font:600 clamp(2.6rem,6vw,6rem)/1.16 var(--atelier-serif); letter-spacing:0; }
+html body.atelier-services .workshop-note { width:min(39rem,100%); padding:clamp(1rem,3vw,2.1rem); }
+.atelier-services .workshop-note li { padding:.525rem 0; border-bottom:1px solid #cfb58f; }
+.atelier-services .workshop-contact > summary { background:#f1d7ab; color:#4c141d; }
+html body.atelier :is(.app-exhibit,.app-exhibit-inner) p { color:#4b3930; }
+html body.atelier-ziwei-app .app-exhibit-inner { background:#4a111b; border:1px solid var(--atelier-rule); padding:var(--atelier-gutter); color:#fff1db; }
+html body.atelier-ziwei-app .app-exhibit-inner :is(h1,h2,p) { color:#fff1db; }
+html body.atelier-ziwei-app .app-exhibit-actions a:first-child { background:#fff1db; color:#4c141d; }
+html body.atelier-costume .lab-split { align-items:center; padding:var(--atelier-gutter); }
+html body.atelier-costume .lab-split > img { border-radius:50% 50% 0 0 / 34% 34% 0 0; border:1px solid var(--atelier-rule); }
+html body.atelier-privacy .privacy-hero { padding-block:clamp(1.1rem,4vw,3.5rem); }
+html body.atelier-film .film-intro { display:flex; flex-direction:column; align-items:center; }
+html body.atelier-film .atelier-film-cover { order:1; margin:1.35rem auto; }
+html body.atelier-film .film-play { order:2; background:#fbecd6; color:#4c141d; border:1px solid var(--atelier-rule); border-radius:0; }
+@media (max-width:720px) {
+  html body.atelier-index .atelier-hero { display:grid; }
+  .atelier-index .atelier-hero::after { display:none; }
+  .atelier-index .atelier-hero .atelier-copy { width:100%; }
+  .atelier-index .atelier-hero > img { position:static; width:100%; height:auto; max-height:none; aspect-ratio:1.5; object-fit:cover; }
+  .atelier-index .atelier-tracker,.atelier-film-feature,.atelier-explore-grid,
+  .atelier-worlds .world-scene-featured { grid-template-columns:minmax(0,1fr); }
+  .atelier-index .atelier-tracker figure { min-height:0; }
+  .atelier-index .atelier-tracker figure img { height:auto; }
+  .atelier-destinations { border-left:0; border-top:1px solid var(--atelier-rule); padding:0; }
+  .atelier-worlds .world-showcase { grid-template-columns:minmax(0,1fr); }
+  .atelier-services .workshop-contact { width:100%; }
+}
+html body.atelier {
+  --atelier-serif: Georgia,"Songti TC","Noto Serif TC","PMingLiU",serif;
+  --future-lab-display: var(--atelier-serif);
+}
+html.sunlit body.atelier.atelier .lab-header, html body.atelier.atelier .lab-header {
+  background: #380b12 !important;
+  color: #fff1d9; border-color:#b58b53;
+}
+html body.atelier.atelier :is(h1,h2,h3,.lab-brand) { font-weight:600 !important; }
+html body.atelier.atelier :is(.atelier-button,.atelier-destinations a,.atelier-quicklinks a),
+html body.atelier.atelier :is(.atelier-button,.atelier-destinations a,.atelier-quicklinks a) span {
+  font-family:var(--atelier-serif) !important;
+}
+.atelier-index .atelier-hero > img { object-position:65% top; }
+.atelier-index .atelier-film-feature .atelier-button { width:fit-content; }
+@media (min-width: 1100px) {
+  .atelier-index .atelier-hero > img { width:59%; }
+  .atelier-index .atelier-tracker h2 { font-size:clamp(2rem,3.65vw,4.6rem); }
+  .atelier-index .atelier-tracker figure img { mask-image:linear-gradient(90deg,transparent,#000 17%); }
+}
