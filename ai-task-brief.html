@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/ai-task-brief.html">
   <meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/one-brain-many-agents.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <script defer src="./ai-task-brief.js"></script>
+  <script defer src="./ai-task-brief.js?v=example"></script>
   <script defer src="./assets/share-article.js?v=workflow-share"></script>
   <script defer src="/assets/site-analytics.js?v=workflow-share"></script>
   <style>
@@ -27,6 +27,9 @@
     .actions { justify-content: start; }
     h1 { font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1.05; margin: 1.5rem 0 .4rem; }
     h2 { font-size: 1.25rem; margin-top: 0; }
+    .panel-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.55rem; }
+    .panel-heading h2 { margin:0; }
+    .panel-heading button:disabled { opacity:.55; cursor:default; }
     .workspace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1.5rem; }
     .panel { min-width: 0; padding: clamp(1rem, 2vw, 1.5rem); background: #fffaf0; border: 1px solid var(--line); border-radius: .5rem; }
     label { display: block; margin: .8rem 0 .3rem; font-weight: 600; }
@@ -59,7 +62,10 @@
     </div>
   <div class="workspace">
     <section class="panel" aria-labelledby="brief-fields">
-      <h2 id="brief-fields"><span data-copy="zh">任務資料</span><span data-copy="en">Task details</span></h2>
+      <div class="panel-heading">
+        <h2 id="brief-fields"><span data-copy="zh">任務資料</span><span data-copy="en">Task details</span></h2>
+        <button type="button" id="brief-example" hidden><span data-copy="zh">填入範例</span><span data-copy="en">Load example</span></button>
+      </div>
       <label for="brief-goal"><span data-copy="zh">目標與交付物</span><span data-copy="en">Goal and deliverable</span></label>
       <textarea id="brief-goal" rows="2" maxlength="4000" data-brief-field></textarea>
       <label for="brief-context"><span data-copy="zh">背景</span><span data-copy="en">Context</span></label>

@@ -5,6 +5,14 @@
       pageTitle: 'AI 任務交辦產生器｜免費 Markdown 範本｜未來實驗室',
       labels: ['目標與交付物', '背景', '資料來源', '限制與不可更動事項', '驗收條件'],
       empty: '待填寫',
+      example: [
+        '修正手機版首頁的導覽選單，讓選單可以正常開啟與關閉。',
+        '平板與桌機可正常使用，只有窄螢幕上的選單按鈕沒有反應。',
+        '參考首頁 HTML、導覽列 JavaScript，以及目前的導覽測試。',
+        '保留現有連結與頁面內容，沿用既有樣式。',
+        '在 390px 寬度下確認可開關選單、點擊連結；在桌面寬度下確認既有導覽仍可用。',
+      ],
+      exampleLoaded: '已填入手機導覽的交辦範例。',
       copied: '已複製 Markdown。',
       selected: '已選取 Markdown，可用鍵盤或長按複製。',
     },
@@ -13,6 +21,14 @@
       pageTitle: 'AI Task Brief Builder · Free Markdown Generator · Future Lab',
       labels: ['Goal and deliverable', 'Context', 'Sources', 'Boundaries', 'Acceptance criteria'],
       empty: 'To be filled in',
+      example: [
+        'Fix the home page navigation so the menu opens and closes on small screens.',
+        'Navigation works on tablets and desktops. The menu button does not respond at narrow widths.',
+        'Use the home page HTML, navigation JavaScript, and existing navigation tests.',
+        'Keep the current links, page content, and styling.',
+        'At 390px wide, verify that the menu opens, closes, and follows links. Also verify that desktop navigation still works.',
+      ],
+      exampleLoaded: 'The mobile navigation example has been filled in.',
       copied: 'Markdown copied.',
       selected: 'Markdown selected. Use your keyboard or touch menu to copy it.',
     },
@@ -21,6 +37,7 @@
   const fields = Array.from(document.querySelectorAll('[data-brief-field]'));
   const output = document.getElementById('brief-output');
   const status = document.getElementById('brief-status');
+  const exampleButton = document.getElementById('brief-example');
   const url = new URL(window.location.href);
   let language = url.searchParams.get('lang') === 'en' ? 'en' : 'zh-Hant';
 
@@ -30,6 +47,7 @@
       `## ${copy.labels[index]}\n\n${field.value.trim() || copy.empty}`
     );
     output.value = [`# ${copy.title}`, ...sections].join('\n\n') + '\n';
+    exampleButton.disabled = fields.some(field => field.value.length > 0);
   }
 
   function setLanguage() {
@@ -52,6 +70,15 @@
       render();
     });
   }
+
+  exampleButton.hidden = false;
+  exampleButton.addEventListener('click', () => {
+    if (fields.some(field => field.value.length > 0)) return;
+    const copy = translations[language];
+    fields.forEach((field, index) => { field.value = copy.example[index]; });
+    render();
+    status.textContent = copy.exampleLoaded;
+  });
 
   document.getElementById('brief-copy').addEventListener('click', async () => {
     try {
