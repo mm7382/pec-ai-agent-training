@@ -100,7 +100,26 @@ html[lang="en"] .film-intro h1 { font-size: clamp(2.65rem, 5.65vw, 6.1rem); }
   font-size: .86rem;
   text-underline-offset: .22em;
 }
-.film-footer a { padding-block: .55rem; }
+.film-footer a, .film-copy-link { padding-block: .55rem; }
+.film-copy-link {
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: inherit;
+  cursor: pointer;
+}
+.film-share-status:empty { position: absolute; }
+.film-share-status:not(:empty), .film-share-manual { flex-basis: 100%; text-align: center; }
+.film-share-manual input {
+  display: block;
+  width: min(100%, 32rem);
+  margin: .4rem auto 0;
+  padding: .4rem;
+  font: inherit;
+}
 html[lang="en"] [data-only="zh"], html[lang="zh-Hant"] [data-only="en"] { display: none; }
 .film-dialog {
   width: min(100% - 1.5rem, 66rem);
