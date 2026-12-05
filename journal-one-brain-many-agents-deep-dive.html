@@ -7,6 +7,7 @@
 <header class="journal-article-header"><div class="journal-article-meta"><span>Deep dive / Tool Experiment</span><time datetime="2026-12-01">2026.12.01</time></div><h1>One Brain, Many Agents<span class="journal-bilingual-title">A reviewed memory shared by Claude Code, Codex and my other agents</span></h1><p class="journal-article-lede">I use several AI agents every day. For months each of them started every session knowing nothing about me. This is how I fixed that with one small, user-owned knowledge base — and the numbers after four months of real use.</p></header>
 <figure class="journal-storyboard"><img src="./assets/journal/one-brain-many-agents.webp" alt="Three panels: scattered notes, one shared knowledge base, several agents querying it" width="1774" height="887"><figcaption><span>01 Each agent starts without context</span><span>02 A reviewed shared brain</span><span>03 Authorized access across agents</span></figcaption></figure>
 <article class="journal-article-body">
+<p><a href="#reviewed-memory-template">Jump to the shared-memory template and acceptance checks</a></p>
 
 <h2>The problem is not model intelligence</h2>
 <p>My daily setup is Claude Code for implementation, Codex for review and acceptance checks, an orchestrator agent that runs scheduled jobs, and a chat bot on my phone. Each one is capable. None of them remembered that I had already decided which search engine to use, why a refactor was rejected last month, or that I want options presented as exactly five one-line choices.</p>
@@ -62,6 +63,32 @@
 <li>Log misses. The 8.8% of empty searches is my best list of what to write next.</li>
 </ol>
 <p>None of this needs a vector database, a cloud account or a framework. It needs a boundary: the person owns the memory, agents borrow it.</p>
+
+<h2 id="reviewed-memory-template" tabindex="-1">Shared-memory template for Claude Code and Codex</h2>
+<p>Try the pattern with one non-sensitive project decision. Keep the source in a Markdown note, allow both assistants to read approved notes, and have each assistant submit proposed changes to a separate inbox. The example below is a starter format you can adapt to your own files and permissions.</p>
+<pre><code>---
+id: choose-report-format
+status: proposed
+source: docs/decisions/reporting.md
+validFrom: 2026-12-05
+supersedes:
+reviewedBy:
+---
+# Decision
+Use Markdown for weekly reports so reviewers can compare changes in Git.
+
+# Evidence
+The project team recorded this choice in docs/decisions/reporting.md.
+
+# When to reconsider
+Review if the team requires comments inside a shared document.</code></pre>
+<p>Ask the reviewer to confirm the source and validity date, then mark the note <code>approved</code> and record who reviewed it. Give both assistants the same three acceptance checks:</p>
+<ol>
+<li><strong>Current decision:</strong> Ask for the report format. Both assistants should cite the same approved note.</li>
+<li><strong>Unreviewed proposal:</strong> Add a draft that recommends another format. Both assistants should keep citing the approved decision until the draft is reviewed.</li>
+<li><strong>Missing evidence:</strong> Ask about a decision absent from the notes. Both assistants should say they have no approved record.</li>
+</ol>
+<p>For a first trial, a shared Markdown folder and a separate review inbox are enough. Add MCP search once those checks pass.</p>
 
 <div class="journal-source"><div class="journal-tags"><span>Shared Memory</span><span>MCP</span><span>Claude Code</span><span>Codex</span><span>Knowledge Management</span></div></div><p class="ai-disclosure" style="margin:2.5rem 0 0;padding-top:1rem;border-top:1px solid currentColor;opacity:.75;font-size:.9em">How this is made: these notes come from my own projects and experiments. I use AI assistants (Claude and Codex) heavily for drafting, translation and editing; I choose the topics and decide what gets published. — Michael Chuang</p>
 </article>
