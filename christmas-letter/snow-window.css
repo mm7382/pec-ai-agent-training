@@ -75,6 +75,19 @@ a { color: inherit; }
   text-shadow: 0 3px 18px #000a;
 }
 html[lang="en"] .film-intro h1 { font-size: clamp(2.65rem, 5.65vw, 6.1rem); }
+.film-production-status {
+  display: table;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: .75rem 0 0;
+  padding: .28rem .7rem;
+  border: 1px solid #dbac70;
+  border-radius: .3rem;
+  background: #2a1815;
+  color: #ffe1ad;
+  font: 650 .92rem/1.45 system-ui, sans-serif;
+}
+.film-production-status + .film-runtime { margin-block-start: .55rem; }
 .film-runtime { margin: 1.3rem 0 1.9rem; font-size: clamp(.94rem, 1.65vw, 1.23rem); letter-spacing: .07em; }
 
 .film-footer {
