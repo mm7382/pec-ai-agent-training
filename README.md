@@ -2,11 +2,13 @@
 
 ## 近期作品與每日日記 / Recent work and daily journal
 
-- **聖誕襪裡的信 / A Letter in the Stocking** · 前九鏡，72 秒無對白序幕 / Watch the first nine shots in a 72-second wordless prologue. [繁中](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/) · [English](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/en/) · [編輯資料 / Press kit](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/press.html)
+- **聖誕襪裡的信 / A Letter in the Stocking** · 前十一鏡，88 秒無對白序幕 / Watch the first eleven shots in an 88-second wordless prologue. [繁中](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/) · [English](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/en/) · [編輯資料 / Press kit](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/press.html)
 - **回來以後 / Upon Returning** · 從三種視角探索未來城市 / Explore a future city through three perspectives. [進入作品 / Enter the story](https://mm7382.github.io/future-world/)
 - **每日創作日記 / Daily journal** · 未來世界、科技新聞與影片觀察 / Reflections on the future, tech news, and films. [繁中](https://mm7382.github.io/pec-ai-agent-training/journal.html?lang=zh-Hant) · [English](https://mm7382.github.io/pec-ai-agent-training/journal.html?lang=en) · [RSS](https://mm7382.github.io/pec-ai-agent-training/journal-feed.xml) · [English RSS](https://mm7382.github.io/pec-ai-agent-training/journal-feed-en.xml)
 
 ## AI 教材與技術專案 / AI learning and technical projects
+
+- **AI 交辦驗收挑戰 / AI Task Brief Challenge** · 三題練習，附五欄檢查表與可供其他網站使用的嵌入碼。Three practical scenarios, a copyable checklist, and an HTML embed. [繁中挑戰](https://mm7382.github.io/pec-ai-agent-training/ai-task-brief-challenge.html?utm_source=github&utm_medium=referral&utm_campaign=task_brief_challenge) · [English challenge](https://mm7382.github.io/pec-ai-agent-training/ai-task-brief-challenge.html?lang=en&utm_source=github&utm_medium=referral&utm_campaign=task_brief_challenge)
 
 - **AI 任務交辦產生器 / AI Task Brief Builder** · 填寫目標、背景、來源、限制與驗收條件，複製 Markdown 交辦。Create a five-field brief for a coding agent and copy it as Markdown. [繁中工具](https://mm7382.github.io/pec-ai-agent-training/ai-task-brief.html?lang=zh-Hant&utm_source=github&utm_medium=referral&utm_campaign=training_readme) · [English tool](https://mm7382.github.io/pec-ai-agent-training/ai-task-brief-en.html?utm_source=github&utm_medium=referral&utm_campaign=training_readme) · [繁中範例](https://mm7382.github.io/pec-ai-agent-training/journal-ai-task-brief-example.html?utm_source=github&utm_medium=referral&utm_campaign=training_readme) · [English example](https://mm7382.github.io/pec-ai-agent-training/journal-ai-task-brief-example-en.html?utm_source=github&utm_medium=referral&utm_campaign=training_readme)
 
