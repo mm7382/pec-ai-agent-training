@@ -1,5 +1,7 @@
 <!doctype html><html class="sunlit" lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>埃及金字塔｜近地視角研發版</title><link rel="stylesheet" href="visual-v2.css">
+<meta name="description" content="在瀏覽器回放 AI 建築實驗，從第一塊石頭看到兩座金字塔完工。可快轉、跳到施工節點，免登入。">
+<link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/experiments/pyramid/visual-v2.html">
 <script defer src="replay-casing.js"></script><script defer src="v2-state.js"></script><script defer src="visual-v2.js"></script><link rel="stylesheet" href="../../sunlit.css?v=20261124b">
 </head>
 <body><main>
@@ -9,4 +11,16 @@
 <div class="controls"><button id="v2-play">播放</button><input type="range" id="v2-time" step=".01" aria-label="回放時間"><output id="v2-clock">0:00</output><select id="v2-speed" aria-label="速度"><option value="1">1×</option><option value="4">4×</option><option value="16" selected>16×</option><option value="64">64×</option></select></div>
 </section><div class="stops"><button id="v2-start">回到開工</button><button id="v2-small">小塔完工</button><button id="v2-casing">外覆施工</button><button id="v2-finish">雙塔完工</button><output id="v2-count">0 / 216</output></div>
 <p id="v2-status" role="status">尚未播放。開啟回放不會重新執行模型。</p>
-</main></body></html>
+</main>
+<script>
+  if (window.self === window.top) {
+    const notes = document.createElement('p');
+    notes.innerHTML = '<a href="../../journal-pyramid-building.html">閱讀施工日誌</a> · <a href="../../journal-pyramid-building-en.html" lang="en">Read the build journal in English</a>';
+    document.querySelector('main').append(notes);
+
+    const analytics = document.createElement('script');
+    analytics.src = '/assets/site-analytics.js?v=20261030';
+    document.head.append(analytics);
+  }
+</script>
+</body></html>
