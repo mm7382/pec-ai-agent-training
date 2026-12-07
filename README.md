@@ -6,6 +6,8 @@
 - **回來以後 / Upon Returning** · 從三種視角探索未來城市 / Explore a future city through three perspectives. [進入作品 / Enter the story](https://mm7382.github.io/future-world/)
 - **每日創作日記 / Daily journal** · 未來世界、科技新聞與影片觀察 / Reflections on the future, tech news, and films. [繁中](https://mm7382.github.io/pec-ai-agent-training/journal.html?lang=zh-Hant) · [English](https://mm7382.github.io/pec-ai-agent-training/journal.html?lang=en) · [RSS](https://mm7382.github.io/pec-ai-agent-training/journal-feed.xml) · [English RSS](https://mm7382.github.io/pec-ai-agent-training/journal-feed-en.xml)
 
+- **金字塔施工回放 / Pyramid Construction Replay** · 可快轉或跳到小塔完工、外覆施工、雙塔完工，查看模擬如何逐塊放置 216 塊石頭。Replay a saved construction simulation, from the first stone to both completed pyramids. [開啟互動回放 / Play the replay](https://mm7382.github.io/pec-ai-agent-training/experiments/pyramid/visual-v2.html?utm_source=github&utm_medium=referral&utm_campaign=pyramid_replay) · [施工日誌（English）](https://mm7382.github.io/pec-ai-agent-training/journal-pyramid-building-en.html)
+
 ## AI 教材與技術專案 / AI learning and technical projects
 
 - **AI 交辦驗收挑戰 / AI Task Brief Challenge** · 三題練習，附五欄檢查表與可供其他網站使用的嵌入碼。Three practical scenarios, a copyable checklist, and an HTML embed. [繁中挑戰](https://mm7382.github.io/pec-ai-agent-training/ai-task-brief-challenge.html?utm_source=github&utm_medium=referral&utm_campaign=task_brief_challenge) · [English challenge](https://mm7382.github.io/pec-ai-agent-training/ai-task-brief-challenge.html?lang=en&utm_source=github&utm_medium=referral&utm_campaign=task_brief_challenge)
