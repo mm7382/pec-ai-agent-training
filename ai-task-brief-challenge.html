@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 交辦驗收挑戰｜未來實驗室</title>
+  <meta name="description" content="從手機選單、專案週報到影片驗收，三題測試你的 AI 交辦是否能驗收。完成後帶走五欄檢查表。">
+  <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/ai-task-brief-challenge.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://mm7382.github.io/pec-ai-agent-training/ai-task-brief-challenge.html">
+  <link rel="alternate" hreflang="en" href="https://mm7382.github.io/pec-ai-agent-training/ai-task-brief-challenge.html?lang=en">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="這樣交辦 AI，驗收得出來嗎？">
+  <meta property="og:description" content="三個工作情境，選出可以驗收的 AI 交辦。">
+  <meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/voice-brief-agent.webp">
+  <script>
+    if (new URLSearchParams(location.search).get('lang') === 'en') {
+      document.documentElement.lang = 'en';
+      document.title = 'Can you verify this AI task brief? | Future Lab';
+    }
+  </script>
+  <link rel="stylesheet" href="./journal-article.css">
+  <script defer src="/assets/site-analytics.js?v=20261207-pyramid"></script>
+  <script defer src="./assets/share-article.js?v=brief-challenge"></script>
+  <style>
+    html:not([lang="en"]) [data-copy="en"], html[lang="en"] [data-copy="zh"] { display:none; }
+    body.challenge { margin:0; color:#212b33; background:#f6f2e9; }
+    .challenge main { max-width:46rem; margin:auto; padding:clamp(1.2rem,4vw,3rem); }
+    .challenge nav { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+    .challenge h1 { margin-bottom:.4rem; font-size:clamp(2rem,5vw,3.2rem); line-height:1.13; }
+    .challenge a { color:#205c53; text-underline-offset:.2em; }
+    .challenge fieldset { min-width:0; margin:1.6rem 0; padding:1rem; border:1px solid #9daca5; border-radius:.75rem; background:#fffdf8; }
+    .challenge legend { font-weight:700; padding:0 .35rem; }
+    .challenge label { cursor:pointer; display:flex; align-items:baseline; gap:.65rem; min-height:44px; padding:.55rem .35rem; }
+    .challenge input { accent-color:#205c53; }
+    .challenge button { cursor:pointer; min-height:44px; font:inherit; padding:.5rem .9rem; background:#205c53; color:#fff; border:0; border-radius:.5rem; }
+    .challenge :focus-visible { outline:2px solid #195249; outline-offset:3px; }
+    .challenge .answer { border-left:3px solid #205c53; padding-left:.65rem; margin-bottom:0; }
+    .challenge .takeaway { margin:2rem 0; padding:1rem 1.2rem; border:1px solid #a2b4aa; border-radius:.75rem; }
+    .challenge [role="status"]:empty { display:none; }
+  </style>
+</head>
+<body class="challenge">
+<main>
+  <nav aria-label="Future Lab">
+    <a data-copy="zh" href="./ai-agent-workflow-kit.html">← AI Agent 實作工具包</a>
+    <a data-copy="en" href="./ai-agent-workflow-kit.html#english">← AI Agent Workflow Kit</a>
+    <a data-copy="zh" href="?lang=en" lang="en">English</a>
+    <a data-copy="en" href="./ai-task-brief-challenge.html" lang="zh-Hant">繁體中文</a>
+  </nav>
+  <h1><span data-copy="zh">這樣交辦 AI，驗收得出來嗎？</span><span data-copy="en" lang="en">Can you verify this AI task brief?</span></h1>
+  <p><span data-copy="zh">三個工作情境。每題選出一段能讓別人核對結果的交辦。</span><span data-copy="en" lang="en">Three workplace scenarios. Pick the brief someone else could verify.</span></p>
+  <form id="challenge" hidden>
+    <fieldset data-answer="1">
+      <legend><span data-copy="zh">手機版選單打不開。哪一句能請同事驗收？</span><span data-copy="en" lang="en">The mobile menu will not open. Which brief can a teammate verify?</span></legend>
+      <label><input type="radio" name="q0" value="0" required> <span data-copy="zh">把手機選單修好，也順便整理畫面。</span><span data-copy="en" lang="en">Fix the mobile menu and tidy up the layout.</span></label>
+      <label><input type="radio" name="q0" value="1" required> <span data-copy="zh">在 390px 寬度下，選單可開關，選項能進入正確頁面。再檢查桌面導覽仍能操作。</span><span data-copy="en" lang="en">At 390px, check that the menu opens and closes and each item reaches its page. Check that desktop navigation still works.</span></label>
+      <p class="answer" hidden><span data-copy="zh">把畫面寬度和可觀察的動作寫出來，就能重做同一組檢查。</span><span data-copy="en" lang="en">Name the viewport and observable behavior so someone else can repeat the check.</span></p>
+    </fieldset>
+    <fieldset data-answer="0">
+      <legend><span data-copy="zh">專案週報需要整理。哪一句能核對結果？</span><span data-copy="en" lang="en">The project needs a weekly recap. Which brief makes the result checkable?</span></legend>
+      <label><input type="radio" name="q1" value="0" required> <span data-copy="zh">只用本週進度表，列出每個延期項目的負責人和下一個日期。原表沒有日期時標成「待確認」。</span><span data-copy="en" lang="en">Use only this week’s tracker. List the owner and next date for each delayed item. Mark missing dates as unconfirmed.</span></label>
+      <label><input type="radio" name="q1" value="1" required> <span data-copy="zh">整理一份完整、有重點、看起來專業的週報。</span><span data-copy="en" lang="en">Produce a complete, focused, professional-looking weekly report.</span></label>
+      <p class="answer" hidden><span data-copy="zh">指定資料來源和缺漏處理，別人才知道要用哪份資料逐筆核對。</span><span data-copy="en" lang="en">Specify the source and how to handle missing information so reviewers can check each row.</span></p>
+    </fieldset>
+    <fieldset data-answer="1">
+      <legend><span data-copy="zh">上線前要檢查一頁作品。哪一句有清楚的交付條件？</span><span data-copy="en" lang="en">A project page is nearly ready. Which brief defines a concrete handoff?</span></legend>
+      <label><input type="radio" name="q2" value="0" required> <span data-copy="zh">確認頁面完整，影片播放和版面都沒有問題。</span><span data-copy="en" lang="en">Make sure the page is complete and that playback and layout are fine.</span></label>
+      <label><input type="radio" name="q2" value="1" required> <span data-copy="zh">用手機和桌面各開一次正式網址。回報站內影片能否播放、中英文切換後是否仍在同一作品，附上失敗項的重現步驟。</span><span data-copy="en" lang="en">Open the public URL on mobile and desktop. Report whether the embedded video plays and whether switching languages keeps readers on the same project. Include steps to reproduce failures.</span></label>
+      <p class="answer" hidden><span data-copy="zh">要求回報兩種裝置的實際結果，遇到失敗也能交接給下一位。</span><span data-copy="en" lang="en">Ask for observed results on both devices and reproduction steps for any failure.</span></p>
+    </fieldset>
+    <button type="submit"><span data-copy="zh">核對答案</span><span data-copy="en" lang="en">Check my answers</span></button>
+    <p id="result" role="status"></p>
+  </form>
+  <noscript><p><span data-copy="zh">啟用 JavaScript 可作答。下方檢查表可以直接使用。</span><span data-copy="en" lang="en">Enable JavaScript to take the challenge. The checklist below is still available.</span></p></noscript>
+  <section class="takeaway" aria-labelledby="checklist-title">
+    <h2 id="checklist-title"><span data-copy="zh">AI 交辦五欄檢查表</span><span data-copy="en" lang="en">Five checks for an AI task brief</span></h2>
+    <ul id="checklist"><li><span data-copy="zh">目標：交付什麼？</span><span data-copy="en" lang="en">Goal: What gets delivered?</span></li><li><span data-copy="zh">背景：問題在什麼情況下出現？</span><span data-copy="en" lang="en">Context: When does the problem occur?</span></li><li><span data-copy="zh">來源：用哪份資料？</span><span data-copy="en" lang="en">Sources: What should the agent consult?</span></li><li><span data-copy="zh">限制：哪些行為要保留？</span><span data-copy="en" lang="en">Boundaries: Which behavior should be preserved?</span></li><li><span data-copy="zh">驗收：用什麼條件判定完成？</span><span data-copy="en" lang="en">Acceptance: What observable checks prove completion?</span></li></ul>
+    <button id="copy-checklist" type="button" hidden><span data-copy="zh">複製檢查表</span><span data-copy="en" lang="en">Copy checklist</span></button> <span id="copy-status" role="status"></span>
+    <p><a data-copy="zh" href="./ai-task-brief.html">用這五欄寫一份自己的交辦 →</a><a data-copy="en" href="./ai-task-brief-en.html">Write your own brief with these five checks →</a></p>
+  </section>
+  <div data-copy="zh" data-share-article data-share-campaign="task_brief_challenge" data-share-title="AI 交辦驗收挑戰" data-copied="已複製挑戰連結。" data-fallback="可從網址列複製挑戰連結。">
+    <button type="button" hidden>分享挑戰</button> <span role="status"></span>
+  </div>
+  <div data-copy="en" data-share-article data-share-campaign="task_brief_challenge" data-share-title="AI Task Brief Challenge" data-share-language="en" data-copied="Challenge link copied." data-fallback="Copy the challenge link from the address bar.">
+    <button type="button" hidden>Share the challenge</button> <span role="status"></span>
+  </div>
+</main>
+<script>
+  const quiz = document.getElementById('challenge');
+  const rounds = Array.from(quiz.querySelectorAll('fieldset'));
+  const english = document.documentElement.lang === 'en';
+  const locale = english ? 'en' : 'zh';
+  quiz.hidden = false;
+  quiz.addEventListener('submit', (event) => {
+    event.preventDefault();
+    let correct = 0;
+    for (const round of rounds) {
+      const selected = round.querySelector('input:checked');
+      correct += Number(selected.value === round.dataset.answer);
+      round.querySelector('.answer').hidden = false;
+    }
+    document.getElementById('result').textContent = english
+      ? correct + ' of ' + rounds.length + ' correct.'
+      : rounds.length + ' 題答對 ' + correct + ' 題。';
+  });
+  const copy = document.getElementById('copy-checklist');
+  const copyStatus = document.getElementById('copy-status');
+  if (navigator.clipboard?.writeText) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      const rows = Array.from(document.querySelectorAll('#checklist [data-copy="' + locale + '"]'));
+      try {
+        await navigator.clipboard.writeText(rows.map((row) => '- ' + row.textContent).join('\n'));
+        copyStatus.textContent = english ? 'Checklist copied.' : '已複製檢查表。';
+      } catch {
+        copyStatus.textContent = english ? 'Select the checklist text to copy it.' : '可選取上方檢查表文字複製。';
+      }
+    });
+  }
+</script>
+</body>
+</html>
