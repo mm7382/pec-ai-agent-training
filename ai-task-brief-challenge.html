@@ -13,13 +13,14 @@
   <meta property="og:description" content="三個工作情境，選出可以驗收的 AI 交辦。">
   <meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/voice-brief-agent.webp">
   <script>
+    if (window.self !== window.top) document.documentElement.dataset.embedded = 'true';
     if (new URLSearchParams(location.search).get('lang') === 'en') {
       document.documentElement.lang = 'en';
       document.title = 'Can you verify this AI task brief? | Future Lab';
     }
   </script>
   <link rel="stylesheet" href="./journal-article.css">
-  <script defer src="/assets/site-analytics.js?v=20261207-challenge"></script>
+
   <script defer src="./assets/share-article.js?v=brief-challenge"></script>
   <style>
     html:not([lang="en"]) [data-copy="en"], html[lang="en"] [data-copy="zh"] { display:none; }
@@ -36,17 +37,24 @@
     .challenge :focus-visible { outline:2px solid #195249; outline-offset:3px; }
     .challenge .answer { border-left:3px solid #205c53; padding-left:.65rem; margin-bottom:0; }
     .challenge .takeaway { margin:2rem 0; padding:1rem 1.2rem; border:1px solid #a2b4aa; border-radius:.75rem; }
+    html[data-embedded] .full-only { display:none; }
+    .challenge .publisher { margin-top:1.5rem; }
+    .challenge .publisher pre { overflow:auto; padding:.75rem; background:#fffdf8; }
     .challenge [role="status"]:empty { display:none; }
   </style>
 </head>
 <body class="challenge">
 <main>
-  <nav aria-label="Future Lab">
+  <nav class="full-only" aria-label="Future Lab">
     <a data-copy="zh" href="./ai-agent-workflow-kit.html">← AI Agent 實作工具包</a>
     <a data-copy="en" href="./ai-agent-workflow-kit.html#english">← AI Agent Workflow Kit</a>
     <a data-copy="zh" href="?lang=en" lang="en">English</a>
     <a data-copy="en" href="./ai-task-brief-challenge.html" lang="zh-Hant">繁體中文</a>
   </nav>
+  <p id="embedded-destination" hidden>
+    <a data-copy="zh" href="./ai-task-brief-challenge.html?utm_source=reader_embed&amp;utm_medium=referral&amp;utm_campaign=task_brief_challenge" target="_blank" rel="noopener">在未來實驗室開啟完整版 ↗</a>
+    <a data-copy="en" href="./ai-task-brief-challenge.html?lang=en&amp;utm_source=reader_embed&amp;utm_medium=referral&amp;utm_campaign=task_brief_challenge" target="_blank" rel="noopener">Open the full challenge on Future Lab ↗</a>
+  </p>
   <h1><span data-copy="zh">這樣交辦 AI，驗收得出來嗎？</span><span data-copy="en" lang="en">Can you verify this AI task brief?</span></h1>
   <p><span data-copy="zh">三個工作情境。每題選出一段能讓別人核對結果的交辦。</span><span data-copy="en" lang="en">Three workplace scenarios. Pick the brief someone else could verify.</span></p>
   <form id="challenge" hidden>
@@ -78,18 +86,34 @@
     <button id="copy-checklist" type="button" hidden><span data-copy="zh">複製檢查表</span><span data-copy="en" lang="en">Copy checklist</span></button> <span id="copy-status" role="status"></span>
     <p><a data-copy="zh" href="./ai-task-brief.html">用這五欄寫一份自己的交辦 →</a><a data-copy="en" href="./ai-task-brief-en.html">Write your own brief with these five checks →</a></p>
   </section>
-  <div data-copy="zh" data-share-article data-share-campaign="task_brief_challenge" data-share-title="AI 交辦驗收挑戰" data-copied="已複製挑戰連結。" data-fallback="可從網址列複製挑戰連結。">
+  <div class="full-only" data-copy="zh" data-share-article data-share-campaign="task_brief_challenge" data-share-title="AI 交辦驗收挑戰" data-copied="已複製挑戰連結。" data-fallback="可從網址列複製挑戰連結。">
     <button type="button" hidden>分享挑戰</button> <span role="status"></span>
   </div>
-  <div data-copy="en" data-share-article data-share-campaign="task_brief_challenge" data-share-title="AI Task Brief Challenge" data-share-language="en" data-copied="Challenge link copied." data-fallback="Copy the challenge link from the address bar.">
+  <div class="full-only" data-copy="en" data-share-article data-share-campaign="task_brief_challenge" data-share-title="AI Task Brief Challenge" data-share-language="en" data-copied="Challenge link copied." data-fallback="Copy the challenge link from the address bar.">
     <button type="button" hidden>Share the challenge</button> <span role="status"></span>
   </div>
+  <details class="full-only publisher">
+    <summary><span data-copy="zh">嵌入到你自己的網站</span><span data-copy="en" lang="en">Embed on your website</span></summary>
+    <p data-copy="zh">把這段 HTML 貼到支援 iframe 的網站。如果你的電子報不支援 iframe，可直接把本頁連結放到內文。</p>
+    <p data-copy="en" lang="en">Paste this HTML into a site that supports iframes. In an email newsletter, link to this page if embedded content is unavailable.</p>
+    <pre data-copy="zh"><code id="embed-code-zh">&lt;iframe src="https://mm7382.github.io/pec-ai-agent-training/ai-task-brief-challenge.html" title="AI 交辦驗收挑戰" width="100%" height="900" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+    <pre data-copy="en"><code id="embed-code-en">&lt;iframe src="https://mm7382.github.io/pec-ai-agent-training/ai-task-brief-challenge.html?lang=en" title="AI Task Brief Challenge" width="100%" height="900" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+    <button id="copy-embed" type="button" hidden><span data-copy="zh">複製嵌入碼</span><span data-copy="en" lang="en">Copy embed code</span></button>
+    <span id="embed-state" role="status"></span>
+  </details>
 </main>
 <script>
   const quiz = document.getElementById('challenge');
   const rounds = Array.from(quiz.querySelectorAll('fieldset'));
   const english = document.documentElement.lang === 'en';
   const locale = english ? 'en' : 'zh';
+  const embedded = window.self !== window.top;
+  document.getElementById('embedded-destination').hidden = !embedded;
+  if (!embedded) {
+    const analytics = document.createElement('script');
+    analytics.src = '/assets/site-analytics.js?v=20261207-embed-referral';
+    document.head.append(analytics);
+  }
   quiz.hidden = false;
   quiz.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -114,6 +138,19 @@
         copyStatus.textContent = english ? 'Checklist copied.' : '已複製檢查表。';
       } catch {
         copyStatus.textContent = english ? 'Select the checklist text to copy it.' : '可選取上方檢查表文字複製。';
+      }
+    });
+  }
+  const embedCopy = document.getElementById('copy-embed');
+  if (!embedded && navigator.clipboard?.writeText) {
+    embedCopy.hidden = false;
+    embedCopy.addEventListener('click', async () => {
+      const status = document.getElementById('embed-state');
+      try {
+        await navigator.clipboard.writeText(document.getElementById('embed-code-' + locale).textContent);
+        status.textContent = english ? 'Embed code copied.' : '已複製嵌入碼。';
+      } catch {
+        status.textContent = english ? 'Select the HTML to copy it.' : '可選取上方 HTML 複製。';
       }
     });
   }
