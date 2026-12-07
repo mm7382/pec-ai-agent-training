@@ -24,7 +24,16 @@ function gitDate(file) {
   } catch { return undefined; }
 }
 
-const items = [];
+const items = [
+  {
+    title: "易經與紫微，一分鐘入門小測驗",
+    link: "https://mm7382.github.io/learn/first-lesson-quiz.html",
+    description: "易經第一爻從哪裡算？紫微命盤要先看宮位還是星曜？各試一題，看完白話解析，再選擇免費試讀、網頁排盤或 iPhone 下載。",
+    lang: "zh-Hant",
+    when: new Date("2026-12-07T08:01:25.000Z"),
+    campaign: "first_lesson_quiz",
+  },
+];
 for (const file of readdirSync(root)) {
   if (!/^journal-.+\.html$/.test(file) && file !== CHALLENGE) continue;
   const html = readFileSync(new URL(file, root), "utf8");
