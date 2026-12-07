@@ -1,0 +1,27 @@
+<!doctype html>
+<html class="sunlit" lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>握著方向盤，就比較安全嗎？｜未來實驗室</title>
+<meta name="description" content="從特斯拉 FSD V15 的曼哈頓路測，聊我握著方向盤時的控制感，以及交給別人開時，我到底在怕什麼。"><link rel="icon" href="./favicon.svg">
+<link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/journal-fsd-control.html"><link rel="alternate" hreflang="zh-Hant" href="https://mm7382.github.io/pec-ai-agent-training/journal-fsd-control.html"><link rel="alternate" hreflang="en" href="https://mm7382.github.io/pec-ai-agent-training/journal-fsd-control-en.html"><link rel="alternate" hreflang="x-default" href="https://mm7382.github.io/pec-ai-agent-training/journal-fsd-control.html">
+<meta property="og:type" content="article"><meta property="og:title" content="握著方向盤，就比較安全嗎？"><meta property="og:description" content="從特斯拉 FSD V15 的曼哈頓路測，聊我握著方向盤時的控制感，以及交給別人開時，我到底在怕什麼。"><meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/journal-fsd-control.html"><meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/fsd-rain-intersection.svg"><meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="./journal-article.css?v=20260813-bilingual-2"><link rel="stylesheet" href="./sunlit.css?v=20261124b">
+<script defer src="/assets/site-analytics.js?v=20261204-skybridge"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"握著方向盤，就比較安全嗎？","description":"從特斯拉 FSD V15 的曼哈頓路測，聊我握著方向盤時的控制感，以及交給別人開時，我到底在怕什麼。","datePublished":"2026-12-07","inLanguage":"zh-Hant","url":"https://mm7382.github.io/pec-ai-agent-training/journal-fsd-control.html","image":"https://mm7382.github.io/pec-ai-agent-training/assets/journal/fsd-rain-intersection.svg","citation":["https://www.youtube.com/watch?v=E4ss4lOY2nE","https://www.youtube.com/watch?v=YkZXQ3fvhI4","https://www.youtube.com/watch?v=UXzhIXdefxg","https://www.tesla.com/support/fsd"]}</script>
+<style>.fd-nav{display:flex;gap:.5rem 1rem;flex-wrap:wrap}.fd-nav a{margin:0;padding:.5rem 0}.fd-art{margin:1.15rem 0 0}.fd-art img{display:block;width:100%;height:auto;border-radius:6px}.fd-art figcaption{font-size:.83rem;margin-top:.4rem}.fd-film{margin:1.5rem 0;padding:.85rem 1rem;border-inline-start:3px solid #267869;background:#edf4ee;color:#193f38}.fd-film a{display:inline-block;overflow-wrap:anywhere;color:#17554a}.fd-end{border-top:1px solid #ccbda5;padding-top:.8rem}.journal-article-body strong{color:#115a4c}.journal-article-body p{overflow-wrap:break-word}.journal-article-body section+section{margin-top:1.55rem}</style></head>
+<body class="journal-article-page"><main class="journal-article-shell">
+<nav class="fd-nav"><a class="journal-back" href="./journal.html?lang=zh-Hant#fsd-control">← 回每日創作日記</a><a class="journal-back" href="./journal-fsd-control-en.html" lang="en">Read in English</a></nav>
+<header class="journal-article-header"><div class="journal-article-meta">科技觀察・行車筆記　／　<time datetime="2026-12-07">2026.12.07</time></div>
+<h1>握著方向盤，就比較安全嗎？</h1><p class="journal-article-lede">我可以踩煞車，但我不能控制隔壁那台車。</p>
+<figure class="fd-art"><img src="./assets/journal/fsd-rain-intersection.svg" alt="從駕駛座看一個下雨的路口，綠燈映在濕地上，方向盤在前景" width="1200" height="675" decoding="async" fetchpriority="high"><figcaption>編輯插圖，非路測畫面。</figcaption></figure></header>
+<article class="journal-article-body">
+<section><p>我看了 <a href="https://www.youtube.com/watch?v=E4ss4lOY2nE">Ananto 在曼哈頓拍的 FSD V15 路測</a>。綠燈亮了，車沒走。坐在駕駛座上，我大概也會想：都綠燈了，為什麼不走？結果畫面裡，一台警車從右邊過了路口。車停下來和警車經過，都是片段裡看得到的；它是不是因為辨識到警車才停的，光看影片不能確定。</p>
+<p>同一趟路測，旁邊的車靠過來，駕駛覺得太近，伸手接管了。這也讓我想問：如果是我，我會不會也伸手？我伸手的那一刻，是因為真的有危險，還是因為車子的做法跟我習慣的不一樣？</p><aside class="fd-film"><strong>曼哈頓原始路測｜Ananto</strong><br><a href="https://www.youtube.com/watch?v=E4ss4lOY2nE">在 YouTube 看完整原始路測 ↗</a></aside></section>
+<section><h2>為什麼坐飛機時，我反而沒那麼想接手？</h2><p>搭飛機、坐火車或搭捷運時，我連方向盤都沒有，卻不會一直猜下一步要怎麼走。飛機能上下左右移動，我也不會因為看不到駕駛艙，就覺得非得自己來才安心。回到車上，手一放回方向盤，我就覺得自己有辦法做點什麼。</p>
+<p>但我能控制的，其實只有自己的車。我可以踩煞車，卻不能叫隔壁的車不要切進來，也不能讓路口突然冒出的人慢一點。能出手當然有用，只是<strong>有控制感，不等於有能力控制整個局面</strong>。我在飛機上信任的也不光是飛行員，而是訓練、維修和空管。放到車上，我想知道的是，我們能不能對另一套安全機制建立同樣的信任。</p></section>
+<section><h2>如果路上的車都有不同廠牌的系統呢？</h2><p>我跟 Lucy 聊到，假設未來路上的車都有類似的駕駛輔助，不代表每一台都裝特斯拉同一套。這就跟現在有不同廠牌、不同車型一樣。同型車可能有相同的缺陷，這個問題在自動駕駛出現以前就有了。不能因為軟體也可能犯同樣的錯，就直接說它一定比人工駕駛危險。</p>
+<p>但不同品牌也不保證沒有共同盲點。像是同一片大雨或逆光，仍可能同時讓幾套依賴鏡頭的系統更難看清。另一面是，<a href="https://www.youtube.com/watch?v=YkZXQ3fvhI4">洛杉磯那段路測</a>裡，駕駛說自己沒看到從旁邊過來的自行車，車卻已經煞了。如果更多車能在這些時刻補上人沒看到的東西，我是願意相信，道路有機會更安全。但要知道事故到底會不會變少，得比較相近路況、行駛里程和事故嚴重程度，不能只看幾段精彩片段。</p></section>
+<section><h2>我想知道的，其實是我在怕什麼</h2><p>現階段的 <a href="https://www.tesla.com/support/fsd">FSD（Supervised）</a> 仍要駕駛盯著路、隨時準備接手。該接手就接手，不能拿公共道路來證明自己猜得對不對。可事後回看，有人接手，也不等於不接手就一定會撞。</p>
+<p>我還沒有一個很確定的答案。下次坐在一台能自己煞車、轉彎的車裡，如果它在綠燈前停了一秒，我可能還是會想把手放回方向盤。那時候，我怕的到底是前面有什麼我沒看見，還是第一次發現，我不必先知道它下一步會怎麼開？</p></section>
+<section class="fd-end"><h2>延伸觀看與資料</h2><ul><li><a href="https://www.youtube.com/watch?v=YkZXQ3fvhI4">洛杉磯原始路測｜Out of Spec Reviews</a></li><li><a href="https://www.youtube.com/watch?v=UXzhIXdefxg">佛州原始路測｜Chuck Cook</a></li><li><a href="https://www.tesla.com/support/fsd">特斯拉官方：FSD（Supervised）</a></li></ul></section>
+</article></main></body></html>
