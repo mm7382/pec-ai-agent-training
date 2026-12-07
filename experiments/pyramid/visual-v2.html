@@ -3,6 +3,11 @@
 <meta name="description" content="在瀏覽器回放 AI 建築實驗，從第一塊石頭看到兩座金字塔完工。可快轉、跳到施工節點，免登入。">
 <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/experiments/pyramid/visual-v2.html">
 <script defer src="replay-casing.js"></script><script defer src="v2-state.js"></script><script defer src="visual-v2.js"></script><link rel="stylesheet" href="../../sunlit.css?v=20261124b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 自主世界｜埃及金字塔施工回放">
+<meta property="og:description" content="跟著 216 塊石頭看兩座金字塔逐步完工。可播放、快轉、跳到完工。">
+<meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/experiments/pyramid/visual-v2.html">
+<meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/campaign/egypt.webp">
 </head>
 <body><main>
 <div class="kicker">AI 自主世界　／　建築實驗 01</div>
@@ -11,6 +16,7 @@
 <div class="controls"><button id="v2-play">播放</button><input type="range" id="v2-time" step=".01" aria-label="回放時間"><output id="v2-clock">0:00</output><select id="v2-speed" aria-label="速度"><option value="1">1×</option><option value="4">4×</option><option value="16" selected>16×</option><option value="64">64×</option></select></div>
 </section><div class="stops"><button id="v2-start">回到開工</button><button id="v2-small">小塔完工</button><button id="v2-casing">外覆施工</button><button id="v2-finish">雙塔完工</button><output id="v2-count">0 / 216</output></div>
 <p id="v2-status" role="status">尚未播放。開啟回放不會重新執行模型。</p>
+<p id="replay-share" hidden data-share-article data-share-campaign="pyramid_replay" data-share-title="埃及金字塔施工回放｜未來實驗室" data-copied="已複製回放連結。" data-fallback="可從網址列複製回放連結。"><button type="button" hidden>分享施工回放</button> <span role="status"></span></p>
 </main>
 <script>
   if (window.self === window.top) {
@@ -18,8 +24,16 @@
     notes.innerHTML = '<a href="../../journal-pyramid-building.html">閱讀施工日誌</a> · <a href="../../journal-pyramid-building-en.html" lang="en">Read the build journal in English</a>';
     document.querySelector('main').append(notes);
 
+    const shareControls = document.getElementById('replay-share');
+    if (navigator.share || navigator.clipboard?.writeText) {
+      shareControls.hidden = false;
+      const shareScript = document.createElement('script');
+      shareScript.src = '../../assets/share-article.js?v=pyramid-replay';
+      document.head.append(shareScript);
+    }
+
     const analytics = document.createElement('script');
-    analytics.src = '/assets/site-analytics.js?v=20261030';
+    analytics.src = '/assets/site-analytics.js?v=20261207-pyramid';
     document.head.append(analytics);
   }
 </script>
