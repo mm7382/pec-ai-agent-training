@@ -7,6 +7,7 @@ import { execFileSync } from "node:child_process";
 const root = new URL("../", import.meta.url);
 const SITE = "https://mm7382.github.io/pec-ai-agent-training/";
 const LIMIT = 50;
+const CHALLENGE = "ai-task-brief-challenge.html";
 
 const decode = (s) =>
   s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
@@ -25,7 +26,7 @@ function gitDate(file) {
 
 const items = [];
 for (const file of readdirSync(root)) {
-  if (!/^journal-.+\.html$/.test(file)) continue;
+  if (!/^journal-.+\.html$/.test(file) && file !== CHALLENGE) continue;
   const html = readFileSync(new URL(file, root), "utf8");
   if (/<meta[^>]+name="robots"[^>]+noindex/i.test(html)) continue;
   const title = pick(html, /<title>([^<]+)<\/title>/);
@@ -38,20 +39,46 @@ for (const file of readdirSync(root)) {
     gitDate(file);
   const when = new Date(date);
   if (!date || isNaN(when)) continue;
-  items.push({
+  const item = {
     title: decode(title).replace(/\s+[-|｜]\s+(Future Lab|未來實驗室)$/, "").trim(),
     link,
     description: decode(pick(html, /<meta[^>]+name="description"[^>]+content="([^"]*)"/) || ""),
     lang: pick(html, /<html[^>]*\slang="([^"]+)"/) || "zh-Hant",
     when,
-  });
+  };
+  if (file === CHALLENGE) {
+    const englishLink = new URL(link);
+    englishLink.searchParams.set("lang", "en");
+    items.push(
+      { ...item, title: "AI 交辦驗收挑戰", campaign: "task_brief_challenge" },
+      {
+        ...item,
+        title: "Can you verify this AI task brief?",
+        link: englishLink.href,
+        description: "Try three workplace scenarios and pick the AI task brief someone else can verify. Take away a five-part checklist. No signup required.",
+        lang: "en",
+        campaign: "task_brief_challenge",
+      },
+    );
+  } else {
+    items.push(item);
+  }
 }
 items.sort((a, b) => b.when - a.when || a.link.localeCompare(b.link));
+
+function subscriptionLink(item) {
+  if (!item.campaign) return item.link;
+  const url = new URL(item.link);
+  url.searchParams.set("utm_source", "rss");
+  url.searchParams.set("utm_medium", "referral");
+  url.searchParams.set("utm_campaign", item.campaign);
+  return url.href;
+}
 
 function feed(list, { file, title, description, language }) {
   const body = list.slice(0, LIMIT).map((i) => `    <item>
       <title>${esc(i.title)}</title>
-      <link>${esc(i.link)}</link>
+      <link>${esc(subscriptionLink(i))}</link>
       <guid isPermaLink="true">${esc(i.link)}</guid>
       <pubDate>${i.when.toUTCString()}</pubDate>
       <description>${esc(i.description)}</description>
