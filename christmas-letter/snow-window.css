@@ -137,3 +137,19 @@ html[lang="en"] [data-only="zh"], html[lang="zh-Hant"] [data-only="en"] { displa
 @media (max-width: 700px) and (orientation: portrait) {
   .film-window img { height: min(82%, 34rem); object-position: 54% 50%; }
 }
+
+/* Controls are sized and layered independently of the decorative poster. */
+.film-player-shell { position: relative; width: min(100%, 48rem); order: 1; margin: 1.35rem auto .6rem; isolation: isolate; }
+html body.atelier-film .film-player-shell .film-video { width: 100%; margin: 0; }
+.film-start {
+  position: absolute; z-index: 1; inset-block-start: 50%; inset-inline-start: 50%;
+  transform: translate(-50%, -50%); display: inline-flex; align-items: center;
+  justify-content: center; gap: .55rem; min-height: 48px; max-width: 90%;
+  white-space: nowrap; padding: .65rem 1.15rem; cursor: pointer;
+  border: 1px solid #ffe1ad; border-radius: 1.6rem;
+  background: #351219; color: #fff0ce; box-shadow: 0 2px 18px #0009;
+  font: 700 .95rem/1.2 system-ui, sans-serif;
+}
+.film-player-status { order: 2; margin: .1rem 0; color: inherit; font: .85rem/1.5 system-ui, sans-serif; }
+.film-fallback-links { order: 3; display: flex; justify-content: center; flex-wrap: wrap; gap: .3rem 1rem; }
+.film-fallback-links a { display: inline-flex; align-items: center; min-height: 44px; }
