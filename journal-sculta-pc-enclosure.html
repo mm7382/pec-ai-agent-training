@@ -8,26 +8,26 @@
 <link rel="alternate" hreflang="en" href="https://mm7382.github.io/pec-ai-agent-training/journal-sculta-pc-enclosure-en.html">
 <link rel="alternate" hreflang="x-default" href="https://mm7382.github.io/pec-ai-agent-training/journal-sculta-pc-enclosure.html">
 <meta property="og:type" content="article"><meta property="og:title" content="AI 畫得出機殼，主機板裝得進去嗎？"><meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/journal-sculta-pc-enclosure.html"><meta property="og:description" content="從 Sculta 的 STEP 輸出談起：主機板、後 I/O 和風扇，哪一關最容易在畫面裡看不出來？"><meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/sculta/chassis-exploded.webp"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="journal-sculta-pc-enclosure.css">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="journal-sculta-pc-enclosure.css?v=editorial-2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI 畫得出機殼，主機板裝得進去嗎？", "description": "從 Sculta 的 STEP 輸出談起：主機板、後 I/O 和風扇，哪一關最容易在畫面裡看不出來？", "inLanguage": "zh-Hant", "datePublished": "2026-12-08", "mainEntityOfPage": "https://mm7382.github.io/pec-ai-agent-training/journal-sculta-pc-enclosure.html", "image": "https://mm7382.github.io/pec-ai-agent-training/assets/journal/sculta/chassis-exploded.webp"}</script><script defer src="/assets/site-analytics.js?v=20261204-skybridge"></script>
 </head>
 <body class="sculta-journal">
 <header class="sc-wrap sc-bar"><a href="index.html?lang=zh-Hant">未來實驗室</a><nav aria-label="學習日誌"><a href="journal.html?lang=zh-Hant">學習日誌</a><a href="journal-sculta-pc-enclosure-en.html" lang="en" hreflang="en">EN</a></nav></header>
-<main class="sc-wrap" id="main-content"><header class="sc-hero"><div class="sc-kicker"><span>工程觀察</span><time datetime="2026-12-08">2026.12.08</time></div><h1>AI 畫得出機殼，<br><span>主機板裝得進去嗎？</span></h1><p class="sc-deck">從 Sculta 的 STEP 輸出談起：主機板、後 I/O 和風扇，哪一關最容易在畫面裡看不出來？</p>
-<figure class="sc-fig"><img src="assets/journal/sculta/chassis-exploded.webp" width="1440" height="810" alt="上蓋、風扇、主機板和托盤分層的爆炸示意圖。" fetchpriority="high"><figcaption>概念示意：上蓋、PCB、風扇與托盤。這是為本文繪製的示意圖，不是 Sculta 生成結果，也不是量產設計。</figcaption></figure>
-<ul class="sc-key"><li><b>01</b>主機板托盤</li><li><b>02</b>後 I/O</li><li><b>03</b>風扇與走線</li></ul></header>
-<article class="sc-copy"><p class="sc-intro">「AI 能不能直接畫一台主機？」我看到 Sculta 可以輸出 STEP，第一個想到的是：先別看外殼漂不漂亮。<strong>把主機板放進去，鎖得上嗎？</strong></p>
-<section><div class="sc-tag">01 / Demo vs. evidence</div><h2>有做出外殼，還沒等於做出整機</h2>
+<main class="sc-wrap" id="main-content"><header class="sc-hero"><div class="sc-hero-text"><div class="sc-kicker"><span>工程觀察</span><time datetime="2026-12-08">2026.12.08</time></div><h1>AI 畫得出機殼，<br><span>主機板裝得進去嗎？</span></h1><p class="sc-deck">從 Sculta 的 STEP 輸出談起：主機板、後 I/O 和風扇，哪一關最容易在畫面裡看不出來？</p></div><figure class="sc-poster-image"><img src="assets/journal/sculta/tray-study-cutout.webp" width="875" height="615" alt="Sculta 實際渲染的托盤，開有風扇圓孔、矩形開孔，並設一個螺柱。" fetchpriority="high"><figcaption><span>FIG. 01 / SCULTA</span> 實作教學的虛構托盤，由 Sculta 算出並渲染。不是整機。</figcaption></figure>
+</header>
+<article class="sc-copy"><div class="sc-opener"><div class="sc-margin" aria-hidden="true">工程現場筆記 · <wbr>CAD / STEP</div><p class="sc-intro">「AI 能不能直接畫一台主機？」我看到 Sculta 可以輸出 STEP，第一個想到的是：先別看外殼漂不漂亮。<strong>把主機板放進去，鎖得上嗎？</strong></p></div>
+<section><div class="sc-tag"><span>01</span>先看證據</div><h2>有做出外殼，還沒等於做出整機</h2>
 <p><a href="https://github.com/wrong-nebula/sculta">Sculta</a> 是一套讓 AI 用指令建 3D 幾何的工具。它的 <a href="https://github.com/wrong-nebula/sculta/blob/main/SKILL.md">SKILL.md</a> 把建模、檢查和匯出的方法寫給 Agent 看。作者的測試有一個<strong>倒角外殼</strong>，但我沒找到完整的電腦主機實測：主機板、後 I/O、風扇和內部架都裝進去，再用 CAD 或實物驗證。</p>
 <p>如果想看那種「零件真的都要有位置」的設計，<a href="https://github.com/eclecticc/ParametricCase">ParametricCase</a> 有個 Mini-ITX 範例，可以看電源、顯卡和散熱器是怎麼塞在一起的。它用的是 <strong>OpenSCAD，不是 Sculta</strong>；我拿它當整機配置的參考，不是當 Sculta 的成績。</p></section>
-<section><div class="sc-tag">02 / The fit test</div><h2>我會先畫托盤，不叫 AI 一次畫整台</h2>
+<section><div class="sc-tag"><span>02</span>驗組裝</div><h2>我會先畫托盤，不叫 AI 一次畫整台</h2>
 <p>第一個作業我會給它一張公開或虛構的尺寸圖，只做<strong>主機板托盤＋後 I/O 板</strong>。外殼可以晚一點再畫，孔位和接頭對不上，外殼畫得越漂亮也沒有用。</p>
-<ol class="sc-check"><li><strong>01　孔位</strong>以同一個基準面量孔中心和螺柱高度，確認能鎖，不靠畫面猜。</li><li><strong>02　開孔</strong>讓接頭穿過後板，還要看插頭能不能插、手能不能拔。</li><li><strong>03　空間</strong>把風扇和線束的占用空間放進去，關蓋再看是否干涉。</li></ol>
+<figure class="sc-fig"><img src="assets/journal/sculta/chassis-exploded.webp" width="1440" height="810" alt="上蓋、風扇、主機板和托盤分層的爆炸示意圖。" loading="lazy"><figcaption><span>FIG. 02 / FIT STUDY</span> 概念示意：上蓋、PCB、風扇與托盤。這是為本文繪製的示意圖，不是 Sculta 生成結果，也不是量產設計。</figcaption></figure><ul class="sc-key"><li><b>01</b>主機板托盤</li><li><b>02</b>後 I/O</li><li><b>03</b>風扇與走線</li></ul>
+<ol class="sc-check"><li><span class="sc-check-no" aria-hidden="true">01</span><strong>孔位</strong><div>以同一個基準面量孔中心和螺柱高度，確認能鎖，不靠畫面猜。</div></li><li><span class="sc-check-no" aria-hidden="true">02</span><strong>開孔</strong><div>讓接頭穿過後板，還要看插頭能不能插、手能不能拔。</div></li><li><span class="sc-check-no" aria-hidden="true">03</span><strong>空間</strong><div>把風扇和線束的占用空間放進去，關蓋再看是否干涉。</div></li></ol>
 <p><mark>STEP 是拿來進 CAD 量，GLB 是拿來放網頁轉著看。</mark> 我會把 STEP 匯進 CAD 重新量過，不能把匯入成功當成孔位正確。匯出的 STEP 也不保證保留原本的參數特徵歷史。裝得下以後，散熱、EMI 和量產公差還得另外驗。</p></section>
-<section><div class="sc-tag">03 / Outside test</div><h2>少用 token，有沒有順便少出錯？</h2>
+<section><div class="sc-tag"><span>03</span>外部實測</div><h2>少用 token，有沒有順便少出錯？</h2>
 <p>「さつきのOSS研究室」拿固定的 12 道零件題，讓同一個模型各用 Sculta 和 Blender 做三輪，一共 72 次。Sculta 的<strong>輸出 token 約是 Blender 的三分之一</strong>；第一次通過是 24/36 對 23/36。這批題目的結果支持「比較省輸出」，不代表零件品質更好，也沒有驗證多零件整機。</p>
-<figure class="sc-media"><iframe src="https://www.youtube-nocookie.com/embed/Cmh3plWmx0E" title="Sculta 與 Blender 的 72 次零件建模實測" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><figcaption>實測來源：さつきのOSS研究室，2026 年 12 月 8 日。上方可直接在本頁觀看。</figcaption></figure></section>
-<section><div class="sc-tag">04 / What changes next</div><h2>我想看的是，工程師能不能接著改</h2>
+<div class="sc-result"><div><b>24<small>/36</small></b><span>Sculta 首次通過</span></div><div><b>23<small>/36</small></b><span>Blender 首次通過</span></div><p>相同 12 題 · 每種工具每題做 3 次。</p></div><figure class="sc-media"><iframe src="https://www.youtube-nocookie.com/embed/Cmh3plWmx0E" title="Sculta 與 Blender 的 72 次零件建模實測" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><figcaption>實測來源：さつきのOSS研究室，2026 年 12 月 8 日。上方可直接在本頁觀看。</figcaption></figure></section>
+<section><div class="sc-tag"><span>04</span>下一步</div><h2>我想看的是，工程師能不能接著改</h2>
 <p>如果下一版把 I/O 往右移 2 mm，或把風扇換大一號，我希望交到手上的不是另一張圖，而是一份能重建的模型：知道改了哪個尺寸，也知道因此哪裡要重驗。<strong>能不能把這些變更交接出去，才是我想看的下一步。</strong></p>
 <div class="sc-end"><p>想自己試？教學從讀 GitHub 的 Skill 開始，用公開範例做一個小零件，再匯入 CAD 檢查 STEP。</p><a class="sc-cta" href="pec-training/learn-sculta.html">閱讀 Sculta 實作教學 →</a></div></section></article></main>
 <footer class="sc-wrap sc-footer"><a href="journal.html?lang=zh-Hant">回到學習日誌</a></footer>
