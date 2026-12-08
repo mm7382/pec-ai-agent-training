@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360">
+<defs>
+<pattern id="step" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0v14" fill="none" stroke="#988383" stroke-opacity=".29"/></pattern>
+<pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#b73324" stroke-opacity=".65" stroke-width="3"/></pattern>
+<linearGradient id="steel" x2="0" y2="1"><stop stop-color="#e6eceb"/><stop offset="1" stop-color="#acb5bd"/></linearGradient>
+<marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#b73927"/></marker>
+</defs>
+<rect width="960" height="360" fill="#efe0d0"/>
+<path d="M0 0H960V365H0z" fill="url(#step)"/>
+<path d="M480 41V319" stroke="#786e69" stroke-width="2" stroke-dasharray="5 6"/>
+<g id="pan">
+<path d="M80 73H422V276H80z" fill="url(#steel)" stroke="#4b596c" stroke-width="3"/>
+<path d="M97 88H405V261H97z" fill="none" stroke="#667587" stroke-width="1.5"/>
+<circle cx="194" cy="173" r="59" fill="#798b98" stroke="#4f5e70" stroke-width="3"/>
+<circle cx="194" cy="173" r="46" fill="#38495b"/>
+<circle cx="194" cy="173" r="15" fill="#8095a8"/>
+<path d="M193 174q-31 2-34-12q2-22 24-13l10 12q3-28 24-20q17 7 7 23l-17 10q25 2 26 21q-8 20-25 10l-13-17q0 25-19 27q-20-6-15-24z" fill="#71899c"/>
+<path d="M127 106h10v10h-10zm123 0h10v10h-10zm0 130h10v10h-10zm-123 0h10v10h-10z" fill="#415467"/>
+<path d="M291 149H378V192H291z" fill="#48596c" stroke="#384958" stroke-width="2"/>
+<path d="M300 157H369v27h-69z" fill="#eee5d3"/>
+</g>
+<use href="#pan" x="456"/>
+<path d="M744 144H831V187H744z" fill="none" stroke="#b73927" stroke-width="2.5" stroke-dasharray="7 4"/>
+<path d="M773 149H860V195H773z" fill="none" stroke="#ba3b27" stroke-width="4"/>
+<path d="M834 151H858V194H834z" fill="url(#hatch)"/>
+<path d="M774 216H850" fill="none" stroke="#b73927" stroke-width="3" marker-end="url(#arr)"/>
+<g fill="#323845" font-family="ui-monospace,monospace" font-size="26" font-weight="800"><text x="80" y="310">REV A</text><text x="536" y="310">REV B</text></g>
+</svg>

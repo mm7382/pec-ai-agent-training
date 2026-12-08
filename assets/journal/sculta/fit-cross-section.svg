@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480">
+<defs>
+ <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0v22" fill="none" stroke="#38526c" stroke-opacity=".28"/></pattern>
+ <pattern id="metal" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><path d="M0 0V9" stroke="#edc990" stroke-opacity=".48" stroke-width="2"/></pattern>
+ <pattern id="band" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><path d="M0 0V9" stroke="#fb8362" stroke-opacity=".34" stroke-width="4"/></pattern>
+ <linearGradient id="board" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#83cbb8"/><stop offset="1" stop-color="#3f807d"/></linearGradient>
+ <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6z" fill="#ffc083"/></marker>
+</defs>
+<rect width="960" height="480" fill="#182a41"/><rect x="24" y="24" width="912" height="432" fill="url(#grid)" stroke="#7594ad" stroke-opacity=".5"/>
+<!-- reference structure, sectioned tray -->
+<path d="M129 386H743V342H767V410H129z" fill="#6a7c8f" stroke="#9db1c3" stroke-width="4"/>
+<path d="M129 386H743V342H767V410H129z" fill="url(#metal)"/>
+<path d="M743 140V241H767V140zm0 143v59h24v-59z" fill="#8191a3" stroke="#a7b8c9" stroke-width="3"/>
+<path d="M743 140V241H767V140zm0 143v59h24v-59z" fill="url(#metal)"/>
+<rect x="129" y="113" width="638" height="19" rx="2" fill="#8191a3" stroke="#a7b8c9" stroke-width="3"/>
+<rect x="129" y="113" width="638" height="19" fill="url(#metal)"/>
+<!-- board and fastener -->
+<path d="M177 312H726V330H177z" fill="url(#board)" stroke="#a5ddc8" stroke-width="3"/>
+<path d="M177 322H727" fill="none" stroke="#36645e" stroke-width="2"/>
+<path d="M278 331h38v54h-38z" fill="#b38c74" stroke="#ebc7a4" stroke-width="3"/>
+<path d="M289 311v59h17v-59z" fill="#dbe2e5"/>
+<path d="M281 302h33l-2 9h-29z" fill="#e3e9ea" stroke="#9dafc3" stroke-width="2"/>
+<path d="M292 304h11m-12 53h13m-13 6h13m-13 6h13" stroke="#51627a" stroke-width="2"/>
+<!-- fan module, collision beyond approved cable volume -->
+<path d="M369 245h196v66H369z" fill="#30455d" stroke="#93abc4" stroke-width="3"/>
+<circle cx="464" cy="275" r="24" fill="#263b52" stroke="#a8bfd1" stroke-width="2"/>
+<path d="M464 275q-22-7-13-17q11-7 13 12q8-20 18-13q7 9-13 17q20 7 13 17q-10 8-17-12q-8 20-18 13q-8-9 12-17z" fill="#8ea8bf"/><circle cx="464" cy="275" r="4" fill="#f4e5bc"/>
+<path d="M542 245C542 184 638 185 638 113" fill="none" stroke="#f2785a" stroke-width="32" stroke-opacity=".2"/>
+<path d="M542 245C542 184 638 185 638 113" fill="none" stroke="#ffaa7f" stroke-width="4" stroke-dasharray="8 7"/>
+<path d="M590 100h97v46h-97z" fill="url(#band)" stroke="#f78361" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M620 120L652 146m0-26l-32 26" stroke="#ffac87" stroke-width="4"/>
+<!-- connector, insertion envelope -->
+<rect x="671" y="251" width="82" height="60" rx="4" fill="#8ca6bc" stroke="#c6d7e0" stroke-width="3"/>
+<rect x="755" y="250" width="53" height="36" rx="4" fill="#e4d6b7" stroke="#f6e7c7" stroke-width="3"/>
+<path d="M805 257h79v23h-79" fill="#5f7895" stroke="#a8bfd2" stroke-width="2"/>
+<path d="M855 220H782" fill="none" stroke="#ffc083" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<path d="M235 329V384" fill="none" stroke="#ffc083" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M245 333H271m-26 49h26" stroke="#ffc083" stroke-width="2" opacity=".75"/>
+<g fill="#ffd399" font-family="system-ui,sans-serif" font-weight="800" font-size="27" text-anchor="middle"><text x="220" y="370">A</text><text x="829" y="203">B</text><text x="716" y="106">C</text></g>
+</svg>

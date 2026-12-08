@@ -11,3 +11,13 @@
 .sc-footer{margin-top:22px;margin-bottom:36px;font-size:.9rem}.sc-footer a{text-underline-offset:.25em}
 @media(max-width:930px){.sc-wrap{width:calc(100% - 52px)}.sc-hero{min-height:420px}.sc-hero-text{padding:30px 0 36px 32px}.sc-hero h1{margin-top:48px}.sc-poster-image{padding-right:13px}.sc-deck{max-width:31ch}}
 @media(max-width:700px){.sc-wrap{width:calc(100% - 34px)}.sc-bar{min-height:52px}.sc-bar nav{gap:13px;letter-spacing:0}.sc-hero{display:block;margin-top:11px;min-height:0}.sc-hero-text{padding:22px 17px 0}.sc-hero h1{font-size:clamp(1.8rem,8.1vw,3.7rem);letter-spacing:-.067em;margin:35px 0 12px}.sc-deck{max-width:38ch;font-size:.91rem;line-height:1.49}.sc-poster-image{margin:12px 0 0;padding:0 13px 15px}.sc-poster-image img{width:100%;margin:0;transform:none}.sc-poster-image figcaption{text-align:left;margin-top:4px;margin-left:4px;max-width:100%}.sc-opener{display:block;padding:32px 0 33px}.sc-margin{margin-bottom:9px;padding:0}.sc-margin br{display:inline}.sc-margin br::after{content:" · "}.sc-copy{font-size:1rem;line-height:1.75;margin-bottom:38px}.sc-copy section{display:block;padding:31px 0}.sc-tag{display:flex;align-items:center;gap:10px;margin-bottom:9px}.sc-tag span{margin:0;font-size:2.45rem}.sc-copy h2{margin-bottom:11px}.sc-check li{grid-template-columns:1.45em minmax(3.2em,1fr) minmax(0,4.3fr);gap:7px;font-size:.89rem}}
+
+/* Full-width journal plates: an engineering spread, not a card rail. */
+.sc-plate{margin:clamp(22px,4vw,38px) 0 16px}
+.sc-plate img{border-color:#978e7c;background:#e9ecea}
+.sc-plate figcaption{display:grid;grid-template-columns:minmax(max-content,.35fr) minmax(0,1fr);column-gap:15px;padding:8px 0 10px;margin:0;border-bottom:1px solid var(--rule)}
+.sc-plate figcaption .sc-figure-index{display:inline;margin:2px 0 0;white-space:nowrap}
+.sc-plate figcaption .sc-reading-key{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 19px;font-family:inherit;font-weight:600;font-size:.79rem;letter-spacing:0;color:var(--ink);line-height:1.5;margin:8px 0 1px}
+.sc-plate .sc-reading-key > span{display:inline;font:inherit;color:inherit;letter-spacing:0;margin:0}
+.sc-plate .sc-reading-key b{display:inline-grid;place-items:center;min-width:1.55em;height:1.55em;margin-right:5px;color:#fff;background:#914429;font:700 .72rem/1 ui-monospace,monospace}
+@media(max-width:620px){.sc-plate figcaption{grid-template-columns:1fr;gap:3px}.sc-plate figcaption .sc-reading-key{grid-column:1;gap:4px 11px;font-size:.74rem;margin-top:5px}.sc-plate{margin-bottom:12px}}
