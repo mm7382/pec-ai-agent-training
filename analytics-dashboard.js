@@ -27,7 +27,7 @@
     return `${Math.floor(value / 60)} 分 ${Math.round(value % 60)} 秒`;
   }
 
-  function formatTime(value) {
+  function formatTime(value, timeZone) {
     if (!value) return "-";
     return new Intl.DateTimeFormat("zh-Hant-TW", {
       month: "2-digit",
@@ -35,6 +35,7 @@
       hour: "2-digit",
       minute: "2-digit",
       hour12: false,
+      timeZone,
     }).format(new Date(value));
   }
 
@@ -130,13 +131,55 @@
     `).join("");
   }
 
+  function renderReferralSample(items) {
+    const projectVisitors = new Set();
+    const bySource = new Map();
+    const sampleTimes = [];
+
+    for (const item of items) {
+      const timestamp = Date.parse(item.occurredAt);
+      if (Number.isFinite(timestamp)) sampleTimes.push(timestamp);
+
+      const path = item.routes?.[0]?.path;
+      if (!path?.startsWith("/pec-ai-agent-training/") || !item.visitor) continue;
+      projectVisitors.add(item.visitor);
+
+      const source = item.source?.trim();
+      if (!source || source === "直接進入") continue;
+      if (!bySource.has(source)) bySource.set(source, new Map());
+      const paths = bySource.get(source);
+      if (!paths.has(path)) paths.set(path, new Set());
+      paths.get(path).add(item.visitor);
+    }
+
+    const entries = [];
+    for (const [source, paths] of bySource) {
+      for (const [path, visitors] of paths) {
+        entries.push({ source, path: path.slice("/pec-ai-agent-training".length), count: visitors.size });
+      }
+    }
+    entries.sort((a, b) => b.count - a.count || a.source.localeCompare(b.source) || a.path.localeCompare(b.path));
+    const period = sampleTimes.length
+      ? formatTime(new Date(Math.min(...sampleTimes)), "Asia/Taipei") + " 至 " + formatTime(new Date(Math.max(...sampleTimes)), "Asia/Taipei") + "（台北）"
+      : "樣本時間未知";
+    const rows = entries.map(({ source, path, count }) =>
+      '<li><strong>' + formatNumber(count) + ' 位</strong>　' + escapeHtml(source) + ' → ' + escapeHtml(path) + '</li>'
+    ).join("");
+    return '<section class="visit-row" aria-labelledby="referralSampleTitle">' +
+      '<h3 id="referralSampleTitle">專案首站來源（最近樣本）</h3>' +
+      '<p>' + formatNumber(items.length) + ' 筆樣本，' + formatNumber(projectVisitors.size) +
+      ' 位可辨識訪客首站為此專案。' + escapeHtml(period) + '。</p>' +
+      (rows ? '<ul>' + rows + '</ul>' : empty("這批樣本未見可辨識來源。")) +
+      '<p>各列可能重疊。未列出的來源在完整期間的數量未知。</p></section>';
+  }
+
   function renderRecent(items) {
     const target = document.querySelector("#recentVisits");
     if (!items?.length) {
       target.innerHTML = empty("目前還沒有最近瀏覽資料。");
       return;
     }
-    target.innerHTML = items.map((item) => `
+    target.innerHTML = renderReferralSample(items) + items.map((item) => `
       <article class="visit-row">
         <div class="visit-head"><strong>${escapeHtml(item.visitor)}</strong><time>${escapeHtml(formatTime(item.occurredAt))}</time></div>
         <p>${escapeHtml(item.source)} · ${escapeHtml(item.device)}</p>
