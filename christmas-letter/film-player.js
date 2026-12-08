@@ -4,42 +4,81 @@
   const label = document.querySelector('.film-start-label');
   const status = document.querySelector('.film-player-status');
   if (!video || !start || !label || !status || typeof video.play !== 'function') return;
-  let loadingTimer;
-  const showStatus = (text) => { status.textContent = text; status.hidden = !text; };
-  const fail = () => {
-    clearTimeout(loadingTimer);
-    start.disabled = false;
+
+  const progressive = video.getAttribute('src');
+  const stream = video.dataset.stream;
+  const nativeStream = Boolean(stream && video.canPlayType('application/vnd.apple.mpegurl'));
+  let active = 'mp4';
+  let attempted = false;
+  let epoch = 0;
+  let waitingTimer;
+  let streamTimer;
+  const show = (text) => { status.textContent = text; status.hidden = !text; };
+  function clearTimers() { clearTimeout(waitingTimer); clearTimeout(streamTimer); }
+  function loading(text) {
+    clearTimeout(waitingTimer);
+    start.hidden = true;
+    if (text) show(text);
+    else waitingTimer = setTimeout(() => show(status.dataset.waiting), 900);
+  }
+  function offerRetry() {
+    clearTimers();
     label.textContent = start.dataset.retry;
     start.hidden = false;
-    showStatus(status.dataset.failed);
-  };
-  const play = (event) => {
-    clearTimeout(loadingTimer);
-    start.hidden = true;
-    if (event.type === 'click' && video.error) video.load();
-    showStatus('');
-    loadingTimer = setTimeout(() => showStatus(status.dataset.waiting), 900);
-  };
-  start.hidden = false;
-  start.addEventListener('click', (event) => {
-    play(event);
-    // Invoke synchronously inside the tap; do not await loading on iOS.
+    show(status.dataset.failed);
+  }
+  function failed() {
+    if (active === 'stream' && video.currentTime < .05) {
+      active = 'mp4';
+      clearTimers();
+      video.src = progressive;
+      loading(status.dataset.switching);
+      requestPlay();
+    } else {
+      offerRetry();
+    }
+  }
+  function requestPlay() {
+    const revision = ++epoch;
     try {
       const result = video.play();
       if (result && typeof result.catch === 'function') {
-        result.catch((err) => { if (err.name !== 'AbortError') fail(); });
+        result.catch((err) => {
+          if (revision !== epoch || err.name === 'AbortError') return;
+          failed();
+        });
       }
-    } catch { fail(); }
+    } catch { failed(); }
+  }
+  start.hidden = false;
+  start.addEventListener('click', () => {
+    clearTimers();
+    if (!attempted && nativeStream) {
+      active = 'stream';
+      video.src = stream;
+      streamTimer = setTimeout(() => {
+        if (active === 'stream' && video.currentTime < .05) failed();
+      }, 8500);
+    } else if (video.error) {
+      video.load();
+    }
+    attempted = true;
+    loading('');
+    // iOS/WebKit requires the call in the tap handler, not after an await.
+    requestPlay();
   });
-  video.addEventListener('play', play);
+  video.addEventListener('play', () => loading(''));
   video.addEventListener('playing', () => {
-    clearTimeout(loadingTimer);
-    showStatus('');
+    clearTimeout(waitingTimer);
+    show('');
+  });
+  video.addEventListener('timeupdate', () => {
+    if (video.currentTime >= .05) clearTimeout(streamTimer);
   });
   video.addEventListener('pause', () => {
-    clearTimeout(loadingTimer);
-    if (!video.error) showStatus('');
+    clearTimeout(waitingTimer);
+    if (!video.error) show('');
     if (!video.currentTime && !video.error) start.hidden = false;
   });
-  video.addEventListener('error', fail);
+  video.addEventListener('error', failed);
 })();
