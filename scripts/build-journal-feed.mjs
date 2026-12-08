@@ -26,6 +26,14 @@ function gitDate(file) {
 
 const items = [
   {
+    title: "How to Read I Ching Hexagram Lines: Start at the Bottom",
+    link: "https://mm7382.github.io/learn/en/how-to-read-hexagram-lines.html",
+    description: "Which line comes first? See how to number all six lines, read two trigrams, and find a changing line in a worked example.",
+    lang: "en",
+    when: new Date("2026-12-08T01:34:58Z"),
+    campaign: "yijian_english_lesson",
+  },
+  {
     title: "易經與紫微，一分鐘入門小測驗",
     link: "https://mm7382.github.io/learn/first-lesson-quiz.html",
     description: "易經第一爻從哪裡算？紫微命盤要先看宮位還是星曜？各試一題，看完白話解析，再選擇免費試讀、網頁排盤或 iPhone 下載。",
