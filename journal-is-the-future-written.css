@@ -101,3 +101,16 @@ html.sunlit body.river-time .rt-body{background:transparent!important}
  .river-time .rt-card-copy > span{margin-bottom:.65rem}
  .river-time .rt-card-copy strong{font-size:clamp(1.92rem,8.6vw,3rem)}
 }
+
+/* Bring the same photographic subject into the time chapter at two scales. */
+.river-time .rt-hero-photo img{object-position:center 50%}
+.river-time .rt-views{display:grid;grid-template-columns:1fr 1.36fr;gap:4px;padding:4px;background:#e1eae4}
+.river-time .rt-views-panel{position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:clamp(255px,47vw,455px)}
+.river-time .rt-views-panel img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.river-time .rt-views-close img{transform:scale(2.6);transform-origin:50% 40%}
+.river-time .rt-views-panel span{position:absolute;inset:auto auto .75rem .75rem;background:#fbf5df;color:#1a322a;padding:.35rem .6rem;font:750 .72rem/1.25 system-ui,sans-serif;letter-spacing:.055em}
+@media(max-width:600px){
+ .river-time .rt-views{grid-template-columns:1fr 1fr}
+ .river-time .rt-views-panel{min-height:clamp(154px,55vw,280px)}
+ .river-time .rt-views-panel span{bottom:.45rem;left:.45rem;font-size:.59rem;padding:.29rem .39rem}
+}
