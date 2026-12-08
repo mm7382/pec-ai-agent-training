@@ -314,7 +314,7 @@
     <summary><span>學習日誌</span><span class="lab-work-update" title="近 30 天有更新" aria-label="近 30 天有更新" hidden>新</span></summary>
     <ul class="lab-nav-options">
       <li><a href="journal.html">日誌總覽</a></li>
-      <li><a href="journal.html#recent-notes" data-content-updated="2026-11-30" data-updates-from="journal.html">全部紀錄</a></li>
+      <li><a href="journal.html#journal-latest" data-content-updated="2026-11-30" data-updates-from="journal.html">全部紀錄</a></li>
       <li><a href="journal.html#journal-path-ai">AI Agent 實作與學習</a></li>
       <li><a href="journal.html#journal-path-engineering">工程思維與工作方法</a></li>
       <li><a href="journal.html#tool-experiments">近期工具實驗</a></li>
@@ -342,7 +342,10 @@
   <div class="atelier-copy">
     <h1 id="atelier-title"><span lang="zh-Hant">我看見的未來，邀你一起走進來。</span><span lang="en">Come explore the future I see.</span></h1>
     <p><span lang="zh-Hant">透過故事、影像與 AI 實驗，分享對未來生活的想像。</span><span lang="en">Stories, films and AI experiments about what life could be like in the future.</span></p>
-    <a href="/future-world/" class="atelier-button" data-user-content><span lang="zh-Hant">走進未來世界</span><span lang="en">Step into the future</span></a>
+    <div style="display:flex;flex-wrap:wrap;gap:.65rem">
+      <a href="/future-world/" class="atelier-button" data-user-content><span lang="zh-Hant">走進未來世界</span><span lang="en">Step into the future</span></a>
+      <a href="journal.html#journal-latest" class="atelier-button" data-journal-entry data-user-content><span lang="zh-Hant">讀每日更新的日誌</span><span lang="en">Read the daily journal</span></a>
+    </div>
   </div>
   <img width="1536" height="1024" src="assets/campaign/christmas-fir.webp" alt="" fetchpriority="high">
 </section>
@@ -380,7 +383,7 @@
     <a href="yijian-app.html" class=""><span lang="zh-Hant">易見</span><span lang="en">YiJian</span></a>
     <a href="ziwei-app.html" class=""><span lang="zh-Hant">時來・紫微</span><span lang="en">Shilai Zi Wei</span></a>
     <a href="learning.html" class=""><span lang="zh-Hant">學習資源</span><span lang="en">Learning resources</span></a>
-    <a href="journal.html" class="" id="journal-home-feature"><span lang="zh-Hant">學習日誌</span><span lang="en">Learning journal</span></a>
+    <a href="journal.html#journal-latest" data-journal-entry><span lang="zh-Hant">學習日誌</span><span lang="en">Learning journal</span></a>
   </nav>
 </section>
 <details class="atelier-tour">
@@ -405,11 +408,11 @@
     <script>
       (() => {
         const christmasFeature = document.getElementById('christmas-home-feature');
-        const journalFeature = document.getElementById('journal-home-feature');
+        const journalLinks = document.querySelectorAll('[data-journal-entry]');
         function updateFeaturedLinks() {
           const lang = /^en/i.test(document.documentElement.lang) ? 'en' : 'zh-Hant';
           christmasFeature.href = 'christmas-letter/?lang=' + lang;
-          journalFeature.href = 'journal.html?lang=' + lang;
+          journalLinks.forEach(link => { link.href = 'journal.html?lang=' + lang + '#journal-latest'; });
         }
         updateFeaturedLinks();
         document.addEventListener('site-language-change', updateFeaturedLinks);
