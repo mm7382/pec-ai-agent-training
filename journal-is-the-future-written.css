@@ -82,3 +82,22 @@ html.sunlit body.river-time .rt-body{background:transparent!important}
 @media(min-width:601px){
  .river-time .rt-hero-photo img{height:clamp(365px,41vw,565px);max-height:none;object-position:center 72%}
 }
+
+/* One photographic composition, rather than another caption card. */
+.river-time .rt-card-poster{margin:clamp(1.7rem,4vw,3rem) 0 1.8rem}
+.river-time .rt-card-stage{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(320px,44vw,460px);overflow:hidden;background:#eeeeee}
+.river-time .rt-card-stage .rt-card-shot{position:absolute;inset:0 0 0 auto;height:100%;width:min(52%,510px);display:block;object-fit:cover;object-position:55% 72%;mask-image:linear-gradient(90deg,transparent,black 21%)}
+.river-time .rt-card-copy{position:relative;padding:2.2rem 0 2.2rem 5.5%;width:max-content;max-width:56%;color:#262221}
+.river-time .rt-card-copy > span{display:block;margin-bottom:1rem;font-size:.79rem;font-weight:800;letter-spacing:.13em;color:#6d3935}
+.river-time .rt-card-copy > span::before{content:"";display:inline-block;width:1.65rem;height:2px;background:#b92f37;margin-inline-end:.65rem;vertical-align:middle}
+.river-time .rt-card-copy strong{display:block;font-size:clamp(2.05rem,5.1vw,4.45rem);line-height:1.1;letter-spacing:-.075em;font-weight:820;text-wrap:nowrap}
+.river-time .rt-card-copy em{color:#b32131;font-style:normal}
+.river-time .rt-card-poster figcaption{display:flex;justify-content:flex-end;margin:0;padding:.4rem 0 0;background:transparent;border:0}
+.river-time .rt-card-poster a{color:var(--muted);font-size:.76rem;text-decoration:underline}
+@media(max-width:600px){
+ .river-time .rt-card-stage{display:flex;flex-direction:column;align-items:stretch;min-height:0}
+ .river-time .rt-card-stage .rt-card-shot{order:2;position:static;width:100%;height:auto;aspect-ratio:1.1;object-fit:cover;object-position:center 66%;mask-image:linear-gradient(180deg,transparent,black 15%)}
+ .river-time .rt-card-copy{order:1;width:auto;max-width:none;padding:1.35rem 1.2rem 0}
+ .river-time .rt-card-copy > span{margin-bottom:.65rem}
+ .river-time .rt-card-copy strong{font-size:clamp(1.92rem,8.6vw,3rem)}
+}
