@@ -227,6 +227,12 @@
 .journal-subscriptions { display:flex; flex-wrap:wrap; justify-content:center; column-gap:1rem; margin-top:.65rem; }
 .journal-subscriptions a { display:inline-flex; align-items:center; min-height:44px; color:#541722; text-decoration:underline; text-underline-offset:.18em; }
 .journal-subscriptions a:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.journal-footer-pages[hidden] { display:none; }
+.journal-footer-pages { row-gap:.45rem; }
+.journal-footer-pages button { min-height:44px; padding:.4rem .8rem; color:#541722; background:transparent; border:1px solid currentColor; border-radius:.35rem; font:inherit; cursor:pointer; }
+.journal-footer-pages button:disabled { opacity:.55; cursor:default; }
+.journal-footer-pages button:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+
 #christmas-letter-behind-scenes [data-christmas-lang="en"],
 html[data-site-language="en"] #christmas-letter-behind-scenes [data-christmas-lang="zh-Hant"] { display:none }
 html[data-site-language="en"] #christmas-letter-behind-scenes [data-christmas-lang="en"] { display:inline }
@@ -419,10 +425,12 @@ html[data-site-language="en"] :is(#i-swear-beyond-words,#studying-with-lucy,#fsd
     </section>
 
     <footer class="journal-footer"><p>持續記錄 AI 與工程實作的完整筆記。</p><a href="./privacy.html">隱私說明 Privacy</a>
-      <nav class="journal-subscriptions" aria-label="RSSAmp Journal webring">
-        <a href="https://rssamp.com/ring/journal/previous?from=https%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fjournal.html" rel="prev">← 上一站 / Previous</a>
-        <a href="https://rssamp.com/ring/journal">RSSAmp 日誌串聯 / Journal webring</a>
-        <a href="https://rssamp.com/ring/journal/next?from=https%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fjournal.html" rel="next">下一站 / Next →</a>
+      <nav class="journal-subscriptions journal-footer-pages" aria-label="站內日誌分頁 / Journal archive pages" hidden>
+        <button type="button" data-journal-step="-1" aria-controls="recent-notes">← 上一頁日誌 / Previous page</button>
+        <button type="button" data-journal-step="1" aria-controls="recent-notes">下一頁日誌 / Next page →</button>
+      </nav>
+      <nav class="journal-subscriptions" aria-label="站外日誌串聯 / External webring directory">
+        <a href="https://rssamp.com/ring/journal">RSSAmp 串聯目錄 / Webring directory ↗</a>
       </nav>
     </footer>
   </main>
@@ -433,6 +441,8 @@ html[data-site-language="en"] :is(#i-swear-beyond-words,#studying-with-lucy,#fsd
       const pager = archive.querySelector('.journal-pagination');
       const [previous, next] = pager.querySelectorAll('button');
       const pageNumber = pager.querySelector('.journal-page-number');
+      const footerPager = document.querySelector('.journal-footer-pages');
+      const footerButtons = [...footerPager.querySelectorAll('button')];
       const pageSize = 6;
       const lastPage = Math.max(0, Math.ceil(entries.length / pageSize) - 1);
       let page = 0;
@@ -443,6 +453,8 @@ html[data-site-language="en"] :is(#i-swear-beyond-words,#studying-with-lucy,#fsd
         pageNumber.textContent = `${page + 1} / ${lastPage + 1}`;
         previous.disabled = page === 0;
         next.disabled = page === lastPage;
+        footerButtons[0].disabled = previous.disabled;
+        footerButtons[1].disabled = next.disabled;
       }
 
       function followSectionLink() {
@@ -465,7 +477,15 @@ html[data-site-language="en"] :is(#i-swear-beyond-words,#studying-with-lucy,#fsd
         const link = event.target.closest('.journal-press-index a, .lab-main-nav a');
         if (link?.pathname === location.pathname && link.hash && link.hash === location.hash) followSectionLink();
       });
+      footerButtons.forEach((button) => button.addEventListener('click', () => {
+        archive.open = true;
+        showPage(page + Number(button.dataset.journalStep));
+        const heading = archive.querySelector('summary');
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: 'start' });
+      }));
       pager.hidden = lastPage === 0;
+      footerPager.hidden = lastPage === 0;
       showPage(0);
       addEventListener('hashchange', followSectionLink);
       followSectionLink();
