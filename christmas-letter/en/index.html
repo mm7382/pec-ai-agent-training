@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="../snow-window.css?v=20261208-fast-player">
   <script defer src="/assets/site-analytics.js?v=20261205-chimes"></script>
   <script defer src="../copy-viewing-link.js?v=20261205"></script>
-  <script defer src="../film-player.js?v=20261208-stream"></script>
+  <script defer src="../film-player.js?v=20261208-recovery"></script>
 <link rel="stylesheet" href="/pec-ai-agent-training/christmas-atelier.css?v=20261205-layout">
 </head>
 <body class="atelier atelier-film">
@@ -63,8 +63,9 @@
           <span aria-hidden="true">▶</span> <span class="film-start-label">Play film</span>
         </button>
       </div>
-      <p class="film-player-status" role="status" data-waiting="Loading the film…" data-switching="Switching to the backup player…" data-failed="The player could not start. Try opening the video file below." hidden></p>
+      <p class="film-player-status" role="status" data-stalled="Playback stopped responding. Retry or use the alternate player below." data-tap="The source has changed. Tap again to play." data-waiting="Loading the film…" data-switching="Switching to the backup player…" data-failed="The player could not start. Try opening the video file below." hidden></p>
       <div class="film-fallback-links">
+        <a class="film-fallback film-backup" href="https://cdn.jsdelivr.net/gh/mm7382/pec-ai-agent-training@d80a8e2e7dabe953e4d50f576fcd962a9c3d16dc/christmas-letter/christmas-eve-first-fifteen-mobile.mp4">Alternate player</a>
         <a class="film-fallback" href="../christmas-eve-first-fifteen-mobile.mp4">Open video file</a>
         <a class="film-fallback" href="../christmas-eve-first-fifteen-compatible.mp4">HD video</a>
       </div>

@@ -50,7 +50,7 @@
   <script defer src="../assets/site-languages.js?v=20261125"></script>
   <script defer src="/assets/site-analytics.js?v=20261205-chimes"></script>
   <script defer src="copy-viewing-link.js?v=20261205"></script>
-  <script defer src="film-player.js?v=20261208-stream"></script>
+  <script defer src="film-player.js?v=20261208-recovery"></script>
 <link rel="stylesheet" href="/pec-ai-agent-training/christmas-atelier.css?v=20261205-layout">
 </head>
 <body class="atelier atelier-film">
@@ -77,8 +77,9 @@
           <span aria-hidden="true">▶</span> <span class="film-start-label">播放影片</span>
         </button>
       </div>
-      <p class="film-player-status" role="status" data-waiting="影片載入中…" data-switching="正在切換備用播放器…" data-failed="播放器暫時無法播放，請試著開啟下方影片檔。" hidden></p>
+      <p class="film-player-status" role="status" data-stalled="播放暫停太久。可重試續播，或點下方「備用播放」。" data-tap="已切換來源，請再點一次播放。" data-waiting="影片載入中…" data-switching="正在切換備用播放器…" data-failed="播放器暫時無法播放，請試著開啟下方影片檔。" hidden></p>
       <div class="film-fallback-links">
+        <a class="film-fallback film-backup" href="https://cdn.jsdelivr.net/gh/mm7382/pec-ai-agent-training@d80a8e2e7dabe953e4d50f576fcd962a9c3d16dc/christmas-letter/christmas-eve-first-fifteen-mobile.mp4">備用播放</a>
         <a class="film-fallback" href="christmas-eve-first-fifteen-mobile.mp4">開啟影片檔</a>
         <a class="film-fallback" href="christmas-eve-first-fifteen-compatible.mp4">高畫質版</a>
       </div>
