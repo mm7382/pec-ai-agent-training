@@ -1,0 +1,44 @@
+<!doctype html>
+<html class="sunlit" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free AI Task Brief Checklist for Coding Agents | Future Lab</title>
+  <meta name="description" content="Copy five fields for a verifiable AI coding task. See a success case, a failure case, and a regression check, then try three free practice questions.">
+  <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/ai-task-brief-verification-checklist-en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Free AI Task Brief Checklist for Coding Agents">
+  <meta property="og:description" content="A five-field brief, a worked example, and three free exercises for checking AI coding work.">
+  <meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/ai-task-brief-verification-checklist-en.html">
+  <link rel="stylesheet" href="./journal-article.css?v=20260813-bilingual-2">
+  <link rel="stylesheet" href="./sunlit.css?v=20261124b">
+  <script defer src="/assets/site-analytics.js?v=workflow-share"></script>
+</head>
+<body class="journal-article-page">
+  <main class="journal-article-shell">
+    <a class="journal-back" href="./journal.html?lang=en#journal-latest">← Latest Future Lab journal entries</a>
+    <a class="journal-back" href="./ai-task-brief-challenge.html" lang="zh-Hant">繁體中文</a>
+    <header class="journal-article-header">
+      <h1>Free AI Task Brief Checklist for Coding Agents</h1>
+      <p class="journal-article-lede">An AI task brief says what should change, what should stay stable, and how someone can verify the result. Use these five fields with any coding assistant, then compare the reported checks with the brief.</p>
+      <a href="./ai-task-brief-challenge.html?lang=en">Try the three practice questions</a>
+    </header>
+    <article class="journal-article-body">
+      <h2>Copy these five fields</h2>
+      <dl>
+        <dt><strong>Deliverable</strong></dt><dd>State the change someone will be able to observe.</dd>
+        <dt><strong>Context</strong></dt><dd>Give the conditions needed to reproduce the problem.</dd>
+        <dt><strong>Sources</strong></dt><dd>Point to the relevant files, test data, or documented behavior.</dd>
+        <dt><strong>Boundaries</strong></dt><dd>List the behavior and content the change should preserve.</dd>
+        <dt><strong>Acceptance checks</strong></dt><dd>Describe the expected result for a successful action, a plausible failure, and a nearby behavior that could regress.</dd>
+      </dl>
+      <h2>Worked example for a form on mobile</h2>
+      <p>This practice case uses a fictional registration form. At 390 pixels wide, submit valid test data and expect a confirmation only after the server accepts it. Simulate a failed response and expect a retry message while the entered values remain in the form. Open the same form on desktop and check that its fields and layout still work.</p>
+      <p>At handoff, ask for the actual result of each check. Record any check the agent could not run as pending. A success toast by itself does not establish that the submission succeeded.</p>
+      <h2>Try it on a new task</h2>
+      <p><a href="./ai-task-brief-en.html">Fill in the five fields and export the brief as Markdown</a>, or <a href="./ai-task-brief-challenge.html?lang=en">practice with three workplace scenarios</a>. Both tools are free to use without an account.</p>
+      <p><a href="./journal.html?lang=en#journal-latest">Explore the Future Lab journal for daily experiments and worked examples.</a></p>
+    </article>
+  </main>
+</body>
+</html>
