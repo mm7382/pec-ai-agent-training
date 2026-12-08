@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/learning/sculta/tray-isometric.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="learn-sculta.css">
+<link rel="stylesheet" href="learn-sculta.css?v=field-guide-1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Sculta 實作：從 SKILL.md 做出第一個機殼 STEP", "description": "讀懂 Sculta 的 SKILL.md，用鎖定版本的本機 CLI 建一個有板柱和風扇孔的機殼托盤，匯出 STEP，再用 CAD 核對尺寸。", "inLanguage": "zh-Hant", "datePublished": "2026-12-08", "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "mainEntityOfPage": "https://mm7382.github.io/pec-ai-agent-training/pec-training/learn-sculta.html", "image": "https://mm7382.github.io/pec-ai-agent-training/assets/learning/sculta/tray-isometric.png"}</script>
 <script defer src="/assets/site-analytics.js"></script>
 </head>
@@ -27,13 +27,13 @@
 </header>
 <main class="page" id="main-content">
   <section class="hero">
-    <div><p class="kicker">公開教學／工程實作・2026.12.08</p><h1>讓 AI 畫機殼。<br>先把第一個 STEP 做對。</h1><p>讀懂 Sculta 的 SKILL.md，用鎖定版本的本機 CLI 建一個有板柱和風扇孔的機殼托盤，匯出 STEP，再用 CAD 核對尺寸。</p><div class="actions"><a class="pill primary" href="#step2">直接開始實作</a><a class="pill" href="https://github.com/wrong-nebula/sculta/blob/v0.4.6/SKILL.md">SKILL.md ↗</a></div></div>
-    <figure><img src="../assets/learning/sculta/tray-isometric.png" alt="機殼托盤的等角 CAD 渲染，顯示後板風扇孔、I/O 開口與內部板柱" width="950" height="950"><figcaption>實際模型渲染。托盤為自訂練習件，不是現成主機或硬體照片。</figcaption></figure>
+    <div class="hero-intro"><p class="kicker">公開教學／工程實作・2026.12.08</p><h1>讓 AI 畫機殼。<br>先把第一個 <span class="keep">STEP 做對。</span></h1><p>讀懂 Sculta 的 SKILL.md，用鎖定版本的本機 CLI 建一個有板柱和風扇孔的機殼托盤，匯出 STEP，再用 CAD 核對尺寸。</p><div class="actions"><a class="pill primary" href="#step2">直接開始實作</a><a class="pill" href="https://github.com/wrong-nebula/sculta/blob/v0.4.6/SKILL.md">SKILL.md ↗</a></div></div>
+    <figure class="hero-plate"><div class="plate-head"><b>FIG. 01</b><span>機殼托盤／等角投影</span></div><div class="plate-image"><img src="../assets/learning/sculta/tray-isometric.png" alt="機殼托盤的等角 CAD 渲染，顯示後板風扇孔、I/O 開口與內部板柱" width="950" height="950"></div><div class="plate-measure">140 × 110 × 38 mm</div><figcaption>實際模型渲染。托盤為自訂練習件，不是現成主機或硬體照片。</figcaption></figure>
   </section>
   <ol class="route"><li><a href="#step1"><strong>01</strong>先讀技能</a></li><li><a href="#step2"><strong>02</strong>本機做模型</a></li><li><a href="#step3"><strong>03</strong>開 STEP 驗收</a></li></ol>
   <section class="block" id="step1">
     <p class="kicker">01 / SKILL</p><h2>先讀技能，看它教 Agent 做什麼</h2><p><code>SKILL.md</code> 是交給 Agent 的操作指南，不是模型、不會幫你安裝工具，也不會自動獲得權限。Sculta 則是把建模指令算成實體幾何的引擎。第一次先用命令列，不必設定 MCP。</p>
-    <div class="columns"><div class="card"><h3>01／檔案開頭</h3><p><code>name: sculta</code> 是技能名稱；<code>description</code> 說它適合何時用，例如機殼、支架與出圖。</p></div><div class="card"><h3>02／工具介面</h3><p>先找「Choose Your Interface」：CLI 適合重跑一份檔案；MCP 適合反覆改模型、讀檢查結果。</p></div><div class="card"><h3>03／建模與驗收</h3><p>找 <code>units("mm")</code>、布林切孔和 <code>--strict</code>。確認匯出單一零件還是整個組立：多零件要看 <code>--scene</code>。</p></div></div><aside class="callout">可以這樣交辦 Agent：「先讀鎖定到 v0.4.6 的 <code>SKILL.md</code>，列出會跑的命令。只使用這份公開練習尺寸，產出 <code>.sculta</code>、<code>.step</code> 和預覽。停在檔案驗收，不要改全域設定或上傳任何資料。」</aside>
+    <div class="notes"><div class="note"><h3>01／檔案開頭</h3><p><code>name: sculta</code> 是技能名稱；<code>description</code> 說它適合何時用，例如機殼、支架與出圖。</p></div><div class="note"><h3>02／工具介面</h3><p>先找「Choose Your Interface」：CLI 適合重跑一份檔案；MCP 適合反覆改模型、讀檢查結果。</p></div><div class="note"><h3>03／建模與驗收</h3><p>找 <code>units("mm")</code>、布林切孔和 <code>--strict</code>。確認匯出單一零件還是整個組立：多零件要看 <code>--scene</code>。</p></div></div><aside class="callout">可以這樣交辦 Agent：「先讀鎖定到 v0.4.6 的 <code>SKILL.md</code>，列出會跑的命令。只使用這份公開練習尺寸，產出 <code>.sculta</code>、<code>.step</code> 和預覽。停在檔案驗收，不要改全域設定或上傳任何資料。」</aside>
   </section>
   <section class="block" id="step2">
     <p class="kicker">02 / LOCAL BUILD</p><h2>在空資料夾做一個機殼托盤</h2><p>準備 Node.js 和 npm。第一次安裝會從 npm 下載套件；以下只裝到練習資料夾，不改全域環境，也不需要 API 金鑰。我用的是 <code>sculta-3d@0.4.6</code> 的 WASM 版。</p>
@@ -68,7 +68,7 @@ tray = box(140,110,38,z0=0)
   <section class="block" id="step3">
     <p class="kicker">03 / CAD CHECK</p><h2>檔案能開只是第一關</h2><p>這個練習件已在 Mac 用固定版本生成；Sculta 回報 <code>WT=ok</code>、<code>NM=0</code>，幾何快檢無發現。我另外用 Open Cascade 的匯入工具讀回實際 STEP，量到外框 <b>140 × 110 × 38 mm</b>。這是幾何與匯入驗證，不是裝機驗證。</p>
     <div class="result-grid"><div><ol class="check"><li><b>先核外框與單位。</b> 匯入 CAD 用 mm，確認不是 1,000 倍的尺寸差。</li><li><b>再看孔位。</b> 用俯視或剖面核對四個板柱、孔中心距和盲孔底；從後視核對風扇和 I/O 開口。</li><li><b>最後放入真實零件的外形。</b> 帶入供應商 3D 或經核准的簡化包絡，檢查接頭、風扇厚度、螺絲與線材空間；不要把這個教學件當實際相容。</li></ol><div class="files"><a class="pill primary" href="../assets/learning/sculta/tray.step" download>下載 STEP（毫米）</a><a class="pill" href="../assets/learning/sculta/tray.glb" download>下載 GLB（3D 預覽）</a></div></div>
-      <figure class="result"><img src="../assets/learning/sculta/tray-preview.png" alt="實際托盤的四視圖，從俯視看四個板柱，從後視看風扇孔與 I/O 開口" width="850" height="850" loading="lazy"><figcaption>同一次生成的四視圖。換個視角，才看得出是否漏掉板柱或開孔。</figcaption></figure></div>
+      <figure class="result"><div class="plate-head"><b>FIG. 02</b><span>機殼托盤／四視圖</span></div><img src="../assets/learning/sculta/tray-preview.png" alt="實際托盤的四視圖，從俯視看四個板柱，從後視看風扇孔與 I/O 開口" width="850" height="850" loading="lazy"><figcaption>同一次生成的四視圖。換個視角，才看得出是否漏掉板柱或開孔。</figcaption></figure></div>
     <aside class="callout caution"><b>STEP 帶走的是幾何。</b> 它不等於原生 CAD 的參數、特徵樹、草圖或組立約束，這個範例也沒有建立公差、螺紋規格和散熱驗證。要管尺寸版本，保留 <code>tray.sculta</code>；要讓同事直接看外形，再給 STEP 或 GLB。</aside>
   </section>
   <section class="block"><h2>來源與版本</h2><ul class="refs"><li><a href="https://github.com/wrong-nebula/sculta/blob/v0.4.6/SKILL.md">Sculta 版本鎖定的 SKILL.md</a></li><li><a href="https://github.com/wrong-nebula/sculta/tree/v0.4.6">Sculta v0.4.6 程式碼與版本</a></li><li><a href="https://www.npmjs.com/package/sculta-3d/v/0.4.6">npm 的同版套件</a></li><li><a href="https://agentskills.io/specification">Agent Skills 開放規格</a></li><li><a href="https://github.com/kovacsv/occt-import-js">Open Cascade STEP 匯入工具</a></li></ul></section>
