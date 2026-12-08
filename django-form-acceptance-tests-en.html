@@ -1,0 +1,107 @@
+<!doctype html>
+<html class="sunlit" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing the Failure Path of a Django Form | Future Lab</title>
+  <meta name="description" content="Run three Django form tests for the empty form, invalid submission, and success redirect. See how a failed submission preserves what the visitor typed.">
+  <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/django-form-acceptance-tests-en.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Testing the Failure Path of a Django Form">
+  <meta property="og:description" content="A runnable Django 5.2 test fixture for form errors, preserved input, and redirects.">
+  <meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/django-form-acceptance-tests-en.html">
+  <link rel="stylesheet" href="./journal-article.css?v=20260813-bilingual-2">
+  <link rel="stylesheet" href="./sunlit.css?v=20261124b">
+  <script defer src="/assets/site-analytics.js?v=workflow-share"></script>
+</head>
+<body class="journal-article-page">
+  <main class="journal-article-shell">
+    <a class="journal-back" href="./journal.html?lang=en#journal-latest">← Latest Future Lab journal entries</a>
+    <header class="journal-article-header">
+      <div class="journal-article-meta"><span>Django testing</span><time datetime="2026-12-08">2026.12.08</time></div>
+      <h1>Testing the Failure Path of a Django Form</h1>
+      <p class="journal-article-lede">A registration form can pass its success test and still lose what someone typed when validation fails. Give the failure its own acceptance test.</p>
+    </header>
+    <article class="journal-article-body">
+      <h2>Three behaviors worth checking</h2>
+      <ol>
+        <li>A first visit to the form shows the email field without a validation error.</li>
+        <li>An invalid email shows the error and retains the value so the visitor can correct it.</li>
+        <li>A valid email redirects to the confirmation page.</li>
+      </ol>
+      <h2>Run the test fixture</h2>
+      <p>Save the following as <code>form_checks.py</code> in an isolated environment with Django 5.2 installed and run <code>python form_checks.py</code>. The fixture exercises Django's form handling and HTTP responses without a database. In your application, keep the existing form template, middleware, and persistence.</p>
+      <pre style="overflow-x:auto"><code>from django.conf import settings
+
+settings.configure(
+    SECRET_KEY=&quot;local-test-example&quot;,
+    ROOT_URLCONF=__name__,
+    ALLOWED_HOSTS=[&quot;testserver&quot;],
+    USE_I18N=False,
+)
+
+import django
+
+django.setup()
+
+from django import forms
+from django.http import HttpResponse
+from django.shortcuts import redirect
+from django.urls import path
+from django.utils.html import format_html
+from django.test import SimpleTestCase
+from django.test.runner import DiscoverRunner
+
+
+class SignupForm(forms.Form):
+    email = forms.EmailField()
+
+
+def signup(request):
+    form = SignupForm(request.POST if request.method == &quot;POST&quot; else None)
+    if request.method == &quot;POST&quot; and form.is_valid():
+        return redirect(&quot;signup-complete&quot;)
+    return HttpResponse(format_html(&quot;{}&quot;, form.as_p()))
+
+
+def signup_complete(request):
+    return HttpResponse(&quot;Registration complete&quot;)
+
+
+urlpatterns = [
+    path(&quot;signup/&quot;, signup),
+    path(&quot;signup/complete/&quot;, signup_complete, name=&quot;signup-complete&quot;),
+]
+
+
+class SignupChecks(SimpleTestCase):
+    def test_get_renders_an_empty_form(self):
+        response = self.client.get(&quot;/signup/&quot;)
+        self.assertContains(response, &#x27;name=&quot;email&quot;&#x27;)
+        self.assertNotContains(response, &quot;Enter a valid email address.&quot;)
+
+    def test_invalid_submission_shows_error_and_keeps_value(self):
+        response = self.client.post(&quot;/signup/&quot;, {&quot;email&quot;: &quot;not-an-email&quot;})
+        self.assertContains(response, &quot;Enter a valid email address.&quot;)
+        self.assertContains(response, &#x27;value=&quot;not-an-email&quot;&#x27;)
+        self.assertNotContains(response, &quot;Registration complete&quot;)
+
+    def test_valid_submission_redirects_to_confirmation(self):
+        response = self.client.post(&quot;/signup/&quot;, {&quot;email&quot;: &quot;reader@example.test&quot;})
+        self.assertRedirects(response, &quot;/signup/complete/&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    errors = DiscoverRunner(verbosity=2).run_tests([&quot;__main__.SignupChecks&quot;])
+    raise SystemExit(bool(errors))</code></pre>
+      <h2>Check that the test can catch the bug</h2>
+      <p>I ran all three checks with Django 5.2.20. To verify the failure-path test, I temporarily removed <code>and form.is_valid()</code> from the fixture. The invalid submission then redirected, and its test failed. The other two still passed.</p>
+      <p>These are server-side checks. For a mobile page, add a browser test to confirm that the visitor can see the error and reach the field they need to correct.</p>
+      <h2>Use the same approach in an AI coding brief</h2>
+      <p>Describe both outcomes before asking a coding agent to change a form. At handoff, ask which checks ran, with what result. <a href="./ai-task-brief-challenge.html?lang=en">Try the free three-question acceptance challenge</a> or <a href="./journal.html?lang=en#journal-latest">read the latest Future Lab journal entries</a>.</p>
+      <p><a href="https://docs.djangoproject.com/en/5.2/topics/forms/">Django form handling</a> · <a href="https://docs.djangoproject.com/en/5.2/topics/testing/tools/">Django testing tools</a></p>
+      <p><small>AI assisted in editing. The code and deliberate failure were run as described.</small></p>
+    </article>
+  </main>
+</body>
+</html>
