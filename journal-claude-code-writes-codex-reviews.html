@@ -85,6 +85,7 @@ PASS: cite the evidence.
 FAIL: give the file and line, defect type, and exact condition for passing.
 BLOCKED: name the missing evidence or decision.
 Keep the review read-only. After a fix, recheck affected criteria and dependencies.</textarea>
+<p><button type="button" hidden data-copy-review-template="review-handoff" aria-controls="review-handoff" aria-describedby="review-handoff-status" data-copied="Template copied." data-selected="Text selected. Use your device’s Copy command.">Copy English template</button> <span id="review-handoff-status" role="status"></span></p>
 <div data-review-template-zh lang="zh-Hant">
 <h3>繁中版｜AI 程式碼驗收模板</h3>
 <p>每張工單用一份。開工前先約定驗收條件，完成後交給另一個 Agent 獨立審查。</p>
@@ -104,6 +105,7 @@ Keep the review read-only. After a fix, recheck affected criteria and dependenci
 未通過：附檔案與行號、缺陷類型、重新通過的具體條件。
 待確認：列出缺少的證據或待決事項。
 修正後複查受影響的條件與依賴。</textarea>
+<p><button type="button" hidden data-copy-review-template="review-handoff-zh" aria-controls="review-handoff-zh" aria-describedby="review-handoff-zh-status" data-copied="已複製模板。" data-selected="已選取文字，請使用裝置的複製功能。">複製繁中模板</button> <span id="review-handoff-zh-status" role="status"></span></p>
 </div>
 <p>Want to rehearse the acceptance step? <a href="./ai-task-brief-challenge.html?lang=en&amp;utm_source=review_article&amp;utm_medium=internal&amp;utm_campaign=task_brief_challenge">Try three practice briefs</a>, then use the checklist to write your next ticket. <a lang="zh-Hant" href="./ai-task-brief-challenge.html?utm_source=review_article&amp;utm_medium=internal&amp;utm_campaign=task_brief_challenge">繁中練習</a></p>
 <p><a href="./learning.html?lang=en">Continue with the AI Agent training materials</a> · <a lang="zh-Hant" href="./learning.html?lang=zh-Hant">前往繁中 AI Agent 教材</a></p>
@@ -112,4 +114,25 @@ Keep the review read-only. After a fix, recheck affected criteria and dependenci
 <div class="journal-source"><div class="journal-tags"><span>Claude Code</span><span>Codex</span><span>AI Code Review</span><span>Multi-Agent Workflow</span><span>Acceptance Testing</span></div></div><p class="ai-disclosure" style="margin:2.5rem 0 0;padding-top:1rem;border-top:1px solid currentColor;opacity:.75;font-size:.9em">How this is made: these notes come from my own projects and experiments. I use AI assistants (Claude and Codex) heavily for drafting, translation and editing; I choose the topics and decide what gets published. — Michael Chuang</p>
 </article>
 <nav class="journal-related" aria-label="Related articles"><p>Keep reading</p><h2>AI agents in practice</h2><ul><li><a href="./journal-where-the-tokens-go.html">Where the tokens actually go: measuring a Claude Code session</a></li><li><a href="./journal-one-brain-many-agents-deep-dive.html">One Brain, Many Agents: a reviewed memory shared by Claude Code and Codex</a></li><li><a href="./journal-why-claude-code-felt-dumber.html">Why Claude Code felt dumber than Codex (it wasn't the model)</a></li><li><a href="./journal-ai-code-review-depth-en.html">AI code review depth</a></li><li><a href="./journal.html#journal-path-ai">Back to the journal</a></li></ul></nav>
-</main><script src="./tutorial-gate.js?v=20261201en"></script></body></html>
+</main><script src="./tutorial-gate.js?v=20261201en"></script><script>
+(() => {
+  for (const button of document.querySelectorAll('[data-copy-review-template]')) {
+    const field = document.getElementById(button.dataset.copyReviewTemplate);
+    const status = document.getElementById(button.getAttribute('aria-describedby'));
+    if (!field || !status) continue;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(field.value);
+        status.textContent = button.dataset.copied;
+      } catch {
+        field.focus();
+        field.select();
+        status.textContent = button.dataset.selected;
+      }
+    });
+  }
+})();
+</script>
+</body></html>
