@@ -61,3 +61,5 @@ main,.mast,.end{width:min(1360px,calc(100% - 6vw))}
 .story-frames figure img{aspect-ratio:4/5;object-fit:cover;object-position:60% 50%}
 .story-frames figcaption{font-size:.72rem}
 @media(max-width:695px){.script-spread{grid-template-columns:minmax(0,1fr)}.story-frames{background:#2f493c;padding:.45rem}.story-frames figcaption{color:#fff6e5;padding:.1rem .18rem .25rem}}
+/* Use the left edge of the third shot so the repaired toy stays in frame. */
+.story-frames figure:last-child img{object-position:27% 50%}
