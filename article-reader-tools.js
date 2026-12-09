@@ -3,11 +3,11 @@
   const messages = {
     'zh-Hant': {
       label: '分享與延伸閱讀', heading: '讀完接著看', share: '分享', copy: '複製連結', url: '頁面連結',
-      copied: '已複製連結', manual: '連結已選取，請用裝置的複製功能。',
+      copied: '已複製連結', subscribe: '新文章寄給我 →', manual: '連結已選取，請用裝置的複製功能。',
     },
     en: {
       label: 'Share and keep reading', heading: 'Keep reading', share: 'Share', copy: 'Copy link', url: 'Page link',
-      copied: 'Link copied', manual: 'Link selected. Use your device’s Copy command.',
+      copied: 'Link copied', subscribe: 'Get new articles by email →', manual: 'Link selected. Use your device’s Copy command.',
     },
   };
   const block = document.querySelector('.fl-reader-tools');
@@ -17,6 +17,7 @@
   const copy = block.querySelector('[data-reader-copy]');
   const field = block.querySelector('.fl-reader-copy-field');
   const status = block.querySelector('.fl-reader-status');
+  const subscribe = block.querySelector('[data-reader-subscribe]');
   const heading = block.querySelector('#fl-reader-heading');
   const links = [...block.querySelectorAll('[data-reader-href-zh]')];
   const language = () => {
@@ -42,6 +43,12 @@
     setText(heading, t.heading);
     setText(share, t.share);
     setText(copy, t.copy);
+    if (subscribe) {
+      const href = new URL(subscribe.href);
+      href.searchParams.set('lang', lang);
+      setAttr(subscribe, 'href', href.href);
+      setText(subscribe, t.subscribe);
+    }
     setAttr(field, 'aria-label', t.url);
     for (const a of links) {
       setAttr(a, 'href', a.dataset['readerHref' + suffix]);

@@ -25,7 +25,7 @@
 .fl-reader-tools .fl-reader-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem .75rem; }
 .fl-reader-tools .fl-reader-related + .fl-reader-actions { border-top: 1px solid #e4d8c8; padding-top: .85rem; margin-top: .85rem; }
 .fl-reader-tools [hidden] { display: none !important; }
-.fl-reader-tools:has(.fl-reader-actions[hidden]):not(:has(.fl-reader-related)) { display: none; }
+.fl-reader-tools:has(.fl-reader-actions[hidden]):not(:has(.fl-reader-related,.fl-reader-subscribe)) { display: none; }
 .fl-reader-tools button {
   appearance: none; margin: 0; padding: .4rem .8rem; border: 1px solid #2c5846; border-radius: .3rem;
   min-height: 44px; color: #214a38; background: #fffaf1; font: inherit; font-weight: 650; cursor: pointer;
@@ -37,3 +37,5 @@
 .fl-reader-tools .fl-reader-copy-field { width: 100%; min-width: 0; min-height: 44px; font: inherit; margin: 0; background: white; color: #2e2924; }
 @media (max-width: 590px) { .fl-reader-tools .fl-reader-related ul { grid-template-columns: 1fr; gap: .35rem; } }
 @media print { .fl-reader-tools .fl-reader-actions { display: none; } }
+
+.fl-reader-tools .fl-reader-subscribe { display: inline-flex; align-items: center; gap: .5em; min-height: 44px; margin-top: .38rem; color: #84252d; font-size: .92rem; font-weight: 700; text-underline-offset: .24em; }

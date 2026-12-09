@@ -90,13 +90,14 @@ for (const file of scope) {
   const path = file.includes('/') ? '../' : './';
   const dynamic = /assets\/site-languages\.js|mal\.siteLanguage\.v1/.test(code);
   code = code.replace(/<\/head>/i, `\n<!-- future-lab-article-assets:start -->
-<link rel="stylesheet" href="${path}article-reader-tools.css?v=20261210">
-<script defer src="${path}article-reader-tools.js?v=20261210"></script>
+<link rel="stylesheet" href="${path}article-reader-tools.css?v=20261210b">
+<script defer src="${path}article-reader-tools.js?v=20261210b"></script>
 <!-- future-lab-article-assets:end -->
 </head>`);
   const section = `\n<!-- future-lab-article-footer:start -->
 <aside class="fl-reader-tools" data-user-content data-reader-language="${lang}" data-reader-dynamic="${dynamic}" aria-label="${attrs}"><div class="fl-reader-inner">
 ${related}<div class="fl-reader-actions" hidden><button type="button" data-reader-share hidden>${lang === 'en' ? 'Share' : '分享'}</button><button type="button" data-reader-copy>${lang === 'en' ? 'Copy link' : '複製連結'}</button><p class="fl-reader-status" aria-live="polite"></p><input type="text" class="fl-reader-copy-field" aria-label="${lang === 'en' ? 'Page link' : '頁面連結'}" readonly hidden></div>
+<a class="fl-reader-subscribe" data-reader-subscribe data-fixed-home href="${path}journal.html?lang=${lang}#subscribe">${lang === 'en' ? 'Get new articles by email' : '新文章寄給我'} <span aria-hidden="true">→</span></a>
 </div></aside>
 <!-- future-lab-article-footer:end -->\n`;
   const place = code.toLowerCase().lastIndexOf('</main>');
