@@ -27,3 +27,14 @@ section{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:.95rem;borde
 .spread-main strong{color:#8d3423}.spread-note{max-width:48ch;color:#52352a}
 .body section{display:block}.body section h2{max-width:30ch}.body section p{max-width:69ch}
 @media(max-width:760px){.cover{grid-template-columns:1fr;gap:.45rem}.cover h1{font-size:clamp(2.75rem,10.4vw,4.35rem)}.spread{margin-top:1.3rem;padding:1rem}.raw-panel b{font-size:.63rem}}
+/* A comparison readers can interpret without inventing a data scale. */
+.result-proof{margin:.15rem 0 2rem}
+.result-ink{padding:clamp(1rem,4vw,2.8rem);color:#fff3df;background:#243128;border-inline-start:4px solid #c46845}
+.result-label{color:#f6c38d;font:700 .76rem/1.4 var(--mono);letter-spacing:.08em}
+.result-ink h3{margin:.55rem 0 1.25rem;color:#fff7e8;font:720 clamp(1.38rem,3.7vw,2.6rem)/1.25 var(--title)}
+.result-ink dl{margin:0;border-block:1px solid #798474}
+.result-ink dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:.65rem;align-items:center;padding:.5rem 0}
+.result-ink dl div+div{border-top:1px solid #798474}
+.result-ink dt{font-weight:720}.result-ink dd{margin:0;color:#e7e1d0}.result-ink dl div+div dd{color:#ffcc97;font-weight:760}
+.media-note{border-inline-start:2px solid #9a3624;padding-inline-start:.75em;color:#4e594c;font-size:.92rem!important}
+.before-close .result-ink{background:#263329}
