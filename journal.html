@@ -263,7 +263,7 @@ html.sunlit .journal-page #answer-machine.journal-feature{display:grid;grid-temp
 @media(max-width:700px){html.sunlit .journal-page #answer-machine.journal-feature{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="./journal-newspaper.css"><script defer src="./journal-newspaper.js"></script>
-<link rel="stylesheet" href="./journal-subscribe.css">
+<link rel="stylesheet" href="./journal-subscribe.css?v=20261210-postcard">
 </head>
 <body class="journal-page atelier atelier-journal"><header class="lab-header"><a href="index.html" class="lab-brand">未來實驗室</a><nav aria-label="主要分頁"><a href="index.html">首頁</a><a href="worlds.html">AI 世界</a><a href="works.html">作品</a><a href="learning.html">教學分享</a><a aria-current="page" href="journal.html">學習日誌</a><a href="about.html">關於本站</a><a href="services.html">合作服務</a></nav></header>
   <main class="journal-shell">
@@ -281,12 +281,20 @@ html.sunlit .journal-page #answer-machine.journal-feature{display:grid;grid-temp
 <div class="ed-grid" data-ed-locale="en" lang="en"><a class="ed-story ed-lead" href="./journal-answer-machine-en.html" data-entry="journal-answer-machine.html"><div class="ed-image"><img src="./assets/journal-answer-machine/hero.webp" alt="" width="1350" height="900" fetchpriority=high></div><div class="ed-copy"><div class="ed-meta"><span>New</span><time datetime="2026-12-09">12.09</time></div><h2>Why Can a Wrong Answer Sound So Reasonable?</h2><p>If humans and AI switch places, do they give the same reasons?</p><span class="ed-read">Read this ↗</span></div></a><div class="ed-lane"><div class="ed-lane-title">Keep reading <small aria-hidden="true">02 / 03</small></div><a class="ed-story ed-side" href="./journal-ai-dopamine-en.html" data-entry="journal-ai-dopamine.html"><div class="ed-image"><img src="./assets/journal-dopamine/cover.webp" alt="" width="1440" height="1024" loading=lazy></div><div class="ed-copy"><div class="ed-meta"><span>Journal</span><time datetime="2026-12-09">12.09</time></div><h3>Does AI Have Dopamine?</h3><p>Without dopamine, what keeps AI trying?</p><span class="ed-read">Read this ↗</span></div></a><a class="ed-story ed-side" href="./journal-turing-test-en.html" data-entry="journal-turing-test.html"><div class="ed-image"><img src="./assets/journal/turing-test/night-train.webp" alt="" width="1200" height="780" loading=lazy></div><div class="ed-copy"><div class="ed-meta"><span>Journal</span><time datetime="2026-12-09">12.09</time></div><h3>Am I Talking to a Human or an AI?</h3><p>Can you tell who is human from a conversation alone?</p><span class="ed-read">Read this ↗</span></div></a></div></div>
 </section>
     <section id="subscribe" class="journal-email" aria-labelledby="journal-email-title" data-user-content>
-      <div class="journal-email-copy">
-        <p class="journal-email-kicker"><span lang="zh-Hant">未來實驗室・新文通知</span><span lang="en">Future Lab · New posts</span></p>
-        <h2 id="journal-email-title"><span lang="zh-Hant">有新文章，寄信通知我</span><span lang="en">New journal entries, by email</span></h2>
-        <p id="journal-email-instructions"><span lang="zh-Hant">填寫 Email，點一下信裡的確認連結。之後有新日誌，就會寄信通知你。</span><span lang="en">Enter your email and click the confirmation link we send you. You’ll get an email when there’s a new journal entry.</span></p>
+      <div class="journal-email-postcard">
+        <p class="journal-email-kicker"><span lang="zh-Hant">未來實驗室・日誌郵件</span><span lang="en">Future Lab · Journal post</span></p>
+        <h2 id="journal-email-title"><span lang="zh-Hant">下一篇日誌，<br>寄到你信箱。</span><span lang="en">The next journal entry,<br>in your inbox.</span></h2>
+        <p class="journal-email-preview"><span lang="zh-Hant">AI 實驗、工程筆記、電影幕後。有新日誌時，你會收到文章標題、摘要和原文連結。</span><span lang="en">AI experiments, engineering notes and film behind the scenes. When a new entry is published, get its title, summary and a link to read it.</span></p>
+        <figure class="journal-email-stamp" aria-hidden="true">
+          <img src="./assets/learning/christmas-film/hero.jpg" alt="" width="854" height="480" loading="lazy">
+          <figcaption><span lang="zh-Hant">《聖誕襪裡的信》</span><span lang="en">A Letter in the Stocking</span></figcaption>
+        </figure>
       </div>
       <div class="journal-email-signup">
+        <div class="journal-email-edition">
+          <span lang="zh-Hant">免費訂閱・繁中日誌</span><span lang="en">Free subscription · English journal</span>
+        </div>
+        <p id="journal-email-instructions"><span lang="zh-Hant">輸入 Email → 打開確認信 → 點連結完成訂閱。</span><span lang="en">Enter your email, then click the link in the confirmation message to subscribe.</span></p>
         <form lang="zh-Hant" method="post" action="https://api.follow.it/subscription-form/SGlXc0tLUG12OEd6NVFjMkJoUjQ1THFpRFNyZ1RWdG5MTGsrTHpCS3E4dDRnbEY2RE9nTDAwaUhXV0hZaUhyVWEzQUlVMHVuNjFVeFFJM3Y0WHdBUTVFNEt5ckJOTzhqWWJKTnN6Y2RCWDdrWklZZUdZL0RtUnBZSzZRR2RuZkV8UzVjYVdKU3M1VXBDeHNhVGNURHRlNmJub3R5VEdGZmhDdjJ6ZzZ4RllVWT0=/8">
           <label for="journal-email-zh">Email（電子郵件）</label>
           <div class="journal-email-row"><input id="journal-email-zh" type="email" name="email" inputmode="email" autocomplete="email" required placeholder="name@example.com" aria-describedby="journal-email-instructions journal-email-service"><button type="submit">寄確認信</button></div>
@@ -295,7 +303,8 @@ html.sunlit .journal-page #answer-machine.journal-feature{display:grid;grid-temp
           <label for="journal-email-en">Email address</label>
           <div class="journal-email-row"><input id="journal-email-en" type="email" name="email" inputmode="email" autocomplete="email" required placeholder="name@example.com" aria-describedby="journal-email-instructions journal-email-service"><button type="submit">Send confirmation email</button></div>
         </form>
-        <p id="journal-email-service"><span lang="zh-Hant">免費訂閱。沒收到確認信，可看一下垃圾郵件。每封通知信都可以退訂。</span><span lang="en">Free to subscribe. Check your spam folder if the confirmation email doesn’t arrive. Unsubscribe from any update.</span> <a href="https://follow.it/info/privacy"><span lang="zh-Hant">由 follow.it 寄送</span><span lang="en">Delivered by follow.it</span></a></p>
+        <p id="journal-email-service"><span lang="zh-Hant">沒收到確認信？可看一下垃圾郵件。每封通知信都可以退訂。</span><span lang="en">No confirmation email? Check your spam folder. Unsubscribe from any update.</span> <a href="https://follow.it/info/privacy"><span lang="zh-Hant">由 follow.it 寄送</span><span lang="en">Delivered by follow.it</span></a></p>
+        <p class="journal-email-rss"><a lang="zh-Hant" href="./journal-feed.xml" type="application/rss+xml">也可以用 RSS 訂閱 ↗</a><a lang="en" href="./journal-feed-en.xml" type="application/rss+xml">Prefer RSS? Subscribe here ↗</a></p>
       </div>
     </section>
         <nav class="journal-press-index" aria-label="日誌分類 Journal categories">
