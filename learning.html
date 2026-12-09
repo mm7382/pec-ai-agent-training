@@ -15,7 +15,17 @@
 <link rel="stylesheet" href="campaign.css">
   <link rel="stylesheet" href="learning-reading-room.css?v=20261209-studio-3">
   <script>
-    window.SitePageTranslations = { dictionary: {
+    const scultaLesson = {
+      "zh-Hant": "/pec-ai-agent-training/pec-training/learn-sculta.html",
+      en: "/pec-ai-agent-training/pec-training/learn-sculta-en.html"
+    };
+    window.SitePageTranslations = { nativeRoutes: {
+      [scultaLesson["zh-Hant"]]: scultaLesson,
+      [scultaLesson.en]: scultaLesson
+    }, dictionary: {
+      "Sculta 實作：從 SKILL.md 做出第一個機殼 STEP": {"zh": "Sculta 實作：從 SKILL.md 做出第一個機殼 STEP", "en": "Build your first STEP enclosure with Sculta"},
+      "讀懂 Sculta 的 SKILL.md，用鎖定版本的本機 CLI 建一個有板柱和風扇孔的機殼托盤，匯出 STEP，再用 CAD 核對尺寸。": {"zh": "讀懂 Sculta 的 SKILL.md，用鎖定版本的本機 CLI 建一個有板柱和風扇孔的機殼托盤，匯出 STEP，再用 CAD 核對尺寸。", "en": "Use the pinned Sculta CLI to model a tray with board standoffs and a fan opening. Export the STEP file and check its dimensions in CAD."},
+      "機殼": {"zh": "機殼", "en": "Enclosure"},
       "搜尋": { zh: "搜尋", en: "Search" },
       "搜尋教材": { zh: "搜尋教材", en: "Search lessons" },
       "今天想完成什麼？": { zh: "今天想完成什麼？", en: "What would you like to do today?" },
