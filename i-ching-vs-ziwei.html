@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>易經和紫微斗數有什麼差別？初學者怎麼選｜未來實驗室</title>
-  <meta name="description" content="易經從卦象與爻辭入門，紫微斗數從出生資料排命盤。用一張表看懂兩者需要哪些資料、第一步怎麼學，再選適合你的 iPhone App。">
+  <meta name="description" content="易經從卦象與爻辭入門，紫微斗數從出生資料排命盤。先在網頁辨認陰陽爻、從範例命盤找命宮，再選適合你的 iPhone App。">
   <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/i-ching-vs-ziwei.html">
   <link rel="icon" href="favicon.svg">
   <link id="future-lab-typography" rel="stylesheet" href="/assets/future-lab-c2.css?v=20261202">
@@ -33,7 +33,22 @@
     .store { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; padding: 0 .7rem; box-sizing: border-box; border-radius: .35rem; background: #743525; color: #fffaf1; text-decoration: none; }
     .store:hover { text-decoration: underline; }
     .details { margin-bottom: 0; }
-    @media (max-width: 46rem) { .cards { grid-template-columns: minmax(0, 1fr); } }
+    .try-section { margin-block: 2rem; }
+    .try-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .exercise { background: #fffaf1; border: 1px solid #ccbaa6; border-radius: .9rem; padding: clamp(1rem, 3vw, 1.5rem); }
+    .exercise h3 { margin-block: 0 .55rem; font-size: 1.3rem; }
+    .exercise figure { margin: 1rem 0; }
+    .exercise figcaption { margin-top: .35rem; font-size: .9rem; }
+    .yao-lines, .palace-sample { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; padding: 0; list-style: none; }
+    .yao-lines li, .palace-sample li { padding: .55rem; border: 1px solid #ccbaa6; border-radius: .35rem; background: #f7f1e5; text-align: center; }
+    .yao { display: flex; gap: .5rem; width: min(6rem, 90%); height: .5rem; margin: .45rem auto; }
+    .yao span { flex: 1; border-radius: .08rem; background: #743525; }
+    .exercise details { margin-block: .5rem; border: 1px solid #ccbaa6; border-radius: .35rem; }
+    .exercise summary { min-height: 44px; box-sizing: border-box; padding: .5rem .7rem; color: #743525; cursor: pointer; }
+    .exercise summary:focus-visible { outline: 3px solid #743525; outline-offset: 2px; }
+    .exercise details p { margin: 0; padding: 0 .7rem .65rem; }
+    .exercise .store { margin-top: .65rem; }
+    @media (max-width: 46rem) { .cards, .try-grid { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
@@ -41,6 +56,7 @@
     <a href="index.html?lang=zh-Hant">未來實驗室</a>
     <h1>易經和紫微斗數有什麼差別？</h1>
     <p class="intro">想從一個生活問題開始，可以先學易經的卦象與爻辭。想拿自己的命盤練習，就從紫微斗數的命宮與星曜開始。</p>
+    <p><a href="#try">先做兩題免安裝練習 ↓</a></p>
     <table class="compare" aria-label="易經與紫微斗數入門比較">
       <thead>
         <tr><th scope="col">入門</th><th scope="col">易經</th><th scope="col">紫微斗數</th></tr>
@@ -51,6 +67,59 @@
         <tr><th scope="row">第一步</th><td>認識陰陽爻，再看動爻如何形成變卦。</td><td>先找到命宮，看看宮內有哪些星曜。</td></tr>
       </tbody>
     </table>
+    <section class="try-section" id="try" aria-labelledby="try-heading">
+      <h2 id="try-heading">先試一次，再選 App</h2>
+      <div class="try-grid">
+        <section class="exercise" aria-labelledby="try-yao">
+          <h3 id="try-yao">易經｜哪一條是陽爻？</h3>
+          <figure>
+            <ul class="yao-lines">
+              <li><strong>A</strong><span class="yao" role="img" aria-label="一條連續的橫線"><span></span></span></li>
+              <li><strong>B</strong><span class="yao" role="img" aria-label="中間斷開的橫線"><span></span><span></span></span></li>
+            </ul>
+            <figcaption>比較兩條橫線的中間。</figcaption>
+          </figure>
+          <details name="yao-answer">
+            <summary>選 A</summary>
+            <p><strong>答對了。</strong> 一整條連續的橫線是陽爻，中間斷成兩段的是陰爻。</p>
+          </details>
+          <details name="yao-answer">
+            <summary>選 B</summary>
+            <p>B 是陰爻。看看 A 的橫線，它從左到右連成一整條，這就是陽爻。</p>
+          </details>
+          <a class="store" href="https://apps.apple.com/tw/app/id6816324095">下載易見，繼續學八卦</a>
+        </section>
+        <section class="exercise" aria-labelledby="try-palace">
+          <h3 id="try-palace">紫微斗數｜哪一格是命宮？</h3>
+          <figure>
+            <ul class="palace-sample">
+              <li><strong>A</strong>　財帛</li>
+              <li><strong>B</strong>　官祿</li>
+              <li><strong>C</strong>　命宮</li>
+              <li><strong>D</strong>　遷移</li>
+            </ul>
+            <figcaption>示意圖只列出四個宮位。每張命盤的命宮位置可能不同，讀盤時先找宮位名稱。</figcaption>
+          </figure>
+          <details name="palace-answer">
+            <summary>選 A</summary>
+            <p>A 標示「財帛」。試著在其他格找「命宮」兩個字。</p>
+          </details>
+          <details name="palace-answer">
+            <summary>選 B</summary>
+            <p>B 標示「官祿」。看盤時，可以先讀每一格的宮位名稱。</p>
+          </details>
+          <details name="palace-answer">
+            <summary>選 C</summary>
+            <p><strong>答對了。</strong> C 標示「命宮」。到自己的命盤上找到同樣的標籤，再看看那一格有哪些星曜。</p>
+          </details>
+          <details name="palace-answer">
+            <summary>選 D</summary>
+            <p>D 標示「遷移」。在這張示意圖，命宮標在 C。</p>
+          </details>
+          <a class="store" href="https://apps.apple.com/tw/app/id6821574290">下載時來・紫微，繼續看盤</a>
+        </section>
+      </div>
+    </section>
     <div class="cards">
       <section class="card" aria-labelledby="yijian-heading">
         <div>
