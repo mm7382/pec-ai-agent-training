@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sculta tutorial: From SKILL.md to your first enclosure STEP｜Future Lab</title>
-<meta name="description" content="Read Sculta’s SKILL.md, build a tray with PCB standoffs and fan holes using a pinned local CLI, then export and check the STEP.">
+<meta name="description" content="Download a sample PC enclosure STEP in millimeters. Check the tray dimensions, motherboard standoffs, fan and I/O openings in CAD, then follow the Sculta build.">
 <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/pec-training/learn-sculta-en.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://mm7382.github.io/pec-ai-agent-training/pec-training/learn-sculta.html">
 <link rel="alternate" hreflang="en" href="https://mm7382.github.io/pec-ai-agent-training/pec-training/learn-sculta-en.html">
 <link rel="alternate" hreflang="x-default" href="https://mm7382.github.io/pec-ai-agent-training/pec-training/learn-sculta.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Sculta tutorial: From SKILL.md to your first enclosure STEP">
-<meta property="og:description" content="Read Sculta’s SKILL.md, build a tray with PCB standoffs and fan holes using a pinned local CLI, then export and check the STEP.">
+<meta property="og:description" content="Download a sample PC enclosure STEP in millimeters. Check the tray dimensions, motherboard standoffs, fan and I/O openings in CAD, then follow the Sculta build.">
 <meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/pec-training/learn-sculta-en.html">
 <meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/learning/sculta/tray-isometric.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="learn-sculta.css?v=20261209-studio-3">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Sculta tutorial: From SKILL.md to your first enclosure STEP", "description": "Read Sculta’s SKILL.md, build a tray with PCB standoffs and fan holes using a pinned local CLI, then export and check the STEP.", "inLanguage": "en", "datePublished": "2026-12-08", "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "mainEntityOfPage": "https://mm7382.github.io/pec-ai-agent-training/pec-training/learn-sculta-en.html", "image": "https://mm7382.github.io/pec-ai-agent-training/assets/learning/sculta/tray-isometric.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Sculta tutorial: From SKILL.md to your first enclosure STEP", "description": "Download a sample PC enclosure STEP in millimeters. Check the tray dimensions, motherboard standoffs, fan and I/O openings in CAD, then follow the Sculta build.", "inLanguage": "en", "datePublished": "2026-12-08", "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "mainEntityOfPage": "https://mm7382.github.io/pec-ai-agent-training/pec-training/learn-sculta-en.html", "image": "https://mm7382.github.io/pec-ai-agent-training/assets/learning/sculta/tray-isometric.png"}</script>
 <script defer src="/assets/site-analytics.js"></script>
 </head>
 <body>
@@ -27,7 +27,7 @@
 </header>
 <main class="page" id="main-content">
   <section class="hero">
-    <div class="hero-intro"><p class="kicker">PUBLIC LESSON / ENGINEERING PRACTICE · DEC 8, 2026</p><h1>Ask AI to draw a case.<br>Start with a STEP <span class="keep">you can check.</span></h1><p>Read Sculta’s SKILL.md, build a tray with PCB standoffs and fan holes using a pinned local CLI, then export and check the STEP.</p><div class="actions"><a class="pill primary" href="#step2">Start the exercise</a><a class="pill" href="https://github.com/wrong-nebula/sculta/blob/2ec798f89f7729c6f6c2cfd798ac2d33be161a9f/SKILL.md">SKILL.md ↗</a></div></div>
+    <div class="hero-intro"><p class="kicker">PUBLIC LESSON / ENGINEERING PRACTICE · DEC 8, 2026</p><h1>Ask AI to draw a case.<br>Start with a STEP <span class="keep">you can check.</span></h1><p>Read Sculta’s SKILL.md, build a tray with PCB standoffs and fan holes using a pinned local CLI, then export and check the STEP.</p><div class="actions"><a class="pill primary" href="../assets/learning/sculta/tray.step" download>Download sample STEP</a><a class="pill" href="#step3">CAD acceptance checklist</a><a class="pill" href="#step2">Start the exercise</a><a class="pill" href="https://github.com/wrong-nebula/sculta/blob/2ec798f89f7729c6f6c2cfd798ac2d33be161a9f/SKILL.md">SKILL.md ↗</a></div></div>
     <figure class="hero-plate"><div class="plate-head"><b>FIG. 01</b><span>TRAY / ISOMETRIC</span></div><div class="plate-image"><img src="../assets/learning/sculta/tray-isometric.png" alt="Isometric CAD render of a tray with rear fan and I/O openings, with a board standoff visible" width="950" height="950"></div><dl class="plate-dimensions"><div><dt>Length</dt><dd>140 mm</dd></div><div><dt>Width</dt><dd>110 mm</dd></div><div><dt>Height</dt><dd>38 mm</dd></div></dl><figcaption>Rendered from the actual tutorial geometry. A synthetic tray, not a photograph or a complete PC.</figcaption></figure>
   </section>
   <ol class="route"><li><a href="#step1"><strong>01</strong>Read the Skill</a></li><li><a href="#step2"><strong>02</strong>Build locally</a></li><li><a href="#step3"><strong>03</strong>Verify the STEP</a></li></ol>
@@ -72,6 +72,7 @@ tray = box(140,110,38,z0=0)
     <aside class="callout caution"><b>STEP exchanges geometry.</b> Do not expect this export to carry native CAD parameters, sketches, feature history or assembly mates. The exercise has no validated tolerance, threads or thermal design. Keep <code>tray.sculta</code> to change the design; share STEP or GLB when someone needs the shape.</aside>
   </section>
   <section class="block source-ledger"><h2>Sources and versions</h2><ul class="refs"><li><a href="https://github.com/wrong-nebula/sculta/blob/2ec798f89f7729c6f6c2cfd798ac2d33be161a9f/SKILL.md">Sculta’s version-pinned SKILL.md</a></li><li><a href="https://github.com/wrong-nebula/sculta/tree/2ec798f89f7729c6f6c2cfd798ac2d33be161a9f">Sculta v0.4.6 source after the rename</a></li><li><a href="https://www.npmjs.com/package/sculta-3d/v/0.4.6">Pinned npm package</a></li><li><a href="https://agentskills.io/specification">Open Agent Skills specification</a></li><li><a href="https://github.com/kovacsv/occt-import-js">Open Cascade STEP importer</a></li></ul></section>
+  <section class="block"><p class="kicker">NEXT / FROM CAD TO ASSEMBLY</p><h2>The STEP opens. How do you know the enclosure actually fits?</h2><p>Turn connector clearance, I/O positions and cable space into checks someone else can repeat.</p><div class="actions"><a class="pill primary" href="ai-enclosure-acceptance-workflow-en.html">Read the acceptance workflow</a></div></section>
   <footer class="footer"><a href="../journal-sculta-pc-enclosure-en.html">Read the Journal: Will the motherboard fit?</a><a href="../learning.html?lang=en">Back to learning resources</a></footer>
 </main>
 </body>
