@@ -8,6 +8,8 @@ const root = new URL("../", import.meta.url);
 const SITE = "https://mm7382.github.io/pec-ai-agent-training/";
 const LIMIT = 50;
 const CHALLENGE = "ai-task-brief-challenge.html";
+// Preserve the timestamp from the already published bilingual challenge entries.
+const CHALLENGE_PUBLISHED_AT = "2026-12-07T07:20:46Z";
 
 const decode = (s) =>
   s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
@@ -50,6 +52,7 @@ for (const file of readdirSync(root)) {
   const link = pick(html, /<link[^>]+rel="canonical"[^>]+href="([^"]+)"/) || SITE + file;
   if (!title) continue;
   const date =
+    (file === CHALLENGE ? CHALLENGE_PUBLISHED_AT : undefined) ||
     pick(html, /"datePublished"\s*:\s*"([^"]+)"/) ||
     pick(html, /article:published_time"\s+content="([^"]+)"/) ||
     pick(html, /<time[^>]+datetime="([^"]+)"/) ||
