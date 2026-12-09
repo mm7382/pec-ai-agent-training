@@ -344,6 +344,7 @@
     <p><span lang="zh-Hant">透過故事、影像與 AI 實驗，分享對未來生活的想像。</span><span lang="en">Stories, films and AI experiments about what life could be like in the future.</span></p>
     <div style="display:flex;flex-wrap:wrap;gap:.65rem">
       <a href="/future-world/" class="atelier-button" data-user-content><span lang="zh-Hant">走進未來世界</span><span lang="en">Step into the future</span></a>
+      <a href="eden-decision-replay.html" class="atelier-button" id="eden-home-replay" data-user-content><span lang="zh-Hant">猜猜 AI 居民怎麼做</span><span lang="en">Guess what Eden’s AI residents did</span></a>
       <a href="journal.html#journal-latest" class="atelier-button" data-journal-entry data-user-content><span lang="zh-Hant">讀每日更新的日誌</span><span lang="en">Read the daily journal</span></a>
     </div>
   </div>
@@ -408,10 +409,12 @@
     <script>
       (() => {
         const christmasFeature = document.getElementById('christmas-home-feature');
+        const edenReplay = document.getElementById('eden-home-replay');
         const journalLinks = document.querySelectorAll('[data-journal-entry]');
         function updateFeaturedLinks() {
           const lang = /^en/i.test(document.documentElement.lang) ? 'en' : 'zh-Hant';
           christmasFeature.href = 'christmas-letter/?lang=' + lang;
+          edenReplay.href = lang === 'en' ? 'eden-decision-replay-en.html?lang=en' : 'eden-decision-replay.html?lang=zh-Hant';
           journalLinks.forEach(link => { link.href = 'journal.html?lang=' + lang + '#journal-latest'; });
         }
         updateFeaturedLinks();
