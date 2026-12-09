@@ -25,9 +25,6 @@
 .before-close dt{font:600 clamp(1.45rem,3vw,2.4rem)/1.4 Georgia,'Songti TC',serif}
 .repair-verdict{background:transparent;color:var(--ink);border-top:2px solid var(--blue);padding:0}
 .repair-verdict a{color:var(--blue)}
-.repair-verdict .breakfast{max-width:none;padding:clamp(28px,5vw,65px);background:linear-gradient(90deg,#171b20ed,#171b20be 44%,transparent 82%),url(assets/cell-editorial-0.webp) center/cover;color:white}
-.breakfast h3{font:600 clamp(2rem,4.6vw,4.3rem)/1.18 Georgia,'Songti TC',serif;max-width:12em;text-wrap:balance;margin:0 0 .7em}
-.breakfast p{max-width:46%;margin:0}
 @media(max-width:680px){
  #marker-expression{grid-template-columns:1fr;min-height:0;padding:20px;background-position:center top;background-size:100% 170px}
  #marker-expression .slide-value b{grid-row:1;grid-column:1;height:150px;align-content:center}
@@ -38,6 +35,7 @@
  .trial-numbers{display:flex;gap:2rem}.trial-numbers>div+div{margin:0;border:0;padding:0}
  .blood-layout img{max-height:240px;object-fit:cover}
  .before-close dl{grid-template-columns:1fr;gap:.65em}
- .repair-verdict .breakfast{padding:225px 20px 24px;background:#25231f url(assets/cell-editorial-0.webp) center top/100% 205px no-repeat}
- .breakfast p{max-width:none}
 }
+.repair-verdict .closing-question{max-width:710px;margin:auto;padding:1.7rem 12px 2rem;border-top:2px solid var(--blue)}
+.closing-question h3{margin:0;color:var(--blue);font:600 clamp(1.8rem,4vw,3.1rem)/1.25 Georgia,'Songti TC',serif;text-wrap:balance}
+.closing-question p{margin:1rem 0 0;line-height:1.8}
