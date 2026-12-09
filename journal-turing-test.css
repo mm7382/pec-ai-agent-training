@@ -55,3 +55,31 @@ html body:not(.cinema) .tt-shell .tt-hero {
 }
 html body:not(.cinema) .tt-shell .tt-hero :is(h1,.tt-lede) { color: #fff6e9 !important; }
 html body:not(.cinema) .tt-shell .tt-hero .tt-kicker { color: #efc497 !important; }
+
+/* A railway-window poster opens the feature. The reveal uses the reader's own guess. */
+html body:not(.cinema) .tt-shell .tt-hero { display:grid; isolation:isolate; grid-template-columns:1fr; overflow:hidden }
+.tt-shell .tt-hero > :is(figure,div) { grid-area:1/1 }
+.tt-shell .tt-hero figure { position:relative; z-index:-1; min-width:0 }
+.tt-shell .tt-hero figure img { position:absolute; inset:0; height:100%; width:100%; max-height:none; object-fit:cover; object-position:50% 60% }
+.tt-shell .tt-hero figure::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#08131bed 0%,#08131bbe 42%,#08131b12 88%) }
+.tt-shell .tt-hero figcaption { position:absolute; bottom:0; right:0; z-index:1; max-width:53%; background:#101923c9; font-size:.72rem }
+.tt-shell .tt-hero > div { align-self:center; padding:clamp(2rem,7vw,5.5rem) clamp(1.2rem,6vw,5rem) 4.5rem }
+.tt-shell .tt-hero h1 { font:600 clamp(3.35rem,8vw,7.5rem)/1.03 Georgia,"Songti TC",serif; margin:.35em 0; letter-spacing:-.065em; text-wrap:balance }
+.tt-hero h1 em { font-weight:400; color:#ffc984 }
+.tt-shell .tt-hero .tt-lede { max-width:34ch; text-shadow:0 1px 5px #000 }
+.tt-shell .tt-article { background:transparent; }
+.tt-section:first-child p::first-letter { float:left; font:500 3.3em/.95 Georgia,"Songti TC",serif; margin:.08em .12em 0 0; color:#883b26 }
+.blind-proof { margin:2rem 0 3.3rem; padding:clamp(1.25rem,5vw,3.3rem); background:#191c23; color:#fff7e3; border-inline:.38rem dotted #f4eee0 }
+.blind-proof .blind-label,.blind-proof figcaption { color:#e5cfae; font-size:.85rem }
+.blind-pair { display:flex; flex-wrap:wrap; gap:.6rem 2rem; margin:1.2rem 0; color:#ffc984; font:700 .95rem/1.6 ui-monospace,monospace }
+.blind-pair span { border-bottom:3px solid #ffc984; padding-bottom:.3em }
+.blind-proof strong { display:block; font:500 clamp(1.7rem,4vw,3rem)/1.24 Georgia,"Songti TC",serif; color:#fff7e3 }
+.blind-proof details { margin:1.25rem 0; color:#fff7e3 }.blind-proof summary { cursor:pointer; text-decoration:underline; text-underline-offset:.3em }.blind-proof details p { color:inherit }
+.tt-video .cinema-poster { display:grid; height:100%; align-items:end; text-align:left; padding:5%; background:repeating-conic-gradient(from 35deg at 76% 48%,#172c37 0deg 12deg,#204556 12deg 24deg); color:#fff5d8 }
+.cinema-poster b { font:italic 600 clamp(1.3rem,4vw,3rem)/1.1 Georgia,"Songti TC",serif; background:#152b36; padding:.1em .2em }
+.tt-play .tt-play-icon { border-radius:50%; width:3.6rem; height:3.6rem; background:#f6c17c; color:#20292c }
+.tt-article .tt-conclusion { border:0; padding:2rem 0; }
+.tt-article .tt-final-question { margin:1.8rem 0; width:min(100%,36ch); padding:1.1em 0 0; border:0; border-top:.24rem solid #ae562b; font-weight:400; line-height:1.4 }
+.tt-article .tt-sources { display:grid; grid-template-columns:minmax(7em,1fr) 2.6fr; gap:1em; border-top:1px solid #b8a98d; padding-top:1.3em }
+.tt-sources ol {margin:0}
+@media(max-width:620px){.tt-shell .tt-hero figcaption{max-width:100%}.tt-article .tt-sources{grid-template-columns:1fr}.tt-shell .tt-hero figure::after{background:linear-gradient(90deg,#08131bea,#08131b70)}}

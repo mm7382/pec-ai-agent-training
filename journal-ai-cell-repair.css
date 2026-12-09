@@ -89,3 +89,22 @@ section{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:.95rem;borde
   .cover, .body .evidence-stage > div { grid-template-columns: minmax(0,1fr); }
   .body .evidence-stage :is(h2,p) { grid-column: 1; grid-row: auto; }
 }
+
+/* A circular field of view introduces the microscopy theme. Original research plates follow the account of the experiment. */
+.cover { display:block; position:relative; isolation:isolate; overflow:hidden; background:#edeadf; border-block:1px solid #292d24; color:#21291e }
+.cover::before { content:""; position:absolute; z-index:-1; right:-5%; top:50%; transform:translateY(-50%); width:60%; aspect-ratio:1; border-radius:50%; background:#101911 url("assets/journal/cell-repair/fibroblast-mitochondria.jpg") center/cover; box-shadow:0 0 0 8px #edeadf,0 0 0 9px #676f58 }
+.cover-copy { display:block; max-width:53%; padding:clamp(1.25rem,4.6vw,4.25rem) 0 clamp(1.25rem,4.6vw,4.25rem) clamp(1.2rem,3.5vw,3rem) }
+.cover-copy h1,.cover-copy p { color:#202b23 }.cover-copy .folio,.cover-copy .read{color:#803828}
+.cover-copy h1 { font-weight:500; margin:.55em 0 .35em; font-size:clamp(2.8rem,6.6vw,6.25rem) }
+.cover-copy em { display:block; color:#603d65; font-weight:500 }
+.body .lede { font-weight:400; max-width:38ch; margin:2rem auto 3.5rem; text-wrap:pretty }
+.body .spread { display:grid; width:100%; grid-template-columns:minmax(7em,.75fr) minmax(0,1.25fr); grid-template-rows:auto auto auto; border:0; border-top:2px solid #683d64; padding:1.2rem 0; gap:.5rem 1.6rem; }
+.spread .spread-main { display:contents }.spread-main strong{grid-area:1/1/span 3/2; align-self:center; font:italic 500 clamp(3rem,8.6vw,7.3rem)/1 Georgia,"Songti TC",serif; color:#623858; letter-spacing:-.07em }
+.spread-kicker,.spread-main span,.spread-note { grid-column:2; margin:0 }.spread-main span {font:600 clamp(1.35rem,3.5vw,2.5rem)/1.25 var(--title);color:#262821}
+.body .evidence-stage > div { display:block; max-width:66ch; margin:auto }.body .evidence-stage h2 { max-width:24ch; margin:0 0 .7em; color:#423640 }.body .evidence-stage p+p{margin-top:1em}
+.body .raw-figure{margin:1.4rem auto 2rem;max-width:48rem}.body .raw-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto}.body .raw-panel{grid-area:auto}.body .raw-panel img{aspect-ratio:1.46;object-fit:contain}
+.result-proof .result-ink{background:#f2eae7;padding:clamp(1rem,3vw,2.4rem);border:0;border-left:.28rem solid #785373}.result-ink dl{gap:1.1rem}.result-ink dl div{padding:.6rem 0;border:0;border-top:1px solid #8b7e7d}.result-ink dl div+div{border-top:1px solid #8b7e7d}.result-ink dt{color:#5e3e58}
+.before-close .result-ink{background:transparent;border-left:0;border-top:2px solid #374f45;padding-inline:0}
+.body .repair-verdict{background:transparent;border-block:2px solid #563d51;padding:clamp(1rem,3vw,2.4rem) 0!important}.body .repair-verdict h2,.body .repair-verdict p{color:#252c24!important}.body .repair-verdict :is(strong,a),.body .repair-verdict .verdict-kicker{color:#653552!important}.repair-verdict p:last-child{max-width:44ch;font-weight:500}
+.sources{display:grid;grid-template-columns:1fr 2.5fr;gap:1rem}.source-index{columns:2;column-gap:1.15rem;margin:0}.source-index li{break-inside:avoid}.source-index a{font-size:.94rem}
+@media(max-width:680px){.cover::before{width:68%;right:-29%;top:0;transform:translateY(-35%)}.cover-copy{max-width:100%;padding:1.5rem 1rem}.cover-copy h1{max-width:80%}.cover-copy .folio{max-width:68%}.cover-copy p{margin-top:1.2rem}.body .spread{grid-template-columns:minmax(5.7em,.55fr) minmax(0,1.45fr);gap:.5rem .9rem}.sources{display:block}.body .raw-grid{grid-template-columns:1fr 1fr}.body .raw-right{grid-column:1/-1}.source-index{columns:1}}
