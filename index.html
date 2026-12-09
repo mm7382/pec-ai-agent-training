@@ -286,8 +286,9 @@
 <link rel="alternate" type="application/rss+xml" title="Future Lab Journal" href="https://mm7382.github.io/pec-ai-agent-training/journal-feed.xml">
 <link rel="alternate" type="application/rss+xml" title="Future Lab Journal (English)" href="https://mm7382.github.io/pec-ai-agent-training/journal-feed-en.xml">
 <link rel="stylesheet" href="/pec-ai-agent-training/christmas-atelier.css?v=20261205-layout">
+<link rel="stylesheet" href="home-christmas-issue.css?v=1">
 </head>
-<body class="cinema atelier atelier-index"><header class="lab-header"><a href="index.html" class="lab-brand">未來實驗室</a><nav aria-label="主要分頁" class="lab-main-nav">
+<body class="cinema atelier atelier-index home-issue"><header class="lab-header"><a href="index.html" class="lab-brand">未來實驗室</a><nav aria-label="主要分頁" class="lab-main-nav">
   <a aria-current="page" href="index.html">首頁</a>
   <details class="lab-nav-dropdown">
     <summary><span>作品</span><span class="lab-work-update" title="近 30 天有更新" aria-label="近 30 天有更新" hidden>新</span></summary>
@@ -338,19 +339,22 @@
 </nav>
 </header>
 <main>
+<div class="issue-front">
 <section class="atelier-hero" data-user-content aria-labelledby="atelier-title">
   <div class="atelier-copy">
     <h1 id="atelier-title"><span lang="zh-Hant">我看見的未來，邀你一起走進來。</span><span lang="en">Come explore the future I see.</span></h1>
     <p><span lang="zh-Hant">透過故事、影像與 AI 實驗，分享對未來生活的想像。</span><span lang="en">Stories, films and AI experiments about what life could be like in the future.</span></p>
-    <div style="display:flex;flex-wrap:wrap;gap:.65rem">
-      <a href="/future-world/" class="atelier-button" data-user-content><span lang="zh-Hant">走進未來世界</span><span lang="en">Step into the future</span></a>
-      <a href="eden-decision-replay.html" class="atelier-button" id="eden-home-replay" data-user-content><span lang="zh-Hant">猜猜 AI 居民怎麼做</span><span lang="en">Guess what Eden’s AI residents did</span></a>
-      <a href="journal.html#journal-latest" class="atelier-button" data-journal-entry data-user-content><span lang="zh-Hant">讀每日更新的日誌</span><span lang="en">Read the daily journal</span></a>
-    </div>
   </div>
   <img width="1536" height="1024" src="assets/campaign/christmas-fir.webp" alt="" fetchpriority="high">
 </section>
+<div class="issue-side">
+  <nav class="issue-contents" aria-label="首頁精選" data-user-content>
+      <a href="/future-world/" class="atelier-button" data-user-content><span lang="zh-Hant">走進未來世界</span><span lang="en">Step into the future</span></a>
+      <a href="eden-decision-replay.html" class="atelier-button" id="eden-home-replay" data-user-content><span lang="zh-Hant">猜猜 AI 居民怎麼做</span><span lang="en">Guess what Eden’s AI residents did</span></a>
+      <a href="journal.html#journal-latest" class="atelier-button" data-journal-entry data-user-content><span lang="zh-Hant">讀每日更新的日誌</span><span lang="en">Read the daily journal</span></a>
+  </nav>
 <section class="atelier-tracker" data-user-content aria-labelledby="atelier-tracker-title">
+  <figure><img width="1536" height="1024" src="assets/campaign/christmas-globe.webp" alt="" loading="lazy"><figcaption><span lang="zh-Hant">地球儀為視覺示意</span><span lang="en">Illustrative globe</span></figcaption></figure>
   <div class="atelier-copy">
     <p class="atelier-eyebrow"><span lang="zh-Hant">平安夜追蹤專區</span><span lang="en">Christmas Eve tracker</span></p>
     <h2 id="atelier-tracker-title"><span lang="zh-Hant">聖誕老人到哪裡了？</span><span lang="en">Where is Santa?</span></h2>
@@ -359,16 +363,18 @@
     <a href="https://www.noradsanta.org/" class="atelier-button" data-user-content><span lang="zh-Hant">前往 NORAD 官方追蹤 ↗</span><span lang="en">Open the official NORAD tracker ↗</span></a>
     <small><span lang="zh-Hant">即時位置以 NORAD 官網為準</span><span lang="en">Live location is available on the official NORAD site.</span></small>
   </div>
-  <figure><img width="1536" height="1024" src="assets/campaign/christmas-globe.webp" alt="" loading="lazy"><figcaption><span lang="zh-Hant">地球儀為視覺示意</span><span lang="en">Illustrative globe</span></figcaption></figure>
+
 </section>
 
-
+</div>
+</div>
+<div class="issue-spread">
 <section class="atelier-film-feature" data-user-content aria-labelledby="atelier-short">
   <img src="christmas-letter/cover.webp" alt="" width="1600" height="900" loading="lazy">
   <div class="atelier-copy">
     <h2 id="atelier-short"><span lang="zh-Hant">聖誕襪裡的信</span><span lang="en">A Letter in the Stocking</span></h2>
     <p><span lang="zh-Hant">等待出發的時候，先看一個平安夜的故事。</span><span lang="en">While you wait, spend a moment with a Christmas Eve story.</span></p>
-    <a href="christmas-letter/" class="atelier-button" id="christmas-home-feature"><span lang="zh-Hant">播放序幕 →</span><span lang="en">Watch the prologue →</span></a>
+    <a href="christmas-letter/" class="atelier-button" id="christmas-home-feature"><span lang="zh-Hant">播放完整版 →</span><span lang="en">Watch the full film →</span></a>
   </div>
 </section>
 <section class="atelier-explore" data-user-content aria-labelledby="atelier-explore-title">
@@ -380,13 +386,14 @@
       <a href="worlds.html" class=""><span lang="zh-Hant">AI 自主世界 →</span><span lang="en">Autonomous AI Worlds →</span></a>
     </div>
   </div>
-  <nav class="atelier-quicklinks">
+</section>
+</div>
+  <nav class="atelier-quicklinks" data-user-content>
     <a href="yijian-app.html" class=""><span lang="zh-Hant">易見</span><span lang="en">YiJian</span></a>
     <a href="ziwei-app.html" class=""><span lang="zh-Hant">時來・紫微</span><span lang="en">Shilai Zi Wei</span></a>
     <a href="learning.html" class=""><span lang="zh-Hant">教學分享</span><span lang="en">Learning resources</span></a>
     <a href="journal.html#journal-latest" data-journal-entry><span lang="zh-Hant">學習日誌</span><span lang="en">Learning journal</span></a>
   </nav>
-</section>
 <details class="atelier-tour">
   <summary data-user-content><span lang="zh-Hant">Lucy 導覽</span><span lang="en">Lucy’s tour</span></summary>
     <section id="site-tour" aria-labelledby="site-tour-title">

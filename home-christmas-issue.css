@@ -1,0 +1,93 @@
+/* Home-only Christmas program. Keep the other Atelier pages independent. */
+html body.home-issue { --issue-paper: #fbf3e4; --issue-wine: #591521; --issue-rule: #b89765; background: var(--issue-paper); }
+html.sunlit body.home-issue.atelier.atelier .lab-header {
+  background: var(--issue-paper) !important; color: var(--issue-wine); border-bottom: 3px double var(--issue-rule);
+  padding-inline: clamp(1rem,3vw,3rem);
+}
+html body.home-issue.atelier.atelier .lab-header .lab-brand,
+html body.home-issue.atelier .lab-header :is(nav a,summary) { color: var(--issue-wine); }
+html body.home-issue.atelier .lab-header .lab-nav-options { background: var(--issue-paper); }
+.home-issue .lab-header [aria-current="page"] { text-decoration: underline; text-decoration-color: var(--issue-rule); text-underline-offset: .45em; }
+.home-issue .lab-header .site-language-bar { color: var(--issue-wine); }
+.home-issue .issue-front,.home-issue .issue-spread,.home-issue .atelier-quicklinks {
+  max-width: 94rem; width: calc(100% - clamp(1.25rem,4vw,4rem)); margin-inline: auto;
+}
+.home-issue .issue-front {
+  display:grid; grid-template-columns:minmax(0,2.14fr) minmax(0,1fr); gap:clamp(1rem,2.5vw,2.5rem);
+  margin-top: clamp(.85rem,2.2vw,2rem);
+}
+html body.home-issue .atelier-hero {
+  border: 4px double #bd975b; min-height: 0; align-self: stretch;
+}
+html body.home-issue .atelier-hero > img { width:70%; object-position: 67% 13%; }
+html body.home-issue .atelier-hero::after {
+  background:linear-gradient(90deg,#420d14 4%,#480e16 33%,#480e16cf 47%,transparent 73%);
+}
+html body.home-issue .atelier-hero .atelier-copy { width:min(70%,42rem); padding:3.4rem clamp(1.5rem,4vw,4.1rem); }
+html body.home-issue .atelier-hero h1 { font-size:clamp(2.25rem,4.05vw,4.55rem); line-height:1.22; text-wrap:balance; }
+.home-issue .atelier-hero .atelier-copy p { border-top: 3px double #cead78; padding-top:.95rem; margin:1.2rem 0 0; }
+.home-issue .issue-side { min-width:0; border-inline-start:1px solid var(--issue-rule); padding-inline-start:clamp(.85rem,1.4vw,1.5rem); }
+.home-issue .issue-contents { display:grid; border-top:1px solid var(--issue-rule); margin-bottom:1rem; }
+.home-issue .issue-contents a {
+  display:flex; align-items:center; justify-content:space-between; gap:.6rem; min-height:48px; padding:.6rem 0;
+  border:0; border-bottom:1px solid var(--issue-rule);
+  color:var(--issue-wine); font-size:clamp(1.1rem,1.92vw,2rem); line-height:1.25;
+}
+.home-issue .issue-contents a::after { content:"→" / ""; font-weight:400; flex:none; }
+.home-issue .issue-contents a:hover { text-decoration:underline; text-underline-offset:.18em; }
+html body.home-issue .atelier-tracker { display:block; margin:0; border:0; background:transparent; overflow:visible; }
+html body.home-issue .atelier-tracker figure { min-height:0; }
+html body.home-issue .atelier-tracker figure img { width:100%; height:auto; aspect-ratio:1.72; object-fit:cover; object-position:center 59%; mask:none; }
+html body.home-issue .atelier-tracker .atelier-copy { padding: .72rem 0 0; }
+html body.home-issue .atelier-tracker .atelier-eyebrow { margin:0 0 .3rem; font-size:.78rem; }
+html body.home-issue .atelier-tracker h2 { font-size:clamp(1.65rem,2.65vw,3rem); text-wrap:initial; }
+html body.home-issue .atelier-tracker-date { margin:.55rem 0; font-size:.88rem; }
+html body.home-issue .atelier-tracker .atelier-copy p:not(.atelier-eyebrow) { margin:.4rem 0 .6rem; font-size:.98rem; }
+html body.home-issue .atelier-tracker .atelier-button { padding:.45rem .85rem; font-size:1rem; }
+.home-issue .issue-spread {
+  display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:clamp(.9rem,2.15vw,2rem);
+  margin-top:clamp(.95rem,2.15vw,2rem); padding-top:clamp(.8rem,1.6vw,1.45rem); border-top:4px double var(--issue-rule);
+}
+html body.home-issue .atelier-film-feature {
+  align-items:start; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+  background:none; color:var(--issue-wine); padding:0; gap:clamp(.9rem,2vw,1.9rem);
+}
+.home-issue .atelier-film-feature .atelier-copy { padding:.25rem 0 0; border:0; }
+.home-issue .atelier-film-feature h2,.home-issue .atelier-explore h2 { font-size:clamp(1.65rem,3vw,3.35rem); }
+.home-issue .atelier-film-feature .atelier-copy p { font-size:1rem; margin:.6rem 0 .85rem; }
+html body.home-issue #christmas-home-feature {
+  display:inline-flex; background:var(--issue-wine); color:#fff4e1; width:fit-content;
+  padding:.45rem .95rem; font-size:1rem;
+}
+.home-issue .atelier-explore { padding:0 0 0 clamp(.9rem,2vw,2rem); border-inline-start:1px solid var(--issue-rule); }
+.home-issue .atelier-explore-grid { grid-template-columns:minmax(0,1fr); gap:0; }
+.home-issue .atelier-explore h2 { border:0; padding:0; margin:0 0 .65rem; font-size:clamp(1.5rem,2.2vw,2.2rem); }
+.home-issue .atelier-explore .atelier-destinations { border:0; padding:0; }
+.home-issue .atelier-explore .atelier-destinations a { font-size:clamp(1rem,1.55vw,1.4rem); }
+.home-issue .atelier-quicklinks { margin-top:1.25rem; }
+.home-issue .atelier-quicklinks a { display:inline-flex; align-items:center; min-height:44px; }
+@media(max-width:900px) {
+  .home-issue .issue-front,.home-issue .issue-spread { grid-template-columns:minmax(0,1fr); }
+  html body.home-issue .atelier-hero { min-height:0; }
+  html body.home-issue .atelier-hero .atelier-copy { padding:clamp(1.2rem,4vw,2.4rem); }
+  html body.home-issue .atelier-hero > img { position:absolute; width:62%; height:100%; aspect-ratio:auto; }
+  .home-issue .issue-side,.home-issue .atelier-explore { padding:0; border:0; }
+  .home-issue .atelier-explore { border-top:1px solid var(--issue-rule); padding-top:1rem; }
+  html body.home-issue .atelier-tracker figure img { aspect-ratio:auto; max-height:none; }
+}
+@media(max-width:580px) {
+  html body.home-issue .atelier-hero .atelier-copy { width:100%; padding:1.35rem 1rem; }
+  html body.home-issue .atelier-hero h1 { font-size:clamp(1.85rem,7.7vw,2.65rem); }
+  html body.home-issue .atelier-hero > img { position:static; width:100%; height:auto; object-fit:contain; }
+  html body.home-issue .atelier-hero::after { display:none; }
+  html body.home-issue .atelier-film-feature { grid-template-columns:minmax(0,1fr); }
+  .home-issue .atelier-quicklinks { column-gap:1.2rem; row-gap:0; }
+}
+.home-issue .lab-header .lab-nav-new { color: var(--issue-wine); }
+/* Keep the gold star and tree lit; darken the text column, not the whole image. */
+@media(min-width:901px) {
+  html body.home-issue .atelier-hero > img { width:66%; }
+  html body.home-issue .atelier-hero::after {
+    background:linear-gradient(90deg,#420d14 4%,#480e16 30%,#480e16c4 43%,transparent 68%);
+  }
+}
