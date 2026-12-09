@@ -32,3 +32,19 @@ button:hover { text-decoration: underline; text-underline-offset: .2em; }
   .panel:last-child { position:static; }
   #brief-output { min-height:18rem; }
 }
+
+/* A carbon-copy work order: a cobalt original and a ruled tear-off copy. */
+body { --paper:#f5f3eb; --ink:#191a27; --accent:#263d91; }
+.brief-masthead { position:relative; isolation:isolate; padding:clamp(1.3rem,4vw,3.5rem); overflow:hidden; background:#243d9b; color:#fffaf0; }
+.brief-masthead::after { content:""; position:absolute; z-index:-1; width:38%; aspect-ratio:1; right:-12%; bottom:-45%; transform:rotate(-30deg); background:repeating-linear-gradient(0deg,transparent 0 8px,#a9b6e8 8px 10px); }
+.brief-masthead h1 { margin:0; max-width:14em; font:850 clamp(2.15rem,6.7vw,6rem)/1.08 system-ui,sans-serif; letter-spacing:-.055em; }
+.brief-masthead p { max-width:55ch; }
+.brief-masthead :is(a,button) { color:#fffaf0; border-color:currentColor; }
+.workspace { gap:clamp(1.4rem,4vw,4rem); }
+.workspace .panel:first-child { border-top:0; }
+.workspace label { color:#354278; }
+.workspace textarea:not([readonly]) { background:#fffefa; border:0; border-bottom:1px solid #85899a; }
+.workspace .panel:last-child { background:#fffefa; color:var(--ink); border-top:5px solid #263d91; box-shadow:4px 5px 0 #d9d8cf; }
+#brief-output { background:repeating-linear-gradient(transparent 0 1.62em,#d6d6d6 1.62em 1.65em); color:#25293b; border:0; }
+.workspace .panel:last-child button { color:#24357a; border-color:#24357a; }
+.workspace #brief-download { background:#24357a; color:white; }

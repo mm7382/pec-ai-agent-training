@@ -348,20 +348,49 @@ html body.atelier-learning #reading-catalog h2 {
   text-underline-offset: .2em;
 }
 #reading-catalog .tutorial-card .card-link::after { content: " ↗"; }
+/* The first workshop opens with its actual CAD model, like a catalogue plate. */
+html body.atelier-learning #reading-catalog {
+  background: #faf8f1;
+  border-top: 0;
+}
+#reading-catalog .reading-catalog-head {
+  padding-block: 1.4rem;
+  border-block: 2px solid #212626;
+}
+html body.atelier-learning #reading-catalog h2 {
+  color: #171e22;
+  font-size: clamp(2.4rem,6vw,5.3rem);
+}
 #reading-catalog #tutorialGrid .tutorial-card:has(a[href*="learn-sculta"]) {
-  grid-template-columns: minmax(0,1fr) minmax(6.5rem, 25%);
-  padding: 1rem 0;
+  grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr);
+  padding: clamp(.9rem,2.6vw,2.4rem);
+  gap: .35rem clamp(1rem,3vw,3rem);
+  background: #e6edf5 !important;
+  border-block: 2px solid #1e3448;
 }
-#reading-catalog #tutorialGrid .tutorial-card:has(a[href*="learn-sculta"])::after {
+#reading-catalog #tutorialGrid .tutorial-card:has(a[href*="learn-sculta"])::before {
   content: "";
+  position: static;
   display: block;
-  grid-column: 2;
-  grid-row: 1 / span 5;
-  align-self: start;
-  aspect-ratio: 4 / 3;
-  background: #e5dfce url("assets/learning/sculta/tray-isometric.png") center / cover;
+  width: 100%;
+  height: 100%;
+  min-height: 12rem;
+  grid-area: 1 / 1 / span 5;
+  background: url("assets/learning/sculta/tray-isometric.png") center / contain no-repeat;
+  mix-blend-mode: multiply;
 }
-#reading-catalog #tutorialGrid .tutorial-card:has(a[href*="learn-sculta"]) .card-link { grid-column: 1; grid-row: auto; padding-inline: 0; }
+#reading-catalog #tutorialGrid .tutorial-card:has(a[href*="learn-sculta"]) > * { grid-column: 2; }
+#reading-catalog #tutorialGrid .tutorial-card:has(a[href*="learn-sculta"]) .card-link { grid-row: auto; padding-inline: 0; }
+#reading-catalog #tutorialGrid .tutorial-card:has(a[href*="learn-sculta"]) h3 {
+  font-size: clamp(1.45rem,3vw,2.75rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+@media(max-width: 590px) {
+  #reading-catalog #tutorialGrid .tutorial-card:has(a[href*="learn-sculta"]) { grid-template-columns: 1fr; }
+  #reading-catalog #tutorialGrid .tutorial-card:has(a[href*="learn-sculta"])::before { grid-area: auto; min-height: 10rem; }
+  #reading-catalog #tutorialGrid .tutorial-card:has(a[href*="learn-sculta"]) > * { grid-column: 1; }
+}
 @media(max-width: 590px) {
   #reading-catalog #tutorialGrid .tutorial-card:not(:has(a[href*="learn-sculta"])) { grid-template-columns: minmax(0,1fr); }
   #reading-catalog .tutorial-card .card-link { grid-column: 1; grid-row: auto; padding-inline: 0; }

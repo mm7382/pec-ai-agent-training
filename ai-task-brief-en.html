@@ -19,7 +19,7 @@
   <script defer src="./ai-task-brief.js?v=locale"></script>
   <script defer src="./assets/share-article.js?v=locale"></script>
   <script defer src="/assets/site-analytics.js?v=workflow-share"></script>
-  <link rel="stylesheet" href="./ai-task-brief.css?v=20261209-workbench">
+  <link rel="stylesheet" href="./ai-task-brief.css?v=20261209-studio-3">
 </head>
 <body>
 <main>
@@ -27,6 +27,7 @@
     <a href="./ai-agent-workflow-kit.html"><span data-copy="zh">← AI Agent 實作工具包</span><span data-copy="en" lang="en">← AI Agent Workflow Kit</span></a>
     <button type="button" id="brief-language"><span data-copy="zh" lang="en">English</span><span data-copy="en" lang="zh-Hant">繁體中文</span></button>
   </nav>
+  <header class="brief-masthead">
   <h1><span data-copy="zh">AI 任務交辦產生器</span><span data-copy="en">AI Task Brief Builder</span></h1>
   <p><span data-copy="zh">填寫已知內容，就能產生可交給 Claude Code、Codex 或同事的 Markdown 摘要。填寫內容留在這個頁面。</span><span data-copy="en">Turn what you know into a Markdown brief for Claude Code, Codex, or a teammate. The text you enter stays on this page.</span></p>
   <p><a data-copy="zh" href="./journal-ai-task-brief-example.html">看一個完整交辦範例</a><a data-copy="en" href="./journal-ai-task-brief-example-en.html">Read a complete worked example</a></p>
@@ -39,6 +40,7 @@
       <button type="button" hidden>Share this tool</button>
       <span role="status"></span>
     </div>
+  </header>
   <div class="workspace">
     <section class="panel" aria-labelledby="brief-fields">
       <div class="panel-heading">
