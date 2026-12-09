@@ -13,27 +13,35 @@
 <link rel="icon" href="./favicon.svg">
 <link rel="stylesheet" href="./journal-article.css?v=20260813-bilingual-2">
 <link rel="stylesheet" href="./sunlit.css?v=20261124b">
-<link rel="stylesheet" href="./journal-turing-test.css?v=20261209-blind-edition-3">
+<link rel="stylesheet" href="./journal-turing-test.css?v=20261209-station-sources">
 <script defer src="/assets/site-analytics.js?v=20261204-skybridge"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "跟我說話的是人，還是 AI？", "description": "我問 Lucy 有沒有通過圖靈測試。如果有一天真的分不出來，我還需要知道對方是誰嗎？", "datePublished": "2026-12-09", "inLanguage": "zh-Hant", "url": "https://mm7382.github.io/pec-ai-agent-training/journal-turing-test.html", "image": "https://mm7382.github.io/pec-ai-agent-training/assets/journal/turing-test/night-train.webp"}</script>
 </head>
 <body class="journal-article-page">
 <main class="journal-article-shell tt-shell">
 <nav class="tt-nav" aria-label="日誌導覽"><a class="journal-back" href="./journal.html?lang=zh-Hant">← 回學習日誌</a><a class="journal-back" href="./journal-turing-test-en.html" lang="en">Read in English</a></nav>
-<header class="journal-article-header tt-hero">
-<div><p class="tt-kicker">圖靈測試・科技觀察</p><h1>另一端，<em>是誰？</em></h1><p class="tt-lede">我問 Lucy 有沒有通過圖靈測試。如果有一天真的分不出來，我還需要知道對方是誰嗎？</p></div>
-<figure><img src="./assets/journal/turing-test/night-train.webp" width="1440" height="960" alt="夜車窗邊放著一支手機，窗外是雨中的月台" decoding="async" fetchpriority="high"><figcaption>訊息先到了，你還不知道是誰回的。情境示意。</figcaption></figure>
-</header>
+<header class="journal-article-header tt-hero platform-cover">
+<div><p class="tt-kicker">圖靈測試・科技觀察</p><h1>另一端，<em>是誰？</em></h1><p class="tt-lede">我問 Lucy 有沒有通過圖靈測試。如果有一天真的分不出來，我還需要知道對方是誰嗎？</p><a class="platform-link" href="#last-train">試試末班車盲測 <span aria-hidden="true">→</span></a></div>
+<figure class="platform-scene"><div class="platform-sign"><span>輸入中…</span></div></figure></header>
 <article class="journal-article-body tt-article">
 <section class="tt-section"><h2>我問 Lucy：你通過了嗎？</h2><p>我跟 Lucy 語音聊天時，突然問她：「你有通過圖靈測試嗎？」她說，沒有證據顯示我正在用的這個語音版本做過正式測試。何況我一開始就知道她是 AI，我們這段對話不算盲測。這個回答讓我停了一下：跟一個已知是 AI 的對象聊得自然，和讓一個不知情的人分不出來，原來是兩件事。</p></section>
 <section class="tt-section"><h2>先把身分藏起來，才輪得到猜</h2><p>1950 年，Alan Turing 在《Computing Machinery and Intelligence》裡，把「機器能思考嗎？」改成一個可以實際操作的問題。他先寫了一個由評審用文字判斷男女身分的模仿遊戲，再問：如果其中一方換成機器，評審的判斷會怎麼變？下圖畫的是今天常用的人與電腦版本，不是把原文一字不漏重演。 <sup><a href="#tt-source-1" aria-label="原始資料 1">[1]</a></sup></p></section>
-<figure class="blind-proof"><p class="blind-label">評審視角</p><div class="blind-pair"><span>匿名聊天室 A</span><span>匿名聊天室 B</span></div><strong>看得到回話，猜得出是誰嗎？</strong><details><summary>揭開身分</summary><p>A 是真人，B 是電腦。兩者的位置可以對調。</p></details><figcaption>三方盲測示意。評審只能看到雙方打出的文字。</figcaption></figure>
+<section class="rail-test" id="last-train" tabindex="-1" aria-labelledby="rail-title">
+  <header><small>示範對話</small><h2 id="rail-title">哪一位是真人？</h2><p>錯過末班車，你會怎麼辦？</p></header>
+  <fieldset><legend>點選一張車票，再驗票揭曉。</legend><label class="rail-ticket"><input type="radio" name="last-train" value="A"><b>A</b><span>先看夜班公車還有沒有。</span><em hidden>真人</em></label>
+<label class="rail-ticket"><input type="radio" name="last-train" value="B"><b>B</b><span>我會走到亮一點的地方再叫車。</span><em hidden>電腦</em></label>
+</fieldset>
+  <button type="button" class="rail-check" disabled>驗票揭曉</button>
+  <button type="button" class="rail-reset" hidden>重新選票</button>
+  <p class="rail-result" role="status" aria-live="polite"></p>
+  <noscript>本題示範角色：A 是真人，B 是電腦。</noscript>
+</section>
 <section class="tt-section"><h2>73%，到底量到什麼？</h2><p>Cameron Jones 和 Benjamin Bergen 在 2026 年發表於 PNAS 的三方測試，讓評審在文字對話後選出較像真人的一方。當 GPT‑4.5 被提示扮演一個像人的角色時，兩個研究樣本合計有 73% 的測試中，它被選為真人。這個數字屬於特定提示、評審和測試條件，不能拿來判定 Lucy 的語音表現，也不是機器理解或有意識的證明。 <sup><a href="#tt-source-2" aria-label="原始資料 2">[2]</a></sup></p></section><figure class="tt-cue"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13214042/#fig05"><img src="./assets/journal/turing-test/pnas-figure-5.webp" width="2000" height="988" loading="lazy" alt="論文圖 5，並列評審提到的理由與各理由的判斷準確度"></a><figcaption><strong>評審究竟看到了什麼？</strong> 評審寫下的理由中，27% 提到措辭和語氣，23% 提到對話順不順、是否迴避問題。左圖是理由的占比，右圖才是判斷的準確度。<small><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13214042/#fig05">Jones &amp; Bergen, PNAS (2026) · 原圖 5</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></figcaption></figure>
 <section class="tt-section"><h2>一個陌生人，兩分鐘</h2><p>2023 年公開研究《Human or Not?》把題目改成網路遊戲：只跟一個匿名對手聊兩分鐘，再猜是人還是語言模型。研究團隊在一個月內記錄逾 150 萬名玩家，比較的是這種遊戲裡的辨認表現，不是同時拿一個真人跟一個 AI 比。兩個實驗都值得看，但題目不一樣。 <sup><a href="#tt-source-3" aria-label="原始資料 3">[3]</a></sup></p></section>
-<section class="tt-video-block"><h2>延伸觀看</h2><div class="tt-video"><button class="tt-play" type="button" aria-label="在本頁播放影片" data-embed="mABqpr5migk" data-title="延伸觀看 · mh_shortly"><span class="cinema-poster" aria-hidden="true"><b>看一場文字盲測</b></span><span class="tt-play-icon" aria-hidden="true">▶</span></button><noscript><iframe src="https://www.youtube-nocookie.com/embed/mABqpr5migk" title="延伸觀看 · mh_shortly" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></noscript></div><p class="tt-caption">影片來源：mh_shortly，2026 年 8 月 8 日。公開搜尋快照約 1.86 萬次觀看（2026 年 12 月 9 日查閱，非即時數字）。影片是討論入口，不是正式測試的證據。</p></section>
+<section class="tt-video-block" id="platform-screen"><h2>延伸觀看</h2><div class="tt-video"><button class="tt-play" type="button" aria-label="在本頁播放影片" data-embed="mABqpr5migk" data-title="延伸觀看 · mh_shortly"><span class="cinema-poster" aria-hidden="true"><b>看一場文字盲測</b></span><span class="tt-play-icon" aria-hidden="true">▶ 播放</span></button><noscript><iframe src="https://www.youtube-nocookie.com/embed/mABqpr5migk" title="延伸觀看 · mh_shortly" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></noscript></div><p class="tt-caption">影片來源：mh_shortly，2026 年 8 月 8 日。公開搜尋快照約 1.86 萬次觀看（2026 年 12 月 9 日查閱，非即時數字）。影片是討論入口，不是正式測試的證據。</p></section>
 <section class="tt-section"><h2>聊得再自然，有些時候我還是想知道對方是誰</h2><p>我想過，打字很俐落、回話有停頓，或突然記錯一件小事，都可能讓我猜錯。人會把訊息寫得像制式回覆，模型也能寫得像人。真要判斷一段回話，我更想看它是否聽懂我問的重點、會不會在不知道時承認，以及我指出錯誤後，它能不能把前後說法對起來。但這些也是交流品質，不是身分證明。</p></section>
-<section class="tt-section tt-conclusion"><h2>如果我感覺被理解了呢？</h2><p>有時候我想要的，只是對方接住我那句還沒說完的話。在這種時候，知道對方是 AI，也不會讓那場對話突然失去意義。</p><p>但如果我在託付一件事、做出重要決定，或者相信對面的人會為結果負責，身分就不再是小事。</p><p class="tt-final-question">分不出來的那天，你在意的是對方是不是人，還是你感覺被理解了？又在哪些時候，你有權先知道？</p></section>
-<section class="tt-sources"><h2>原始資料</h2><ol><li id="tt-source-1"><a href="https://doi.org/10.1093/mind/LIX.236.433">Alan Turing (1950) · Computing Machinery and Intelligence</a></li><li id="tt-source-2"><a href="https://doi.org/10.1073/pnas.2524472123">Cameron Jones &amp; Benjamin Bergen (2026) · Large language models pass a standard three-party Turing test</a></li><li id="tt-source-3"><a href="https://arxiv.org/abs/2305.20010">Daniel Jannai et al. (2023) · Human or Not? A Gamified Approach to the Turing Test</a></li></ol></section>
+<section class="tt-section tt-conclusion ticket-ending" id="ticket-ending"><div class="ticket-face"><h2>如果我感覺被理解了呢？</h2><p>有時候我想要的，只是對方接住我那句還沒說完的話。在這種時候，知道對方是 AI，也不會讓那場對話突然失去意義。</p><p>但如果我在託付一件事、做出重要決定，或者相信對面的人會為結果負責，身分就不再是小事。</p></div><p class="tt-final-question">分不出來的那天，你在意的是對方是不是人，還是你感覺被理解了？又在哪些時候，你有權先知道？</p></section>
+<section class="tt-sources station-sources" id="primary-sources"><h2>原始資料</h2><ol><li id="tt-source-1"><a href="https://doi.org/10.1093/mind/LIX.236.433"><strong>測試怎麼來的？</strong><span lang="en">Alan Turing (1950) · Computing Machinery and Intelligence</span></a></li><li id="tt-source-2"><a href="https://doi.org/10.1073/pnas.2524472123"><strong>三方盲測怎麼做？</strong><span lang="en">Cameron Jones &amp; Benjamin Bergen (2026) · Large language models pass a standard three-party Turing test</span></a></li><li id="tt-source-3"><a href="https://arxiv.org/abs/2305.20010"><strong>線上遊戲怎麼測？</strong><span lang="en">Daniel Jannai et al. (2023) · Human or Not? A Gamified Approach to the Turing Test</span></a></li></ol></section>
 </article></main>
 <script>
 const play=document.querySelector('.tt-play');
@@ -47,4 +55,5 @@ play.addEventListener('click',()=>{
   play.replaceWith(frame);
   frame.focus();
 },{once:true});
-</script></body></html>
+</script><script src="./assets/last-train-ticket.js" defer></script>
+</body></html>

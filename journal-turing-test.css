@@ -83,3 +83,125 @@ html body:not(.cinema) .tt-shell .tt-hero { display:grid; isolation:isolate; gri
 .tt-article .tt-sources { display:grid; grid-template-columns:minmax(7em,1fr) 2.6fr; gap:1em; border-top:1px solid #b8a98d; padding-top:1.3em }
 .tt-sources ol {margin:0}
 @media(max-width:620px){.tt-shell .tt-hero figcaption{max-width:100%}.tt-article .tt-sources{grid-template-columns:1fr}.tt-shell .tt-hero figure::after{background:linear-gradient(90deg,#08131bea,#08131b70)}}
+
+/* Last train: pick the ticket, punch it, then reveal its role stamp. */
+.tt-article .rail-test {
+  scroll-margin-top:6rem; margin:2.5rem 0; padding:clamp(1rem,4vw,3rem);
+  color:#fff4dd; background:linear-gradient(100deg,#061321ee,#0e2032cb),url("./assets/journal/turing-test/night-train.webp") center/cover;
+}
+.rail-test header { padding:1rem 1.25rem; border:1px solid #b8a68a; background:#101f30; }
+.tt-article .rail-test h2 { color:#fff1d5; font:700 clamp(2rem,5vw,3.8rem)/1.12 Georgia,"Songti TC",serif; margin:.2em 0; }
+.tt-article .rail-test p { color:inherit; margin:.4em 0; }
+.rail-test fieldset { min-width:0; border:0; padding:0; margin:1rem 0; }
+.rail-test legend { padding:0; color:#e9d8bd; }
+.rail-ticket { position:relative; display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:.4rem 1rem; margin:.7rem 0; padding:.85rem 2.1rem .85rem 1rem; background:#f6e8cb; color:#261c16; cursor:pointer; box-shadow:0 3px 0 #a58b62; }
+.rail-ticket input { position:absolute; opacity:0; width:1px; height:1px; }
+.rail-ticket:has(input:focus-visible) { outline:3px solid #f7a74f; outline-offset:3px; }
+.rail-ticket b { grid-row:1 / span 2; border-right:1px dashed #876e49; padding-right:1rem; font:700 2.4rem Georgia,serif; }
+.rail-ticket:has(:checked)::after { content:""; position:absolute; right:.7rem; top:calc(50% - .44rem); width:.9rem; height:.9rem; border-radius:50%; background:#112133; box-shadow:inset 1px 2px 2px #000,0 1px #fff; }
+.rail-ticket em { justify-self:start; grid-column:2; padding:0 .45rem; color:#972d20; border:2px double; font-weight:800; font-style:normal; transform:rotate(-4deg); }
+.rail-test button { min-height:44px; cursor:pointer; background:#a33929; color:white; padding:.5em 1.3em; border:3px double #f7d9bb; line-height:1.4; font-family:inherit; font-size:1rem; font-weight:700; }
+.rail-test button:disabled { opacity:.6; cursor:default; }
+.rail-test [hidden],.rail-result:empty { display:none; }
+
+/* A platform departure board carries the chat status in the page language. */
+html body:not(.cinema) .tt-shell .platform-cover {
+  grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
+  background:#cad7e0 !important; color:#101c28;
+}
+.tt-shell .platform-cover > div { grid-area:auto; padding:clamp(1.3rem,3vw,3rem); }
+html body:not(.cinema) .tt-shell .platform-cover :is(h1,h1 em,.tt-kicker,.tt-lede) { color:#101c28 !important; text-shadow:none; }
+.tt-shell .platform-cover h1 { margin:.15em 0; font:800 clamp(2.6rem,5.8vw,5.3rem)/1.12 system-ui,sans-serif; }
+.tt-shell .platform-cover h1 em { font:inherit; }
+.platform-cover .platform-link { display:inline-flex; align-items:center; gap:.8em; min-height:44px; margin-top:.6rem; color:#101c28; font-weight:750; text-decoration:underline; text-underline-offset:.35em; }
+.tt-shell .platform-cover .platform-scene { grid-area:auto; z-index:0; align-self:stretch; display:grid; align-content:center; padding:2rem 4%; position:relative; background:linear-gradient(#22334255,#14263277),url("./assets/journal/turing-test/night-train.webp") center 35%/cover; }
+.tt-shell .platform-cover .platform-scene::after { content:none; }
+.platform-sign { position:relative; display:grid; place-items:center; padding:.42em .1em; border:clamp(4px,.65vw,9px) solid #222623; border-radius:3px; background:radial-gradient(circle,#373229 .7px,#111310 1.2px) 0 0/4px 4px; box-shadow:0 5px 8px #0008,inset 0 0 0 2px #55564a; font:bold clamp(2.2rem,5.5vw,5rem)/1.15 system-ui,sans-serif; }
+.platform-sign::before { content:""; position:absolute; width:72%; height:2.5rem; bottom:100%; border-inline:6px solid #272a28; }
+.platform-sign span { color:#ffb54a; }
+@supports (background-clip:text) {
+ .platform-sign span { background:radial-gradient(circle,#ffbf58 1.45px,#c47c28 1.6px,transparent 2px) 0 0/4px 4px; background-clip:text; color:transparent; filter:drop-shadow(0 0 2px #ff9c3655); }
+}
+@media(max-width:650px) {
+ html body:not(.cinema) .tt-shell .platform-cover { grid-template-columns:1fr; }
+ .tt-shell .platform-cover .platform-scene { min-height:8rem; padding:1.6rem 10%; }
+}
+@media(forced-colors:active){.platform-sign span { background:none; color:CanvasText; }}
+
+#platform-screen { scroll-margin-top:5rem; }
+#platform-screen .cinema-poster {
+  align-items:start; padding:7% 5%; box-sizing:border-box;
+  background:linear-gradient(90deg,#07121db3,transparent 64%),url("./assets/journal/turing-test/platform-screen.webp") center / cover;
+}
+#platform-screen .cinema-poster b {
+  max-width:48%; padding:0; background:transparent;
+  font:600 clamp(1.25rem,4vw,3.2rem)/1.13 Georgia,"Songti TC",serif;
+  color:#fff3d9; text-wrap:balance; text-shadow:0 2px 8px #000;
+}
+#platform-screen .tt-play-icon {
+  left:74%; top:52%; display:grid; place-items:center; width:auto; height:auto; min-height:44px;
+  padding:0 .65em; border-radius:2px; background:#ffdfa3; color:#241709;
+  font:700 clamp(1rem,2.6vw,1.65rem)/1.3 system-ui,sans-serif;
+}
+#platform-screen .tt-play:is(:hover,:focus-visible) .tt-play-icon { background:#fff3ce; text-decoration:underline; }
+
+/* The final paragraph occupies the turned-over stub of the reader's ticket. */
+.tt-article .ticket-ending {
+  --ticket-table:#15252d;
+  display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
+  padding:clamp(.65rem,2vw,1.5rem);
+  background:var(--ticket-table); scroll-margin-top:5rem;
+}
+.ticket-ending .ticket-face,.tt-article .ticket-ending .tt-final-question {
+  padding:clamp(1.1rem,3vw,2rem); min-width:0;
+}
+.ticket-ending .ticket-face {
+  background:radial-gradient(circle at left center,var(--ticket-table) 0 .48rem,transparent .52rem),linear-gradient(115deg,#f8eacc,#efe0bf);
+  color:#30251c; border-radius:.35rem 0 0 .35rem;
+}
+.tt-article .ticket-ending .ticket-face h2 { color:#37251a; font-family:Georgia,"Songti TC",serif; text-wrap:balance; }
+.tt-article .ticket-ending .ticket-face p { color:#392d21; margin:.85rem 0 0; }
+.tt-article .ticket-ending .tt-final-question {
+  display:flex; align-items:center; position:relative; box-sizing:border-box;
+  width:auto; margin:0; border:0; border-inline-start:2px dashed #663225;
+  border-radius:0 .35rem .35rem 0;
+  background:radial-gradient(circle at right center,var(--ticket-table) 0 .48rem,transparent .52rem),linear-gradient(112deg,#81291e,#a53928 35%,#943222);
+  color:#fff2d5; font:600 clamp(1.15rem,2.3vw,1.6rem)/1.55 Georgia,"Songti TC",serif;
+}
+.ticket-ending .tt-final-question::before {
+  content:""; position:absolute; top:0; left:-1px; width:1.4rem; height:1.4rem;
+  background:linear-gradient(135deg,#ead4ab 30%,#bd9261 49%,#641f17 51%,transparent 74%);
+}
+@media(max-width:640px){
+  .tt-article .ticket-ending { grid-template-columns:1fr; }
+  .ticket-ending .ticket-face { border-radius:.35rem .35rem 0 0; }
+  .tt-article .ticket-ending .tt-final-question { border-inline-start:0; border-top:2px dashed #663225; border-radius:0 0 .35rem .35rem; }
+}
+
+/* A single enamel junction sign with three linked destinations. */
+.tt-article .station-sources {
+  --route-ink:#fff2d4;
+  grid-template-columns:minmax(0,.7fr) minmax(0,2fr); gap:0; align-items:center;
+  margin-block:2rem; padding:clamp(1rem,3vw,2rem);
+  color:var(--route-ink); background:linear-gradient(145deg,#213d61,#122845 70%);
+  border:4px double #c3ad85; border-radius:.65rem;
+  box-shadow:inset 0 0 0 3px #142945,0 3px 0 #655d50; scroll-margin-top:6rem;
+}
+.tt-article .station-sources h2 { color:var(--route-ink); margin:0; text-wrap:balance; }
+.station-sources ol { position:relative; padding-left:clamp(1.5rem,4vw,3rem); }
+.station-sources ol::before { content:""; position:absolute; top:50%; left:0; width:clamp(1.5rem,4vw,3rem); height:4px; background:var(--route-ink); }
+.station-sources ol::after { content:""; position:absolute; left:0; top:calc(50% - 4px); width:12px; height:12px; border-radius:50%; background:var(--route-ink); }
+.station-sources li { display:block; position:relative; border:0; padding:.28rem 0; scroll-margin-top:6rem; }
+.station-sources li::before { content:""; position:absolute; right:100%; width:1.1rem; height:100%; border-left:4px solid var(--route-ink); }
+.station-sources li:first-child::before { top:50%; border-top:4px solid var(--route-ink); border-top-left-radius:1rem; }
+.station-sources li:nth-child(2)::before { top:0; }
+.station-sources li:last-child::before { bottom:50%; border-bottom:4px solid var(--route-ink); border-bottom-left-radius:1rem; }
+.tt-article .station-sources li a { display:block; position:relative; padding:.65rem 2rem .65rem 1rem; color:#172e49; background:var(--route-ink); border-radius:1rem .25rem .25rem 1rem; text-decoration:none; }
+.station-sources li a::after { content:"↗"; position:absolute; right:.6rem; top:.65rem; }
+.station-sources a strong,.station-sources a span { display:block; }
+.station-sources a strong { text-decoration:underline; text-underline-offset:.18em; }
+.station-sources a span { margin-top:.25em; font-size:.84rem; line-height:1.4; }
+.station-sources li:target a,.station-sources a:is(:hover,:focus-visible) { outline:3px solid #efab54; outline-offset:1px; }
+@media(max-width:640px) {
+ .tt-article .station-sources { grid-template-columns:1fr; gap:.8rem; }
+}
