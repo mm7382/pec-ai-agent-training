@@ -38,3 +38,10 @@ section{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:.95rem;borde
 .result-ink dt{font-weight:720}.result-ink dd{margin:0;color:#e7e1d0}.result-ink dl div+div dd{color:#ffcc97;font-weight:760}
 .media-note{border-inline-start:2px solid #9a3624;padding-inline-start:.75em;color:#4e594c;font-size:.92rem!important}
 .before-close .result-ink{background:#263329}
+.cover h1{color:#164437}
+.body section h2{color:#174a3c;font-size:clamp(1.85rem,4.4vw,3.2rem);font-weight:800}
+.raw-figure figcaption>b{color:#983925;margin-inline-end:.5em}
+.repair-verdict{margin:2rem 0;padding:clamp(1.15rem,4vw,3rem)!important;background:#e6efdf;border-block:3px solid #275141}
+.repair-verdict .verdict-kicker{color:#8b3220;font:760 .82rem/1.5 var(--mono);letter-spacing:.08em;margin-bottom:.5rem}
+.repair-verdict h2{color:#163c31!important;margin-bottom:1.05rem}
+.repair-verdict p strong{color:#82301f}
