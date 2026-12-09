@@ -1,5 +1,5 @@
 // Build RSS feeds for the Journal so readers, blog directories and AI assistants can follow updates.
-// Output: journal-feed.xml (all languages) and journal-feed-en.xml (English only).
+// Outputs: journal-feed.xml (both languages), journal-feed-en.xml, and journal-feed-zh.xml.
 // Date order: JSON-LD datePublished > article:published_time > first <time datetime> > first git commit.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -128,4 +128,11 @@ feed(items.filter((i) => i.lang.startsWith("en")), {
   title: "Future Lab Journal (English)",
   description: "Notes on building with AI agents, the AI Worlds experiment and stories about the future, by Michael Chuang. Drafted, translated and edited with heavy help from AI assistants (Claude and Codex); topics and publishing decisions are Michael's own.",
   language: "en",
+});
+
+feed(items.filter((i) => /^zh(?:-|$)/i.test(i.lang)), {
+  file: "journal-feed-zh.xml",
+  title: "未來實驗室日誌（繁體中文）",
+  description: "未來實驗室的 AI 實驗、工程筆記與電影幕後。",
+  language: "zh-Hant",
 });
