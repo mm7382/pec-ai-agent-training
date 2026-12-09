@@ -2,3 +2,56 @@
 @media(max-width:740px){.tt-hero{grid-template-columns:1fr;gap:1.3rem;padding-top:1.15rem}.tt-hero img{max-height:440px;object-fit:contain;width:100%;background:#213941}.tt-shell{width:min(100% - 32px,1070px)}}
 @media(max-width:340px){.tt-connect span:nth-child(2){max-width:45%;font-size:.64rem}.tt-parties b{font-size:.8rem}.tt-diagram{padding-inline:.65rem}}
 .tt-explainer{margin:1.2rem 0 2.4rem;padding:0}.tt-explainer img{display:block;width:100%;height:auto;border:1px solid #c4ad82}.tt-explainer figcaption{padding:.7rem 0;color:#534636;font-size:.89rem}.tt-cue{border-inline-start:3px solid #a54725;padding:.3em 0 .3em 1em;background:#f7edda;color:#2e2b22}.tt-cue a{display:inline-block}
+
+/* The night-train photograph belongs to this story, not the site-wide masthead. */
+html body:not(.cinema) .tt-shell .tt-hero {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  padding: 0 !important;
+  gap: 0;
+  background: #14232c !important;
+  border: 0;
+  color: #fff6e9;
+}
+.tt-hero > div { padding: clamp(1.2rem, 4.5vw, 3.7rem); }
+.tt-hero h1 { font-size: clamp(2.15rem, 4.7vw, 4.45rem); text-wrap: balance; }
+.tt-hero .tt-kicker { color: #ddbb8d; }
+.tt-hero figure { align-self: stretch; display: flex; flex-direction: column; }
+.tt-hero figure img { flex: 1; min-height: 0; max-height: none; aspect-ratio: 3 / 2; object-fit: cover; box-shadow: none; }
+.tt-hero figure figcaption { margin: 0; padding: .65rem 1rem; color: #efdfc8; background: #263940; }
+.tt-article .tt-cue {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin: 2rem 0 3.6rem;
+  padding: 1rem 0;
+  border: 0;
+  border-block: 1px solid #9aa49b;
+  background: transparent;
+}
+.tt-cue img { display: block; width: 100%; height: auto; background: white; }
+.tt-cue figcaption { font-size: .94rem; line-height: 1.7; }
+.tt-cue figcaption strong { display: block; margin-bottom: .4rem; color: #245b57; }
+.tt-cue small { display: block; margin-top: .8rem; }
+.tt-article .tt-conclusion { background: transparent; padding: clamp(1rem, 4vw, 2.8rem) 0; border: 0; border-block: 1px solid #9aa49b; }
+.tt-conclusion > p:not(.tt-final-question) { max-width: 58ch; }
+.tt-article .tt-final-question {
+  width: min(100%, 30ch);
+  margin: 1.8rem 0 .4rem auto;
+  padding-inline-start: .85em;
+  border-inline-start: 3px solid #a55e42;
+  color: #17343d;
+  font: 600 clamp(1.32rem, 3vw, 2.25rem)/1.5 Georgia, "Songti TC", serif;
+  text-wrap: pretty;
+}
+.tt-sources ol { list-style: none; counter-reset: reference; padding: 0; }
+.tt-sources li { counter-increment: reference; display: grid; grid-template-columns: 2.5rem 1fr; border-top: 1px solid #c7c6b9; margin: 0; }
+.tt-sources li::before { content: counter(reference, decimal-leading-zero); align-self: center; color: #8e4934; font: 600 .77rem ui-monospace, monospace; }
+.tt-sources li a { display: block; padding: .75rem 0; }
+@media (max-width: 700px) {
+  html body:not(.cinema) .tt-shell .tt-hero, .tt-article .tt-cue { grid-template-columns: minmax(0, 1fr); }
+  .tt-hero figure img { aspect-ratio: 3 / 2; }
+}
+html body:not(.cinema) .tt-shell .tt-hero :is(h1,.tt-lede) { color: #fff6e9 !important; }
+html body:not(.cinema) .tt-shell .tt-hero .tt-kicker { color: #efc497 !important; }

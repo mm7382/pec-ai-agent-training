@@ -301,3 +301,68 @@
   .reading-task-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .reading-panel .feature-entry-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+html body.atelier-learning #reading-catalog {
+  padding: clamp(1rem,3vw,2rem);
+  background: #f6f0e2;
+  border: 0;
+  border-top: 4px solid #563021;
+}
+#reading-catalog .reading-catalog-head { align-items: baseline; gap: .8rem; flex-wrap: wrap; }
+html body.atelier-learning #reading-catalog h2 {
+  font: 700 clamp(1.8rem,3.3vw,3rem)/1.1 Georgia, "Songti TC", serif;
+  letter-spacing: -.035em;
+  border: 0;
+}
+#reading-catalog .reading-counts { border-bottom: 1px solid #b8a78e; padding-block-end: .65rem; }
+#reading-catalog .filter-button { min-height: 44px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; }
+#reading-catalog .filter-button[data-active="true"] { background: #273831; color: #fff6e6; border-color: #ad7352; }
+#reading-catalog #tutorialGrid { max-height: none; overflow: visible; gap: 0; padding: 0; }
+#reading-catalog #tutorialGrid .tutorial-card {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: .35rem 1rem;
+  border: 0;
+  border-top: 1px solid #b8a78e;
+  border-radius: 0;
+  padding: 1rem 0;
+  background: transparent !important;
+  box-shadow: none;
+}
+#reading-catalog .tutorial-card :is(.card-meta,h3,p,.tag-row) { grid-column: 1; }
+#reading-catalog .tutorial-card h3 { font: 700 clamp(1.13rem,2.15vw,1.7rem)/1.3 Georgia, "Songti TC", serif; margin: 0; }
+#reading-catalog .tutorial-card p { margin: .15rem 0 .4rem; max-width: 60ch; }
+#reading-catalog .tutorial-card .card-link {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  align-self: start;
+  width: auto;
+  min-height: 44px;
+  background: transparent;
+  color: #3c5448;
+  border: 0;
+  border-radius: 0;
+  text-align: start;
+  justify-self: start;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#reading-catalog .tutorial-card .card-link::after { content: " ↗"; }
+#reading-catalog #tutorialGrid .tutorial-card:has(a[href*="learn-sculta"]) {
+  grid-template-columns: minmax(0,1fr) minmax(6.5rem, 25%);
+  padding: 1rem 0;
+}
+#reading-catalog #tutorialGrid .tutorial-card:has(a[href*="learn-sculta"])::after {
+  content: "";
+  display: block;
+  grid-column: 2;
+  grid-row: 1 / span 5;
+  align-self: start;
+  aspect-ratio: 4 / 3;
+  background: #e5dfce url("assets/learning/sculta/tray-isometric.png") center / cover;
+}
+#reading-catalog #tutorialGrid .tutorial-card:has(a[href*="learn-sculta"]) .card-link { grid-column: 1; grid-row: auto; padding-inline: 0; }
+@media(max-width: 590px) {
+  #reading-catalog #tutorialGrid .tutorial-card:not(:has(a[href*="learn-sculta"])) { grid-template-columns: minmax(0,1fr); }
+  #reading-catalog .tutorial-card .card-link { grid-column: 1; grid-row: auto; padding-inline: 0; }
+}

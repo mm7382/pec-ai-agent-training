@@ -1,0 +1,46 @@
+html body.shared-knowledge-story .shared-knowledge-photo {
+  width: min(100%, 940px);
+  max-width: none;
+  margin: clamp(1.5rem,5vw,4rem) auto;
+  overflow: visible;
+  border: 0;
+}
+.shared-knowledge-story .shared-knowledge-photo img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: center 52%;
+}
+.shared-knowledge-story .shared-knowledge-photo figcaption {
+  display: block;
+  width: auto;
+  padding: .6rem 0;
+  border-bottom: 1px solid #a6a48d;
+  color: #4e5448;
+}
+.shared-knowledge-story .shared-knowledge-photo figcaption :is(span,small) {
+  display: block;
+  border: 0;
+  padding: 0;
+  font-size: .88rem;
+}
+html:not([data-site-language="en"]) body.shared-knowledge-story .shared-knowledge-photo small[lang="en"],
+html[data-site-language="en"] body.shared-knowledge-story .shared-knowledge-photo .journal-native-title { display: none; }
+html body.shared-knowledge-story .journal-article-body { max-width: 850px; margin-inline: auto; }
+.shared-knowledge-story .journal-article-body :is(.journal-native-pair,.journal-english) > h2 {
+  margin: 2.4rem 0 .6rem;
+  padding-top: .85rem;
+  border-top: 1px solid #abae92;
+  max-width: 28ch;
+  text-wrap: balance;
+  color: #2e5142;
+}
+.shared-knowledge-story .journal-article-body :is(.journal-native-pair,.journal-english) > p {
+  max-width: 60ch;
+  margin-inline-start: clamp(0rem,4vw,4rem);
+}
+@media (max-width: 600px) {
+  .shared-knowledge-story .shared-knowledge-photo img { aspect-ratio: 3 / 2; }
+}

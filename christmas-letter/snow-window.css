@@ -100,11 +100,12 @@ html[lang="en"] .film-intro h1 { font-size: clamp(2.65rem, 5.65vw, 6.1rem); }
   text-underline-offset: .22em;
 }
 .film-footer a, .film-copy-link { padding-block: .55rem; }
-.film-copy-link {
-  padding-inline: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
+html body.atelier-film .film-footer .film-copy-link {
+  min-height: 44px;
+  padding-inline: .8rem;
+  border: 1px solid #692434;
+  background: #541722;
+  color: #fff;
   font: inherit;
   text-decoration: underline;
   text-underline-offset: inherit;
@@ -153,3 +154,5 @@ html body.atelier-film .film-player-shell .film-video { width: 100%; margin: 0; 
 .film-player-status { order: 2; margin: .1rem 0; color: inherit; font: .85rem/1.5 system-ui, sans-serif; }
 .film-fallback-links { order: 3; display: flex; justify-content: center; flex-wrap: wrap; gap: .3rem 1rem; }
 .film-fallback-links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+html body.atelier-film .film-footer .film-copy-link:focus-visible { outline: 2px solid #a6364c; outline-offset: 3px; }
