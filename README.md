@@ -2,7 +2,7 @@
 
 ## 近期作品與每日日記 / Recent work and daily journal
 
-- **聖誕襪裡的信 / A Letter in the Stocking** · 前十一鏡，88 秒無對白序幕 / Watch the first eleven shots in an 88-second wordless prologue. [繁中](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/) · [English](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/en/) · [編輯資料 / Press kit](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/press.html)
+- **聖誕襪裡的信 / A Letter in the Stocking** · 兩個孩子等聖誕老人，爸爸卻在半夜偷偷縫好玩具狗的耳朵。While two children wait for Santa, their father quietly mends their toy dog’s ear. [看無台詞序幕](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/?utm_source=github&utm_medium=referral&utm_campaign=stocking_readme) · [Watch the wordless prologue](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/en/?utm_source=github&utm_medium=referral&utm_campaign=stocking_readme) · [編輯資料 / Press kit](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/press.html)
 - **回來以後 / Upon Returning** · 從三種視角探索未來城市 / Explore a future city through three perspectives. [進入作品 / Enter the story](https://mm7382.github.io/future-world/)
 - **每日創作日記 / Daily journal** · 每天更新科技觀察、AI 實驗與影像幕後。Daily notes on technology, AI experiments, and filmmaking. [讀最新日誌](https://mm7382.github.io/pec-ai-agent-training/journal.html?lang=zh-Hant&utm_source=github&utm_medium=referral&utm_campaign=daily_journal#journal-latest) · [Read in English](https://mm7382.github.io/pec-ai-agent-training/journal.html?lang=en&utm_source=github&utm_medium=referral&utm_campaign=daily_journal#journal-latest) · [RSS](https://mm7382.github.io/pec-ai-agent-training/journal-feed.xml) · [English RSS](https://mm7382.github.io/pec-ai-agent-training/journal-feed-en.xml)
 
