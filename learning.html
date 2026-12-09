@@ -80,45 +80,69 @@
   </style>
 <link id="future-lab-typography" rel="stylesheet" href="/assets/future-lab-c2.css?v=20261202" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="/pec-ai-agent-training/christmas-atelier.css?v=20261205-editorial-photos">
-<style>#recentUpdateList li:has(a[href*="ai-enclosure-acceptance-workflow"]){display:none}.acceptance-entry{display:grid;grid-template-columns:1fr 1.25fr;gap:1.1rem;align-items:center;padding:1rem;border:1px solid #9ab5ca;margin:.5rem 0 1rem;background:#eaf1f8;color:#172c40}.acceptance-entry img{display:block;width:100%;height:auto}.acceptance-entry h3,.acceptance-entry p{margin:.35rem 0}.acceptance-entry a{color:#164e87}html:not([data-site-language="en"]) .acceptance-entry [lang="en"],html[data-site-language="en"] .acceptance-entry [lang="zh-Hant"]{display:none!important}@media(max-width:630px){.acceptance-entry{grid-template-columns:1fr}}</style></head>
+<style>#recentUpdateList li:has(a[href*="ai-enclosure-acceptance-workflow"]){display:none}.acceptance-entry{display:grid;grid-template-columns:1fr 1.25fr;gap:1.1rem;align-items:center;padding:1rem;border:1px solid #9ab5ca;margin:.5rem 0 1rem;background:#eaf1f8;color:#172c40}.acceptance-entry img{display:block;width:100%;height:auto}.acceptance-entry h3,.acceptance-entry p{margin:.35rem 0}.acceptance-entry a{color:#164e87}html:not([data-site-language="en"]) .acceptance-entry [lang="en"],html[data-site-language="en"] .acceptance-entry [lang="zh-Hant"]{display:none!important}@media(max-width:630px){.acceptance-entry{grid-template-columns:1fr}}</style>  <link rel="stylesheet" href="./learning-studio.css?v=20261209">
+  <script defer src="./learning-studio.js?v=20261209"></script>
+</head>
 <body class="reading-room-page atelier atelier-learning"><header class="lab-header"><a href="index.html" class="lab-brand">未來實驗室</a><nav aria-label="主要分頁"><a href="index.html">首頁</a><a href="worlds.html">AI 世界</a><a href="works.html">作品</a><a aria-current="page" href="learning.html">教學分享</a><a href="journal.html">學習日誌</a><a href="about.html">關於本站</a><a href="services.html">合作服務</a></nav></header>
   <main class="reading-room">
-    <section class="reading-hero" aria-labelledby="reading-heading">
-      <h1 id="reading-heading">教學分享</h1>
-      <p class="reading-hero-intro" data-user-content><span lang="zh-Hant">從一個想完成的任務開始。</span><span lang="en">Start with something you want to do.</span></p>
+<div class="lab-learning-studio reading-frame" data-user-content>
+    <section class="study-compare" aria-labelledby="reading-heading">
+      <p class="study-kicker"><span lang="zh-Hant">教學分享 · 一拖就懂</span><span lang="en">TEACHING · SLIDE TO COMPARE</span></p>
+      <h1 id="reading-heading"><span lang="zh-Hant">同一個機殼，差在哪？</span><span lang="en">Same enclosure. What changed?</span></h1>
+      <p class="study-lead"><span lang="zh-Hant">左右拖動，比一比風扇開口在圖面與試裝示意中的差異。</span><span lang="en">Move the slider to compare the CAD opening with the assembly illustration.</span></p>
+      <div class="study-stage">
+        <div class="study-compare-art">
+          <img src="./assets/learning-studio/cad.webp" width="860" height="681" alt="" fetchpriority="high">
+          <img src="./assets/learning-studio/fit.webp" width="860" height="681" alt="" class="study-real">
+          <input class="study-range" type="range" min="0" max="100" value="50" data-label-zh="拖動比較 CAD 模型與實物裝配" data-label-en="Slide between CAD and assembly" aria-label="拖動比較 CAD 模型與實物裝配">
+          <span class="study-line" aria-hidden="true"><span class="study-knob">↔</span></span>
+        </div>
+        <div class="study-side-labels"><span><span lang="zh-Hant">CAD 模型</span><span lang="en">CAD model</span></span><span><span lang="zh-Hant">試裝情境示意</span><span lang="en">Assembly illustration</span></span></div>
+      </div>
+      <p class="study-actions"><a class="study-cta" data-fixed-home data-user-content href="./pec-training/ai-enclosure-acceptance-workflow.html#step4" lang="zh-Hant">看這次怎麼修 <span aria-hidden="true">→</span></a><a class="study-cta" data-fixed-home data-user-content href="./pec-training/ai-enclosure-acceptance-workflow-en.html#step4" lang="en">See how to fix it <span aria-hidden="true">→</span></a><a href="#reading-catalog" class="study-index"><span lang="zh-Hant">教材目錄</span><span lang="en">Lesson catalog</span></a></p>
+    </section>
+    <section class="study-parts" aria-labelledby="study-parts-title">
+      <h2 id="study-parts-title"><span lang="zh-Hant">把案例拆開</span><span lang="en">Take the case apart</span></h2>
+      <div class="study-parts-grid">
+        <figure class="study-parts-photo">
+          <div class="study-hotspot-scene">
+            <img id="study-parts-art" src="./assets/learning-studio/parts.webp" loading="lazy" width="1164" height="776" alt="">
+            <button class="study-hotspot study-hotspot-port" type="button" data-part="port" aria-controls="study-part-content" aria-pressed="true" data-label-zh="接頭" data-label-en="Connector" aria-label="接頭"></button>
+            <button class="study-hotspot study-hotspot-fan" type="button" data-part="fan" aria-controls="study-part-content" aria-pressed="false" data-label-zh="風扇孔位" data-label-en="Fan mounting" aria-label="風扇孔位"></button>
+            <button class="study-hotspot study-hotspot-case" type="button" data-part="case" aria-controls="study-part-content" aria-pressed="false" data-label-zh="模型檔" data-label-en="Model file" aria-label="模型檔"></button>
+          </div>
+          <figcaption><span lang="zh-Hant">點照片上的標記，或用旁邊的按鈕選零件。</span><span lang="en">Tap a marker, or select a part with the buttons.</span></figcaption>
+        </figure>
+        <div class="study-detail">
+          <div class="study-part-tools" role="group" data-label-zh="選擇零件" data-label-en="Choose a part" aria-label="選擇零件">
+            <button type="button" data-part="port" aria-controls="study-part-content" aria-pressed="true"><span lang="zh-Hant">接頭</span><span lang="en">Connector</span></button>
+            <button type="button" data-part="fan" aria-controls="study-part-content" aria-pressed="false"><span lang="zh-Hant">風扇孔位</span><span lang="en">Fan mounting</span></button>
+            <button type="button" data-part="case" aria-controls="study-part-content" aria-pressed="false"><span lang="zh-Hant">模型檔</span><span lang="en">Model file</span></button>
+          </div>
+          <div id="study-part-content" aria-live="polite">
+            <section data-detail-for="port"><img class="study-part-detail-photo" src="./assets/learning-studio/port.webp" width="480" height="190" loading="lazy" alt=""><h3><span lang="zh-Hant">接頭插不進去？</span><span lang="en">Why won’t the plug fit?</span></h3><p><span lang="zh-Hant">先量接頭外殼，不只看面板開孔。最後再用真正要接的那條線試裝。</span><span lang="en">Measure the connector housing, not just the panel cutout. Then try the actual cable you plan to use.</span></p><a class="study-cta" data-fixed-home data-user-content href="./pec-training/ai-enclosure-acceptance-workflow.html#step4" lang="zh-Hant">跟著驗收 <span aria-hidden="true">→</span></a><a class="study-cta" data-fixed-home data-user-content href="./pec-training/ai-enclosure-acceptance-workflow-en.html#step4" lang="en">Check the real fit <span aria-hidden="true">→</span></a></section>
+            <section data-detail-for="fan" hidden><img class="study-part-detail-photo" src="./assets/learning-studio/fan.webp" width="480" height="190" loading="lazy" alt=""><h3><span lang="zh-Hant">風扇孔有對齊嗎？</span><span lang="en">Do the fan holes line up?</span></h3><p><span lang="zh-Hant">把風扇和機殼放到同一個基準上，核對四個鎖孔的位置，再檢查風扇和開口有沒有互相擋住。</span><span lang="en">Align the fan and chassis to the same datum, check all four mounting holes, then look for clearance around the opening.</span></p><a class="study-cta" data-fixed-home data-user-content href="./pec-training/learn-sculta.html#step2" lang="zh-Hant">練習核對孔位 <span aria-hidden="true">→</span></a><a class="study-cta" data-fixed-home data-user-content href="./pec-training/learn-sculta-en.html#step2" lang="en">Check the mount <span aria-hidden="true">→</span></a></section>
+            <section data-detail-for="case" hidden><img class="study-part-detail-photo" src="./assets/learning-studio/case.webp" width="480" height="190" loading="lazy" alt=""><h3><span lang="zh-Hant">拿到 STEP 就能用嗎？</span><span lang="en">Is the STEP file ready to use?</span></h3><p><span lang="zh-Hant">先在 CAD 開檔，確認單位和關鍵尺寸，再把機構、板子和線材放在一起檢查。</span><span lang="en">Open the file in CAD, check units and critical dimensions, then check the enclosure, board, and cables together.</span></p><a class="study-cta" data-fixed-home data-user-content href="./pec-training/learn-sculta.html#step2" lang="zh-Hant">跟著做出 STEP <span aria-hidden="true">→</span></a><a class="study-cta" data-fixed-home data-user-content href="./pec-training/learn-sculta-en.html#step2" lang="en">Build the STEP file <span aria-hidden="true">→</span></a></section>
+          </div>
+        </div>
+      </div>
+      <nav class="study-resource-nav" data-label-zh="教材捷徑" data-label-en="Resource shortcuts" aria-label="教材捷徑"><a href="#reading-latest"><span lang="zh-Hant">最新教材</span><span lang="en">Latest lessons</span> <span aria-hidden="true">→</span></a><a href="#readingSearch" data-study-search><span lang="zh-Hant">搜尋教材</span><span lang="en">Search lessons</span> <span aria-hidden="true">→</span></a><a href="#reading-catalog"><span lang="zh-Hant">完整目錄</span><span lang="en">Full catalog</span> <span aria-hidden="true">→</span></a></nav>
+    </section>
+  </div>
+
+<div class="reading-content reading-frame">
+      <div class="reading-library-stack">
+        <section class="reading-panel" id="reading-latest" aria-labelledby="lessonUpdateTitle">
+          <h2 id="lessonUpdateTitle">最新教材</h2>
+          <ul class="recent-update-list lesson-update-list" id="recentUpdateList"></ul>
+        </section>
+
+        <section class="study-search-entry" aria-labelledby="study-search-title">
+          <h2 id="study-search-title" data-user-content class="lab-learning-studio"><span lang="zh-Hant">找一堂課</span><span lang="en">Find a lesson</span></h2>
       <form class="reading-search" id="readingSearch" role="search" action="./tutorial-library.html">
         <input id="searchInput" name="q" type="search" autocomplete="off" aria-label="搜尋教材" placeholder="搜尋教材">
         <button type="submit">搜尋 <span aria-hidden="true">→</span></button>
       </form>
-    </section>
-
-    <section class="reading-tasks reading-frame" aria-labelledby="reading-task-heading">
-      <h2 id="reading-task-heading">今天想完成什麼？</h2>
-      <div class="reading-task-links">
-        <a href="pec-training/engineering-prompt-writing.html">寫出提示詞 <span aria-hidden="true">→</span></a>
-        <a href="pec-training/task-definition-brief.html">整理測試紀錄 <span aria-hidden="true">→</span></a>
-        <a href="pec-training/claude-codex-cross-review.html">檢查 AI 輸出 <span aria-hidden="true">→</span></a>
-        <a href="pec-training/ai-30-day-learning-path.html">30 天入門 <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="reading-shortcuts">
-        <a href="#reading-latest" aria-controls="reading-latest">最新教材 <span aria-hidden="true">→</span></a>
-        <a href="#reading-catalog" aria-controls="reading-catalog">教材目錄 <span aria-hidden="true">→</span></a>
-        <a href="#learningRadar" aria-controls="learningRadar">AI 學習雷達 <span aria-hidden="true">→</span></a>
-        <a class="reading-memory-link" lang="zh-Hant" href="./ai-task-brief.html" data-fixed-home data-user-content>填寫 AI 任務交辦 <span aria-hidden="true">→</span></a>
-        <a class="reading-memory-link" lang="en" href="./ai-task-brief-en.html" data-fixed-home data-user-content>Build an AI task brief <span aria-hidden="true">→</span></a>
-        <a class="reading-memory-link" lang="zh-Hant" href="./ai-agent-workflow-kit.html" data-user-content>下載 AI 工具包 <span aria-hidden="true">→</span></a>
-        <a class="reading-memory-link" lang="en" href="./ai-agent-workflow-kit.html#english" data-user-content>Download the AI workflow kit <span aria-hidden="true">→</span></a>
-        <a class="reading-memory-link" lang="zh-Hant" href="./journal-one-brain-many-agents.html?lang=zh-Hant#shared-memory-template-zh" data-fixed-home data-user-content>共用記憶範本 <span aria-hidden="true">→</span></a>
-        <a class="reading-memory-link" lang="en" href="./journal-one-brain-many-agents-deep-dive.html#reviewed-memory-template" data-fixed-home data-user-content>Shared memory template <span aria-hidden="true">→</span></a>
-      </div>
-    </section>
-
-    <div class="reading-content reading-frame">
-      <div class="reading-library-stack">
-        <section class="reading-panel" id="reading-latest" aria-labelledby="lessonUpdateTitle">
-          <h2 id="lessonUpdateTitle">最新教材</h2>
-          <aside class="acceptance-entry" data-user-content><img src="./assets/acceptance-workflow/workbench.webp" width="1024" height="510" loading="lazy" alt=""><div><span lang="zh-Hant">機殼實作 · 四步驗收</span><span lang="en">Enclosure exercise · Four checks</span><h3><a lang="zh-Hant" href="./pec-training/ai-enclosure-acceptance-workflow.html">AI 試作，人來驗收 →</a><a lang="en" href="./pec-training/ai-enclosure-acceptance-workflow-en.html">Let AI Iterate. Verify the Result Yourself. →</a></h3><p lang="zh-Hant">用機殼案例走完四步：先定規格、讓 AI 試作、用同一套條件比較，再拿實物驗收。附可複製範本與檢查表。</p><p lang="en">A four-step enclosure exercise: set requirements, ask AI for options, compare them fairly, and verify the physical fit. Includes a copyable brief and checklist.</p></div></aside>
-          <ul class="recent-update-list lesson-update-list" id="recentUpdateList"></ul>
         </section>
 
         <section class="reading-panel" id="reading-catalog" aria-labelledby="reading-catalog-title">
@@ -145,6 +169,28 @@
         <div class="feature-entry-grid" id="featureEntryGrid"></div>
       </section>
     </div>
+
+    <section class="reading-tasks reading-frame" aria-labelledby="reading-task-heading">
+      <h2 id="reading-task-heading">今天想完成什麼？</h2>
+      <div class="reading-task-links">
+        <a href="pec-training/engineering-prompt-writing.html">寫出提示詞 <span aria-hidden="true">→</span></a>
+        <a href="pec-training/task-definition-brief.html">整理測試紀錄 <span aria-hidden="true">→</span></a>
+        <a href="pec-training/claude-codex-cross-review.html">檢查 AI 輸出 <span aria-hidden="true">→</span></a>
+        <a href="pec-training/ai-30-day-learning-path.html">30 天入門 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="reading-shortcuts">
+        <a href="#reading-latest" aria-controls="reading-latest">最新教材 <span aria-hidden="true">→</span></a>
+        <a href="#reading-catalog" aria-controls="reading-catalog">教材目錄 <span aria-hidden="true">→</span></a>
+        <a href="#learningRadar" aria-controls="learningRadar">AI 學習雷達 <span aria-hidden="true">→</span></a>
+        <a class="reading-memory-link" lang="zh-Hant" href="./ai-task-brief.html" data-fixed-home data-user-content>填寫 AI 任務交辦 <span aria-hidden="true">→</span></a>
+        <a class="reading-memory-link" lang="en" href="./ai-task-brief-en.html" data-fixed-home data-user-content>Build an AI task brief <span aria-hidden="true">→</span></a>
+        <a class="reading-memory-link" lang="zh-Hant" href="./ai-agent-workflow-kit.html" data-user-content>下載 AI 工具包 <span aria-hidden="true">→</span></a>
+        <a class="reading-memory-link" lang="en" href="./ai-agent-workflow-kit.html#english" data-user-content>Download the AI workflow kit <span aria-hidden="true">→</span></a>
+        <a class="reading-memory-link" lang="zh-Hant" href="./journal-one-brain-many-agents.html?lang=zh-Hant#shared-memory-template-zh" data-fixed-home data-user-content>共用記憶範本 <span aria-hidden="true">→</span></a>
+        <a class="reading-memory-link" lang="en" href="./journal-one-brain-many-agents-deep-dive.html#reviewed-memory-template" data-fixed-home data-user-content>Shared memory template <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
 
     <footer class="reading-footer reading-frame">
       <details><summary>使用與著作權說明</summary>
@@ -179,6 +225,9 @@
         event.preventDefault();
         showPanel("reading-catalog");
         document.getElementById("reading-catalog-title").focus();
+      });
+      document.querySelectorAll('.lab-learning-studio a[href="#reading-latest"], .lab-learning-studio a[href="#reading-catalog"]').forEach(link => {
+        link.addEventListener('click', () => showPanel(link.hash.slice(1)));
       });
       addEventListener("hashchange", followHash);
       showPanel("reading-latest");
