@@ -1,0 +1,16 @@
+.journal-email{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,4vw,3.5rem);margin:clamp(1.4rem,4vw,3.4rem) 0;padding:clamp(1.25rem,3.5vw,2.5rem);border:1px solid #d9cbb4;border-top:4px solid #a43f35;border-radius:0 0 10px 10px;background:#f9f2e6;color:#253d34;scroll-margin-top:6rem}
+.journal-email :is(h2,p){margin:0}
+.journal-email .journal-email-kicker{margin-bottom:.45rem;font-size:.78rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#865148}
+.journal-email h2{font-size:clamp(1.5rem,2.9vw,2.45rem);letter-spacing:-.025em;line-height:1.2;color:#253d34}
+.journal-email #journal-email-instructions{margin-top:.55rem;color:#3b4d44}
+.journal-email label{display:block;font-size:.9rem;font-weight:700;margin-bottom:.32rem}
+.journal-email-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:stretch}
+.journal-email-row input{box-sizing:border-box;flex:1 1 11rem;min-width:0;width:100%;border:1px solid #7c8176;border-radius:6px;background:#fff;color:#23332c;padding:.65rem .8rem;font:inherit;font-size:16px}
+.journal-email-row button{flex:0 1 auto;min-height:44px;border:1px solid #25473a;border-radius:6px;background:#25473a;color:#fff;font:inherit;font-weight:700;padding:.6rem .85rem;cursor:pointer}
+.journal-email-row button:hover{background:#193529}
+.journal-email :is(button,input,a):focus-visible{outline:2px solid #913e32;outline-offset:3px}
+.journal-email #journal-email-service{margin-top:.65rem;color:#4b544a;font-size:.82rem;line-height:1.55}
+.journal-email #journal-email-service a{color:#674038;text-decoration:underline;text-underline-offset:.15em}
+html:not([lang="en"]) .journal-email form[lang="en"],html[lang="en"] .journal-email form[lang="zh-Hant"]{display:none!important}
+@media(max-width:720px){.journal-email{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:435px){.journal-email-row button{flex-grow:1}}
