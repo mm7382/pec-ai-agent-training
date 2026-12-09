@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Build public search records from the sitemap and the three public collections."""
+from html.parser import HTMLParser
+import json
+from pathlib import Path, PurePosixPath
+import re
+from urllib.parse import urljoin, urlsplit, unquote
+from xml.etree import ElementTree
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE = "https://mm7382.github.io/pec-ai-agent-training/"
+SITE = urlsplit(BASE)
+COLLECTIONS = {"journal.html": "journal", "learning.html": "lesson",
+               "tutorial-library.html": "lesson", "works.html": "work"}
+MANUAL = {
+    "index.html": ("site", "未來實驗室｜首頁", "Future Lab | Home"),
+    "journal.html": ("journal", "學習日誌", "Learning Journal"),
+    "learning.html": ("lesson", "教學分享", "Learning Resources"),
+    "tutorial-library.html": ("lesson", "教材分類目錄", "Lesson Catalog"),
+    "works.html": ("work", "作品總覽", "Selected Work"),
+    "worlds.html": ("work", "AI 自主世界", "Autonomous AI Worlds"),
+    "yijian-app.html": ("work", "易見・易經 App", "YiJian · I Ching App"),
+    "ziwei-app.html": ("work", "時來・紫微 App", "Shilai Zi Wei App"),
+    "costume.html": ("work", "古裝留影", "Period Costume Portraits"),
+    "about.html": ("site", "關於本站", "About Future Lab"),
+    "services.html": ("site", "技術合作", "Technical Collaboration"),
+    "privacy.html": ("site", "隱私說明", "Privacy"),
+}
+ALIASES = {
+    "christmas-letter/": "聖誕節 聖誕片 影片 短片 Christmas film holiday animation",
+    "journal-christmas-letter-behind-scenes.html": "聖誕節 聖誕影片 電影 製作幕後 Christmas film behind the scenes",
+    "pec-training/christmas-film-workflow.html": "聖誕節 聖誕影片 製作教學 分鏡 定裝照 影像生成 Christmas film tutorial",
+}
+
+def squash(value):
+    return re.sub(r"\s+", " ", value).strip()
+
+def site_path(href, relative=""):
+    parts = urlsplit(urljoin(urljoin(BASE, relative), href))
+    if (parts.scheme, parts.netloc) != (SITE.scheme, SITE.netloc) or not parts.path.startswith(SITE.path):
+        return None
+    path = unquote(parts.path[len(SITE.path):])
+    if ".." in PurePosixPath(path).parts or not re.fullmatch(r"[\w./-]*", path):
+        return None
+    if path.endswith("/index.html"):
+        path = path[:-10]
+    if not path:
+        path = "index.html"
+    if not path.endswith((".html", "/")):
+        return None
+    return path if (ROOT / disk_path(path)).is_file() else None
+
+def disk_path(path):
+    return path + "index.html" if path.endswith("/") else path
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.path = path
+        self.language = "zh-Hant"
+        self.title = ""
+        self.description = ""
+        self.links = set()
+        self.alternates = {}
+        self.headings = []
+        self.current = None
+        self.parts = []
+        self.excluded = False
+        self.feed((ROOT / disk_path(path)).read_text(encoding="utf-8"))
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "html":
+            self.language = "en" if (a.get("lang") or "").lower().startswith("en") else "zh-Hant"
+        if tag in {"title", "h2", "h3"}:
+            self.current, self.parts = tag, []
+        if tag == "meta":
+            name = (a.get("name") or "").lower()
+            if name == "description":
+                self.description = squash(a.get("content") or "")
+            if name in {"robots", "googlebot"} and "noindex" in (a.get("content") or "").lower():
+                self.excluded = True
+        if tag in {"a", "link"} and a.get("href"):
+            path = site_path(a["href"], self.path)
+            if not path:
+                return
+            if tag == "a":
+                self.links.add(path)
+            elif a.get("rel") == "alternate" and a.get("hreflang") in {"en", "zh-Hant"}:
+                self.alternates[a["hreflang"]] = path
+
+    def handle_endtag(self, tag):
+        if tag != self.current:
+            return
+        value = squash(" ".join(self.parts))
+        if value and tag == "title":
+            self.title = re.split(r"\s*[｜|]\s*(?:未來實驗室|Future Lab)|\s+-\s+Michael 教學筆記", value, maxsplit=1)[0]
+        elif value and value not in self.headings:
+            self.headings.append(value)
+        self.current, self.parts = None, []
+
+    def handle_data(self, data):
+        if self.current:
+            self.parts.append(data)
+
+def group(path):
+    if path in MANUAL:
+        return MANUAL[path][0]
+    if path.startswith("journal-"):
+        return "journal"
+    if path.startswith("pec-training/"):
+        return "lesson"
+    if path.startswith(("christmas-letter/", "experiments/")):
+        return "work"
+    if path.startswith(("ai-task-brief", "engineering-agent-workflows", "ai-agent-workflow")):
+        return "lesson"
+    return "site"
+
+def build():
+    paths = set(MANUAL)
+    for loc in ElementTree.parse(ROOT / "sitemap.xml").findall(".//{*}loc"):
+        if path := site_path(loc.text or ""):
+            paths.add(path)
+    for collection, category in COLLECTIONS.items():
+        for path in Page(collection).links:
+            if group(path) == category:
+                paths.add(path)
+    pages = {path: Page(path) for path in sorted(paths) if (ROOT / disk_path(path)).is_file()}
+    for path, page in list(pages.items()):
+        alternate = path.removesuffix(".html") + "-en.html" if page.language != "en" and path.endswith(".html") else ""
+        for other in set(page.alternates.values()) | ({alternate} if alternate and (ROOT / alternate).is_file() else set()):
+            if other not in pages:
+                pages[other] = Page(other)
+            if other == alternate and pages[other].language == "en":
+                page.alternates.setdefault("en", other)
+    seen = set()
+    records = []
+    for path, entry in sorted(pages.items(), key=lambda pair: (pair[1].language == "en", pair[0])):
+        if path in seen or entry.excluded or not entry.title:
+            continue
+        versions = {}
+        twins = [(path, entry), *((other, pages[other]) for other in entry.alternates.values() if other in pages and other != path)]
+        for other, page in twins:
+            if page.excluded or not page.title:
+                continue
+            seen.add(other)
+            versions[page.language] = {
+                "path": other, "title": page.title, "summary": page.description,
+                "terms": " ".join(page.headings[:14])[:580],
+            }
+        shared = path in MANUAL
+        if shared:
+            _, zh, en = MANUAL[path]
+            for lang, title in (("zh-Hant", zh), ("en", en)):
+                versions[lang] = {"path": path, "title": title, "summary": "", "terms": entry.description[:300]}
+        records.append({"kind": group(path), "versions": versions, "aliases": ALIASES.get(path, ""), "shared": shared})
+    # This public work has its own Pages project, not a file in this repository.
+    records.append({"kind": "work", "versions": {
+        "zh-Hant": {"path": "/future-world/", "title": "回來以後", "summary": "從空橋走進未來城市。", "terms": "AI 科幻 空橋 未來世界"},
+        "en": {"path": "/future-world/", "title": "Upon Returning", "summary": "Step into the future city from the skybridge.", "terms": "AI future world science fiction"},
+    }, "aliases": "", "shared": True})
+    (ROOT / "search-index.json").write_text(json.dumps(records, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"Indexed {len(records)} public pages")
+
+if __name__ == "__main__":
+    build()

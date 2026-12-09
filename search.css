@@ -1,0 +1,39 @@
+:root{--paper:#fbf6ea;--ink:#112029;--warm:#fffdf8;--ruby:#7f303b;--muted:#715748;--line:#d9c5a7;--green:#22473c;--gold:#f4dcae;--ring:#9e5126}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}
+a{color:inherit;text-underline-offset:.24em}
+:where(a,button,input):focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.search-header{min-height:60px;background:#0c141f;color:#fff0d5;border-bottom:1px solid #9e7741;padding:.7rem max(1rem,calc((100% - 900px)/2));display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.search-header a{padding:.25rem 0}
+.search-header .brand{font:700 1.2rem Georgia,"Songti TC",serif;letter-spacing:.06em;text-decoration:none}
+#lang-switch{font-size:.9rem;color:#fff0d5}
+main{width:min(900px,100% - 2rem);margin:auto}
+.search-intro{padding:clamp(2rem,7vw,5rem) 0 1.4rem;border-bottom:1px solid var(--line)}
+.kicker{color:var(--ruby);font-size:.82rem;letter-spacing:.13em;font-weight:800;margin:0}
+h1{margin:.3rem 0 .45rem;font:700 clamp(2.75rem,9vw,5.6rem)/1.08 Georgia,"Songti TC",serif;letter-spacing:-.05em}
+.search-intro>p:last-of-type{margin:0 0 1.05rem;color:#594c40}
+form{display:flex;gap:.5rem;max-width:46rem}
+form input[type=search]{min-width:0;flex:1 1 auto;border:1px solid #b99b78;border-radius:.2rem;padding:.7rem .75rem;background:var(--warm);font:inherit;color:var(--ink)}
+button{border-radius:.2rem;border:1px solid var(--green);padding:.52rem 1rem;min-height:44px;background:var(--green);color:white;cursor:pointer;font:inherit;font-weight:700;flex:0 0 auto}
+.search-samples{margin-top:.9rem;display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .7rem;color:var(--muted);font-size:.93rem}
+.search-samples a{color:var(--ruby);display:inline-flex;align-items:center;min-height:36px}
+.search-results{padding:1.4rem 0 2.2rem;min-height:15rem}
+h2{margin:0 0 .5rem;font:700 1.5rem/1.3 Georgia,"Songti TC",serif}
+fieldset{border:0;padding:0;margin:0}
+.filter-options{display:flex;gap:.35rem;flex-wrap:wrap}
+.filter-options label{position:relative;cursor:pointer}
+.filter-options input,.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.filter-options span{display:flex;align-items:center;border:1px solid #bfaa8e;padding:.27rem .72rem;min-height:42px;border-radius:10rem;color:var(--green);font-size:.9rem}
+.filter-options input:checked+span{background:var(--green);color:white;border-color:var(--green)}
+.filter-options input:focus-visible+span{outline:3px solid var(--ring);outline-offset:2px}
+#search-status{color:#594c40;margin:.75rem 0 .25rem}
+#matches{list-style:none;padding:0;margin:0 0 1rem}
+#matches li{border-bottom:1px solid var(--line);padding:.9rem 0}
+#matches li:last-child{border-bottom:0}
+.result-kind{color:var(--ruby);font-size:.78rem;font-weight:750;letter-spacing:.04em}
+#matches h3{font-size:1.2rem;margin:.12rem 0;overflow-wrap:anywhere}
+#matches h3 a{text-decoration:none}
+#matches h3 a:hover{text-decoration:underline;color:var(--green)}
+#matches p{color:#534738;margin:.15rem 0;max-width:72ch}
+.search-footer{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;padding:1rem 0 2rem;border-top:1px solid var(--line);font-size:.94rem;color:var(--green)}

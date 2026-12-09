@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>全站搜尋｜未來實驗室</title>
+  <meta name="description" content="在未來實驗室搜尋學習日誌、教學分享與作品。Search Future Lab journals, tutorials and projects.">
+  <meta name="robots" content="noindex,follow">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./search.css">
+  <script defer src="./search.js"></script>
+</head>
+<body>
+  <header class="search-header">
+    <a href="./index.html" data-site-page="index.html" class="brand" data-i18n="brand">未來實驗室</a>
+    <a id="lang-switch" href="./search.html?lang=en" lang="en" hreflang="en">English</a>
+  </header>
+  <main>
+    <section class="search-intro" aria-labelledby="search-heading">
+      <p class="kicker" data-i18n="kicker">未來實驗室 · 站內索引</p>
+      <h1 id="search-heading" data-i18n="heading">全站搜尋</h1>
+      <p data-i18n="intro">找回想讀的舊文，或從一個關鍵字逛到作品與教學。</p>
+      <form id="site-search" role="search" action="./search.html" method="get">
+        <input type="hidden" name="lang" id="search-lang" value="zh-Hant">
+        <label class="sr-only" for="query" data-i18n="keyword">搜尋關鍵字</label>
+        <input type="search" id="query" name="q" maxlength="120" placeholder="例如：聖誕、機殼、AI Agent" enterkeyhint="search">
+        <button type="submit" data-i18n="submit">搜尋</button>
+      </form>
+      <div class="search-samples" id="search-samples">
+        <span data-i18n="try">試試：</span>
+        <a href="?lang=zh-Hant&amp;q=聖誕" data-pick="christmas">聖誕</a>
+        <a href="?lang=zh-Hant&amp;q=機殼" data-pick="enclosure">機殼</a>
+        <a href="?lang=zh-Hant&amp;q=AI+Agent" data-pick="agent">AI Agent</a>
+      </div>
+    </section>
+    <section aria-labelledby="results-heading" class="search-results">
+      <h2 id="results-heading" data-i18n="results">搜尋結果</h2>
+      <fieldset>
+        <legend class="sr-only" data-i18n="filter">顯示類別</legend>
+        <div id="types" class="filter-options">
+          <label><input type="radio" name="type" value="all" checked><span data-i18n="all">全部</span></label>
+          <label><input type="radio" name="type" value="journal"><span data-i18n="journal">學習日誌</span></label>
+          <label><input type="radio" name="type" value="lesson"><span data-i18n="lesson">教學分享</span></label>
+          <label><input type="radio" name="type" value="work"><span data-i18n="work">作品</span></label>
+          <label><input type="radio" name="type" value="site"><span data-i18n="site">網站頁面</span></label>
+        </div>
+      </fieldset>
+      <p id="search-status" role="status" aria-live="polite">輸入關鍵字開始搜尋。</p>
+      <ul id="matches"></ul>
+      <button id="more" type="button" data-i18n="more" hidden>顯示更多</button>
+      <noscript><p>請開啟 JavaScript 使用搜尋。Enable JavaScript to use search.</p></noscript>
+    </section>
+    <nav class="search-footer" aria-label="返回各區 Browse sections">
+      <a href="./journal.html" data-site-page="journal.html" data-i18n="journal">學習日誌</a>
+      <a href="./learning.html" data-site-page="learning.html" data-i18n="lesson">教學分享</a>
+      <a href="./works.html" data-site-page="works.html" data-i18n="work">作品</a>
+    </nav>
+  </main>
+</body>
+</html>
