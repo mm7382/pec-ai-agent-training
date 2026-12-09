@@ -1,0 +1,35 @@
+:root { color-scheme: light; background: #f7f1e5; color: #241e1a; font: 100%/1.7 system-ui, sans-serif; }
+body { margin: 0; }
+main { width: min(70rem, calc(100% - 2rem)); margin: auto; padding: 2rem 0 3rem; }
+main a { color: #743525; text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid #743525; outline-offset: 3px; }
+.page-nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: space-between; }
+h1 { max-width: 19ch; font-size: clamp(2rem, 5vw, 4rem); line-height: 1.2; margin: .75em 0 .3em; }
+main h2 { line-height: 1.35; }
+.intro { max-width: 40rem; }
+.compare { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 1.5rem 0 2rem; text-align: left; }
+.compare th, .compare td { padding: .55rem; vertical-align: top; border-bottom: 1px solid #ccbaa6; overflow-wrap: anywhere; }
+.compare th:first-child { width: 19%; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(4rem, 29%); align-items: start; gap: 1rem; background: #fffaf1; border: 1px solid #ccbaa6; border-radius: .9rem; padding: clamp(.8rem, 2vw, 1.4rem); }
+.card h2 { margin: 0; }
+.card img { width: 100%; height: auto; border-radius: .6rem; }
+.store { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; padding: 0 .7rem; box-sizing: border-box; border-radius: .35rem; background: #743525; color: #fffaf1; text-decoration: none; }
+.store:hover { text-decoration: underline; }
+.details { margin-bottom: 0; }
+.try-section { margin-block: 2rem; }
+.try-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.exercise { background: #fffaf1; border: 1px solid #ccbaa6; border-radius: .9rem; padding: clamp(1rem, 3vw, 1.5rem); }
+.exercise h3 { margin-block: 0 .55rem; font-size: 1.3rem; }
+.exercise figure { margin: 1rem 0; }
+.exercise figcaption { margin-top: .35rem; font-size: .9rem; }
+.yao-lines, .palace-sample { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; padding: 0; list-style: none; }
+.yao-lines li, .palace-sample li { padding: .55rem; border: 1px solid #ccbaa6; border-radius: .35rem; background: #f7f1e5; text-align: center; }
+.yao { display: flex; gap: .5rem; width: min(6rem, 90%); height: .5rem; margin: .45rem auto; }
+.yao span { flex: 1; border-radius: .08rem; background: #743525; }
+.exercise details { margin-block: .5rem; border: 1px solid #ccbaa6; border-radius: .35rem; }
+.exercise summary { min-height: 44px; box-sizing: border-box; padding: .5rem .7rem; color: #743525; cursor: pointer; }
+.exercise summary:focus-visible { outline: 3px solid #743525; outline-offset: 2px; }
+.exercise details p { margin: 0; padding: 0 .7rem .65rem; }
+.exercise .store { margin-top: .65rem; }
+@media (max-width: 46rem) { .cards, .try-grid { grid-template-columns: minmax(0, 1fr); } }
