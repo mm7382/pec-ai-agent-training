@@ -1,0 +1,31 @@
+:root{color-scheme:light;--ink:#14283e;--muted:#465a6b;--line:#c6d3e3;--blue:#124885;--paper:#f5f9ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.8 system-ui,-apple-system,"PingFang TC",sans-serif}
+a{color:var(--blue);text-underline-offset:.19em}
+a:focus-visible{outline:3px solid #1e65b6;outline-offset:4px}
+.frame{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+.mast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:.85rem 0;gap:.45rem 1.15rem;font-size:.92rem;font-weight:750}
+.mast nav{display:flex;gap:1.1rem}
+.mast a{text-decoration:none;padding:.4rem 0}
+img{display:block;width:100%;height:auto}
+.cover{margin:0;position:relative}
+.cover img{background:#d9e5f6;border:1px solid var(--line)}
+.cover-meta{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding:.65rem 0;color:var(--muted);font-size:.86rem;letter-spacing:.04em}
+h1,h2,p{margin-top:0}
+h1{font-size:clamp(2.1rem,5vw,4rem);line-height:1.1;margin:1.2rem 0 .6rem}
+h2{font-size:clamp(1.6rem,3.7vw,2.65rem);line-height:1.25;letter-spacing:-.02em;text-wrap:balance;margin-bottom:.8rem}
+h2 small{color:var(--blue);font-size:.74rem;display:block;letter-spacing:.1em;margin-bottom:.45rem}
+.lede{max-width:36em;margin:clamp(1.8rem,5vw,4rem) auto;font-size:clamp(1.12rem,2.1vw,1.42rem);font-weight:600}
+.chapter{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);align-items:center;gap:clamp(1.3rem,4vw,3.5rem);padding:clamp(1.5rem,5vw,3.8rem) 0;border-top:1px solid var(--line)}
+.chapter:nth-of-type(even){grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}
+.chapter:nth-of-type(even) figure{order:-1}
+figure{margin:0;min-width:0}
+.figure img{border:1px solid var(--line)}
+figcaption,.references{color:var(--muted);font-size:.9rem;margin-top:.6rem}
+.end{background:#e1edff;border-left:4px solid #246cc0;padding:clamp(1rem,4vw,2.8rem);margin:1.25rem 0 2.3rem}
+.end p{margin:0;max-width:48em}
+.references{margin-bottom:2rem}
+.references h2{font-size:1.16rem}
+.foot{border-top:1px solid var(--line);padding-bottom:1.3rem}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:740px){.frame{width:calc(100% - 1.5rem)}.chapter,.chapter:nth-of-type(even){grid-template-columns:minmax(0,1fr)}.chapter figure,.chapter:nth-of-type(even) figure{order:-1}.chapter{gap:1.05rem}.cover-meta{font-size:.78rem}.lede{padding-inline:.3rem}}
