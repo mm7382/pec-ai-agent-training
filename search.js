@@ -4,7 +4,7 @@
   const lang = params.get('lang') === 'en' ? 'en' : 'zh-Hant';
   const en = lang === 'en';
   const words = en ? {
-    brand:'Future Lab', kicker:'FUTURE LAB · SITE INDEX', heading:'Search Future Lab',
+    brand:'Future Lab', subscribe:'Get new articles by email', kicker:'FUTURE LAB · SITE INDEX', heading:'Search Future Lab',
     intro:'Find a past article, or follow an idea from a journal to a project or tutorial.',
     keyword:'Search keyword', submit:'Search', try:'Try:', results:'Search results',
     filter:'Filter by category', all:'All', journal:'Learning Journal', lesson:'Learning Resources',
@@ -14,7 +14,7 @@
     empty:q=>`No results for “${q}” in this category. Try another keyword or choose All.`,
     count:(n,q)=>`${n} ${n===1?'result':'results'} for “${q}”`, other:'In Traditional Chinese'
   } : {
-    brand:'未來實驗室', kicker:'未來實驗室 · 站內索引', heading:'全站搜尋',
+    brand:'未來實驗室', subscribe:'新文章寄給我', kicker:'未來實驗室 · 站內索引', heading:'全站搜尋',
     intro:'找回想讀的舊文，或從一個關鍵字逛到作品與教學。',
     keyword:'搜尋關鍵字', submit:'搜尋', try:'試試：', results:'搜尋結果',
     filter:'顯示類別', all:'全部', journal:'學習日誌', lesson:'教學分享',
@@ -39,7 +39,7 @@
   document.querySelector('#search-lang').value = lang;
   input.placeholder = words.placeholder;
   for(const el of document.querySelectorAll('[data-i18n]')) el.textContent = words[el.dataset.i18n];
-  for(const a of document.querySelectorAll('[data-site-page]')) a.href = `./${a.dataset.sitePage}?lang=${lang}`;
+  for(const a of document.querySelectorAll('[data-site-page]')) a.href = `./${a.dataset.sitePage}?lang=${lang}${a.dataset.siteFragment ? '#' + a.dataset.siteFragment : ''}`;
   for(const a of document.querySelectorAll('[data-pick]')){
     a.textContent = picks[a.dataset.pick];
     a.href = '?' + new URLSearchParams({lang, q:a.textContent});
