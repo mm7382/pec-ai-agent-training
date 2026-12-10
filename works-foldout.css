@@ -297,3 +297,72 @@ html body.atelier-works .work-app-gifts .app-exhibit--ziwei {
 .work-app-gifts .app-device { width: min(100%, 9rem); box-shadow: 0 .45rem .8rem #0b080a99; }
 .work-app-gifts h2 { font-size: clamp(1.35rem, 2.8vw, 2.65rem); overflow-wrap: anywhere; }
 .work-app-gifts .app-exhibit-cta { border-radius: .2rem; }
+
+.work-foldout.work-window-gallery {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: auto;
+  gap: clamp(.5rem, 1.2vw, 1rem);
+  margin-block: .35rem clamp(.85rem, 2vw, 1.5rem);
+  padding-block: clamp(.85rem, 2vw, 1.5rem);
+  background: linear-gradient(105deg, #193329, #244637 48%, #172b24);
+  border-block: 1px solid #ae8556;
+}
+.work-window-gallery > article {
+  grid-area: auto;
+  border: 1px solid #b08a5b;
+  border-radius: .3rem;
+  background: #41251e;
+  padding: .4rem;
+  box-shadow: inset 0 1px #e4be7550;
+}
+.work-window-gallery > article > a,
+.work-window-gallery .work-city-poster > a {
+  display: flex;
+  flex-direction: column;
+  background: #f7e8cd;
+  color: #4b211a;
+}
+.work-window-gallery .work-city-poster > a::before { content: none; }
+.work-window-still {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border: 1px solid #c19662;
+  overflow: hidden;
+}
+.work-foldout.work-window-gallery .work-window-still img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+.work-window-still::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 6px 3px, #fff1c2 0 1px, #f5b974 2px, transparent 4px) 6px 1px / 21px 9px repeat-x,
+    linear-gradient(155deg, #ffcb703d, transparent 45%, #27161338);
+}
+.work-window-gallery :is(.work-foldout-caption,.work-city-poster .work-foldout-caption) {
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 0;
+  padding: .65rem .55rem;
+  gap: .2rem .4rem;
+}
+.work-window-gallery :is(.work-foldout-caption,.work-city-poster .work-foldout-caption) h2 {
+  font-size: clamp(1rem, 1.8vw, 1.45rem);
+  color: #4b211a;
+  overflow-wrap: anywhere;
+}
+.work-window-gallery :is(.work-foldout-caption,.work-city-poster .work-foldout-caption) p { color: #60463a; }
+.work-window-gallery .work-foldout-arrow { min-width: 1.55rem; padding-inline: .2rem; }
+@media (max-width: 720px) {
+  .work-foldout.work-window-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .work-window-gallery .work-foldout-caption { grid-template-columns: minmax(0, 1fr); }
+  .work-window-gallery .work-foldout-arrow { grid-area: 3 / 1; justify-self: start; min-height: 1.25rem; }
+}
