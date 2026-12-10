@@ -60,6 +60,7 @@ class Page(HTMLParser):
         self.language = "zh-Hant"
         self.title = ""
         self.description = ""
+        self.image = ""
         self.links = set()
         self.alternates = {}
         self.headings = []
@@ -76,6 +77,13 @@ class Page(HTMLParser):
             self.current, self.parts = tag, []
         if tag == "meta":
             name = (a.get("name") or "").lower()
+            if a.get("property") == "og:image" and a.get("content"):
+                source = urlsplit(urljoin(urljoin(BASE, self.path), a["content"]))
+                if (source.scheme, source.netloc) == (SITE.scheme, SITE.netloc) and source.path.startswith(SITE.path):
+                    asset = unquote(source.path[len(SITE.path):])
+                    if (re.fullmatch(r"[\w./-]+\.(?:jpg|jpeg|png|webp|avif)", asset, re.I)
+                            and ".." not in PurePosixPath(asset).parts and (ROOT / asset).is_file()):
+                        self.image = asset
             if name == "description":
                 self.description = squash(a.get("content") or "")
             if name in {"robots", "googlebot"} and "noindex" in (a.get("content") or "").lower():
@@ -147,6 +155,7 @@ def build():
             versions[page.language] = {
                 "path": other, "title": page.title, "summary": page.description,
                 "terms": " ".join(page.headings[:14])[:580],
+                **({"image": page.image} if page.image else {}),
             }
         shared = path in MANUAL
         if shared:

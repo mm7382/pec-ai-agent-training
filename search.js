@@ -12,7 +12,7 @@
     idle:'Enter a keyword to get started.', loading:'Loading the search index…',
     error:'Search is temporarily unavailable. You can browse the sections below.',
     empty:q=>`No results for “${q}” in this category. Try another keyword or choose All.`,
-    count:(n,q)=>`${n} ${n===1?'result':'results'} for “${q}”`, other:'In Traditional Chinese'
+    count:(n,q)=>`${n} ${n===1?'result':'results'} for “${q}”`, other:'In Traditional Chinese', first:'BEST MATCH', open:'Open result'
   } : {
     brand:'未來實驗室', subscribe:'新文章寄給我', kicker:'未來實驗室 · 站內索引', heading:'全站搜尋',
     intro:'找回想讀的舊文，或從一個關鍵字逛到作品與教學。',
@@ -22,7 +22,7 @@
     idle:'輸入關鍵字開始搜尋。', loading:'正在載入搜尋索引…',
     error:'暫時無法搜尋。你可以從下方直接逛各分頁。',
     empty:q=>`這個類別沒有符合「${q}」的結果。可以換個關鍵字，或選「全部」。`,
-    count:(n,q)=>`找到 ${n} 筆「${q}」相關結果`, other:'英文文章'
+    count:(n,q)=>`找到 ${n} 筆「${q}」相關結果`, other:'英文文章', first:'最相關', open:'打開看看'
   };
   const picks = en ? {christmas:'Christmas',enclosure:'Enclosure',agent:'AI Agent'} :
     {christmas:'聖誕',enclosure:'機殼',agent:'AI Agent'};
@@ -77,28 +77,65 @@
     return (title.includes(query)?18:0) + (alias.includes(query)?12:0) + (summaries.includes(query)?8:0)
       + terms.reduce((score,term)=>score+(title.includes(term)?8:alias.includes(term)?5:summaries.includes(term)?3:1),0);
   }
-  function renderItem(record) {
+  function renderItem(record, index) {
     const v = record.versions[lang] || record.versions[otherLang];
     const li = document.createElement('li');
-    const kind = document.createElement('div');
-    kind.className = 'result-kind';
-    kind.textContent = words[record.kind] + (record.versions[lang] ? '' : ' · '+words.other);
-    const h = document.createElement('h3');
+    const featured = index === 0;
+    li.className = 'result ' + (featured ? 'result-lead ' : '') + 'result-' + record.kind;
     const a = document.createElement('a');
     const url = new URL(v.path,location.href);
     if(url.origin!==location.origin || !/^https?:$/.test(url.protocol)) return li;
     url.searchParams.set('lang',record.versions[lang] ? lang : otherLang);
     a.href = url.href;
-    a.lang = record.versions[lang] ? lang : otherLang;
-    a.textContent = v.title;
-    h.append(a);
-    li.append(kind,h);
+    a.className = 'result-link';
+    a.setAttribute('aria-labelledby', 'result-title-' + index);
+    const visual = document.createElement('div');
+    visual.className = 'result-visual';
+    visual.setAttribute('aria-hidden','true');
+    const number = document.createElement('span');
+    number.className = 'result-number';
+    number.textContent = String(index + 1).padStart(2,'0');
+    visual.append(number);
+    const image = v.image || record.versions[otherLang]?.image;
+    // Use original article artwork only. A typographic ticket is the fallback.
+    if(image && /^[\p{L}\p{N}_.\/-]+\.(?:jpe?g|png|webp|avif)$/iu.test(image) && !image.startsWith('/') && !image.split('/').includes('..') && index < 4){
+      const img = document.createElement('img');
+      img.src = new URL(image,location.href).href;
+      img.alt = '';
+      img.loading = featured ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('error',()=>img.remove(),{once:true});
+      visual.append(img);
+    }
+    const body = document.createElement('div');
+    body.className = 'result-body';
+    const kind = document.createElement('div');
+    kind.className = 'result-kind';
+    kind.textContent = words[record.kind] + (record.versions[lang] ? '' : ' · '+words.other);
+    if(featured){
+      const label = document.createElement('span');
+      label.className = 'result-pick';
+      label.textContent = words.first;
+      body.append(label);
+    }
+    const h = document.createElement('h3');
+    h.id = 'result-title-' + index;
+    h.lang = record.versions[lang] ? lang : otherLang;
+    h.textContent = v.title;
+    body.append(kind,h);
     if(v.summary){
       const p = document.createElement('p');
-      p.lang = a.lang;
+      p.lang = h.lang;
       p.textContent = v.summary;
-      li.append(p);
+      body.append(p);
     }
+    const arrow = document.createElement('span');
+    arrow.className = 'result-arrow';
+    arrow.setAttribute('aria-hidden','true');
+    arrow.textContent = featured ? words.open + ' ↗' : '↗';
+    body.append(arrow);
+    a.append(visual,body);
+    li.append(a);
     return li;
   }
   async function update(push=false){
@@ -118,7 +155,7 @@
     const results = records.filter(r=>type==='all'||r.kind===type)
       .map(r=>({r,score:rank(r,q)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
     status.textContent=results.length?words.count(results.length,q):words.empty(q);
-    matches.append(...results.slice(0,limit).map(x=>renderItem(x.r)));
+    matches.append(...results.slice(0,limit).map((x,index)=>renderItem(x.r,index)));
     more.hidden=results.length<=limit;
   }
   function search(){

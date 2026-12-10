@@ -7,8 +7,8 @@
   <meta name="description" content="在未來實驗室搜尋學習日誌、教學分享與作品。Search Future Lab journals, tutorials and projects.">
   <meta name="robots" content="noindex,follow">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./search.css">
-  <script defer src="./search.js"></script>
+  <link rel="stylesheet" href="./search.css?v=editorial1">
+  <script defer src="./search.js?v=editorial1"></script>
 </head>
 <body>
   <header class="search-header">
@@ -34,7 +34,10 @@
       </div>
     </section>
     <section aria-labelledby="results-heading" class="search-results">
-      <h2 id="results-heading" data-i18n="results">搜尋結果</h2>
+      <div class="results-masthead">
+        <h2 id="results-heading" data-i18n="results">搜尋結果</h2>
+        <p id="search-status" role="status" aria-live="polite">輸入關鍵字開始搜尋。</p>
+      </div>
       <fieldset>
         <legend class="sr-only" data-i18n="filter">顯示類別</legend>
         <div id="types" class="filter-options">
@@ -45,8 +48,7 @@
           <label><input type="radio" name="type" value="site"><span data-i18n="site">網站頁面</span></label>
         </div>
       </fieldset>
-      <p id="search-status" role="status" aria-live="polite">輸入關鍵字開始搜尋。</p>
-      <ul id="matches"></ul>
+      <ul id="matches" role="list"></ul>
       <button id="more" type="button" data-i18n="more" hidden>顯示更多</button>
       <noscript><p>請開啟 JavaScript 使用搜尋。Enable JavaScript to use search.</p></noscript>
     </section>
