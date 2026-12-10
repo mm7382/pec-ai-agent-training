@@ -286,7 +286,7 @@
 <link rel="alternate" type="application/rss+xml" title="Future Lab Journal" href="https://mm7382.github.io/pec-ai-agent-training/journal-feed.xml">
 <link rel="alternate" type="application/rss+xml" title="Future Lab Journal (English)" href="https://mm7382.github.io/pec-ai-agent-training/journal-feed-en.xml">
 <link rel="stylesheet" href="/pec-ai-agent-training/christmas-atelier.css?v=20261210-lucy-cinema">
-<link rel="stylesheet" href="home-christmas-issue.css?v=20261210-box-office">
+<link rel="stylesheet" href="home-christmas-issue.css?v=20261210-journal-postcard">
 </head>
 <body class="cinema atelier atelier-index home-issue"><header class="lab-header christmas-box-office">
   <a href="index.html" class="lab-brand">未來實驗室</a>
@@ -450,6 +450,14 @@
       <p class="tour-note" role="status" data-video-error hidden><span lang="zh-Hant">影片暫時無法播放，請再點一次「播放導覽」。</span><span lang="en">The video could not play. Tap “Play tour” to retry.</span></p>
     </section>
 </details>
+<section class="christmas-subscribe-postcard" id="home-journal-subscribe" aria-labelledby="home-journal-subscribe-title" data-user-content>
+  <img src="./assets/campaign/christmas-journal-postcard.webp" width="600" height="330" alt="" loading="lazy" decoding="async">
+  <div class="christmas-subscribe-copy">
+    <h2 id="home-journal-subscribe-title"><span lang="zh-Hant">訂閱日誌</span><span lang="en">Journal updates</span></h2>
+    <p><span lang="zh-Hant">有新日誌時，寄一封信通知你。</span><span lang="en">Get an email when a new entry is published.</span></p>
+    <a href="./journal.html?lang=zh-Hant#subscribe" data-journal-subscribe><span lang="zh-Hant">電子郵件訂閱</span><span lang="en">Subscribe by email</span> <span aria-hidden="true">→</span></a>
+  </div>
+</section>
     <script>
       (() => {
         window.addEventListener("load", () => {
@@ -472,12 +480,14 @@
         const christmasFeature = document.getElementById('christmas-home-feature');
         const edenReplay = document.getElementById('eden-home-replay');
         const journalLinks = document.querySelectorAll('[data-journal-entry]');
+        const journalSubscribe = document.querySelector('[data-journal-subscribe]');
         const windowLinks = document.querySelectorAll('.atelier-windows a:not([data-journal-entry])');
         function updateFeaturedLinks() {
           const lang = /^en/i.test(document.documentElement.lang) ? 'en' : 'zh-Hant';
           christmasFeature.href = 'christmas-letter/?lang=' + lang;
           edenReplay.href = lang === 'en' ? 'eden-decision-replay-en.html?lang=en' : 'eden-decision-replay.html?lang=zh-Hant';
           journalLinks.forEach(link => { link.href = 'journal.html?lang=' + lang + '#journal-latest'; });
+          journalSubscribe.href = 'journal.html?lang=' + lang + '#subscribe';
           for (const link of windowLinks) {
             const url = new URL(link.href);
             url.searchParams.set('lang', lang);
