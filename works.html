@@ -295,6 +295,23 @@ html body #christmas-work-windows article {
   overflow: visible
 }
 </style>
+<meta name="christmas-finish-7" content="approved-artwork">
+<style>
+html[lang="zh-Hant"] #christmas-work-windows .work-foldout-caption { opacity: 0; }
+html[lang="en"] #christmas-work-windows article .work-foldout-caption {
+  inset: auto 6% 4%;
+  min-height: 20%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  padding: .15em .25em;
+  box-sizing: border-box;
+  background: #f1dbb2;
+}
+html body #christmas-work-windows a:focus-visible { outline: 3px solid white; outline-offset: -4px; }
+@media(forced-colors:active) {
+  html[lang] #christmas-work-windows .work-foldout-caption { opacity: 1; }
+}</style>
 </head>
 <body class="lab-page arcade-page atelier atelier-works">
   <header class="lab-header">
