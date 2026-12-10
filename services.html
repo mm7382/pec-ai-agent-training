@@ -283,6 +283,9 @@ html body .workshop-note .trial-samples .bench-mail {
   font-size: clamp(.78rem,1.6vw,1rem)
 }
 </style>
+<link rel="preload" as="image" href="assets/campaign/christmas-interactive-workbench.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/campaign/christmas-mail-slot-selected.webp" fetchpriority="high">
+<meta name="christmas-finish-14" content="approved-artwork">
 </head>
 <body class="services-page atelier atelier-services">
   <header class="lab-header"><a href="index.html" class="lab-brand">未來實驗室</a><nav aria-label="主要分頁"><a href="index.html">首頁</a><a href="worlds.html">AI 世界</a><a href="works.html">作品</a><a href="learning.html">教學分享</a><a href="journal.html">學習日誌</a><a href="about.html">關於本站</a><a aria-current="page" href="services.html">技術合作</a></nav></header>
@@ -298,7 +301,7 @@ html body .workshop-note .trial-samples .bench-mail {
             <h2 id="inquiryBriefTitle">怎麼開頭？</h2>
             <p id="inquiry-brief" data-user-content><span lang="zh-Hant">挑一件樣品，看看第一封信可以怎麼寫。</span><span lang="en">Choose a sample for an opening line you can adapt.</span></p>
             <div class="trial-bench" data-user-content hidden>
-              <div class="trial-samples">
+              <div class="trial-samples" id="christmas-workbench" elementtiming="workbench-art">
                 <button type="button" data-example="web" aria-pressed="false"><img src="assets/about-project-home.webp" alt="" loading="lazy"><span lang="zh-Hant">小型網頁</span><span lang="en">Small website</span></button>
                 <button type="button" data-example="enclosure" aria-pressed="false"><img src="assets/learning/sculta/tray-isometric.png" alt="" loading="lazy"><span lang="zh-Hant">機構外殼</span><span lang="en">Enclosure</span></button>
                 <button type="button" data-example="film" aria-pressed="false"><img src="assets/learning/christmas-film/ball-in.jpg" alt="" loading="lazy"><span lang="zh-Hant">剪輯短片</span><span lang="en">Short film</span></button>
@@ -307,7 +310,7 @@ html body .workshop-note .trial-samples .bench-mail {
               <p class="trial-opening" role="status" hidden></p>
             </div>
             <noscript><p>可以先說明你想做什麼、目前卡在哪裡，以及希望先試哪一步。</p></noscript>
-            <div class="collab-actions christmas-mail-slot" id="christmas-mail-slot" data-user-content>
+            <div class="collab-actions christmas-mail-slot" id="christmas-mail-slot" elementtiming="mail-slot-art" data-user-content>
               <span class="mail-slot-art" aria-hidden="true"></span>
               <a class="collab-email" href="mailto:mm7382@gmail.com" data-static-mail><span lang="zh-Hant">開啟郵件草稿</span><span lang="en">Open email draft</span></a>
               <button class="collab-copy" type="button" id="copyContactAddress"><span lang="zh-Hant">複製信箱</span><span lang="en">Copy email address</span></button>
