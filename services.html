@@ -224,6 +224,65 @@
     html[lang="en"] .christmas-mail-slot [lang="zh-Hant"] { display: none !important; }
   </style>
 <link rel="stylesheet" href="/pec-ai-agent-training/christmas-atelier.css?v=20261205-layout">
+<style id="selected-christmas-art-14">
+html body .workshop-note .trial-samples {
+  background: url("assets/campaign/christmas-interactive-workbench.webp") center / 100% 100% no-repeat;
+}
+html body .workshop-note .trial-samples {
+  grid-template-columns: repeat(3,minmax(0,1fr)) 1fr;
+  gap: 0;
+  aspect-ratio: 4.25;
+  align-items: stretch
+}
+html body .workshop-note .trial-samples button {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0 10%;
+  background: transparent;
+  border: 0;
+  box-shadow: none
+}
+html body .workshop-note .trial-samples button img {
+  display: none
+}
+html body .workshop-note .trial-samples button span {
+  background: #e4bc82;
+  color: #322013;
+  padding: .25em .5em
+}
+html body .workshop-note .trial-samples button[aria-pressed="true"] {
+  outline: 3px solid #f7cd76;
+  outline-offset: -4px
+}
+html body .workshop-note .trial-samples .bench-mail {
+  align-self: end;
+  justify-self: center;
+  margin-bottom: 10%;
+  background: #284335;
+  color: white;
+  padding: .26em .6em
+}
+@media(max-width:600px){html body .workshop-note .trial-samples{aspect-ratio:3;min-height:112px}html body .workshop-note .trial-samples button span{font-size:.76rem;padding:.15em}}
+html body .workshop-note .trial-samples .bench-mail {
+  box-sizing: border-box;
+  min-height: 36px;
+  text-align: center;
+  min-width: 55%
+}
+html body .workshop-note .trial-samples {
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  box-sizing: border-box
+}
+html body .workshop-note .trial-samples .bench-mail {
+  max-width: 100%;
+  padding: .25em;
+  overflow-wrap: anywhere;
+  font-size: clamp(.78rem,1.6vw,1rem)
+}
+</style>
 </head>
 <body class="services-page atelier atelier-services">
   <header class="lab-header"><a href="index.html" class="lab-brand">未來實驗室</a><nav aria-label="主要分頁"><a href="index.html">首頁</a><a href="worlds.html">AI 世界</a><a href="works.html">作品</a><a href="learning.html">教學分享</a><a href="journal.html">學習日誌</a><a href="about.html">關於本站</a><a aria-current="page" href="services.html">技術合作</a></nav></header>
@@ -243,6 +302,7 @@
                 <button type="button" data-example="web" aria-pressed="false"><img src="assets/about-project-home.webp" alt="" loading="lazy"><span lang="zh-Hant">小型網頁</span><span lang="en">Small website</span></button>
                 <button type="button" data-example="enclosure" aria-pressed="false"><img src="assets/learning/sculta/tray-isometric.png" alt="" loading="lazy"><span lang="zh-Hant">機構外殼</span><span lang="en">Enclosure</span></button>
                 <button type="button" data-example="film" aria-pressed="false"><img src="assets/learning/christmas-film/ball-in.jpg" alt="" loading="lazy"><span lang="zh-Hant">剪輯短片</span><span lang="en">Short film</span></button>
+                <a class="bench-mail" href="#christmas-mail-slot"><span lang="zh-Hant">寫信</span><span lang="en">Write an email</span></a>
               </div>
               <p class="trial-opening" role="status" hidden></p>
             </div>
@@ -269,6 +329,8 @@
     openContactFromLink();
     const bench = document.querySelector('.trial-bench');
     const email = document.querySelector('.collab-email');
+    const benchMail = bench.querySelector('.bench-mail');
+    benchMail.href = email.href;
     const opening = bench.querySelector('.trial-opening');
     const prompts = {
       web: {
@@ -295,6 +357,7 @@
       draft.searchParams.set('subject', english ? 'Project collaboration' : '共同試作');
       draft.searchParams.set('body', text);
       email.href = draft.href;
+      benchMail.href = draft.href;
     }
     bench.hidden = false;
     for (const button of bench.querySelectorAll('[data-example]')) {
