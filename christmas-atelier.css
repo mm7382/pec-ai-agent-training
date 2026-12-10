@@ -681,3 +681,36 @@ html body.atelier .atelier-windows a:focus-visible { outline: 2px solid #ffe499;
 @media (max-width: 640px) {
   html body.atelier .atelier-windows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+html body.atelier .atelier-cinema {
+  box-sizing: border-box;
+  width: min(calc(100% - 2 * var(--atelier-gutter)), 48rem);
+  margin: 1.35rem auto 2rem;
+  padding: 0;
+  border: 1px solid #aa8352;
+  border-radius: 9px;
+  background: #17352a;
+  color: #fff3d8;
+}
+html body.atelier .atelier-cinema > summary {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(80px, 33%) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.8rem, 3vw, 1.6rem);
+  width: 100%;
+  padding: 1rem clamp(.8rem, 3vw, 1.6rem);
+  border-radius: inherit;
+  color: #fff3d8;
+  list-style: none;
+  background: radial-gradient(circle at 6px 5px, #fff0bd 0 1px, #ffc678 1.5px, transparent 4px) 10px 0/22px 10px repeat-x;
+}
+.atelier-cinema > summary::-webkit-details-marker { display: none; }
+.atelier-cinema summary img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid #be975e; border-radius: 4px; }
+.atelier-cinema-copy strong { display: block; font: 700 clamp(1.2rem, 3.5vw, 2.1rem)/1.2 var(--atelier-serif); }
+.atelier-cinema-copy :is(.atelier-cinema-open, .atelier-cinema-close) { display: inline-block; margin-top: .45rem; padding: .32rem .6rem; border: 1px solid #cfab70; border-radius: 4px; background: #671f29; color: #fff3d8; font-size: .92rem; }
+.atelier-cinema:not([open]) .atelier-cinema-close,
+.atelier-cinema[open] .atelier-cinema-open { display: none; }
+.atelier-cinema > summary:focus-visible { outline: 2px solid #ffd686; outline-offset: -4px; }
+.atelier-cinema[open] { padding-bottom: .65rem; }
+html body.atelier-index .atelier-cinema #site-tour { width: calc(100% - 1.6rem); padding: .65rem; border-radius: 4px; background: #fff3dc; }
