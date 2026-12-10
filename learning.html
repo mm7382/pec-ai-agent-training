@@ -80,7 +80,7 @@
   </style>
 <link id="future-lab-typography" rel="stylesheet" href="/assets/future-lab-c2.css?v=20261202" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="/pec-ai-agent-training/christmas-atelier.css?v=20261205-editorial-photos">
-<style>#recentUpdateList li:has(a[href*="ai-enclosure-acceptance-workflow"]){display:none}.acceptance-entry{display:grid;grid-template-columns:1fr 1.25fr;gap:1.1rem;align-items:center;padding:1rem;border:1px solid #9ab5ca;margin:.5rem 0 1rem;background:#eaf1f8;color:#172c40}.acceptance-entry img{display:block;width:100%;height:auto}.acceptance-entry h3,.acceptance-entry p{margin:.35rem 0}.acceptance-entry a{color:#164e87}html:not([data-site-language="en"]) .acceptance-entry [lang="en"],html[data-site-language="en"] .acceptance-entry [lang="zh-Hant"]{display:none!important}@media(max-width:630px){.acceptance-entry{grid-template-columns:1fr}}</style>  <link rel="stylesheet" href="./learning-studio.css?v=20261209">
+<style>.acceptance-entry{display:grid;grid-template-columns:1fr 1.25fr;gap:1.1rem;align-items:center;padding:1rem;border:1px solid #9ab5ca;margin:.5rem 0 1rem;background:#eaf1f8;color:#172c40}.acceptance-entry img{display:block;width:100%;height:auto}.acceptance-entry h3,.acceptance-entry p{margin:.35rem 0}.acceptance-entry a{color:#164e87}html:not([data-site-language="en"]) .acceptance-entry [lang="en"],html[data-site-language="en"] .acceptance-entry [lang="zh-Hant"]{display:none!important}@media(max-width:630px){.acceptance-entry{grid-template-columns:1fr}}</style>  <link rel="stylesheet" href="./learning-studio.css?v=20261209">
   <script defer src="./learning-studio.js?v=20261209"></script>
 <style id="selected-christmas-art-8">
 html body #snow-station {
@@ -301,6 +301,27 @@ html[lang="zh-Hant"] body #production-notebook .film-clapper-actions a {
 html[lang="zh-Hant"] body #production-notebook .film-clapper-actions a:focus-visible {
   outline: 3px solid white
 }
+}
+</style>
+<style id="latest-lesson-original-thumbnails">
+html body.atelier-learning #reading-latest .recent-update-item:has(>a[href*="ai-enclosure-acceptance-workflow"]),
+html body.atelier-learning #reading-latest .recent-update-item:has(>a[href*="learn-sculta"]) {
+  grid-template-columns:clamp(5rem,12vw,9rem) minmax(0,1fr);
+  gap:.35rem clamp(.75rem,2vw,1.35rem);
+  align-items:center;
+}
+html body.atelier-learning #reading-latest .recent-update-item:has(>a[href*="ai-enclosure-acceptance-workflow"])::before,
+html body.atelier-learning #reading-latest .recent-update-item:has(>a[href*="learn-sculta"])::before {
+  content:""; display:block; position:static; grid-area:1 / 1 / 3 / 2;
+  width:100%; aspect-ratio:1; border-radius:.2rem;
+  background:#e8dac5 var(--lesson-original-thumbnail) center / var(--lesson-thumbnail-fit,cover) no-repeat;
+}
+#reading-latest .recent-update-item:has(>a[href*="ai-enclosure-acceptance-workflow"]) {
+  --lesson-original-thumbnail:url("./assets/acceptance-workflow/workbench.webp");
+}
+#reading-latest .recent-update-item:has(>a[href*="learn-sculta"]) {
+  --lesson-original-thumbnail:url("./assets/learning/sculta/tray-isometric.png");
+  --lesson-thumbnail-fit:contain;
 }
 </style>
 </head>
