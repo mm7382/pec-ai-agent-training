@@ -1,1 +1,16 @@
-.cable-exhibit{margin:clamp(18px,3vw,34px) 0}.cable-exhibit-link{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:#64282d;color:#fff6e9!important;text-decoration:none;overflow:hidden;box-shadow:0 12px 34px #3c1d1926}.cable-exhibit-link:hover,.cable-exhibit-link:focus-visible{outline:3px solid #ab7840;outline-offset:4px}.cable-exhibit img{display:block;width:100%;height:100%;min-height:180px;max-height:345px;object-fit:contain;background:#19171a}.cable-exhibit-caption{position:relative;padding:clamp(17px,4vw,42px);align-self:center;min-width:0}.cable-exhibit-caption h2{font-family:inherit;font-size:clamp(1.35rem,3vw,2.15rem);line-height:1.23;color:inherit;margin:.3em 0}.cable-exhibit-caption p{color:#fff6e9;margin:0;padding-right:2.2rem;font-size:.94rem}.cable-exhibit-kicker{color:#ffe0ac;font-weight:800;font-size:.8rem;letter-spacing:.08em}.cable-exhibit-arrow{position:absolute;right:17px;bottom:14px;font-size:1.45rem}.cable-exhibit-link:hover .cable-exhibit-arrow{text-decoration:underline}@media(max-width:630px){.cable-exhibit-link{grid-template-columns:minmax(0,1fr)}.cable-exhibit img{height:auto;min-height:0;max-height:none}.cable-exhibit-caption{padding:19px 17px 23px}}
+/* The approved cover is the whole poster. The title and link sit on the image. */
+.cable-exhibit { padding: 0 var(--folio-gutter, 1rem); margin: clamp(.4rem, 1.6vw, 1.8rem) 0 clamp(1.3rem, 3vw, 3rem); }
+.cable-exhibit-link { position:relative; isolation:isolate; display:block; overflow:hidden; background:#201e1d; color:#fff6e9!important; text-decoration:none; border:1px solid #a37b45; box-shadow:0 14px 35px #3c1d1928; }
+.cable-exhibit-link img { display:block; width:100%; height:auto; }
+.cable-exhibit-link::after { content:""; position:absolute; inset:auto 0 0 auto; width:60%; height:36%; background:radial-gradient(ellipse at 97% 94%, #161313 0%, #161313e8 33%, #16131300 76%); pointer-events:none; }
+.cable-exhibit-caption { position:absolute; z-index:1; right:clamp(.6rem,4vw,3.25rem); bottom:clamp(.45rem,3.4vw,2.9rem); max-width:42%; padding-top:clamp(.3rem,.8vw,.65rem); border-top:1px solid #deb681; text-align:right; color:#fff6e9; }
+.cable-exhibit-caption h2 { font-family:inherit; font-size:clamp(.82rem,2.5vw,2rem); font-weight:700; letter-spacing:.015em; line-height:1.16; color:inherit; margin:0; text-wrap:balance; }
+.cable-exhibit-description { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.cable-exhibit-action { margin-top:clamp(.23rem,.75vw,.65rem); color:#ffd99d; font-size:clamp(.65rem,1.2vw,.9rem); font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
+.cable-exhibit-link:focus-visible { outline:3px solid #ab7840; outline-offset:4px; }
+.cable-exhibit-link:hover .cable-exhibit-action, .cable-exhibit-link:focus-visible .cable-exhibit-action { text-decoration:underline; text-underline-offset:.25em; }
+html[lang="en"] .cable-exhibit [lang="zh-Hant"], html:not([lang="en"]) .cable-exhibit [lang="en"] { display:none; }
+@media(max-width:600px) {
+  .cable-exhibit-caption { max-width:47%; }
+  .cable-exhibit-link::after { width:66%; height:46%; }
+}
