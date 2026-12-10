@@ -67,3 +67,47 @@ html[lang="en"] :is(.journal-winter-mail,.journal-rss-bottom) [lang="zh-Hant"] {
   html body.atelier-journal .journal-winter-mail { grid-template-columns: minmax(70px, 27%) minmax(0, 1fr); }
   html body.atelier-journal .journal-winter-mail .journal-subscriptions { grid-column: 2; justify-content: start; }
 }
+
+.journal-winter-edition {
+  --ed-ink: #252b23;
+  --ed-red: #7d2731;
+  --ed-line: #bda88a;
+  --ed-panel: #fbf0db;
+  padding: clamp(.55rem, 1.65vw, 1.25rem);
+  border: 1px solid #c7ad88;
+  border-top: 3px solid #79404a;
+  border-radius: .22rem;
+  background: #f5e9d2;
+}
+.journal-winter-edition .ed-grid {
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(.7rem, 1.7vw, 1.2rem);
+}
+.journal-winter-edition .ed-lead {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-self: stretch;
+  overflow: hidden;
+  border: 1px solid #c7ad88;
+  border-radius: .3rem;
+}
+.journal-winter-edition .ed-lead .ed-image { min-height: 0; }
+.journal-winter-edition .ed-lead .ed-image img { height: 100%; min-height: 175px; aspect-ratio: 1.08; }
+.journal-winter-edition .ed-lead .ed-copy { align-self: center; padding: clamp(.7rem, 1.7vw, 1.2rem); }
+.journal-winter-edition .ed-lead h2 { font-size: clamp(1.35rem, 3.05vw, 2.45rem); }
+.journal-winter-edition .ed-lane { border-top: 2px solid #466443; }
+.journal-winter-edition .ed-lane-title { color: #304b33; }
+.journal-winter-edition .ed-side {
+  grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+  gap: .6rem;
+  padding: .6rem .45rem;
+  border-top-color: #c7ad88;
+}
+.journal-winter-edition .ed-side .ed-image { border-radius: .18rem; }
+.journal-winter-edition .ed-side h3 { font-size: clamp(1rem, 1.75vw, 1.34rem); }
+.journal-winter-edition .ed-story:hover :is(h2,h3) { text-decoration: underline; text-underline-offset: .16em; }
+@media (max-width: 740px) {
+  .journal-winter-edition .ed-grid, .journal-winter-edition .ed-lead { grid-template-columns: minmax(0, 1fr); }
+  .journal-winter-edition .ed-lead .ed-image img { height: auto; min-height: 0; aspect-ratio: 2.15; }
+}
