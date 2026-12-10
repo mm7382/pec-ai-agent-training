@@ -424,6 +424,18 @@ html body #journal-archive-footer .journal-envelope-links {
 }
 @media(max-width:640px){html body #journal-archive-footer .journal-footer-pages{padding:0 3%}html body #journal-archive-footer .journal-envelope-links{gap:.15em .65em}}
 </style>
+<style id="christmas-art-alignment-12">
+#journal-latest .ed-side { padding: .36rem; gap: .45rem; }
+#journal-latest .ed-side .ed-copy { padding: .18rem .25rem; }
+#journal-latest .ed-side .ed-read { min-height: 0; padding: .12rem 0; }
+#journal-latest .ed-side .ed-copy p { font-size: .87rem; line-height: 1.4; margin: .15em 0; }
+#journal-latest .ed-side h3 { font-size: clamp(1rem,1.5vw,1.18rem); margin: .1em 0; line-height: 1.2; }
+#journal-latest .ed-lane .ed-side .ed-copy p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#journal-latest .ed-lane .ed-side .ed-meta { font-size: .72rem; }
+#journal-latest .edition-archive { grid-column: 1/-1; color: #572322; }
+#journal-latest .edition-archive summary { cursor: pointer; padding: .28em .45em; width: fit-content; }
+#journal-latest .edition-archive .ed-side { max-width: 40rem; }
+</style>
 </head>
 <body class="journal-page atelier atelier-journal"><header class="lab-header"><a href="index.html" class="lab-brand">未來實驗室</a><nav aria-label="主要分頁"><a href="index.html">首頁</a><a href="worlds.html">AI 世界</a><a href="works.html">作品</a><a href="learning.html">教學分享</a><a aria-current="page" href="journal.html">學習日誌</a><a href="about.html">關於本站</a><a href="services.html">合作服務</a></nav></header>
   <main class="journal-shell">
@@ -734,5 +746,29 @@ html body #journal-archive-footer .journal-envelope-links {
     })();
   </script>
   <script src="./tutorial-gate.js?v=20261124b"></script>
+<script>
+(() => {
+  for (const grid of document.querySelectorAll('#journal-latest .ed-grid')) {
+    const lane = grid.querySelector('.ed-lane');
+    if (!lane) continue;
+    function arrangeEdition() {
+      const overflow = [...lane.querySelectorAll(':scope > .ed-side')].slice(2);
+      if (!overflow.length) return;
+      let archive = grid.querySelector('.edition-archive');
+      if (!archive) {
+        archive = document.createElement('details');
+        archive.className = 'edition-archive';
+        const summary = document.createElement('summary');
+        summary.textContent = grid.lang === 'en' ? 'More recent entries' : '更多近期日誌';
+        archive.append(summary);
+        grid.append(archive);
+      }
+      for (const story of overflow.reverse()) archive.querySelector('summary').after(story);
+    }
+    arrangeEdition();
+    new MutationObserver(arrangeEdition).observe(lane, { childList: true });
+  }
+})();
+</script>
 </body>
 </html>
