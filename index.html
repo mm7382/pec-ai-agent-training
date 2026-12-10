@@ -602,6 +602,28 @@ html[lang="zh-Hant"] body.atelier .atelier-night-signs :is(h2,.atelier-sign-copy
   html[lang] body.atelier .atelier-night-signs :is(h2,.atelier-sign-copy) { opacity: 1; }
 }
 </style>
+<style id="christmas-art-alignment-2">
+
+@media(min-width:741px) {
+  html body.atelier .atelier-windows {
+    grid-template-columns: .92fr repeat(4,minmax(0,1fr));
+    gap: 0;
+    align-items: stretch;
+  }
+  html body.atelier .atelier-windows h2 {
+    display: grid;
+    align-items: center;
+    align-content: end;
+    justify-items: center;
+    grid-column: auto;
+    margin: 0;
+    padding: 0 0 13%;
+    color: #ffeac0;
+    background: #19251d url("assets/campaign/holiday-window-entrance.webp") center / 100% 100% no-repeat;
+  }
+  html body.atelier .atelier-windows h2 span { padding: .1em .4em; background: #3f1918; font-size: clamp(.8rem,1.4vw,1.12rem); }
+}
+</style>
 </head>
 <body class="cinema atelier atelier-index home-issue"><header class="lab-header christmas-box-office">
   <a class="bo-ticket-link" data-user-content href="journal.html#subscribe"><span lang="zh-Hant">訂閱日誌</span><span lang="en">Subscribe</span></a>
