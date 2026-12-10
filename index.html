@@ -285,7 +285,7 @@
 </style><link id="future-lab-typography" rel="stylesheet" href="/assets/future-lab-c2.css?v=20261202" referrerpolicy="no-referrer">
 <link rel="alternate" type="application/rss+xml" title="Future Lab Journal" href="https://mm7382.github.io/pec-ai-agent-training/journal-feed.xml">
 <link rel="alternate" type="application/rss+xml" title="Future Lab Journal (English)" href="https://mm7382.github.io/pec-ai-agent-training/journal-feed-en.xml">
-<link rel="stylesheet" href="/pec-ai-agent-training/christmas-atelier.css?v=20261210-night-signs">
+<link rel="stylesheet" href="/pec-ai-agent-training/christmas-atelier.css?v=20261210-christmas-windows">
 <link rel="stylesheet" href="home-christmas-issue.css?v=1">
 </head>
 <body class="cinema atelier atelier-index home-issue"><header class="lab-header"><a href="index.html" class="lab-brand">未來實驗室</a><nav aria-label="主要分頁" class="lab-main-nav">
@@ -400,11 +400,24 @@
   </div>
 </section>
 </div>
-  <nav class="atelier-quicklinks" data-user-content>
-    <a href="yijian-app.html" class=""><span lang="zh-Hant">易見</span><span lang="en">YiJian</span></a>
-    <a href="ziwei-app.html" class=""><span lang="zh-Hant">時來・紫微</span><span lang="en">Shilai Zi Wei</span></a>
-    <a href="learning.html" class=""><span lang="zh-Hant">教學分享</span><span lang="en">Learning resources</span></a>
-    <a href="journal.html#journal-latest" data-journal-entry><span lang="zh-Hant">學習日誌</span><span lang="en">Learning journal</span></a>
+  <nav class="atelier-quicklinks atelier-windows" aria-labelledby="atelier-windows-title" data-user-content>
+    <h2 id="atelier-windows-title"><span lang="zh-Hant">挑一扇窗</span><span lang="en">Choose a window</span></h2>
+    <a href="yijian-app.html">
+      <img src="assets/campaign/yijian.webp" alt="" width="320" height="180" loading="lazy">
+      <div class="atelier-window-label"><span lang="zh-Hant">易見</span><span lang="en">YiJian</span><span aria-hidden="true">→</span></div>
+    </a>
+    <a href="ziwei-app.html">
+      <img src="assets/campaign/ziwei-chart-real.webp" alt="" width="320" height="180" loading="lazy">
+      <div class="atelier-window-label"><span lang="zh-Hant">時來・紫微</span><span lang="en">Shilai Zi Wei</span><span aria-hidden="true">→</span></div>
+    </a>
+    <a href="learning.html">
+      <img src="assets/learning/sculta/tray-isometric.png" alt="" width="320" height="180" loading="lazy">
+      <div class="atelier-window-label"><span lang="zh-Hant">教學分享</span><span lang="en">Learning resources</span><span aria-hidden="true">→</span></div>
+    </a>
+    <a href="journal.html#journal-latest" data-journal-entry>
+      <img src="assets/journal/turing-test/night-train.webp" alt="" width="320" height="180" loading="lazy">
+      <div class="atelier-window-label"><span lang="zh-Hant">學習日誌</span><span lang="en">Learning journal</span><span aria-hidden="true">→</span></div>
+    </a>
   </nav>
 <details class="atelier-tour">
   <summary data-user-content><span lang="zh-Hant">Lucy 導覽</span><span lang="en">Lucy’s tour</span></summary>
@@ -430,11 +443,17 @@
         const christmasFeature = document.getElementById('christmas-home-feature');
         const edenReplay = document.getElementById('eden-home-replay');
         const journalLinks = document.querySelectorAll('[data-journal-entry]');
+        const windowLinks = document.querySelectorAll('.atelier-windows a:not([data-journal-entry])');
         function updateFeaturedLinks() {
           const lang = /^en/i.test(document.documentElement.lang) ? 'en' : 'zh-Hant';
           christmasFeature.href = 'christmas-letter/?lang=' + lang;
           edenReplay.href = lang === 'en' ? 'eden-decision-replay-en.html?lang=en' : 'eden-decision-replay.html?lang=zh-Hant';
           journalLinks.forEach(link => { link.href = 'journal.html?lang=' + lang + '#journal-latest'; });
+          for (const link of windowLinks) {
+            const url = new URL(link.href);
+            url.searchParams.set('lang', lang);
+            link.href = url.href;
+          }
         }
         updateFeaturedLinks();
         document.addEventListener('site-language-change', updateFeaturedLinks);
