@@ -506,6 +506,60 @@ html.sunlit body.home-issue.atelier.atelier header.christmas-box-office .bo-tick
 }
 @media(max-width:620px){html.sunlit body.home-issue.atelier.atelier header.christmas-box-office .bo-ticket-link{display:none}}
 </style>
+<style id="selected-christmas-art-10">
+html body #home-journal-subscribe {
+  background: url("assets/campaign/snowy-journal-postcard.webp") center / 100% 100% no-repeat;
+  aspect-ratio: 2.94;
+}
+html body #home-journal-subscribe {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0;
+  border: 0;
+  background-color: #551d18
+}
+html body #home-journal-subscribe img {
+  display: none
+}
+html body #home-journal-subscribe .christmas-subscribe-copy {
+  grid-column: 2;
+  align-self: center;
+  text-align: center;
+  background: #591d18;
+  padding: .5em 2%;
+  color: #ffe6bb
+}
+html body #home-journal-subscribe .christmas-subscribe-copy {
+  margin: 0 3%;
+  padding: 5% 2%;
+  background: #591d18;
+  align-self: stretch;
+  display: grid;
+  align-content: center;
+  justify-items: center
+}
+html body #home-journal-subscribe {
+  position: relative
+}
+@media(min-width:640px){
+html[lang="zh-Hant"] body #home-journal-subscribe .christmas-subscribe-copy {
+  background: transparent;
+  margin: 0;
+  padding: 0
+}
+html[lang="zh-Hant"] body #home-journal-subscribe :is(h2,p) {
+  opacity: 0
+}
+html[lang="zh-Hant"] body #home-journal-subscribe a {
+  position: absolute;
+  inset: 58% 4% 12% 58%;
+  min-height: 0;
+  color: transparent;
+  background: transparent;
+  border: 0
+}
+}
+</style>
 </head>
 <body class="cinema atelier atelier-index home-issue"><header class="lab-header christmas-box-office">
   <a class="bo-ticket-link" data-user-content href="journal.html#subscribe"><span lang="zh-Hant">訂閱日誌</span><span lang="en">Subscribe</span></a>
