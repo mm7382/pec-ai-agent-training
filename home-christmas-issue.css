@@ -91,3 +91,57 @@ html body.home-issue #christmas-home-feature {
     background:linear-gradient(90deg,#420d14 4%,#480e16 30%,#480e16c4 43%,transparent 68%);
   }
 }
+
+html.sunlit body.home-issue.atelier.atelier header.christmas-box-office {
+  background: linear-gradient(110deg, #132a23, #233e31 52%, #132a23) !important;
+  color: #fff0d2 !important;
+  border-bottom: 1px solid #b88851 !important;
+  padding-top: 1rem;
+}
+.christmas-box-office::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 8px;
+  pointer-events: none;
+  background: radial-gradient(circle at 8px 2px, #fff0ba 0 1px, #eeb76b 2px, transparent 5px) 0 0/25px 8px repeat-x;
+}
+html body.home-issue.atelier.atelier .christmas-box-office .lab-brand {
+  justify-self: start;
+  color: #fff0d2;
+  padding: .38rem clamp(.65rem, 2vw, 1.25rem);
+  background: #40161b;
+  border: 1px solid #ca9a57;
+  border-radius: .35rem;
+  box-shadow: inset 0 0 0 3px #ffcc7d33;
+  font-size: clamp(1.05rem, 2.25vw, 1.9rem);
+}
+html body.home-issue.atelier.atelier .christmas-box-office :is(nav a, summary, .site-language-bar) { color: #fff0d2; }
+html body.home-issue.atelier .christmas-box-office .lab-main-nav { border-top: 1px solid #c09f6855; padding-top: .25rem; }
+html body.home-issue.atelier .christmas-box-office .lab-nav-options { background: #173227; }
+html body.home-issue.atelier.atelier .christmas-box-office .lab-nav-subscribe {
+  color: #381a13;
+  background: #f4d39b;
+  border: 1px dashed #783e21;
+  box-shadow: 0 0 0 2px #e8ba78;
+  font-weight: 700;
+}
+.christmas-box-office .box-office-menu { display: none; }
+.christmas-box-office .box-office-menu:focus-visible { outline: 2px solid #f4d39b; outline-offset: 2px; }
+@media (max-width: 620px) {
+  html body.home-issue.atelier .christmas-box-office { grid-template-columns: minmax(0, 1fr) auto auto; gap: .4rem .5rem; }
+  html body.home-issue.atelier .christmas-box-office > .site-language-bar { grid-column: 3; }
+  .christmas-box-office .box-office-menu:not([hidden]) {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 44px;
+    padding: .1rem .55rem;
+    border: 1px solid #ab8862;
+    border-radius: .25rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+  .christmas-box-office:has(.box-office-menu:not([hidden])):not(.box-office-open) .lab-main-nav > :not(.lab-nav-search, .lab-nav-subscribe) { display: none; }
+}

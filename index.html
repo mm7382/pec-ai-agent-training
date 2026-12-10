@@ -286,9 +286,14 @@
 <link rel="alternate" type="application/rss+xml" title="Future Lab Journal" href="https://mm7382.github.io/pec-ai-agent-training/journal-feed.xml">
 <link rel="alternate" type="application/rss+xml" title="Future Lab Journal (English)" href="https://mm7382.github.io/pec-ai-agent-training/journal-feed-en.xml">
 <link rel="stylesheet" href="/pec-ai-agent-training/christmas-atelier.css?v=20261210-lucy-cinema">
-<link rel="stylesheet" href="home-christmas-issue.css?v=1">
+<link rel="stylesheet" href="home-christmas-issue.css?v=20261210-box-office">
 </head>
-<body class="cinema atelier atelier-index home-issue"><header class="lab-header"><a href="index.html" class="lab-brand">未來實驗室</a><nav aria-label="主要分頁" class="lab-main-nav">
+<body class="cinema atelier atelier-index home-issue"><header class="lab-header christmas-box-office">
+  <a href="index.html" class="lab-brand">未來實驗室</a>
+  <button class="box-office-menu" type="button" aria-expanded="false" aria-controls="box-office-nav" hidden data-user-content>
+    <span lang="zh-Hant">選單</span><span lang="en">Menu</span>
+  </button>
+  <nav aria-label="主要分頁" class="lab-main-nav">
   <a aria-current="page" href="index.html">首頁</a>
   <details class="lab-nav-dropdown">
     <summary><span>作品</span><span class="lab-work-update" title="近 30 天有更新" aria-label="近 30 天有更新" hidden>新</span></summary>
@@ -447,6 +452,23 @@
 </details>
     <script>
       (() => {
+        window.addEventListener("load", () => {
+          const header = document.querySelector(".christmas-box-office");
+          const menu = header.querySelector(".box-office-menu");
+          const nav = header.querySelector(".lab-main-nav");
+          nav.id = "box-office-nav";
+          menu.hidden = false;
+          const setOpen = open => {
+            menu.setAttribute("aria-expanded", String(open));
+            header.classList.toggle("box-office-open", open);
+          };
+          menu.addEventListener("click", () => setOpen(menu.getAttribute("aria-expanded") !== "true"));
+          header.addEventListener("keydown", event => {
+            if (event.key !== "Escape" || menu.getAttribute("aria-expanded") !== "true" || event.target.closest("details[open]")) return;
+            setOpen(false);
+            menu.focus();
+          });
+        }, { once: true });
         const christmasFeature = document.getElementById('christmas-home-feature');
         const edenReplay = document.getElementById('eden-home-replay');
         const journalLinks = document.querySelectorAll('[data-journal-entry]');
