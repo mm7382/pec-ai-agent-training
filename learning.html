@@ -82,6 +82,151 @@
 <link rel="stylesheet" href="/pec-ai-agent-training/christmas-atelier.css?v=20261205-editorial-photos">
 <style>#recentUpdateList li:has(a[href*="ai-enclosure-acceptance-workflow"]){display:none}.acceptance-entry{display:grid;grid-template-columns:1fr 1.25fr;gap:1.1rem;align-items:center;padding:1rem;border:1px solid #9ab5ca;margin:.5rem 0 1rem;background:#eaf1f8;color:#172c40}.acceptance-entry img{display:block;width:100%;height:auto}.acceptance-entry h3,.acceptance-entry p{margin:.35rem 0}.acceptance-entry a{color:#164e87}html:not([data-site-language="en"]) .acceptance-entry [lang="en"],html[data-site-language="en"] .acceptance-entry [lang="zh-Hant"]{display:none!important}@media(max-width:630px){.acceptance-entry{grid-template-columns:1fr}}</style>  <link rel="stylesheet" href="./learning-studio.css?v=20261209">
   <script defer src="./learning-studio.js?v=20261209"></script>
+<style id="selected-christmas-art-8">
+html body #snow-station {
+  background: url("assets/campaign/snow-station-timetable.webp") center / 100% 100% no-repeat;
+}
+html body #snow-station {
+  padding: clamp(1rem,3.5vw,3rem) 12% .8rem;
+  background-color: #162019
+}
+html body #snow-station h2 {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto .35em;
+  padding: .1em .5em;
+  background: #352711;
+  color: #ffdb93
+}
+html body #snow-station .reading-task-links {
+  background: #1a1b15;
+  border: 3px double #cd9b52
+}
+html body #snow-station .reading-shortcuts {
+  background: #172019;
+  border: 1px solid #d5ab68
+}
+html body #snow-station {
+  position: relative;
+  padding: clamp(1.4rem,5vw,4rem) 12% .85rem;
+  background-size: 100% 100%
+}
+html body #snow-station .reading-task-links {
+  margin: .4rem 8% .7rem;
+  gap: 0;
+  color: #ffe7ae
+}
+html body #snow-station .reading-task-links a {
+  background: #2a2118;
+  border: 2px double #b78543;
+  color: #ffe7b2;
+  padding: .45em .7em
+}
+@media(max-width:640px){html body #snow-station{padding:1rem .65rem .65rem}html body #snow-station .reading-task-links{margin:.4rem 2%}}
+html body #snow-station {
+  display: grid;
+  grid-template-areas: "heading" "tasks" "links";
+  grid-template-columns: minmax(0,1fr);
+  align-content: center;
+  box-sizing: border-box;
+  padding: 2% 0 1%;
+  min-height: 0;
+  aspect-ratio: 4.1
+}
+html body #snow-station h2 {
+  grid-area: heading;
+  min-height: 0;
+  width: max-content;
+  max-width: 80%;
+  padding: .05em .35em;
+  border: 0;
+  font-size: clamp(1rem,2.25vw,1.75rem);
+  line-height: 1.3;
+  margin: 0 auto;
+  border-radius: 0
+}
+html body #snow-station h2::before,html body #snow-station h2::after {
+  content: none
+}
+html body #snow-station .reading-task-links {
+  grid-area: tasks;
+  margin: .22rem auto;
+  padding: 0;
+  width: 53%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 0
+}
+html body #snow-station .reading-task-links a {
+  padding: .1em .6em;
+  min-height: 32px;
+  line-height: 1.4
+}
+html body #snow-station .reading-shortcuts {
+  grid-area: links;
+  position: static;
+  margin: 1% auto 0;
+  width: 82%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0
+}
+html body #snow-station .reading-shortcuts a {
+  white-space: normal;
+  padding: .3em .35em;
+  min-height: 0;
+  font-size: clamp(.75rem,1.1vw,.9rem)
+}
+@media(max-width:680px){html body #snow-station{aspect-ratio:auto;padding:1rem .5rem;gap:.35rem}html body #snow-station .reading-task-links{width:92%}html body #snow-station .reading-task-links a{min-height:44px}html body #snow-station .reading-shortcuts{width:96%;margin:0 auto}}
+@media(min-width:760px){
+html body #snow-station {
+  display: block;
+  position: relative;
+  aspect-ratio: 4.62;
+  padding: 0;
+  min-height: 215px
+}
+html body #snow-station h2 {
+  position: absolute;
+  inset: 7% 26% auto;
+  width: 48%;
+  height: 20%;
+  margin: 0;
+  box-sizing: border-box;
+  display: grid;
+  align-content: center
+}
+html body #snow-station .reading-task-links {
+  position: absolute;
+  inset: 29% 24% 28%;
+  width: auto;
+  margin: 0;
+  box-sizing: border-box
+}
+html body #snow-station .reading-shortcuts {
+  position: absolute;
+  inset: 78% 12% 6%;
+  margin: 0;
+  width: auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-around;
+  background: #241e13
+}
+html body #snow-station .reading-shortcuts a {
+  text-align: center;
+  font-size: clamp(.68rem,.95vw,.9rem);
+  line-height: 1.1
+}
+html[lang="zh-Hant"] body #snow-station h2,html[lang="zh-Hant"] body #snow-station .reading-task-links {
+  opacity: 0
+}
+html[lang="zh-Hant"] body #snow-station .reading-task-links:focus-within {
+  opacity: 1
+}
+}
+</style>
 </head>
 <body class="reading-room-page atelier atelier-learning"><header class="lab-header"><a href="index.html" class="lab-brand">未來實驗室</a><nav aria-label="主要分頁"><a href="index.html">首頁</a><a href="worlds.html">AI 世界</a><a href="works.html">作品</a><a aria-current="page" href="learning.html">教學分享</a><a href="journal.html">學習日誌</a><a href="about.html">關於本站</a><a href="services.html">合作服務</a></nav></header>
   <main class="reading-room">
