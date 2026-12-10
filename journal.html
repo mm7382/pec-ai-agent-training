@@ -262,18 +262,19 @@ html.sunlit .journal-page #answer-machine.journal-feature{display:grid;grid-temp
 #answer-machine .answer-cover{width:100%;height:auto;display:block;border-radius:0}
 @media(max-width:700px){html.sunlit .journal-page #answer-machine.journal-feature{grid-template-columns:minmax(0,1fr)}}
 </style>
-<link rel="stylesheet" href="./journal-newspaper.css"><script defer src="./journal-newspaper.js"></script>
+<link rel="stylesheet" href="./journal-newspaper.css?v=20261210-winter-mail"><script defer src="./journal-newspaper.js"></script>
 <link rel="stylesheet" href="./journal-subscribe.css?v=20261210-postcard">
 </head>
 <body class="journal-page atelier atelier-journal"><header class="lab-header"><a href="index.html" class="lab-brand">未來實驗室</a><nav aria-label="主要分頁"><a href="index.html">首頁</a><a href="worlds.html">AI 世界</a><a href="works.html">作品</a><a href="learning.html">教學分享</a><a aria-current="page" href="journal.html">學習日誌</a><a href="about.html">關於本站</a><a href="services.html">合作服務</a></nav></header>
   <main class="journal-shell">
-    <header class="atelier-journal-masthead" data-user-content>
+    <header class="atelier-journal-masthead journal-winter-mail" id="journal-winter-mail" data-user-content>
+      <img class="journal-winter-stamp" src="./assets/campaign/journal-winter-stamp.webp" width="480" height="320" alt="" decoding="async">
+      <div class="journal-winter-title">
       <h1 id="journal-title"><span lang="zh-Hant">學習日誌</span><span lang="en">Learning journal</span></h1>
       <p><span lang="zh-Hant">科技、電影和 AI 實驗。最新一篇先讀。</span><span lang="en">Technology, films, and AI experiments. Start with the newest entry.</span></p>
+      </div>
       <nav class="journal-subscriptions">
         <a class="journal-email-jump" href="#subscribe"><span lang="zh-Hant">Email 訂閱</span><span lang="en">Email updates</span></a>
-        <a href="./journal-feed.xml" type="application/rss+xml"><span lang="zh-Hant">訂閱更新（RSS）</span><span lang="en">Subscribe to new entries (RSS)</span></a>
-        <a href="./journal-feed-en.xml" type="application/rss+xml"><span lang="zh-Hant">英文日誌 RSS</span><span lang="en">English journal RSS</span></a>
       </nav>
     </header>
 <section class="journal-edition" id="journal-latest" aria-label="最新日誌 / Latest journal entries" data-user-content>
@@ -494,6 +495,10 @@ html.sunlit .journal-page #answer-machine.journal-feature{display:grid;grid-temp
       </nav>
       <nav class="journal-subscriptions" aria-label="站外日誌串聯 / External webring directory">
         <a href="https://rssamp.com/ring/journal">RSSAmp 串聯目錄 / Webring directory ↗</a>
+      </nav>
+      <nav class="journal-subscriptions journal-rss-bottom" aria-label="RSS" data-user-content>
+        <a href="./journal-feed.xml" type="application/rss+xml"><span lang="zh-Hant">訂閱更新（RSS）</span><span lang="en">Subscribe to new entries (RSS)</span></a>
+        <a href="./journal-feed-en.xml" type="application/rss+xml"><span lang="zh-Hant">英文日誌 RSS</span><span lang="en">English journal RSS</span></a>
       </nav>
     </footer>
   </main>

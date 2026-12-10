@@ -33,3 +33,37 @@ html[data-site-language="en"] .journal-edition [data-ed-locale="zh-Hant"],html:n
  .ed-grid{grid-template-columns:minmax(0,1fr);gap:.75rem}.ed-image img{aspect-ratio:2.13}.ed-lead h2{font-size:clamp(1.55rem,6vw,2.3rem)}
  .ed-side img{aspect-ratio:1.42}.ed-side .ed-copy p{display:none}.ed-side h3{font-size:1.08rem}.ed-side .ed-read{margin-top:.18rem}
 }
+
+html body.atelier-journal .journal-winter-mail {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(80px, 18%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .4rem clamp(.55rem, 2vw, 1.4rem);
+  margin-block: .65rem;
+  padding: .7rem clamp(.55rem, 1.4vw, 1rem);
+  background: repeating-linear-gradient(135deg, #903b3e 0 8px, #f7e6c8 8px 16px, #315044 16px 24px, #f7e6c8 24px 32px) top left / 100% 4px no-repeat, #f8ecd7;
+  border: 1px solid #c7a880;
+  border-radius: .2rem;
+}
+.journal-winter-stamp {
+  display: block;
+  width: 100%;
+  height: clamp(58px, 8vw, 86px);
+  object-fit: cover;
+  object-position: 61% 46%;
+  padding: 2px;
+  border: 2px dotted #b18d61;
+  background: #fff7e6;
+}
+html body.atelier-journal .journal-winter-mail h1 { font-size: clamp(1.4rem, 3.9vw, 2.85rem); line-height: 1.12; }
+html body.atelier-journal .journal-winter-mail p { margin-top: .2rem; font-size: clamp(.78rem, 1.5vw, .95rem); }
+html body.atelier-journal .journal-winter-mail .journal-subscriptions { grid-column: auto; grid-row: auto; align-self: center; margin: 0; }
+html body.atelier-journal .journal-winter-mail .journal-email-jump { min-height: 44px; background: #741f2b; color: #fff0d5; border: 1px solid #a65350; text-decoration: none; }
+.journal-rss-bottom { flex-basis: 100%; }
+html:not([lang="en"]) :is(.journal-winter-mail,.journal-rss-bottom) [lang="en"],
+html[lang="en"] :is(.journal-winter-mail,.journal-rss-bottom) [lang="zh-Hant"] { display: none !important; }
+@media (max-width: 620px) {
+  html body.atelier-journal .journal-winter-mail { grid-template-columns: minmax(70px, 27%) minmax(0, 1fr); }
+  html body.atelier-journal .journal-winter-mail .journal-subscriptions { grid-column: 2; justify-content: start; }
+}
