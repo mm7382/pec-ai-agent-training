@@ -111,3 +111,55 @@ html[lang="en"] :is(.journal-winter-mail,.journal-rss-bottom) [lang="zh-Hant"] {
   .journal-winter-edition .ed-grid, .journal-winter-edition .ed-lead { grid-template-columns: minmax(0, 1fr); }
   .journal-winter-edition .ed-lead .ed-image img { height: auto; min-height: 0; aspect-ratio: 2.15; }
 }
+
+html body.atelier-journal .journal-christmas-envelope {
+  display: grid;
+  justify-content: stretch;
+  gap: .55rem;
+  margin-block: 1.5rem .85rem;
+  padding: clamp(.9rem, 3vw, 1.55rem) .85rem;
+  border: 1px solid #be9c70;
+  border-radius: .25rem;
+  color: #4a2820;
+  background:
+    repeating-linear-gradient(135deg, #8e3440 0 10px, #faecd0 10px 20px, #496248 20px 30px, #faecd0 30px 40px) bottom / 100% 5px no-repeat,
+    linear-gradient(150deg, #fff4dd, #efddbd);
+}
+.journal-christmas-envelope .journal-footer-pages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-self: center;
+  width: min(100%, 27rem);
+  gap: .55rem;
+  margin: 0;
+}
+.journal-christmas-envelope .journal-footer-pages[hidden] { display: none; }
+.journal-christmas-envelope .journal-footer-pages button {
+  padding: .4rem .5rem;
+  border: 2px dotted #e6ac78;
+  border-radius: .2rem;
+  background: #772734;
+  color: #fff3d9;
+  font-weight: 750;
+}
+.journal-christmas-envelope .journal-footer-pages button:disabled {
+  opacity: 1;
+  background: #ebd8bc;
+  border-color: #937252;
+  color: #614838;
+}
+.journal-envelope-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: .2rem 1rem;
+  border-top: 1px solid #bfa480;
+  padding-top: .35rem;
+}
+.journal-envelope-links :is(a,summary) { color: #651f2b; font-size: .88rem; text-underline-offset: .2em; }
+.journal-envelope-links > a, .journal-music-info summary { padding-block: .55rem; }
+.journal-music-info summary { cursor: pointer; }
+.journal-music-info #christmas-music-credit { max-width: 32rem; background: transparent !important; color: #4a2820 !important; padding: .4rem 0 !important; }
+html:not([lang="en"]) .journal-christmas-envelope [lang="en"],
+html[lang="en"] .journal-christmas-envelope [lang="zh-Hant"] { display: none !important; }
