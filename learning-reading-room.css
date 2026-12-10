@@ -395,3 +395,56 @@ html body.atelier-learning #reading-catalog h2 {
   #reading-catalog #tutorialGrid .tutorial-card:not(:has(a[href*="learn-sculta"])) { grid-template-columns: minmax(0,1fr); }
   #reading-catalog .tutorial-card .card-link { grid-column: 1; grid-row: auto; padding-inline: 0; }
 }
+
+html body.reading-room-page .reading-snow-station {
+  box-sizing: border-box;
+  padding: clamp(.85rem, 2.6vw, 1.75rem);
+  margin-block: 1.25rem;
+  border: 1px solid #bd8a53;
+  border-radius: .45rem;
+  background: #132925;
+  box-shadow: inset 0 0 0 4px #c3976128;
+}
+html body.reading-room-page .reading-snow-station h2 {
+  justify-content: center;
+  min-height: clamp(5.5rem, 12vw, 8rem);
+  padding: .75rem 1rem;
+  margin-bottom: .65rem;
+  color: #fff2d6;
+  font-size: clamp(1.5rem, 3.6vw, 2.55rem);
+  background: linear-gradient(90deg, #111c2280, #111c22dc 50%, #111c2280), url("./assets/learning/christmas-platform.webp") center 48% / cover;
+  border: 1px solid #c5965c;
+  border-radius: .25rem;
+}
+.reading-snow-station h2::before, .reading-snow-station h2::after {
+  flex: 0 1 2.75rem;
+  background: #e7b975;
+}
+html body.reading-room-page .reading-snow-station .reading-task-links {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+}
+html body.reading-room-page .reading-snow-station .reading-task-links a {
+  justify-content: space-between;
+  min-height: 48px;
+  padding: .55rem .7rem;
+  background: linear-gradient(#332923, #1e1c19);
+  color: #fff0d1;
+  border: 1px solid #a27b50;
+  border-inline-start: 4px solid #c38d50;
+  border-radius: .18rem;
+  text-align: start;
+  white-space: normal;
+}
+html body.reading-room-page .reading-snow-station .reading-task-links a:hover { background: #59262b; }
+html body.reading-room-page .reading-snow-station .reading-shortcuts {
+  margin-top: .85rem;
+  border-block: 0;
+  border-top: 1px solid #b79260;
+}
+html body.reading-room-page .reading-snow-station .reading-shortcuts a { color: #fff0d1; font-size: .95rem; }
+html body.reading-room-page .reading-snow-station .reading-shortcuts a[aria-expanded=true] { background: #f2d19a; color: #2e211a; }
+.reading-snow-station a:focus-visible { outline: 2px solid #ffc87a; outline-offset: 2px; }
+@media (max-width: 520px) {
+  html body.reading-room-page .reading-snow-station .reading-task-links { grid-template-columns: 1fr; }
+}
