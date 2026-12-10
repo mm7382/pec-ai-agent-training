@@ -803,7 +803,7 @@ html[data-site-language="en"] :is(.journal-topic-nav,#journal-contents-title,#re
         if (link && link.hash === location.hash) { event.preventDefault(); selectFromHash(true); }
       });
       addEventListener('hashchange',() => selectFromHash(true));
-      new MutationObserver(() => {page = 0; render();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-site-language']});
+      document.addEventListener('site-language-change',() => {page = 0; render();});
       window.addEventListener('load', () => {
         const credit = document.getElementById('christmas-music-credit');
         if (!credit) return;
