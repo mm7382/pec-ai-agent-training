@@ -453,8 +453,62 @@ html body.atelier #lucy-cinema > summary .atelier-cinema-copy > span {
   box-sizing: border-box
 }
 </style>
+<style id="selected-christmas-art-4">
+html body .christmas-box-office {
+  background: url("assets/campaign/christmas-box-office-facade.webp") center / 100% 100% no-repeat;
+}
+html body .christmas-box-office {
+  background-size: 100% auto;
+  background-position: center top;
+  background-color: #17241d;
+  padding-top: clamp(88px,13vw,185px);
+  position: relative
+}
+html body .christmas-box-office .lab-brand {
+  background: #2d1d16;
+  color: #ffe3a4
+}
+html.sunlit body.home-issue.atelier.atelier header.christmas-box-office {
+  background: #172019 url("assets/campaign/christmas-box-office-facade.webp") center top / 100% auto no-repeat !important;
+  padding-top: clamp(105px,23vw,380px);
+  position: relative
+}
+html.sunlit body.home-issue.atelier.atelier header.christmas-box-office::before {
+  content: none
+}
+html.sunlit body.home-issue.atelier.atelier header.christmas-box-office .lab-brand {
+  position: absolute;
+  top: clamp(22px,6vw,96px);
+  left: 32%;
+  width: 36%;
+  text-align: center;
+  padding: .08em;
+  background: #593112;
+  color: #ffe8a4;
+  border: 0;
+  box-shadow: none
+}
+html.sunlit body.home-issue.atelier.atelier header.christmas-box-office .lab-main-nav {
+  background: #14261e
+}
+@media(max-width:620px){html.sunlit body.home-issue.atelier.atelier header.christmas-box-office{background-image:url("assets/campaign/christmas-box-office-mobile.webp") !important;background-size:100% auto;padding-top:67vw}html.sunlit body.home-issue.atelier.atelier header.christmas-box-office .lab-brand{left:12%;width:76%;top:22vw}}
+html.sunlit body.home-issue.atelier.atelier header.christmas-box-office .bo-ticket-link {
+  position: absolute;
+  right: 5%;
+  top: 48%;
+  width: 18%;
+  padding: .28em;
+  background: #e6b970;
+  color: #401e12;
+  text-align: center;
+  transform: rotate(-7deg);
+  font-weight: 700
+}
+@media(max-width:620px){html.sunlit body.home-issue.atelier.atelier header.christmas-box-office .bo-ticket-link{display:none}}
+</style>
 </head>
 <body class="cinema atelier atelier-index home-issue"><header class="lab-header christmas-box-office">
+  <a class="bo-ticket-link" data-user-content href="journal.html#subscribe"><span lang="zh-Hant">訂閱日誌</span><span lang="en">Subscribe</span></a>
   <a href="index.html" class="lab-brand">未來實驗室</a>
   <button class="box-office-menu" type="button" aria-expanded="false" aria-controls="box-office-nav" hidden data-user-content>
     <span lang="zh-Hant">選單</span><span lang="en">Menu</span>
