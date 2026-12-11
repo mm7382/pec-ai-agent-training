@@ -42,7 +42,7 @@
     const latest = ranked.filter(([,entry]) => entry[lang]).slice(0,3);
     if (!grid || latest.length < 3) continue;
     featuredKeys.push(new Set(latest.map(([key])=>key)));
-    grid.querySelectorAll('.ed-story').forEach((card,i) => {
+    [...grid.querySelectorAll('.ed-story')].slice(0, latest.length).forEach((card,i) => {
       const [key,entry] = latest[i];
       const target = entry[lang];
       if (card.dataset.entry === key) return;
