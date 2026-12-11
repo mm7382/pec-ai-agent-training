@@ -17,7 +17,8 @@
 <meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/learning-studio/port.webp">
 <meta property="article:published_time" content="2026-12-11">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The port is visible. Why won’t the plug fit?","description":"Follow the plug housing from the drawing to the panel, then repeat the fit check with the cable you will use.","image":"https://mm7382.github.io/pec-ai-agent-training/assets/learning-studio/port.webp","datePublished":"2026-12-11","inLanguage":"en","mainEntityOfPage":"https://mm7382.github.io/pec-ai-agent-training/journal-connector-fit-en.html","articleSection":"Engineering journal"}</script>
-<script defer src="/assets/site-analytics.js?v=20261208-journal-referrals"></script>
+<script defer src="/assets/site-analytics.js?v=20261211-connector-fit-share"></script>
+<script defer src="./assets/share-article.js"></script>
 <style>
 * { box-sizing: border-box; }
 body { margin: 0; background: #151316; color: #efe8e0; font: 1.05rem/1.8 system-ui, sans-serif; }
@@ -38,6 +39,8 @@ figure img { display: block; width: 100%; height: auto; border-radius: .45rem; }
 figcaption { margin-top: .35rem; font-size: .92rem; }
 section { margin-top: 1.85rem; }
 aside { margin-top: 1.2rem; padding: .85rem 1rem; background: #29232a; border-inline-start: .2rem solid #ffc78f; }
+.fit-share { padding: .35rem .7rem; border: 1px solid currentColor; border-radius: .25rem; background: transparent; color: #ffc78f; font: inherit; cursor: pointer; }
+.fit-share:focus-visible { outline: 3px solid #a9dcec; outline-offset: 4px; }
 footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #594a45; }
 footer a { display: inline-block; margin: .2rem 1.25rem .2rem 0; }
 </style>
@@ -54,5 +57,19 @@ footer a { display: inline-block; margin: .2rem 1.25rem .2rem 0; }
 <section><h2>What fits on the drawing?</h2><figure><img src="./assets/learning-studio/cad.webp" alt="A CAD view of the enclosure" loading="lazy"></figure><p>Look straight at the port. The metal tip can clear the opening while the wider plug housing still hits the panel. In the drawing, mark both outlines and note how far the socket sits behind the panel.</p></section>
 <section><h2>Where does the plug first touch?</h2><figure><img src="./assets/learning-studio/port.webp" alt="The connector edge of the board" loading="lazy"></figure><p>With the cable unplugged, measure the widest part of its housing that must enter the opening. Compare that width and height with the opening. Check the depth too: a recessed socket can bring the housing up against the panel before the tip seats.</p></section>
 <section><h2>What counts as a pass?</h2><figure><img src="./assets/learning-studio/fit.webp" alt="Illustration of how the parts sit in the enclosure" loading="lazy"></figure><p>Fix the board in its intended position and fit the panel. With the power off, insert and remove the intended cable by hand. Check that it seats fully without pushing the board or bending the panel. Record the cable, the enclosure revision and the first contact point. These illustrations show the check; a physical fit result requires the parts in hand.</p></section>
+<aside id="fit-checklist" aria-labelledby="fit-checklist-title">
+  <h2 id="fit-checklist-title">Connector fit checklist</h2>
+  <ol>
+    <li>Compare the plug housing’s widest width and height with the cutout. Check how far the socket sits behind the panel.</li>
+    <li>With power off and the panel fixed in place, insert and remove the intended cable by hand. The plug must seat fully without shifting the board or flexing the panel.</li>
+    <li>Record the cable, enclosure revision, and first point of contact if the plug stops short.</li>
+  </ol>
+  <p data-share-article data-share-campaign="connector_fit_checklist" data-share-fragment="fit-checklist"
+     data-share-title="Connector fit checklist"
+     data-share-text="Connector fit checklist:&#10;1. Compare the plug housing with the cutout and check socket recess.&#10;2. With power off and the panel installed, check full seating and removal without board movement or panel flex.&#10;3. Record the cable, enclosure revision, and any first point of contact."
+     data-share-result-copied="Checklist and link copied." data-fallback="Copy the checklist or its link from the address bar.">
+    <button class="fit-share" type="button" hidden>Share the checklist</button> <span role="status"></span>
+  </p>
+</aside>
 <footer><a href="./pec-training/learn-sculta-en.html">Build the tray in Sculta and check the STEP dimensions →</a></footer></article></main>
 </body></html>
