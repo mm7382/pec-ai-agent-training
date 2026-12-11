@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T14:48:40.896Z",
+  "generatedAt": "2026-12-11T15:38:08.124Z",
   "title": "GitHub 熱門 Skill / AI 工具",
   "source": "GitHub Search API + GitHub README + GitHub Issue/PR reactions",
   "notes": [
@@ -19,8 +19,8 @@
           "key": "weekly",
           "label": "每週 Top 5",
           "days": 7,
-          "sinceDate": "2026-12-03",
-          "rankingMethod": "GitHub Search API；條件為 GitHub 熱門 Skill / Workflow 相關、pushed >= 2026-12-03、非 fork、非 archived；依 stars、更新時間、forks、主題關聯度與人工品質檢查綜合排序。",
+          "sinceDate": "2026-12-04",
+          "rankingMethod": "GitHub Search API；條件為 GitHub 熱門 Skill / Workflow 相關、pushed >= 2026-12-04、非 fork、非 archived；依 stars、更新時間、forks、主題關聯度與人工品質檢查綜合排序。",
           "repos": [
             {
               "id": "paperclipai-paperclip",
@@ -91,10 +91,10 @@
                 "project-management",
                 "workflow-automation"
               ],
-              "stars": 120854,
-              "forks": 20178,
-              "watchers": 120854,
-              "openIssues": 6860,
+              "stars": 121087,
+              "forks": 20213,
+              "watchers": 121087,
+              "openIssues": 6599,
               "likes": 280,
               "hearts": 16,
               "reactionTotal": 330,
@@ -121,8 +121,8 @@
                   "comments": 1
                 }
               ],
-              "updatedAt": "2026-12-10T14:40:16Z",
-              "pushedAt": "2026-12-10T09:48:41Z",
+              "updatedAt": "2026-12-11T15:27:16Z",
+              "pushedAt": "2026-12-11T15:32:53Z",
               "createdAt": "2026-03-02T15:01:51Z",
               "homepage": "https://paperclip.ing",
               "url": "https://github.com/paperclipai/paperclip",
@@ -143,7 +143,7 @@
               "name": "claude-mem",
               "owner": "thedotmack",
               "description": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
-              "descriptionZh": "每個agent跨會話的持久上下文 – 捕捉agent在會話期間所做的所有操作，使用 AI 對其進行壓縮，並將相關上下文注入到未來的會話中。适用于 Claude Code、OpenClaw、Codex、Gemini、Hermes、Copilot、OpenCode 等",
+              "descriptionZh": "每個agent跨會話的持久上下文 – 捕捉agent在會話期間所做的所有操作，使用 AI 對其進行壓縮，並將相關上下文注入到未來的會話中。適用於 Claude Code、OpenClaw、Codex、Gemini、Hermes、Copilot、OpenCode 等",
               "oneLineZh": "替 Claude Code 類 agent 補上跨對話記憶，把重要上下文壓縮後帶到未來任務。",
               "introZh": "claude-mem 聚焦在 agent 記憶管理。它會捕捉工作過程中的重要資訊，壓縮成可重用上下文，讓下一次任務不必從零開始。",
               "contentZh": [
@@ -199,10 +199,10 @@
                 "sqlite",
                 "supermemory"
               ],
-              "stars": 122461,
-              "forks": 10704,
-              "watchers": 122461,
-              "openIssues": 136,
+              "stars": 122578,
+              "forks": 10717,
+              "watchers": 122578,
+              "openIssues": 105,
               "likes": 74,
               "hearts": 42,
               "reactionTotal": 123,
@@ -229,8 +229,8 @@
                   "comments": 2
                 }
               ],
-              "updatedAt": "2026-12-10T14:38:13Z",
-              "pushedAt": "2026-12-10T10:49:45Z",
+              "updatedAt": "2026-12-11T15:32:26Z",
+              "pushedAt": "2026-12-11T15:18:12Z",
               "createdAt": "2025-08-31T20:50:03Z",
               "homepage": "https://claude-mem.ai",
               "url": "https://github.com/thedotmack/claude-mem",
@@ -304,10 +304,10 @@
                 "personal-agent",
                 "skills"
               ],
-              "stars": 48298,
-              "forks": 10462,
-              "watchers": 48298,
-              "openIssues": 60,
+              "stars": 48313,
+              "forks": 10469,
+              "watchers": 48313,
+              "openIssues": 56,
               "likes": 45,
               "hearts": 2,
               "reactionTotal": 51,
@@ -334,8 +334,8 @@
                   "comments": 49
                 }
               ],
-              "updatedAt": "2026-12-10T14:38:36Z",
-              "pushedAt": "2026-12-10T14:10:01Z",
+              "updatedAt": "2026-12-11T15:11:33Z",
+              "pushedAt": "2026-12-11T08:50:54Z",
               "createdAt": "2022-08-07T08:33:41Z",
               "homepage": "https://cowagent.ai",
               "url": "https://github.com/zhayujie/CowAgent",
@@ -344,8 +344,106 @@
               "license": "MIT"
             },
             {
-              "id": "alirezarezvani-claude-skills",
+              "id": "dietrichgebert-ponytail",
               "rank": 4,
+              "period": "weekly",
+              "periodKey": "weekly",
+              "categoryKey": "skill-workflow",
+              "categoryLabel": "GitHub 熱門 Skill / Workflow",
+              "categoryShortLabel": "Skill / Workflow",
+              "typeLabel": "Skill / Workflow",
+              "fullName": "DietrichGebert/ponytail",
+              "name": "ponytail",
+              "owner": "DietrichGebert",
+              "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+              "descriptionZh": "讓你的人工智慧代理像房間裡最懶的高級開發人員一樣思考。最好的程式碼是你從未寫過的程式碼。",
+              "oneLineZh": "讓你的人工智慧代理像房間裡最懶的高級開發人員一樣思考。最好的程式碼是你從未寫過的程式碼。",
+              "introZh": "讓你的人工智慧代理像房間裡最懶的高級開發人員一樣思考。最好的程式碼是你從未寫過的程式碼。 馬尾 他什麼也沒說。他寫了一行。有用。馬尾5：從頭開始重建。 -53% 代碼 · -41% 時間 · -26% 成本 · -45% 令牌 然而：98% 的風險邏輯附帶了測試。沒有馬尾：68%。在 Claude Code 中進行基準測試，具有或不具有該技能的相同代理：39 個任務，包括真正的 FastAPI + React 存儲庫、Opus 5.5，每個任務運行 5 次。細節 。 Español · 한국어 · 簡體中文 · 日本語 --- 已經用馬尾辮建造了 --- 你認識他。長馬尾辮。橢圓形眼鏡。在公司工作的時間比版本控制還要長。你給他看五十行；他看了看它們，什麼也沒說，然後用一張代替了它們。馬尾辮將他放入你的人工智慧代理中。數字 圖表沒有顯示兩件事：在盲目比較中，Ponytail 5 的回復以 110 比 67 擊敗了之前的 Ponytail。在 6 個安全任務（SQL 注入、路徑遍歷、偽造令牌、速率限制、格式錯誤的 CSV 行、快取）上，它通過了全部 30 次運行：程式碼更少，但安全性卻絲毫不減。方法、每個任務表和限制： benchmarks/results/2026-10-07-agentic.md。規則從來都不是「最少的代幣」。它是：只寫任務需要的內容，永遠不要削減驗證、錯誤處理、安全性或可訪問性。代碼最終很小，因為它是必要的，而不是高爾夫球。較低的成本和延遲是一個副作用。在您要求日期選擇器之前/之後。沒有馬尾辮，代理會安裝...",
+              "contentZh": [
+                "讓你的人工智慧代理像房間裡最懶的高級開發人員一樣思考。最好的程式碼是你從未寫過的程式碼。 馬尾 他什麼也沒說。他寫了一行。有用。馬尾5：從頭開始重建。 -53% 代碼 · -41% 時間 · -26% 成本 · -45% 令牌 然而：98% 的風險邏輯附帶了測試。沒有馬尾：68%。在 Claude Code 中進行基準測試，具有或不具有該技能的相同代理：39 個任務，包括真正的 FastAPI + React 存儲庫、Opus 5.5，每個任務運行 5 次。細節 。 Español · 한국어 · 簡體中文 · 日本語 --- 已經用馬尾辮建造了 --- 你認識他。長馬尾辮。橢圓形眼鏡。在公司工作的時間比版本控制還要長。你給他看五十行；他看了看它們，什麼也沒說，然後用一張代替了它們。馬尾辮將他放入你的人工智慧代理中。數字 圖表沒有顯示兩件事：在盲目比較中，Ponytail 5 的回復以 110 比 67 擊敗了之前的 Ponytail。在 6 個安全任務（SQL 注入、路徑遍歷、偽造令牌、速率限制、格式錯誤的 CSV 行、快取）上，它通過了全部 30 次運行：程式碼更少，但安全性卻絲毫不減。方法、每個任務表和限制： benchmarks/results/2026-10-07-agentic.md。規則從來都不是「最少的代幣」。它是：只寫任務需要的內容，永遠不要削減驗證、錯誤處理、安全性或可訪問性。代碼最終很小，因為它是必要的，而不是高爾夫球。較低的成本和延遲是一個副作用。在您要求日期選擇器之前/之後。沒有馬尾辮，代理會安裝...",
+                "從 topics 來看，它和 agent-skills、ai-agents、claude、claude-code、claude-code-plugin、cursor-rules、developer-tools、llm 有關。閱讀時可以先判斷它是在解決 prompt、rules、context、memory、workflow 還是團隊操作方法。",
+                "這類 repo 最值得學的通常不是照抄檔案，而是理解作者如何把模糊任務拆成可重複執行的流程。你可以把它當作範例，練習改寫成自己的 AGENTS.md、Skill 或團隊工作規則。",
+                "導入前建議先用一個小任務驗證：讓 AI 依照它的流程完成一次真實工作，再看輸出品質、上下文消耗、風險邊界與維護成本。"
+              ],
+              "discussionZh": [
+                "「plugin: OpenCode V2 incompatible - \"Plugin must export a default definition with an id and an effect or setup function\"」是目前較多人互動的討論之一（👍 33、留言 4）。這代表使用者關注的可能是功能缺口、安裝問題、設定方式或專案方向，閱讀時可以把它當成導入前的風險與需求提示。",
+                "「Plugin fails to load on OpenCode v2: v1 plugin API (default export is a function, not an object)」是目前較多人互動的討論之一（👍 30、留言 5）。這代表使用者關注的可能是功能缺口、安裝問題、設定方式或專案方向，閱讀時可以把它當成導入前的風險與需求提示。",
+                "「Plan OpenCode V2 plugin adapter」是目前較多人互動的討論之一（👍 18、留言 4）。這代表使用者關注的可能是功能缺口、安裝問題、設定方式或專案方向，閱讀時可以把它當成導入前的風險與需求提示。"
+              ],
+              "audience": [
+                "Claude Code / Codex / Cursor 這類可掛 Skill 的 agent",
+                "用在技能包、插件、可重用指令與團隊 SOP workflow",
+                "需要標準化交辦規則的 AI coding agent"
+              ],
+              "useCases": [
+                "拿來學習別人如何設計 AI Agent 的任務流程、規則與上下文。",
+                "拆解 README 或範本，轉成自己的 AGENTS.md、Skill 或團隊 SOP。",
+                "作為教學案例，練習判斷一個 workflow 是否能落地到真實工作。"
+              ],
+              "notFor": [
+                "只想直接下載一個現成 App、完全不想調整流程的人。",
+                "沒有打算整理自己的任務規則、知識庫或交辦方式的人。"
+              ],
+              "attentionNotes": [
+                "不要看到熱門就直接整包套用，先確認它的規則是否符合自己的工作方式。",
+                "如果要放進公司或團隊流程，應先檢查是否會要求敏感資料、API key 或過高權限。",
+                "Skill / Workflow 的價值通常在設計思路，不一定是安裝後立刻有工具可用。"
+              ],
+              "language": "JavaScript",
+              "topics": [
+                "agent-skills",
+                "ai-agents",
+                "claude",
+                "claude-code",
+                "claude-code-plugin",
+                "cursor-rules",
+                "developer-tools",
+                "llm",
+                "prompt-engineering",
+                "yagni"
+              ],
+              "stars": 209019,
+              "forks": 12171,
+              "watchers": 209019,
+              "openIssues": 339,
+              "likes": 137,
+              "hearts": 5,
+              "reactionTotal": 142,
+              "reactionSamples": [
+                {
+                  "title": "plugin: OpenCode V2 incompatible - \"Plugin must export a default definition with an id and an effect or setup function\"",
+                  "url": "https://github.com/DietrichGebert/ponytail/issues/892",
+                  "likes": 33,
+                  "hearts": 0,
+                  "comments": 4
+                },
+                {
+                  "title": "Plugin fails to load on OpenCode v2: v1 plugin API (default export is a function, not an object)",
+                  "url": "https://github.com/DietrichGebert/ponytail/issues/941",
+                  "likes": 30,
+                  "hearts": 0,
+                  "comments": 5
+                },
+                {
+                  "title": "Plan OpenCode V2 plugin adapter",
+                  "url": "https://github.com/DietrichGebert/ponytail/issues/718",
+                  "likes": 18,
+                  "hearts": 0,
+                  "comments": 4
+                }
+              ],
+              "updatedAt": "2026-12-11T15:29:27Z",
+              "pushedAt": "2026-12-11T01:04:04Z",
+              "createdAt": "2026-06-12T00:52:37Z",
+              "homepage": "https://ponytail.dev",
+              "url": "https://github.com/DietrichGebert/ponytail",
+              "downloadUrl": "https://github.com/DietrichGebert/ponytail/archive/refs/heads/main.zip",
+              "cloneUrl": "https://github.com/DietrichGebert/ponytail.git",
+              "license": "MIT"
+            },
+            {
+              "id": "alirezarezvani-claude-skills",
+              "rank": 5,
               "period": "weekly",
               "periodKey": "weekly",
               "categoryKey": "skill-workflow",
@@ -412,10 +510,10 @@
                 "openclaw-skills",
                 "prompt-engineering"
               ],
-              "stars": 31134,
-              "forks": 4287,
-              "watchers": 31134,
-              "openIssues": 17,
+              "stars": 31174,
+              "forks": 4292,
+              "watchers": 31174,
+              "openIssues": 18,
               "likes": 12,
               "hearts": 2,
               "reactionTotal": 16,
@@ -442,111 +540,13 @@
                   "comments": 3
                 }
               ],
-              "updatedAt": "2026-12-10T14:04:39Z",
+              "updatedAt": "2026-12-11T15:21:11Z",
               "pushedAt": "2026-12-05T05:05:04Z",
               "createdAt": "2025-10-19T04:04:05Z",
               "homepage": "https://alirezarezvani.medium.com/",
               "url": "https://github.com/alirezarezvani/claude-skills",
               "downloadUrl": "https://github.com/alirezarezvani/claude-skills/archive/refs/heads/main.zip",
               "cloneUrl": "https://github.com/alirezarezvani/claude-skills.git",
-              "license": "MIT"
-            },
-            {
-              "id": "dietrichgebert-ponytail",
-              "rank": 5,
-              "period": "weekly",
-              "periodKey": "weekly",
-              "categoryKey": "skill-workflow",
-              "categoryLabel": "GitHub 熱門 Skill / Workflow",
-              "categoryShortLabel": "Skill / Workflow",
-              "typeLabel": "Skill / Workflow",
-              "fullName": "DietrichGebert/ponytail",
-              "name": "ponytail",
-              "owner": "DietrichGebert",
-              "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
-              "descriptionZh": "讓你的人工智慧代理像房間裡最懶的高級開發人員一樣思考。最好的程式碼是你從未寫過的程式碼。",
-              "oneLineZh": "讓你的人工智慧代理像房間裡最懶的高級開發人員一樣思考。最好的程式碼是你從未寫過的程式碼。",
-              "introZh": "讓你的人工智慧代理像房間裡最懶的高級開發人員一樣思考。最好的程式碼是你從未寫過的程式碼。 馬尾 他什麼也沒說。他寫了一行。有用。馬尾5：從頭開始重建。 -53% 代碼 · -41% 時間 · -26% 成本 · -45% 令牌 然而：98% 的風險邏輯附帶了測試。沒有馬尾：68%。在 Claude Code 中進行基準測試，具有或不具有該技能的相同代理：39 個任務，包括真正的 FastAPI + React 存儲庫、Opus 5.5，每個任務運行 5 次。細節 。 Español · 한국어 · 簡體中文 · 日本語 --- 已經用馬尾辮建造了 --- 你認識他。長馬尾辮。橢圓形眼鏡。在公司工作的時間比版本控制還要長。你給他看五十行；他看了看它們，什麼也沒說，然後用一張代替了它們。馬尾辮將他放入你的人工智慧代理中。數字 圖表沒有顯示兩件事：在盲目比較中，Ponytail 5 的回復以 110 比 67 擊敗了之前的 Ponytail。在 6 個安全任務（SQL 注入、路徑遍歷、偽造令牌、速率限制、格式錯誤的 CSV 行、快取）上，它通過了全部 30 次運行：程式碼更少，但安全性卻絲毫不減。方法、每個任務表和限制： benchmarks/results/2026-10-07-agentic.md。規則從來都不是「最少的代幣」。它是：只寫任務需要的內容，永遠不要削減驗證、錯誤處理、安全性或可訪問性。代碼最終很小，因為它是必要的，而不是高爾夫球。較低的成本和延遲是一個副作用。在您要求日期選擇器之前/之後。沒有馬尾辮，代理會安裝...",
-              "contentZh": [
-                "讓你的人工智慧代理像房間裡最懶的高級開發人員一樣思考。最好的程式碼是你從未寫過的程式碼。 馬尾 他什麼也沒說。他寫了一行。有用。馬尾5：從頭開始重建。 -53% 代碼 · -41% 時間 · -26% 成本 · -45% 令牌 然而：98% 的風險邏輯附帶了測試。沒有馬尾：68%。在 Claude Code 中進行基準測試，具有或不具有該技能的相同代理：39 個任務，包括真正的 FastAPI + React 存儲庫、Opus 5.5，每個任務運行 5 次。細節 。 Español · 한국어 · 簡體中文 · 日本語 --- 已經用馬尾辮建造了 --- 你認識他。長馬尾辮。橢圓形眼鏡。在公司工作的時間比版本控制還要長。你給他看五十行；他看了看它們，什麼也沒說，然後用一張代替了它們。馬尾辮將他放入你的人工智慧代理中。數字 圖表沒有顯示兩件事：在盲目比較中，Ponytail 5 的回復以 110 比 67 擊敗了之前的 Ponytail。在 6 個安全任務（SQL 注入、路徑遍歷、偽造令牌、速率限制、格式錯誤的 CSV 行、快取）上，它通過了全部 30 次運行：程式碼更少，但安全性卻絲毫不減。方法、每個任務表和限制： benchmarks/results/2026-10-07-agentic.md。規則從來都不是「最少的代幣」。它是：只寫任務需要的內容，永遠不要削減驗證、錯誤處理、安全性或可訪問性。代碼最終很小，因為它是必要的，而不是高爾夫球。較低的成本和延遲是一個副作用。在您要求日期選擇器之前/之後。沒有馬尾辮，代理會安裝...",
-                "從 topics 來看，它和 agent-skills、ai-agents、claude、claude-code、claude-code-plugin、cursor-rules、developer-tools、llm 有關。閱讀時可以先判斷它是在解決 prompt、rules、context、memory、workflow 還是團隊操作方法。",
-                "這類 repo 最值得學的通常不是照抄檔案，而是理解作者如何把模糊任務拆成可重複執行的流程。你可以把它當作範例，練習改寫成自己的 AGENTS.md、Skill 或團隊工作規則。",
-                "導入前建議先用一個小任務驗證：讓 AI 依照它的流程完成一次真實工作，再看輸出品質、上下文消耗、風險邊界與維護成本。"
-              ],
-              "discussionZh": [
-                "「plugin: OpenCode V2 incompatible - \"Plugin must export a default definition with an id and an effect or setup function\"」是目前較多人互動的討論之一（👍 33、留言 4）。這代表使用者關注的可能是功能缺口、安裝問題、設定方式或專案方向，閱讀時可以把它當成導入前的風險與需求提示。",
-                "「Plugin fails to load on OpenCode v2: v1 plugin API (default export is a function, not an object)」是目前較多人互動的討論之一（👍 30、留言 5）。這代表使用者關注的可能是功能缺口、安裝問題、設定方式或專案方向，閱讀時可以把它當成導入前的風險與需求提示。",
-                "「Plan OpenCode V2 plugin adapter」是目前較多人互動的討論之一（👍 18、留言 4）。這代表使用者關注的可能是功能缺口、安裝問題、設定方式或專案方向，閱讀時可以把它當成導入前的風險與需求提示。"
-              ],
-              "audience": [
-                "Claude Code / Codex / Cursor 這類可掛 Skill 的 agent",
-                "用在技能包、插件、可重用指令與團隊 SOP workflow",
-                "需要標準化交辦規則的 AI coding agent"
-              ],
-              "useCases": [
-                "拿來學習別人如何設計 AI Agent 的任務流程、規則與上下文。",
-                "拆解 README 或範本，轉成自己的 AGENTS.md、Skill 或團隊 SOP。",
-                "作為教學案例，練習判斷一個 workflow 是否能落地到真實工作。"
-              ],
-              "notFor": [
-                "只想直接下載一個現成 App、完全不想調整流程的人。",
-                "沒有打算整理自己的任務規則、知識庫或交辦方式的人。"
-              ],
-              "attentionNotes": [
-                "不要看到熱門就直接整包套用，先確認它的規則是否符合自己的工作方式。",
-                "如果要放進公司或團隊流程，應先檢查是否會要求敏感資料、API key 或過高權限。",
-                "Skill / Workflow 的價值通常在設計思路，不一定是安裝後立刻有工具可用。"
-              ],
-              "language": "JavaScript",
-              "topics": [
-                "agent-skills",
-                "ai-agents",
-                "claude",
-                "claude-code",
-                "claude-code-plugin",
-                "cursor-rules",
-                "developer-tools",
-                "llm",
-                "prompt-engineering",
-                "yagni"
-              ],
-              "stars": 208302,
-              "forks": 12090,
-              "watchers": 208302,
-              "openIssues": 345,
-              "likes": 137,
-              "hearts": 5,
-              "reactionTotal": 142,
-              "reactionSamples": [
-                {
-                  "title": "plugin: OpenCode V2 incompatible - \"Plugin must export a default definition with an id and an effect or setup function\"",
-                  "url": "https://github.com/DietrichGebert/ponytail/issues/892",
-                  "likes": 33,
-                  "hearts": 0,
-                  "comments": 4
-                },
-                {
-                  "title": "Plugin fails to load on OpenCode v2: v1 plugin API (default export is a function, not an object)",
-                  "url": "https://github.com/DietrichGebert/ponytail/issues/941",
-                  "likes": 30,
-                  "hearts": 0,
-                  "comments": 5
-                },
-                {
-                  "title": "Plan OpenCode V2 plugin adapter",
-                  "url": "https://github.com/DietrichGebert/ponytail/issues/718",
-                  "likes": 18,
-                  "hearts": 0,
-                  "comments": 4
-                }
-              ],
-              "updatedAt": "2026-12-10T14:39:54Z",
-              "pushedAt": "2026-12-10T13:30:14Z",
-              "createdAt": "2026-06-12T00:52:37Z",
-              "homepage": "https://ponytail.dev",
-              "url": "https://github.com/DietrichGebert/ponytail",
-              "downloadUrl": "https://github.com/DietrichGebert/ponytail/archive/refs/heads/main.zip",
-              "cloneUrl": "https://github.com/DietrichGebert/ponytail.git",
               "license": "MIT"
             }
           ]
@@ -555,8 +555,8 @@
           "key": "monthly",
           "label": "每月 Top 5",
           "days": 30,
-          "sinceDate": "2026-11-10",
-          "rankingMethod": "GitHub Search API；條件為 GitHub 熱門 Skill / Workflow 相關、pushed >= 2026-11-10、非 fork、非 archived；依 stars、更新時間、forks、主題關聯度與人工品質檢查綜合排序。",
+          "sinceDate": "2026-11-11",
+          "rankingMethod": "GitHub Search API；條件為 GitHub 熱門 Skill / Workflow 相關、pushed >= 2026-11-11、非 fork、非 archived；依 stars、更新時間、forks、主題關聯度與人工品質檢查綜合排序。",
           "repos": [
             {
               "id": "paperclipai-paperclip",
@@ -627,10 +627,10 @@
                 "project-management",
                 "workflow-automation"
               ],
-              "stars": 120855,
-              "forks": 20178,
-              "watchers": 120855,
-              "openIssues": 6860,
+              "stars": 121088,
+              "forks": 20213,
+              "watchers": 121088,
+              "openIssues": 6601,
               "likes": 280,
               "hearts": 16,
               "reactionTotal": 330,
@@ -657,8 +657,8 @@
                   "comments": 1
                 }
               ],
-              "updatedAt": "2026-12-10T14:43:54Z",
-              "pushedAt": "2026-12-10T09:48:41Z",
+              "updatedAt": "2026-12-11T15:34:46Z",
+              "pushedAt": "2026-12-11T15:34:11Z",
               "createdAt": "2026-03-02T15:01:51Z",
               "homepage": "https://paperclip.ing",
               "url": "https://github.com/paperclipai/paperclip",
@@ -735,10 +735,10 @@
                 "sqlite",
                 "supermemory"
               ],
-              "stars": 122461,
-              "forks": 10704,
-              "watchers": 122461,
-              "openIssues": 136,
+              "stars": 122578,
+              "forks": 10717,
+              "watchers": 122578,
+              "openIssues": 105,
               "likes": 74,
               "hearts": 42,
               "reactionTotal": 123,
@@ -765,8 +765,8 @@
                   "comments": 2
                 }
               ],
-              "updatedAt": "2026-12-10T14:38:13Z",
-              "pushedAt": "2026-12-10T10:49:45Z",
+              "updatedAt": "2026-12-11T15:32:26Z",
+              "pushedAt": "2026-12-11T15:18:12Z",
               "createdAt": "2025-08-31T20:50:03Z",
               "homepage": "https://claude-mem.ai",
               "url": "https://github.com/thedotmack/claude-mem",
@@ -840,10 +840,10 @@
                 "personal-agent",
                 "skills"
               ],
-              "stars": 48298,
-              "forks": 10462,
-              "watchers": 48298,
-              "openIssues": 61,
+              "stars": 48313,
+              "forks": 10469,
+              "watchers": 48313,
+              "openIssues": 56,
               "likes": 45,
               "hearts": 2,
               "reactionTotal": 51,
@@ -870,8 +870,8 @@
                   "comments": 49
                 }
               ],
-              "updatedAt": "2026-12-10T14:38:36Z",
-              "pushedAt": "2026-12-10T14:10:01Z",
+              "updatedAt": "2026-12-11T15:11:33Z",
+              "pushedAt": "2026-12-11T08:50:54Z",
               "createdAt": "2022-08-07T08:33:41Z",
               "homepage": "https://cowagent.ai",
               "url": "https://github.com/zhayujie/CowAgent",
@@ -948,10 +948,10 @@
                 "openclaw-skills",
                 "prompt-engineering"
               ],
-              "stars": 31134,
-              "forks": 4287,
-              "watchers": 31134,
-              "openIssues": 17,
+              "stars": 31174,
+              "forks": 4292,
+              "watchers": 31174,
+              "openIssues": 18,
               "likes": 12,
               "hearts": 2,
               "reactionTotal": 16,
@@ -978,7 +978,7 @@
                   "comments": 3
                 }
               ],
-              "updatedAt": "2026-12-10T14:04:39Z",
+              "updatedAt": "2026-12-11T15:21:11Z",
               "pushedAt": "2026-12-05T05:05:04Z",
               "createdAt": "2025-10-19T04:04:05Z",
               "homepage": "https://alirezarezvani.medium.com/",
@@ -1046,10 +1046,10 @@
                 "prompt-engineering",
                 "yagni"
               ],
-              "stars": 208303,
-              "forks": 12090,
-              "watchers": 208303,
-              "openIssues": 345,
+              "stars": 209021,
+              "forks": 12171,
+              "watchers": 209021,
+              "openIssues": 339,
               "likes": 137,
               "hearts": 5,
               "reactionTotal": 142,
@@ -1076,8 +1076,8 @@
                   "comments": 4
                 }
               ],
-              "updatedAt": "2026-12-10T14:44:03Z",
-              "pushedAt": "2026-12-10T13:30:14Z",
+              "updatedAt": "2026-12-11T15:33:05Z",
+              "pushedAt": "2026-12-11T01:04:04Z",
               "createdAt": "2026-06-12T00:52:37Z",
               "homepage": "https://ponytail.dev",
               "url": "https://github.com/DietrichGebert/ponytail",
@@ -1099,8 +1099,8 @@
           "key": "weekly",
           "label": "每週 Top 5",
           "days": 7,
-          "sinceDate": "2026-12-03",
-          "rankingMethod": "GitHub Search API；條件為 GitHub 熱門 AI 開源工具 相關、pushed >= 2026-12-03、非 fork、非 archived；依 stars、更新時間、forks、主題關聯度與人工品質檢查綜合排序。",
+          "sinceDate": "2026-12-04",
+          "rankingMethod": "GitHub Search API；條件為 GitHub 熱門 AI 開源工具 相關、pushed >= 2026-12-04、非 fork、非 archived；依 stars、更新時間、forks、主題關聯度與人工品質檢查綜合排序。",
           "repos": [
             {
               "id": "deepset-ai-haystack",
@@ -1115,8 +1115,8 @@
               "name": "haystack",
               "owner": "deepset-ai",
               "description": "Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with explicit control over retrieval, routing, memory, and generation. Built for scalable agents, RAG, multimodal applications, semantic search, and conversational systems.",
-              "descriptionZh": "Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with explicit control over retrieval, routing, memory, and generation. Built for scalable agents, RAG, multimodal applications, semantic search, and conversational systems.",
-              "oneLineZh": "Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modul...",
+              "descriptionZh": "開源 AI 編排框架，用於建立上下文工程、生產就緒的 LLM 應用程式。透過對檢索、路由、記憶體和產生的明確控制來設計模組化管道和agent工作流程。專為可擴展代理、RAG、多模式應用程式、語義搜尋和對話系統而建置。",
+              "oneLineZh": "開源 AI 編排框架，用於建立上下文工程、生產就緒的 LLM 應用程式。透過對檢索、路由、記憶體和產生的明確控制來設計模組化管道和agent工作流程。專為可擴展代理、RAG、多模式應用程式、語義搜尋和對話系統而建置。",
               "introZh": "開源 AI 編排框架，用於建立上下文工程、生產就緒的 LLM 應用程式。透過對檢索、路由、記憶體和產生的明確控制來設計模組化管道和agent工作流程。專為可擴展代理、RAG、多模式應用程式、語義搜尋和對話系統而建置。 || |---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------------------ 是一個開源 開源程式 可供生產 |透過對檢索、路由、記憶體和產生的明確控制來設計模組化管道和agent工作流程。建立可擴展的 RAG 系統、多模式應用程式、語義搜尋、問答和自主代理，所有這些都在透明的架構中，讓您可以放心地進行實驗、深度自訂和部署。目錄 安裝文件功能 Haystack Enterprise：支援與平台遙測 🖖 社群使用 Haystack Inst 為 Haystack 組織做出貢獻...",
               "contentZh": [
                 "開源 AI 編排框架，用於建立上下文工程、生產就緒的 LLM 應用程式。透過對檢索、路由、記憶體和產生的明確控制來設計模組化管道和agent工作流程。專為可擴展代理、RAG、多模式應用程式、語義搜尋和對話系統而建置。 || |---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------------------ 是一個開源 開源程式 可供生產 |透過對檢索、路由、記憶體和產生的明確控制來設計模組化管道和agent工作流程。建立可擴展的 RAG 系統、多模式應用程式、語義搜尋、問答和自主代理，所有這些都在透明的架構中，讓您可以放心地進行實驗、深度自訂和部署。目錄 安裝文件功能 Haystack Enterprise：支援與平台遙測 🖖 社群使用 Haystack Inst 為 Haystack 組織做出貢獻...",
@@ -1171,10 +1171,10 @@
                 "retrieval-augmented-generation",
                 "semantic-search"
               ],
-              "stars": 27200,
-              "forks": 3564,
-              "watchers": 27200,
-              "openIssues": 159,
+              "stars": 27210,
+              "forks": 3573,
+              "watchers": 27210,
+              "openIssues": 158,
               "likes": 47,
               "hearts": 4,
               "reactionTotal": 67,
@@ -1201,8 +1201,8 @@
                   "comments": 9
                 }
               ],
-              "updatedAt": "2026-12-10T13:47:27Z",
-              "pushedAt": "2026-12-10T14:35:05Z",
+              "updatedAt": "2026-12-11T14:33:52Z",
+              "pushedAt": "2026-12-11T15:30:22Z",
               "createdAt": "2019-11-14T09:05:28Z",
               "homepage": "https://haystack.deepset.ai",
               "url": "https://github.com/deepset-ai/haystack",
@@ -1225,9 +1225,9 @@
               "description": "RocketRide is an open source AI meta-harness with the only enterprise-grade runtime built on C++. Build, test and publish durable agents that scale in production.",
               "descriptionZh": "RocketRide 是一款開源 AI 元工具，具有唯一基於 C++ 建置的企業級執行階段。建置、測試和發布可在生產中擴展的持久agent。",
               "oneLineZh": "RocketRide 是一款開源 AI 元工具，具有唯一基於 C++ 建置的企業級執行階段。建置、測試和發布可在生產中擴展的持久agent。",
-              "introZh": "RocketRide 是一款開源 AI 元工具，具有唯一基於 C++ 建置的企業級執行階段。建置、測試和發布可在生產中擴展的持久agent。 RocketRide 是一款開源 AI 元工具，具有基於 C++ 構建的企業級運行時，可供公司和專業構建者在生產規模上構建持久的 AI。 RocketRide 為您提供了一個地方，可透過您已使用的工具（IDE、終端、編碼代理或 MCP）編寫、調試、觀察和部署 AI 運行時。使用任何模型、任何工具、任何框架，零供應商鎖定。配備了深度可觀察性並由經過實戰考驗的高吞吐量 C++ 引擎提供支持，您構建的內容在運行時即可投入生產。它利用人工智慧應用程式背後的整個堆疊，而不僅僅是代理。從本質上講，RocketRide 是一個開源元工具，涵蓋整個人工智慧開發生命週期 (AIDLC)：建置、階段、測試、發布和維護。憑藉快速成長的節點庫（包括agent、模型、向量/圖形/SQL 資料庫、OCR、工具、資料儲存、NER 等），它可以在企業級運行時上運行時跨代理工具進行協調。在您自己的基礎架構上自行託管或部署到 RocketRide Cloud。首頁 |文件 | Python SDK | TypeScript SDK | MCP 伺服器 |對於編碼代理：起始頁、llms.txt | VS 程式碼市場 |開啟 VSX 註冊表 在您編寫程式碼的位置，從視覺化畫布設計、測試和交付複雜的 AI 工作流程。只需幾行程式碼即可將管道放入任何 Python 或 TypeScript 應用程式中...",
+              "introZh": "RocketRide 是一款開源 AI 元工具，具有唯一基於 C++ 建置的企業級執行階段。建置、測試和發布可在生產中擴展的持久agent。 RocketRide 是一款開源 AI 元工具，具有基於 C++ 構建的企業級運行時，可供公司和專業構建者在生產規模上構建持久的 AI。 RocketRide 為您提供了一個地方，可以使用您已使用的工具單獨或作為多代理系統構建、運行、調試和部署 AI 代理：MCP 上的編碼代理、終端、代碼或 IDE。使用任何模型、任何工具、任何框架。配備了深度可觀察性並由經過實戰考驗的高吞吐量 C++ 引擎提供支持，您構建的內容在運行時即可投入生產。它利用人工智慧應用程式背後的整個堆疊，而不僅僅是代理。從本質上講，RocketRide 是一個開源元工具，涵蓋整個人工智慧開發生命週期 (AIDLC)：建置、階段、測試、發布和維護。憑藉快速成長的節點庫（包括agent、模型、向量/圖形/SQL 資料庫、OCR、工具、資料儲存、NER 等），它可以在企業級運行時上運行時跨代理工具進行協調。在您自己的基礎架構上自行託管或部署到 RocketRide Cloud。首頁 |文檔 | Python SDK | TypeScript SDK | MCP 伺服器 |對於編碼代理：起始頁、llms.txt | VS 代碼市場 |打開 VSX 註冊表 將代理連接到它們使用的模型、工具和數據步驟，運行它們，並在您編寫代碼的位置跟踪每個步驟。將管道放入任何 Py...",
               "contentZh": [
-                "RocketRide 是一款開源 AI 元工具，具有唯一基於 C++ 建置的企業級執行階段。建置、測試和發布可在生產中擴展的持久agent。 RocketRide 是一款開源 AI 元工具，具有基於 C++ 構建的企業級運行時，可供公司和專業構建者在生產規模上構建持久的 AI。 RocketRide 為您提供了一個地方，可透過您已使用的工具（IDE、終端、編碼代理或 MCP）編寫、調試、觀察和部署 AI 運行時。使用任何模型、任何工具、任何框架，零供應商鎖定。配備了深度可觀察性並由經過實戰考驗的高吞吐量 C++ 引擎提供支持，您構建的內容在運行時即可投入生產。它利用人工智慧應用程式背後的整個堆疊，而不僅僅是代理。從本質上講，RocketRide 是一個開源元工具，涵蓋整個人工智慧開發生命週期 (AIDLC)：建置、階段、測試、發布和維護。憑藉快速成長的節點庫（包括agent、模型、向量/圖形/SQL 資料庫、OCR、工具、資料儲存、NER 等），它可以在企業級運行時上運行時跨代理工具進行協調。在您自己的基礎架構上自行託管或部署到 RocketRide Cloud。首頁 |文件 | Python SDK | TypeScript SDK | MCP 伺服器 |對於編碼代理：起始頁、llms.txt | VS 程式碼市場 |開啟 VSX 註冊表 在您編寫程式碼的位置，從視覺化畫布設計、測試和交付複雜的 AI 工作流程。只需幾行程式碼即可將管道放入任何 Python 或 TypeScript 應用程式中...",
+                "RocketRide 是一款開源 AI 元工具，具有唯一基於 C++ 建置的企業級執行階段。建置、測試和發布可在生產中擴展的持久agent。 RocketRide 是一款開源 AI 元工具，具有基於 C++ 構建的企業級運行時，可供公司和專業構建者在生產規模上構建持久的 AI。 RocketRide 為您提供了一個地方，可以使用您已使用的工具單獨或作為多代理系統構建、運行、調試和部署 AI 代理：MCP 上的編碼代理、終端、代碼或 IDE。使用任何模型、任何工具、任何框架。配備了深度可觀察性並由經過實戰考驗的高吞吐量 C++ 引擎提供支持，您構建的內容在運行時即可投入生產。它利用人工智慧應用程式背後的整個堆疊，而不僅僅是代理。從本質上講，RocketRide 是一個開源元工具，涵蓋整個人工智慧開發生命週期 (AIDLC)：建置、階段、測試、發布和維護。憑藉快速成長的節點庫（包括agent、模型、向量/圖形/SQL 資料庫、OCR、工具、資料儲存、NER 等），它可以在企業級運行時上運行時跨代理工具進行協調。在您自己的基礎架構上自行託管或部署到 RocketRide Cloud。首頁 |文檔 | Python SDK | TypeScript SDK | MCP 伺服器 |對於編碼代理：起始頁、llms.txt | VS 代碼市場 |打開 VSX 註冊表 將代理連接到它們使用的模型、工具和數據步驟，運行它們，並在您編寫代碼的位置跟踪每個步驟。將管道放入任何 Py...",
                 "從 topics 來看，它和 agent-framework、agent-harness、agent-orchestration、agentic-ai、ai-agents、ai-observability、cpp、document-processing 有關。閱讀時可以先判斷它是 framework、SDK、MCP server、AI coding 工具、RAG 工具還是 automation toolkit。",
                 "這類 repo 適合用來看 GitHub 上的 AI 工具趨勢。你不一定要立刻安裝，而是先理解它解決什麼痛點、需要哪些前置條件，以及能不能放進自己的 AI Agent 工作流。",
                 "導入前建議檢查授權、近期更新、open issues、安裝方式與資料存放位置。AI 工具通常會接觸程式碼、指令、資料或 API key，不能只看星數決定是否採用。"
@@ -1279,10 +1279,10 @@
                 "vscode-extension",
                 "workflow-engine"
               ],
-              "stars": 19894,
-              "forks": 8591,
-              "watchers": 19894,
-              "openIssues": 768,
+              "stars": 19888,
+              "forks": 8581,
+              "watchers": 19888,
+              "openIssues": 726,
               "likes": 2,
               "hearts": 2,
               "reactionTotal": 4,
@@ -1309,8 +1309,8 @@
                   "comments": 2
                 }
               ],
-              "updatedAt": "2026-12-10T14:44:56Z",
-              "pushedAt": "2026-12-10T14:30:10Z",
+              "updatedAt": "2026-12-11T14:01:22Z",
+              "pushedAt": "2026-12-11T15:11:49Z",
               "createdAt": "2026-02-11T17:02:53Z",
               "homepage": "https://rocketride.ai",
               "url": "https://github.com/rocketride-org/rocketride-server",
@@ -1387,10 +1387,10 @@
                 "tokens",
                 "typescript"
               ],
-              "stars": 81824,
-              "forks": 6467,
-              "watchers": 81824,
-              "openIssues": 391,
+              "stars": 81904,
+              "forks": 6479,
+              "watchers": 81904,
+              "openIssues": 371,
               "likes": 408,
               "hearts": 26,
               "reactionTotal": 468,
@@ -1417,8 +1417,8 @@
                   "comments": 6
                 }
               ],
-              "updatedAt": "2026-12-10T14:37:20Z",
-              "pushedAt": "2026-12-10T07:26:48Z",
+              "updatedAt": "2026-12-11T14:55:22Z",
+              "pushedAt": "2026-12-11T07:08:50Z",
               "createdAt": "2026-01-07T19:58:51Z",
               "homepage": "https://docs.headroomlabs.ai/docs",
               "url": "https://github.com/headroomlabs-ai/headroom",
@@ -1495,10 +1495,10 @@
                 "typescript",
                 "vector-search"
               ],
-              "stars": 84002,
-              "forks": 9900,
-              "watchers": 84002,
-              "openIssues": 607,
+              "stars": 84100,
+              "forks": 9907,
+              "watchers": 84100,
+              "openIssues": 618,
               "likes": 102,
               "hearts": 19,
               "reactionTotal": 134,
@@ -1525,8 +1525,8 @@
                   "comments": 6
                 }
               ],
-              "updatedAt": "2026-12-10T14:45:09Z",
-              "pushedAt": "2026-12-10T14:21:06Z",
+              "updatedAt": "2026-12-11T15:02:47Z",
+              "pushedAt": "2026-12-11T14:45:49Z",
               "createdAt": "2025-06-02T21:24:20Z",
               "homepage": "https://cognitum.one/ruPro",
               "url": "https://github.com/ruvnet/ruflo",
@@ -1547,11 +1547,11 @@
               "name": "langchain4j",
               "owner": "langchain4j",
               "description": "LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.",
-              "descriptionZh": "LangChain4j 是一个惯用的开源 Java 库，用于在 JVM 上构建 LLM 支持的应用程序。它透過流行的 LLM 提供者和向量儲存提供統一的 API，並使工具呼叫（包括 MCP 支援）、代理和 RAG 的實作變得容易。它与 Quarkus 和 Spring Boot 等企业 Java 框架无缝集成。",
-              "oneLineZh": "LangChain4j 是一个惯用的开源 Java 库，用于在 JVM 上构建 LLM 支持的应用程序。它透過流行的 LLM 提供者和向量儲存提供統一的 API，並使工具呼叫（包括 MCP 支援）、代理和 RAG 的實作變得容易。它与 Q...",
-              "introZh": "LangChain4j 是一個慣用的開源 Java 程式庫，用於在 JVM 上建立 LLM 支援的應用程式。它透過流行的 LLM 提供者和向量儲存提供統一的 API，並使工具呼叫（包括 MCP 支援）、代理和 RAG 的實作變得容易。它與 Quarkus 和 Spring Boot 等企業 Java 框架無縫整合。 LangChain4j LangChain4j is an open-source Java library for building applications and agents powered by large language models (LLMs). One API for many providers: 20+ LLM providers and 40+ embedding (vector？ blocks that feel like plain Java: AI Services, tools, MCP, RAG, agents, guardrails, structured outputs, chat memory, observability and testing support. Works where your code runs: plain Java​​, Quark或 newer): Describe what you need as a Java interface, give the model a tool, and let LangChain4j do the rest: LangChain4j implements the Assistant interface for you. It sends the message to the model, runs get Status for you. It sends the message to the model, runs getder Status for you. answer. To use another provider, such as a local model with Ollama, you add its dependency and change how model is created. The model and its integration need to support the features you , such as ton calration need to barport the features you , such as to calue.com also shows the complete program, and the AI Services tutorial. Using Quarkus, Spring Boot, Helidon or Micronaut?請參閱框架。 Features AI Services: declare a Java interface and LangChain4j implements it. Methods can return text, your own classes and records, or a stream...",
+              "descriptionZh": "LangChain4j 是一個慣用的開源 Java 程式庫，用於在 JVM 上建立 LLM 支援的應用程式。它透過流行的 LLM 提供者和向量儲存提供統一的 API，並使工具呼叫（包括 MCP 支援）、代理和 RAG 的實作變得容易。它與 Quarkus 和 Spring Boot 等企業 Java 框架無縫整合。",
+              "oneLineZh": "LangChain4j 是一個慣用的開源 Java 程式庫，用於在 JVM 上建立 LLM 支援的應用程式。它透過流行的 LLM 提供者和向量儲存提供統一的 API，並使工具呼叫（包括 MCP 支援）、代理和 RAG 的實作變得容易。它與...",
+              "introZh": "LangChain4j 是一個慣用的開源 Java 程式庫，用於在 JVM 上建立 LLM 支援的應用程式。它透過流行的 LLM 提供者和向量儲存提供統一的 API，並使工具呼叫（包括 MCP 支援）、代理和 RAG 的實作變得容易。它與 Quarkus 和 Spring Boot 等企業 Java 框架無縫整合。 LangChain4j LangChain4j 是一個開源 Java 程式庫，用於建立由大型語言模型 (LLM) 提供支援的應用程式和agent。適用於眾多提供者的一個 API：20 多個 LLM 提供者和 40 多個嵌入（向量）儲存。在它們之間切換而無需重寫程式碼。感覺像是普通 Java 的構建塊：AI 服務、工具、MCP、RAG、代理、護欄、結構化輸出、聊天記憶體、可觀察性和測試支援。適用於您的程式碼運行的地方：純 Java、Quarkus、Spring Boot、Helidon、Micronaut 和 Jakarta EE。快速入門 新增依賴項（Java 17 或更高版本）：描述您需要什麼 Java 接口，為模型提供一個工具，然後讓 LangChain4j 完成剩下的工作：LangChain4j 為您實作 Assistant 介面。它將訊息發送到模型，在模型請求時運行 getOrderStatus，並傳回模型的最終答案。若要使用其他提供者（例如 Ollama 的本機模型），您需要新增其相依性並變更模型的建立方式。模型及其整合需要支援您使用的功能，例如工具呼叫：請參閱比較表。繼續閱讀入門指南（其中還顯示了完整的程式）和 AI 服務教學。使用 Quarkus、Spring Boot、Helidon 或 Micronaut？請參閱框架。特色AI服務：聲明一個Java接口，LangChain4j實作它。方法可以傳回文字、您自己的類別和記錄或流...",
               "contentZh": [
-                "LangChain4j 是一個慣用的開源 Java 程式庫，用於在 JVM 上建立 LLM 支援的應用程式。它透過流行的 LLM 提供者和向量儲存提供統一的 API，並使工具呼叫（包括 MCP 支援）、代理和 RAG 的實作變得容易。它與 Quarkus 和 Spring Boot 等企業 Java 框架無縫整合。 LangChain4j LangChain4j is an open-source Java library for building applications and agents powered by large language models (LLMs). One API for many providers: 20+ LLM providers and 40+ embedding (vector？ blocks that feel like plain Java: AI Services, tools, MCP, RAG, agents, guardrails, structured outputs, chat memory, observability and testing support. Works where your code runs: plain Java​​, Quark或 newer): Describe what you need as a Java interface, give the model a tool, and let LangChain4j do the rest: LangChain4j implements the Assistant interface for you. It sends the message to the model, runs get Status for you. It sends the message to the model, runs getder Status for you. answer. To use another provider, such as a local model with Ollama, you add its dependency and change how model is created. The model and its integration need to support the features you , such as ton calration need to barport the features you , such as to calue.com also shows the complete program, and the AI Services tutorial. Using Quarkus, Spring Boot, Helidon or Micronaut?請參閱框架。 Features AI Services: declare a Java interface and LangChain4j implements it. Methods can return text, your own classes and records, or a stream...",
+                "LangChain4j 是一個慣用的開源 Java 程式庫，用於在 JVM 上建立 LLM 支援的應用程式。它透過流行的 LLM 提供者和向量儲存提供統一的 API，並使工具呼叫（包括 MCP 支援）、代理和 RAG 的實作變得容易。它與 Quarkus 和 Spring Boot 等企業 Java 框架無縫整合。 LangChain4j LangChain4j 是一個開源 Java 程式庫，用於建立由大型語言模型 (LLM) 提供支援的應用程式和agent。適用於眾多提供者的一個 API：20 多個 LLM 提供者和 40 多個嵌入（向量）儲存。在它們之間切換而無需重寫程式碼。感覺像是普通 Java 的構建塊：AI 服務、工具、MCP、RAG、代理、護欄、結構化輸出、聊天記憶體、可觀察性和測試支援。適用於您的程式碼運行的地方：純 Java、Quarkus、Spring Boot、Helidon、Micronaut 和 Jakarta EE。快速入門 新增依賴項（Java 17 或更高版本）：描述您需要什麼 Java 接口，為模型提供一個工具，然後讓 LangChain4j 完成剩下的工作：LangChain4j 為您實作 Assistant 介面。它將訊息發送到模型，在模型請求時運行 getOrderStatus，並傳回模型的最終答案。若要使用其他提供者（例如 Ollama 的本機模型），您需要新增其相依性並變更模型的建立方式。模型及其整合需要支援您使用的功能，例如工具呼叫：請參閱比較表。繼續閱讀入門指南（其中還顯示了完整的程式）和 AI 服務教學。使用 Quarkus、Spring Boot、Helidon 或 Micronaut？請參閱框架。特色AI服務：聲明一個Java接口，LangChain4j實作它。方法可以傳回文字、您自己的類別和記錄或流...",
                 "從 topics 來看，它和 agentic-ai、agents、ai-agents、anthropic、embeddings、function-calling、gemini、generative-ai 有關。閱讀時可以先判斷它是 framework、SDK、MCP server、AI coding 工具、RAG 工具還是 automation toolkit。",
                 "這類 repo 適合用來看 GitHub 上的 AI 工具趨勢。你不一定要立刻安裝，而是先理解它解決什麼痛點、需要哪些前置條件，以及能不能放進自己的 AI Agent 工作流。",
                 "導入前建議檢查授權、近期更新、open issues、安裝方式與資料存放位置。AI 工具通常會接觸程式碼、指令、資料或 API key，不能只看星數決定是否採用。"
@@ -1603,10 +1603,10 @@
                 "tool-calling",
                 "vector-database"
               ],
-              "stars": 13501,
-              "forks": 2745,
-              "watchers": 13501,
-              "openIssues": 1287,
+              "stars": 13502,
+              "forks": 2747,
+              "watchers": 13502,
+              "openIssues": 1290,
               "likes": 89,
               "hearts": 15,
               "reactionTotal": 119,
@@ -1633,8 +1633,8 @@
                   "comments": 16
                 }
               ],
-              "updatedAt": "2026-12-10T08:55:14Z",
-              "pushedAt": "2026-12-10T14:41:32Z",
+              "updatedAt": "2026-12-11T10:46:55Z",
+              "pushedAt": "2026-12-11T15:31:11Z",
               "createdAt": "2023-06-20T15:30:29Z",
               "homepage": "https://docs.langchain4j.dev",
               "url": "https://github.com/langchain4j/langchain4j",
@@ -1648,8 +1648,8 @@
           "key": "monthly",
           "label": "每月 Top 5",
           "days": 30,
-          "sinceDate": "2026-11-10",
-          "rankingMethod": "GitHub Search API；條件為 GitHub 熱門 AI 開源工具 相關、pushed >= 2026-11-10、非 fork、非 archived；依 stars、更新時間、forks、主題關聯度與人工品質檢查綜合排序。",
+          "sinceDate": "2026-11-11",
+          "rankingMethod": "GitHub Search API；條件為 GitHub 熱門 AI 開源工具 相關、pushed >= 2026-11-11、非 fork、非 archived；依 stars、更新時間、forks、主題關聯度與人工品質檢查綜合排序。",
           "repos": [
             {
               "id": "deepset-ai-haystack",
@@ -1720,10 +1720,10 @@
                 "retrieval-augmented-generation",
                 "semantic-search"
               ],
-              "stars": 27200,
-              "forks": 3564,
-              "watchers": 27200,
-              "openIssues": 159,
+              "stars": 27210,
+              "forks": 3573,
+              "watchers": 27210,
+              "openIssues": 158,
               "likes": 47,
               "hearts": 4,
               "reactionTotal": 67,
@@ -1750,8 +1750,8 @@
                   "comments": 9
                 }
               ],
-              "updatedAt": "2026-12-10T13:47:27Z",
-              "pushedAt": "2026-12-10T14:35:05Z",
+              "updatedAt": "2026-12-11T14:33:52Z",
+              "pushedAt": "2026-12-11T15:30:22Z",
               "createdAt": "2019-11-14T09:05:28Z",
               "homepage": "https://haystack.deepset.ai",
               "url": "https://github.com/deepset-ai/haystack",
@@ -1774,9 +1774,9 @@
               "description": "RocketRide is an open source AI meta-harness with the only enterprise-grade runtime built on C++. Build, test and publish durable agents that scale in production.",
               "descriptionZh": "RocketRide 是一款開源 AI 元工具，具有唯一基於 C++ 建置的企業級執行階段。建置、測試和發布可在生產中擴展的持久agent。",
               "oneLineZh": "RocketRide 是一款開源 AI 元工具，具有唯一基於 C++ 建置的企業級執行階段。建置、測試和發布可在生產中擴展的持久agent。",
-              "introZh": "RocketRide 是一款開源 AI 元工具，具有唯一基於 C++ 建置的企業級執行階段。建置、測試和發布可在生產中擴展的持久agent。 RocketRide 是一款開源 AI 元工具，具有基於 C++ 構建的企業級運行時，可供公司和專業構建者在生產規模上構建持久的 AI。 RocketRide 為您提供了一個地方，可透過您已使用的工具（IDE、終端、編碼代理或 MCP）編寫、調試、觀察和部署 AI 運行時。使用任何模型、任何工具、任何框架，零供應商鎖定。配備了深度可觀察性並由經過實戰考驗的高吞吐量 C++ 引擎提供支持，您構建的內容在運行時即可投入生產。它利用人工智慧應用程式背後的整個堆疊，而不僅僅是代理。從本質上講，RocketRide 是一個開源元工具，涵蓋整個人工智慧開發生命週期 (AIDLC)：建置、階段、測試、發布和維護。憑藉快速成長的節點庫（包括agent、模型、向量/圖形/SQL 資料庫、OCR、工具、資料儲存、NER 等），它可以在企業級運行時上運行時跨代理工具進行協調。在您自己的基礎架構上自行託管或部署到 RocketRide Cloud。首頁 |文件 | Python SDK | TypeScript SDK | MCP 伺服器 |對於編碼代理：起始頁、llms.txt | VS 程式碼市場 |開啟 VSX 註冊表 在您編寫程式碼的位置，從視覺化畫布設計、測試和交付複雜的 AI 工作流程。只需幾行程式碼即可將管道放入任何 Python 或 TypeScript 應用程式中...",
+              "introZh": "RocketRide 是一款開源 AI 元工具，具有唯一基於 C++ 建置的企業級執行階段。建置、測試和發布可在生產中擴展的持久agent。 RocketRide 是一款開源 AI 元工具，具有基於 C++ 構建的企業級運行時，可供公司和專業構建者在生產規模上構建持久的 AI。 RocketRide 為您提供了一個地方，可以使用您已使用的工具單獨或作為多代理系統構建、運行、調試和部署 AI 代理：MCP 上的編碼代理、終端、代碼或 IDE。使用任何模型、任何工具、任何框架。配備了深度可觀察性並由經過實戰考驗的高吞吐量 C++ 引擎提供支持，您構建的內容在運行時即可投入生產。它利用人工智慧應用程式背後的整個堆疊，而不僅僅是代理。從本質上講，RocketRide 是一個開源元工具，涵蓋整個人工智慧開發生命週期 (AIDLC)：建置、階段、測試、發布和維護。憑藉快速成長的節點庫（包括agent、模型、向量/圖形/SQL 資料庫、OCR、工具、資料儲存、NER 等），它可以在企業級運行時上運行時跨代理工具進行協調。在您自己的基礎架構上自行託管或部署到 RocketRide Cloud。首頁 |文檔 | Python SDK | TypeScript SDK | MCP 伺服器 |對於編碼代理：起始頁、llms.txt | VS 代碼市場 |打開 VSX 註冊表 將代理連接到它們使用的模型、工具和數據步驟，運行它們，並在您編寫代碼的位置跟踪每個步驟。將管道放入任何 Py...",
               "contentZh": [
-                "RocketRide 是一款開源 AI 元工具，具有唯一基於 C++ 建置的企業級執行階段。建置、測試和發布可在生產中擴展的持久agent。 RocketRide 是一款開源 AI 元工具，具有基於 C++ 構建的企業級運行時，可供公司和專業構建者在生產規模上構建持久的 AI。 RocketRide 為您提供了一個地方，可透過您已使用的工具（IDE、終端、編碼代理或 MCP）編寫、調試、觀察和部署 AI 運行時。使用任何模型、任何工具、任何框架，零供應商鎖定。配備了深度可觀察性並由經過實戰考驗的高吞吐量 C++ 引擎提供支持，您構建的內容在運行時即可投入生產。它利用人工智慧應用程式背後的整個堆疊，而不僅僅是代理。從本質上講，RocketRide 是一個開源元工具，涵蓋整個人工智慧開發生命週期 (AIDLC)：建置、階段、測試、發布和維護。憑藉快速成長的節點庫（包括agent、模型、向量/圖形/SQL 資料庫、OCR、工具、資料儲存、NER 等），它可以在企業級運行時上運行時跨代理工具進行協調。在您自己的基礎架構上自行託管或部署到 RocketRide Cloud。首頁 |文件 | Python SDK | TypeScript SDK | MCP 伺服器 |對於編碼代理：起始頁、llms.txt | VS 程式碼市場 |開啟 VSX 註冊表 在您編寫程式碼的位置，從視覺化畫布設計、測試和交付複雜的 AI 工作流程。只需幾行程式碼即可將管道放入任何 Python 或 TypeScript 應用程式中...",
+                "RocketRide 是一款開源 AI 元工具，具有唯一基於 C++ 建置的企業級執行階段。建置、測試和發布可在生產中擴展的持久agent。 RocketRide 是一款開源 AI 元工具，具有基於 C++ 構建的企業級運行時，可供公司和專業構建者在生產規模上構建持久的 AI。 RocketRide 為您提供了一個地方，可以使用您已使用的工具單獨或作為多代理系統構建、運行、調試和部署 AI 代理：MCP 上的編碼代理、終端、代碼或 IDE。使用任何模型、任何工具、任何框架。配備了深度可觀察性並由經過實戰考驗的高吞吐量 C++ 引擎提供支持，您構建的內容在運行時即可投入生產。它利用人工智慧應用程式背後的整個堆疊，而不僅僅是代理。從本質上講，RocketRide 是一個開源元工具，涵蓋整個人工智慧開發生命週期 (AIDLC)：建置、階段、測試、發布和維護。憑藉快速成長的節點庫（包括agent、模型、向量/圖形/SQL 資料庫、OCR、工具、資料儲存、NER 等），它可以在企業級運行時上運行時跨代理工具進行協調。在您自己的基礎架構上自行託管或部署到 RocketRide Cloud。首頁 |文檔 | Python SDK | TypeScript SDK | MCP 伺服器 |對於編碼代理：起始頁、llms.txt | VS 代碼市場 |打開 VSX 註冊表 將代理連接到它們使用的模型、工具和數據步驟，運行它們，並在您編寫代碼的位置跟踪每個步驟。將管道放入任何 Py...",
                 "從 topics 來看，它和 agent-framework、agent-harness、agent-orchestration、agentic-ai、ai-agents、ai-observability、cpp、document-processing 有關。閱讀時可以先判斷它是 framework、SDK、MCP server、AI coding 工具、RAG 工具還是 automation toolkit。",
                 "這類 repo 適合用來看 GitHub 上的 AI 工具趨勢。你不一定要立刻安裝，而是先理解它解決什麼痛點、需要哪些前置條件，以及能不能放進自己的 AI Agent 工作流。",
                 "導入前建議檢查授權、近期更新、open issues、安裝方式與資料存放位置。AI 工具通常會接觸程式碼、指令、資料或 API key，不能只看星數決定是否採用。"
@@ -1828,10 +1828,10 @@
                 "vscode-extension",
                 "workflow-engine"
               ],
-              "stars": 19894,
-              "forks": 8591,
-              "watchers": 19894,
-              "openIssues": 768,
+              "stars": 19888,
+              "forks": 8581,
+              "watchers": 19888,
+              "openIssues": 726,
               "likes": 2,
               "hearts": 2,
               "reactionTotal": 4,
@@ -1858,8 +1858,8 @@
                   "comments": 2
                 }
               ],
-              "updatedAt": "2026-12-10T14:44:56Z",
-              "pushedAt": "2026-12-10T14:30:10Z",
+              "updatedAt": "2026-12-11T14:01:22Z",
+              "pushedAt": "2026-12-11T15:11:49Z",
               "createdAt": "2026-02-11T17:02:53Z",
               "homepage": "https://rocketride.ai",
               "url": "https://github.com/rocketride-org/rocketride-server",
@@ -1936,10 +1936,10 @@
                 "tokens",
                 "typescript"
               ],
-              "stars": 81824,
-              "forks": 6467,
-              "watchers": 81824,
-              "openIssues": 391,
+              "stars": 81904,
+              "forks": 6479,
+              "watchers": 81904,
+              "openIssues": 371,
               "likes": 408,
               "hearts": 26,
               "reactionTotal": 468,
@@ -1966,8 +1966,8 @@
                   "comments": 6
                 }
               ],
-              "updatedAt": "2026-12-10T14:37:20Z",
-              "pushedAt": "2026-12-10T07:26:48Z",
+              "updatedAt": "2026-12-11T14:55:22Z",
+              "pushedAt": "2026-12-11T07:08:50Z",
               "createdAt": "2026-01-07T19:58:51Z",
               "homepage": "https://docs.headroomlabs.ai/docs",
               "url": "https://github.com/headroomlabs-ai/headroom",
@@ -2044,10 +2044,10 @@
                 "typescript",
                 "vector-search"
               ],
-              "stars": 84002,
-              "forks": 9900,
-              "watchers": 84002,
-              "openIssues": 607,
+              "stars": 84100,
+              "forks": 9907,
+              "watchers": 84100,
+              "openIssues": 618,
               "likes": 102,
               "hearts": 19,
               "reactionTotal": 134,
@@ -2074,8 +2074,8 @@
                   "comments": 6
                 }
               ],
-              "updatedAt": "2026-12-10T14:45:09Z",
-              "pushedAt": "2026-12-10T14:21:06Z",
+              "updatedAt": "2026-12-11T15:02:47Z",
+              "pushedAt": "2026-12-11T14:45:49Z",
               "createdAt": "2025-06-02T21:24:20Z",
               "homepage": "https://cognitum.one/ruPro",
               "url": "https://github.com/ruvnet/ruflo",
@@ -2152,10 +2152,10 @@
                 "tool-calling",
                 "vector-database"
               ],
-              "stars": 13501,
-              "forks": 2745,
-              "watchers": 13501,
-              "openIssues": 1287,
+              "stars": 13502,
+              "forks": 2747,
+              "watchers": 13502,
+              "openIssues": 1290,
               "likes": 89,
               "hearts": 15,
               "reactionTotal": 119,
@@ -2182,8 +2182,8 @@
                   "comments": 16
                 }
               ],
-              "updatedAt": "2026-12-10T08:55:14Z",
-              "pushedAt": "2026-12-10T14:41:32Z",
+              "updatedAt": "2026-12-11T10:46:55Z",
+              "pushedAt": "2026-12-11T15:31:11Z",
               "createdAt": "2023-06-20T15:30:29Z",
               "homepage": "https://docs.langchain4j.dev",
               "url": "https://github.com/langchain4j/langchain4j",
@@ -2201,8 +2201,8 @@
       "key": "weekly",
       "label": "每週 Top 5",
       "days": 7,
-      "sinceDate": "2026-12-03",
-      "rankingMethod": "GitHub Search API；條件為 GitHub 熱門 Skill / Workflow 相關、pushed >= 2026-12-03、非 fork、非 archived；依 stars、更新時間、forks、主題關聯度與人工品質檢查綜合排序。",
+      "sinceDate": "2026-12-04",
+      "rankingMethod": "GitHub Search API；條件為 GitHub 熱門 Skill / Workflow 相關、pushed >= 2026-12-04、非 fork、非 archived；依 stars、更新時間、forks、主題關聯度與人工品質檢查綜合排序。",
       "repos": [
         {
           "id": "paperclipai-paperclip",
@@ -2273,10 +2273,10 @@
             "project-management",
             "workflow-automation"
           ],
-          "stars": 120854,
-          "forks": 20178,
-          "watchers": 120854,
-          "openIssues": 6860,
+          "stars": 121087,
+          "forks": 20213,
+          "watchers": 121087,
+          "openIssues": 6599,
           "likes": 280,
           "hearts": 16,
           "reactionTotal": 330,
@@ -2303,8 +2303,8 @@
               "comments": 1
             }
           ],
-          "updatedAt": "2026-12-10T14:40:16Z",
-          "pushedAt": "2026-12-10T09:48:41Z",
+          "updatedAt": "2026-12-11T15:27:16Z",
+          "pushedAt": "2026-12-11T15:32:53Z",
           "createdAt": "2026-03-02T15:01:51Z",
           "homepage": "https://paperclip.ing",
           "url": "https://github.com/paperclipai/paperclip",
@@ -2325,7 +2325,7 @@
           "name": "claude-mem",
           "owner": "thedotmack",
           "description": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
-          "descriptionZh": "每個agent跨會話的持久上下文 – 捕捉agent在會話期間所做的所有操作，使用 AI 對其進行壓縮，並將相關上下文注入到未來的會話中。适用于 Claude Code、OpenClaw、Codex、Gemini、Hermes、Copilot、OpenCode 等",
+          "descriptionZh": "每個agent跨會話的持久上下文 – 捕捉agent在會話期間所做的所有操作，使用 AI 對其進行壓縮，並將相關上下文注入到未來的會話中。適用於 Claude Code、OpenClaw、Codex、Gemini、Hermes、Copilot、OpenCode 等",
           "oneLineZh": "替 Claude Code 類 agent 補上跨對話記憶，把重要上下文壓縮後帶到未來任務。",
           "introZh": "claude-mem 聚焦在 agent 記憶管理。它會捕捉工作過程中的重要資訊，壓縮成可重用上下文，讓下一次任務不必從零開始。",
           "contentZh": [
@@ -2381,10 +2381,10 @@
             "sqlite",
             "supermemory"
           ],
-          "stars": 122461,
-          "forks": 10704,
-          "watchers": 122461,
-          "openIssues": 136,
+          "stars": 122578,
+          "forks": 10717,
+          "watchers": 122578,
+          "openIssues": 105,
           "likes": 74,
           "hearts": 42,
           "reactionTotal": 123,
@@ -2411,8 +2411,8 @@
               "comments": 2
             }
           ],
-          "updatedAt": "2026-12-10T14:38:13Z",
-          "pushedAt": "2026-12-10T10:49:45Z",
+          "updatedAt": "2026-12-11T15:32:26Z",
+          "pushedAt": "2026-12-11T15:18:12Z",
           "createdAt": "2025-08-31T20:50:03Z",
           "homepage": "https://claude-mem.ai",
           "url": "https://github.com/thedotmack/claude-mem",
@@ -2486,10 +2486,10 @@
             "personal-agent",
             "skills"
           ],
-          "stars": 48298,
-          "forks": 10462,
-          "watchers": 48298,
-          "openIssues": 60,
+          "stars": 48313,
+          "forks": 10469,
+          "watchers": 48313,
+          "openIssues": 56,
           "likes": 45,
           "hearts": 2,
           "reactionTotal": 51,
@@ -2516,8 +2516,8 @@
               "comments": 49
             }
           ],
-          "updatedAt": "2026-12-10T14:38:36Z",
-          "pushedAt": "2026-12-10T14:10:01Z",
+          "updatedAt": "2026-12-11T15:11:33Z",
+          "pushedAt": "2026-12-11T08:50:54Z",
           "createdAt": "2022-08-07T08:33:41Z",
           "homepage": "https://cowagent.ai",
           "url": "https://github.com/zhayujie/CowAgent",
@@ -2526,8 +2526,106 @@
           "license": "MIT"
         },
         {
-          "id": "alirezarezvani-claude-skills",
+          "id": "dietrichgebert-ponytail",
           "rank": 4,
+          "period": "weekly",
+          "periodKey": "weekly",
+          "categoryKey": "skill-workflow",
+          "categoryLabel": "GitHub 熱門 Skill / Workflow",
+          "categoryShortLabel": "Skill / Workflow",
+          "typeLabel": "Skill / Workflow",
+          "fullName": "DietrichGebert/ponytail",
+          "name": "ponytail",
+          "owner": "DietrichGebert",
+          "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+          "descriptionZh": "讓你的人工智慧代理像房間裡最懶的高級開發人員一樣思考。最好的程式碼是你從未寫過的程式碼。",
+          "oneLineZh": "讓你的人工智慧代理像房間裡最懶的高級開發人員一樣思考。最好的程式碼是你從未寫過的程式碼。",
+          "introZh": "讓你的人工智慧代理像房間裡最懶的高級開發人員一樣思考。最好的程式碼是你從未寫過的程式碼。 馬尾 他什麼也沒說。他寫了一行。有用。馬尾5：從頭開始重建。 -53% 代碼 · -41% 時間 · -26% 成本 · -45% 令牌 然而：98% 的風險邏輯附帶了測試。沒有馬尾：68%。在 Claude Code 中進行基準測試，具有或不具有該技能的相同代理：39 個任務，包括真正的 FastAPI + React 存儲庫、Opus 5.5，每個任務運行 5 次。細節 。 Español · 한국어 · 簡體中文 · 日本語 --- 已經用馬尾辮建造了 --- 你認識他。長馬尾辮。橢圓形眼鏡。在公司工作的時間比版本控制還要長。你給他看五十行；他看了看它們，什麼也沒說，然後用一張代替了它們。馬尾辮將他放入你的人工智慧代理中。數字 圖表沒有顯示兩件事：在盲目比較中，Ponytail 5 的回復以 110 比 67 擊敗了之前的 Ponytail。在 6 個安全任務（SQL 注入、路徑遍歷、偽造令牌、速率限制、格式錯誤的 CSV 行、快取）上，它通過了全部 30 次運行：程式碼更少，但安全性卻絲毫不減。方法、每個任務表和限制： benchmarks/results/2026-10-07-agentic.md。規則從來都不是「最少的代幣」。它是：只寫任務需要的內容，永遠不要削減驗證、錯誤處理、安全性或可訪問性。代碼最終很小，因為它是必要的，而不是高爾夫球。較低的成本和延遲是一個副作用。在您要求日期選擇器之前/之後。沒有馬尾辮，代理會安裝...",
+          "contentZh": [
+            "讓你的人工智慧代理像房間裡最懶的高級開發人員一樣思考。最好的程式碼是你從未寫過的程式碼。 馬尾 他什麼也沒說。他寫了一行。有用。馬尾5：從頭開始重建。 -53% 代碼 · -41% 時間 · -26% 成本 · -45% 令牌 然而：98% 的風險邏輯附帶了測試。沒有馬尾：68%。在 Claude Code 中進行基準測試，具有或不具有該技能的相同代理：39 個任務，包括真正的 FastAPI + React 存儲庫、Opus 5.5，每個任務運行 5 次。細節 。 Español · 한국어 · 簡體中文 · 日本語 --- 已經用馬尾辮建造了 --- 你認識他。長馬尾辮。橢圓形眼鏡。在公司工作的時間比版本控制還要長。你給他看五十行；他看了看它們，什麼也沒說，然後用一張代替了它們。馬尾辮將他放入你的人工智慧代理中。數字 圖表沒有顯示兩件事：在盲目比較中，Ponytail 5 的回復以 110 比 67 擊敗了之前的 Ponytail。在 6 個安全任務（SQL 注入、路徑遍歷、偽造令牌、速率限制、格式錯誤的 CSV 行、快取）上，它通過了全部 30 次運行：程式碼更少，但安全性卻絲毫不減。方法、每個任務表和限制： benchmarks/results/2026-10-07-agentic.md。規則從來都不是「最少的代幣」。它是：只寫任務需要的內容，永遠不要削減驗證、錯誤處理、安全性或可訪問性。代碼最終很小，因為它是必要的，而不是高爾夫球。較低的成本和延遲是一個副作用。在您要求日期選擇器之前/之後。沒有馬尾辮，代理會安裝...",
+            "從 topics 來看，它和 agent-skills、ai-agents、claude、claude-code、claude-code-plugin、cursor-rules、developer-tools、llm 有關。閱讀時可以先判斷它是在解決 prompt、rules、context、memory、workflow 還是團隊操作方法。",
+            "這類 repo 最值得學的通常不是照抄檔案，而是理解作者如何把模糊任務拆成可重複執行的流程。你可以把它當作範例，練習改寫成自己的 AGENTS.md、Skill 或團隊工作規則。",
+            "導入前建議先用一個小任務驗證：讓 AI 依照它的流程完成一次真實工作，再看輸出品質、上下文消耗、風險邊界與維護成本。"
+          ],
+          "discussionZh": [
+            "「plugin: OpenCode V2 incompatible - \"Plugin must export a default definition with an id and an effect or setup function\"」是目前較多人互動的討論之一（👍 33、留言 4）。這代表使用者關注的可能是功能缺口、安裝問題、設定方式或專案方向，閱讀時可以把它當成導入前的風險與需求提示。",
+            "「Plugin fails to load on OpenCode v2: v1 plugin API (default export is a function, not an object)」是目前較多人互動的討論之一（👍 30、留言 5）。這代表使用者關注的可能是功能缺口、安裝問題、設定方式或專案方向，閱讀時可以把它當成導入前的風險與需求提示。",
+            "「Plan OpenCode V2 plugin adapter」是目前較多人互動的討論之一（👍 18、留言 4）。這代表使用者關注的可能是功能缺口、安裝問題、設定方式或專案方向，閱讀時可以把它當成導入前的風險與需求提示。"
+          ],
+          "audience": [
+            "Claude Code / Codex / Cursor 這類可掛 Skill 的 agent",
+            "用在技能包、插件、可重用指令與團隊 SOP workflow",
+            "需要標準化交辦規則的 AI coding agent"
+          ],
+          "useCases": [
+            "拿來學習別人如何設計 AI Agent 的任務流程、規則與上下文。",
+            "拆解 README 或範本，轉成自己的 AGENTS.md、Skill 或團隊 SOP。",
+            "作為教學案例，練習判斷一個 workflow 是否能落地到真實工作。"
+          ],
+          "notFor": [
+            "只想直接下載一個現成 App、完全不想調整流程的人。",
+            "沒有打算整理自己的任務規則、知識庫或交辦方式的人。"
+          ],
+          "attentionNotes": [
+            "不要看到熱門就直接整包套用，先確認它的規則是否符合自己的工作方式。",
+            "如果要放進公司或團隊流程，應先檢查是否會要求敏感資料、API key 或過高權限。",
+            "Skill / Workflow 的價值通常在設計思路，不一定是安裝後立刻有工具可用。"
+          ],
+          "language": "JavaScript",
+          "topics": [
+            "agent-skills",
+            "ai-agents",
+            "claude",
+            "claude-code",
+            "claude-code-plugin",
+            "cursor-rules",
+            "developer-tools",
+            "llm",
+            "prompt-engineering",
+            "yagni"
+          ],
+          "stars": 209019,
+          "forks": 12171,
+          "watchers": 209019,
+          "openIssues": 339,
+          "likes": 137,
+          "hearts": 5,
+          "reactionTotal": 142,
+          "reactionSamples": [
+            {
+              "title": "plugin: OpenCode V2 incompatible - \"Plugin must export a default definition with an id and an effect or setup function\"",
+              "url": "https://github.com/DietrichGebert/ponytail/issues/892",
+              "likes": 33,
+              "hearts": 0,
+              "comments": 4
+            },
+            {
+              "title": "Plugin fails to load on OpenCode v2: v1 plugin API (default export is a function, not an object)",
+              "url": "https://github.com/DietrichGebert/ponytail/issues/941",
+              "likes": 30,
+              "hearts": 0,
+              "comments": 5
+            },
+            {
+              "title": "Plan OpenCode V2 plugin adapter",
+              "url": "https://github.com/DietrichGebert/ponytail/issues/718",
+              "likes": 18,
+              "hearts": 0,
+              "comments": 4
+            }
+          ],
+          "updatedAt": "2026-12-11T15:29:27Z",
+          "pushedAt": "2026-12-11T01:04:04Z",
+          "createdAt": "2026-06-12T00:52:37Z",
+          "homepage": "https://ponytail.dev",
+          "url": "https://github.com/DietrichGebert/ponytail",
+          "downloadUrl": "https://github.com/DietrichGebert/ponytail/archive/refs/heads/main.zip",
+          "cloneUrl": "https://github.com/DietrichGebert/ponytail.git",
+          "license": "MIT"
+        },
+        {
+          "id": "alirezarezvani-claude-skills",
+          "rank": 5,
           "period": "weekly",
           "periodKey": "weekly",
           "categoryKey": "skill-workflow",
@@ -2594,10 +2692,10 @@
             "openclaw-skills",
             "prompt-engineering"
           ],
-          "stars": 31134,
-          "forks": 4287,
-          "watchers": 31134,
-          "openIssues": 17,
+          "stars": 31174,
+          "forks": 4292,
+          "watchers": 31174,
+          "openIssues": 18,
           "likes": 12,
           "hearts": 2,
           "reactionTotal": 16,
@@ -2624,111 +2722,13 @@
               "comments": 3
             }
           ],
-          "updatedAt": "2026-12-10T14:04:39Z",
+          "updatedAt": "2026-12-11T15:21:11Z",
           "pushedAt": "2026-12-05T05:05:04Z",
           "createdAt": "2025-10-19T04:04:05Z",
           "homepage": "https://alirezarezvani.medium.com/",
           "url": "https://github.com/alirezarezvani/claude-skills",
           "downloadUrl": "https://github.com/alirezarezvani/claude-skills/archive/refs/heads/main.zip",
           "cloneUrl": "https://github.com/alirezarezvani/claude-skills.git",
-          "license": "MIT"
-        },
-        {
-          "id": "dietrichgebert-ponytail",
-          "rank": 5,
-          "period": "weekly",
-          "periodKey": "weekly",
-          "categoryKey": "skill-workflow",
-          "categoryLabel": "GitHub 熱門 Skill / Workflow",
-          "categoryShortLabel": "Skill / Workflow",
-          "typeLabel": "Skill / Workflow",
-          "fullName": "DietrichGebert/ponytail",
-          "name": "ponytail",
-          "owner": "DietrichGebert",
-          "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
-          "descriptionZh": "讓你的人工智慧代理像房間裡最懶的高級開發人員一樣思考。最好的程式碼是你從未寫過的程式碼。",
-          "oneLineZh": "讓你的人工智慧代理像房間裡最懶的高級開發人員一樣思考。最好的程式碼是你從未寫過的程式碼。",
-          "introZh": "讓你的人工智慧代理像房間裡最懶的高級開發人員一樣思考。最好的程式碼是你從未寫過的程式碼。 馬尾 他什麼也沒說。他寫了一行。有用。馬尾5：從頭開始重建。 -53% 代碼 · -41% 時間 · -26% 成本 · -45% 令牌 然而：98% 的風險邏輯附帶了測試。沒有馬尾：68%。在 Claude Code 中進行基準測試，具有或不具有該技能的相同代理：39 個任務，包括真正的 FastAPI + React 存儲庫、Opus 5.5，每個任務運行 5 次。細節 。 Español · 한국어 · 簡體中文 · 日本語 --- 已經用馬尾辮建造了 --- 你認識他。長馬尾辮。橢圓形眼鏡。在公司工作的時間比版本控制還要長。你給他看五十行；他看了看它們，什麼也沒說，然後用一張代替了它們。馬尾辮將他放入你的人工智慧代理中。數字 圖表沒有顯示兩件事：在盲目比較中，Ponytail 5 的回復以 110 比 67 擊敗了之前的 Ponytail。在 6 個安全任務（SQL 注入、路徑遍歷、偽造令牌、速率限制、格式錯誤的 CSV 行、快取）上，它通過了全部 30 次運行：程式碼更少，但安全性卻絲毫不減。方法、每個任務表和限制： benchmarks/results/2026-10-07-agentic.md。規則從來都不是「最少的代幣」。它是：只寫任務需要的內容，永遠不要削減驗證、錯誤處理、安全性或可訪問性。代碼最終很小，因為它是必要的，而不是高爾夫球。較低的成本和延遲是一個副作用。在您要求日期選擇器之前/之後。沒有馬尾辮，代理會安裝...",
-          "contentZh": [
-            "讓你的人工智慧代理像房間裡最懶的高級開發人員一樣思考。最好的程式碼是你從未寫過的程式碼。 馬尾 他什麼也沒說。他寫了一行。有用。馬尾5：從頭開始重建。 -53% 代碼 · -41% 時間 · -26% 成本 · -45% 令牌 然而：98% 的風險邏輯附帶了測試。沒有馬尾：68%。在 Claude Code 中進行基準測試，具有或不具有該技能的相同代理：39 個任務，包括真正的 FastAPI + React 存儲庫、Opus 5.5，每個任務運行 5 次。細節 。 Español · 한국어 · 簡體中文 · 日本語 --- 已經用馬尾辮建造了 --- 你認識他。長馬尾辮。橢圓形眼鏡。在公司工作的時間比版本控制還要長。你給他看五十行；他看了看它們，什麼也沒說，然後用一張代替了它們。馬尾辮將他放入你的人工智慧代理中。數字 圖表沒有顯示兩件事：在盲目比較中，Ponytail 5 的回復以 110 比 67 擊敗了之前的 Ponytail。在 6 個安全任務（SQL 注入、路徑遍歷、偽造令牌、速率限制、格式錯誤的 CSV 行、快取）上，它通過了全部 30 次運行：程式碼更少，但安全性卻絲毫不減。方法、每個任務表和限制： benchmarks/results/2026-10-07-agentic.md。規則從來都不是「最少的代幣」。它是：只寫任務需要的內容，永遠不要削減驗證、錯誤處理、安全性或可訪問性。代碼最終很小，因為它是必要的，而不是高爾夫球。較低的成本和延遲是一個副作用。在您要求日期選擇器之前/之後。沒有馬尾辮，代理會安裝...",
-            "從 topics 來看，它和 agent-skills、ai-agents、claude、claude-code、claude-code-plugin、cursor-rules、developer-tools、llm 有關。閱讀時可以先判斷它是在解決 prompt、rules、context、memory、workflow 還是團隊操作方法。",
-            "這類 repo 最值得學的通常不是照抄檔案，而是理解作者如何把模糊任務拆成可重複執行的流程。你可以把它當作範例，練習改寫成自己的 AGENTS.md、Skill 或團隊工作規則。",
-            "導入前建議先用一個小任務驗證：讓 AI 依照它的流程完成一次真實工作，再看輸出品質、上下文消耗、風險邊界與維護成本。"
-          ],
-          "discussionZh": [
-            "「plugin: OpenCode V2 incompatible - \"Plugin must export a default definition with an id and an effect or setup function\"」是目前較多人互動的討論之一（👍 33、留言 4）。這代表使用者關注的可能是功能缺口、安裝問題、設定方式或專案方向，閱讀時可以把它當成導入前的風險與需求提示。",
-            "「Plugin fails to load on OpenCode v2: v1 plugin API (default export is a function, not an object)」是目前較多人互動的討論之一（👍 30、留言 5）。這代表使用者關注的可能是功能缺口、安裝問題、設定方式或專案方向，閱讀時可以把它當成導入前的風險與需求提示。",
-            "「Plan OpenCode V2 plugin adapter」是目前較多人互動的討論之一（👍 18、留言 4）。這代表使用者關注的可能是功能缺口、安裝問題、設定方式或專案方向，閱讀時可以把它當成導入前的風險與需求提示。"
-          ],
-          "audience": [
-            "Claude Code / Codex / Cursor 這類可掛 Skill 的 agent",
-            "用在技能包、插件、可重用指令與團隊 SOP workflow",
-            "需要標準化交辦規則的 AI coding agent"
-          ],
-          "useCases": [
-            "拿來學習別人如何設計 AI Agent 的任務流程、規則與上下文。",
-            "拆解 README 或範本，轉成自己的 AGENTS.md、Skill 或團隊 SOP。",
-            "作為教學案例，練習判斷一個 workflow 是否能落地到真實工作。"
-          ],
-          "notFor": [
-            "只想直接下載一個現成 App、完全不想調整流程的人。",
-            "沒有打算整理自己的任務規則、知識庫或交辦方式的人。"
-          ],
-          "attentionNotes": [
-            "不要看到熱門就直接整包套用，先確認它的規則是否符合自己的工作方式。",
-            "如果要放進公司或團隊流程，應先檢查是否會要求敏感資料、API key 或過高權限。",
-            "Skill / Workflow 的價值通常在設計思路，不一定是安裝後立刻有工具可用。"
-          ],
-          "language": "JavaScript",
-          "topics": [
-            "agent-skills",
-            "ai-agents",
-            "claude",
-            "claude-code",
-            "claude-code-plugin",
-            "cursor-rules",
-            "developer-tools",
-            "llm",
-            "prompt-engineering",
-            "yagni"
-          ],
-          "stars": 208302,
-          "forks": 12090,
-          "watchers": 208302,
-          "openIssues": 345,
-          "likes": 137,
-          "hearts": 5,
-          "reactionTotal": 142,
-          "reactionSamples": [
-            {
-              "title": "plugin: OpenCode V2 incompatible - \"Plugin must export a default definition with an id and an effect or setup function\"",
-              "url": "https://github.com/DietrichGebert/ponytail/issues/892",
-              "likes": 33,
-              "hearts": 0,
-              "comments": 4
-            },
-            {
-              "title": "Plugin fails to load on OpenCode v2: v1 plugin API (default export is a function, not an object)",
-              "url": "https://github.com/DietrichGebert/ponytail/issues/941",
-              "likes": 30,
-              "hearts": 0,
-              "comments": 5
-            },
-            {
-              "title": "Plan OpenCode V2 plugin adapter",
-              "url": "https://github.com/DietrichGebert/ponytail/issues/718",
-              "likes": 18,
-              "hearts": 0,
-              "comments": 4
-            }
-          ],
-          "updatedAt": "2026-12-10T14:39:54Z",
-          "pushedAt": "2026-12-10T13:30:14Z",
-          "createdAt": "2026-06-12T00:52:37Z",
-          "homepage": "https://ponytail.dev",
-          "url": "https://github.com/DietrichGebert/ponytail",
-          "downloadUrl": "https://github.com/DietrichGebert/ponytail/archive/refs/heads/main.zip",
-          "cloneUrl": "https://github.com/DietrichGebert/ponytail.git",
           "license": "MIT"
         }
       ]
@@ -2737,8 +2737,8 @@
       "key": "monthly",
       "label": "每月 Top 5",
       "days": 30,
-      "sinceDate": "2026-11-10",
-      "rankingMethod": "GitHub Search API；條件為 GitHub 熱門 Skill / Workflow 相關、pushed >= 2026-11-10、非 fork、非 archived；依 stars、更新時間、forks、主題關聯度與人工品質檢查綜合排序。",
+      "sinceDate": "2026-11-11",
+      "rankingMethod": "GitHub Search API；條件為 GitHub 熱門 Skill / Workflow 相關、pushed >= 2026-11-11、非 fork、非 archived；依 stars、更新時間、forks、主題關聯度與人工品質檢查綜合排序。",
       "repos": [
         {
           "id": "paperclipai-paperclip",
@@ -2809,10 +2809,10 @@
             "project-management",
             "workflow-automation"
           ],
-          "stars": 120855,
-          "forks": 20178,
-          "watchers": 120855,
-          "openIssues": 6860,
+          "stars": 121088,
+          "forks": 20213,
+          "watchers": 121088,
+          "openIssues": 6601,
           "likes": 280,
           "hearts": 16,
           "reactionTotal": 330,
@@ -2839,8 +2839,8 @@
               "comments": 1
             }
           ],
-          "updatedAt": "2026-12-10T14:43:54Z",
-          "pushedAt": "2026-12-10T09:48:41Z",
+          "updatedAt": "2026-12-11T15:34:46Z",
+          "pushedAt": "2026-12-11T15:34:11Z",
           "createdAt": "2026-03-02T15:01:51Z",
           "homepage": "https://paperclip.ing",
           "url": "https://github.com/paperclipai/paperclip",
@@ -2917,10 +2917,10 @@
             "sqlite",
             "supermemory"
           ],
-          "stars": 122461,
-          "forks": 10704,
-          "watchers": 122461,
-          "openIssues": 136,
+          "stars": 122578,
+          "forks": 10717,
+          "watchers": 122578,
+          "openIssues": 105,
           "likes": 74,
           "hearts": 42,
           "reactionTotal": 123,
@@ -2947,8 +2947,8 @@
               "comments": 2
             }
           ],
-          "updatedAt": "2026-12-10T14:38:13Z",
-          "pushedAt": "2026-12-10T10:49:45Z",
+          "updatedAt": "2026-12-11T15:32:26Z",
+          "pushedAt": "2026-12-11T15:18:12Z",
           "createdAt": "2025-08-31T20:50:03Z",
           "homepage": "https://claude-mem.ai",
           "url": "https://github.com/thedotmack/claude-mem",
@@ -3022,10 +3022,10 @@
             "personal-agent",
             "skills"
           ],
-          "stars": 48298,
-          "forks": 10462,
-          "watchers": 48298,
-          "openIssues": 61,
+          "stars": 48313,
+          "forks": 10469,
+          "watchers": 48313,
+          "openIssues": 56,
           "likes": 45,
           "hearts": 2,
           "reactionTotal": 51,
@@ -3052,8 +3052,8 @@
               "comments": 49
             }
           ],
-          "updatedAt": "2026-12-10T14:38:36Z",
-          "pushedAt": "2026-12-10T14:10:01Z",
+          "updatedAt": "2026-12-11T15:11:33Z",
+          "pushedAt": "2026-12-11T08:50:54Z",
           "createdAt": "2022-08-07T08:33:41Z",
           "homepage": "https://cowagent.ai",
           "url": "https://github.com/zhayujie/CowAgent",
@@ -3130,10 +3130,10 @@
             "openclaw-skills",
             "prompt-engineering"
           ],
-          "stars": 31134,
-          "forks": 4287,
-          "watchers": 31134,
-          "openIssues": 17,
+          "stars": 31174,
+          "forks": 4292,
+          "watchers": 31174,
+          "openIssues": 18,
           "likes": 12,
           "hearts": 2,
           "reactionTotal": 16,
@@ -3160,7 +3160,7 @@
               "comments": 3
             }
           ],
-          "updatedAt": "2026-12-10T14:04:39Z",
+          "updatedAt": "2026-12-11T15:21:11Z",
           "pushedAt": "2026-12-05T05:05:04Z",
           "createdAt": "2025-10-19T04:04:05Z",
           "homepage": "https://alirezarezvani.medium.com/",
@@ -3228,10 +3228,10 @@
             "prompt-engineering",
             "yagni"
           ],
-          "stars": 208303,
-          "forks": 12090,
-          "watchers": 208303,
-          "openIssues": 345,
+          "stars": 209021,
+          "forks": 12171,
+          "watchers": 209021,
+          "openIssues": 339,
           "likes": 137,
           "hearts": 5,
           "reactionTotal": 142,
@@ -3258,8 +3258,8 @@
               "comments": 4
             }
           ],
-          "updatedAt": "2026-12-10T14:44:03Z",
-          "pushedAt": "2026-12-10T13:30:14Z",
+          "updatedAt": "2026-12-11T15:33:05Z",
+          "pushedAt": "2026-12-11T01:04:04Z",
           "createdAt": "2026-06-12T00:52:37Z",
           "homepage": "https://ponytail.dev",
           "url": "https://github.com/DietrichGebert/ponytail",
