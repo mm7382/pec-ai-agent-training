@@ -12,6 +12,7 @@ const STANDALONE_RESOURCES = new Set([
   CHALLENGE,
   "connector-offset-clearance-calculator.html",
   "django-form-acceptance-tests-en.html",
+  "ai-task-brief-en.html",
 ]);
 // Preserve the timestamp from the already published bilingual challenge entries.
 const CHALLENGE_PUBLISHED_AT = "2026-12-07T07:20:46Z";
