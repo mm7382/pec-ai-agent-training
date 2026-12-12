@@ -11,6 +11,10 @@
     const english = document.documentElement.lang.toLowerCase().startsWith('en');
     const url = new URL(canonical.href);
     if (english) url.pathname = '/pec-ai-agent-training/christmas-letter/en/';
+    url.searchParams.set('utm_source', 'reader_share');
+    url.searchParams.set('utm_medium', 'referral');
+    url.searchParams.set('utm_campaign', 'stocking_reader_copy');
+    url.hash = 'christmas-film';
 
     status.textContent = '';
     try {
