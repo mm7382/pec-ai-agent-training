@@ -29,6 +29,14 @@ function gitDate(file) {
 
 const items = [
   {
+    title: "Learn Zi Wei Dou Shu without a birth time",
+    link: "https://mm7382.github.io/learn/en/ziwei-without-birth-time.html",
+    description: "Start with a sample chart, find the Life Palace and tell a palace label from a star. The exercise also explains how SHILAI Ziwei marks a chart made with a provisional Wu-hour birth time.",
+    lang: "en",
+    when: new Date("2026-12-12T06:33:33Z"),
+    campaign: "ziwei_birth_time_rss",
+  },
+  {
     title: "How to Read I Ching Hexagram Lines: Start at the Bottom",
     link: "https://mm7382.github.io/learn/en/how-to-read-hexagram-lines.html",
     description: "Which line comes first? See how to number all six lines, read two trigrams, and find a changing line in a worked example.",
