@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connector clearance calculator with centre offset | Future Lab</title>
+  <meta name="description" content="Check a rectangular panel opening against a plug housing. Enter minimum opening dimensions, maximum plug dimensions and alignment tolerances to find the tightest edge gap in millimetres.">
+  <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html">
+  <link rel="icon" href="./favicon.svg">
+  <script defer src="/assets/site-analytics.js"></script>
+  <style>
+    :root { color-scheme: dark; --ink: #f3ece4; --muted: #d4c5bb; --panel: #221d21; --edge: #554743; --accent: #ffcb99; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #151316; color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+    main { width: min(100% - 2rem, 53rem); margin: 0 auto; padding: 1.25rem 0 3rem; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    :focus-visible { outline: 3px solid #a9dcec; outline-offset: 3px; }
+    nav { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .9rem; }
+    h1, h2 { line-height: 1.15; text-wrap: balance; font-family: Georgia, serif; }
+    h1 { font-size: clamp(2.2rem, 7vw, 4rem); margin: 1.5rem 0 .7rem; }
+    h2 { font-size: 1.5rem; }
+    .intro, .notes { color: var(--muted); max-width: 68ch; }
+    .axes, .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    fieldset, .results p { min-width: 0; margin: 0; background: var(--panel); border: 1px solid var(--edge); border-radius: .65rem; padding: 1rem; }
+    legend { font-weight: 700; padding: 0 .35rem; }
+    label { display: block; margin-bottom: .7rem; }
+    input { display: block; margin-top: .2rem; padding: .55rem .7rem; width: 100%; font: inherit; min-height: 2.75rem; background: #171519; color: var(--ink); border: 1px solid #806d68; border-radius: .3rem; }
+    .results { margin-top: 1rem; }
+    output { display: block; font: 700 clamp(1.4rem, 4vw, 2rem)/1.25 system-ui, sans-serif; color: var(--accent); }
+    .notes { margin-top: 1.7rem; }
+    @media (max-width: 39rem) { .axes { grid-template-columns: 1fr; } }
+    @media (max-width: 23rem) { .results { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Site navigation"><a href="./index.html?lang=en">Future Lab</a><a href="./journal-connector-fit-en.html">Connector fit case study</a></nav>
+    <header>
+      <h1>Connector clearance calculator with centre offset</h1>
+      <p class="intro">Will the plug housing clear a rectangular panel opening? Enter the smallest opening, the largest part of the plug that must pass through it, and the maximum centre offset for each axis. The example starts with a 16 × 9 mm opening.</p>
+    </header>
+    <form id="calculator" aria-label="Clearance dimensions" autocomplete="off">
+      <div class="axes">
+        <fieldset>
+          <legend>Width (mm)</legend>
+          <label>Minimum opening width<input id="opening-width" type="number" min="0.001" max="1000000" step="0.001" value="16" required></label>
+          <label>Maximum plug width<input id="plug-width" type="number" min="0.001" max="1000000" step="0.001" value="14.6" required></label>
+          <label>Maximum horizontal centre offset<input id="offset-width" type="number" min="0" max="1000000" step="0.001" value="0.5" required></label>
+        </fieldset>
+        <fieldset>
+          <legend>Height (mm)</legend>
+          <label>Minimum opening height<input id="opening-height" type="number" min="0.001" max="1000000" step="0.001" value="9" required></label>
+          <label>Maximum plug height<input id="plug-height" type="number" min="0.001" max="1000000" step="0.001" value="8.4" required></label>
+          <label>Maximum vertical centre offset<input id="offset-height" type="number" min="0" max="1000000" step="0.001" value="0.4" required></label>
+        </fieldset>
+      </div>
+      <div class="results" aria-live="polite">
+        <p>Horizontal edge gap <output id="result-width" for="opening-width plug-width offset-width">0.2 mm free</output></p>
+        <p>Vertical edge gap <output id="result-height" for="opening-height plug-height offset-height">0.1 mm overlap</output></p>
+      </div>
+    </form>
+    <noscript><p>The example results are shown above. Enable JavaScript to calculate with your own dimensions.</p></noscript>
+    <section class="notes" aria-labelledby="formula">
+      <h2 id="formula">How to read the result</h2>
+      <p>The gap at the tighter edge is half the difference between the opening and plug dimensions, minus the maximum centre offset. Zero means the edges touch at the entered limits. Overlap shows how far the plug extends into the edge.</p>
+      <p>This checks a two-dimensional opening with parallel edges and a plug that moves straight through. Use the component drawing to check corner radii, recess depth, latch access and cable space, then repeat the fit check on the intended parts.</p>
+      <p><a href="./journal-connector-fit-en.html#fit-checklist">Open the physical connector fit checklist</a> · <a href="https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/214/214468/2144680009_sd.pdf#page=7">See an example of a manufacturer's mating-clearance drawing</a></p>
+    </section>
+  </main>
+  <script>
+    const form = document.getElementById('calculator');
+    const format = new Intl.NumberFormat('en', { maximumFractionDigits: 4 });
+
+    function updateGap(axis) {
+      const fields = ['opening', 'plug', 'offset'].map(name => document.getElementById(`${name}-${axis}`));
+      const result = document.getElementById(`result-${axis}`);
+      if (fields.some(field => !field.validity.valid || !Number.isFinite(field.valueAsNumber))) {
+        result.value = 'Enter valid dimensions';
+        return;
+      }
+      const [opening, plug, offset] = fields.map(field => Math.round(field.valueAsNumber * 1000));
+      const gap = (opening - plug - 2 * offset) / 2000;
+      result.value = gap === 0 ? '0 mm — edges touch' : `${format.format(Math.abs(gap))} mm ${gap > 0 ? 'free' : 'overlap'}`;
+    }
+
+    function updateResults() {
+      updateGap('width');
+      updateGap('height');
+    }
+
+    form.addEventListener('input', updateResults);
+    form.addEventListener('submit', event => event.preventDefault());
+    updateResults();
+  </script>
+</body>
+</html>
