@@ -33,6 +33,20 @@ function gitDate(file) {
 
 const items = [
   {
+    title: "聖誕襪裡的信｜160 秒完整版",
+    link: SITE + "christmas-letter/",
+    description: "那年平安夜，兄妹守在沙發上，想親眼看見聖誕老人。2 分 40 秒原創無對白動畫，可在官網直接觀看。",
+    lang: "zh-Hant",
+    when: new Date("2026-12-09T10:58:28Z"),
+  },
+  {
+    title: "A Letter in the Stocking — Complete Short Film",
+    link: SITE + "christmas-letter/en/",
+    description: "One Christmas Eve, a brother and sister wait on the sofa, hoping to catch a glimpse of Santa. Watch the complete 2-minute, 40-second wordless animated short.",
+    lang: "en",
+    when: new Date("2026-12-09T10:58:28Z"),
+  },
+  {
     title: "Learn Zi Wei Dou Shu without a birth time",
     link: "https://mm7382.github.io/learn/en/ziwei-without-birth-time.html",
     description: "Start with a sample chart, find the Life Palace and tell a palace label from a star. The exercise also explains how SHILAI Ziwei marks a chart made with a provisional Wu-hour birth time.",
