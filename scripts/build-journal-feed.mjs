@@ -8,7 +8,11 @@ const root = new URL("../", import.meta.url);
 const SITE = "https://mm7382.github.io/pec-ai-agent-training/";
 const LIMIT = 50;
 const CHALLENGE = "ai-task-brief-challenge.html";
-const STANDALONE_RESOURCES = new Set([CHALLENGE, "connector-offset-clearance-calculator.html"]);
+const STANDALONE_RESOURCES = new Set([
+  CHALLENGE,
+  "connector-offset-clearance-calculator.html",
+  "django-form-acceptance-tests-en.html",
+]);
 // Preserve the timestamp from the already published bilingual challenge entries.
 const CHALLENGE_PUBLISHED_AT = "2026-12-07T07:20:46Z";
 
