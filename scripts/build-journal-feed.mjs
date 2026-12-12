@@ -8,6 +8,7 @@ const root = new URL("../", import.meta.url);
 const SITE = "https://mm7382.github.io/pec-ai-agent-training/";
 const LIMIT = 50;
 const CHALLENGE = "ai-task-brief-challenge.html";
+const STANDALONE_RESOURCES = new Set([CHALLENGE, "connector-offset-clearance-calculator.html"]);
 // Preserve the timestamp from the already published bilingual challenge entries.
 const CHALLENGE_PUBLISHED_AT = "2026-12-07T07:20:46Z";
 
@@ -45,7 +46,7 @@ const items = [
   },
 ];
 for (const file of readdirSync(root)) {
-  if (!/^journal-.+\.html$/.test(file) && file !== CHALLENGE) continue;
+  if (!/^journal-.+\.html$/.test(file) && !STANDALONE_RESOURCES.has(file)) continue;
   const html = readFileSync(new URL(file, root), "utf8");
   if (/<meta[^>]+name="robots"[^>]+noindex/i.test(html)) continue;
   const title = pick(html, /<title>([^<]+)<\/title>/);
