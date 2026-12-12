@@ -34,6 +34,14 @@ function gitDate(file) {
 
 const items = [
   {
+    title: "I Ching Use Nine and Use Six: Four practice cases",
+    link: "https://mm7382.github.io/learn/en/use-nine-use-six.html",
+    description: "Read four sets of coin-cast numbers and choose which passage to read. Check the answers with YiJian\u2019s free English casting tool.",
+    lang: "en",
+    when: new Date("2026-12-12T18:31:06Z"),
+    campaign: "yijian_use_nine_rss",
+  },
+  {
     title: "聖誕襪裡的信｜160 秒完整版",
     link: SITE + "christmas-letter/",
     description: "那年平安夜，兄妹守在沙發上，想親眼看見聖誕老人。2 分 40 秒原創無對白動畫，可在官網直接觀看。",
