@@ -35,6 +35,13 @@ function gitDate(file) {
 
 const items = [
   {
+    title: "在家聖誕親子活動｜免費觀影與學習單",
+    link: SITE + "christmas-letter/family-activity.html",
+    description: "和孩子看 10 秒無對白片段，一起從畫面猜爸爸在做什麼。五分鐘就能玩，附免費繁中 A4 學習單。",
+    lang: "zh-Hant",
+    when: new Date("2026-12-13T10:57:18Z"),
+  },
+  {
     title: "易經三枚銅錢起卦記錄表｜A4 免費列印",
     link: "https://mm7382.github.io/learn/i-ching-casting-worksheet.html",
     description: "依序記下六次擲出的數字，從最底下的初爻往上填。附 6、7、8、9 對照表與一組例題，可用易見網頁練習對答案。",
