@@ -35,6 +35,13 @@ function gitDate(file) {
 
 const items = [
   {
+    title: "AI Agent Workflow Kit · Three Markdown Templates",
+    link: SITE + "ai-agent-workflow-kit.html",
+    description: "Download English Markdown templates for writing a clear task brief, reviewing code independently, and sharing reviewed decisions between Claude Code and Codex. Traditional Chinese downloads are available on the same page.",
+    lang: "en",
+    when: new Date("2026-12-05T15:45:03Z"),
+  },
+  {
     title: "在家聖誕親子活動｜免費觀影與學習單",
     link: SITE + "christmas-letter/family-activity.html",
     description: "和孩子看 10 秒無對白片段，一起從畫面猜爸爸在做什麼。五分鐘就能玩，附免費繁中 A4 學習單。",
