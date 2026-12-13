@@ -35,6 +35,14 @@ function gitDate(file) {
 
 const items = [
   {
+    title: "易經三枚銅錢起卦記錄表｜A4 免費列印",
+    link: "https://mm7382.github.io/learn/i-ching-casting-worksheet.html",
+    description: "依序記下六次擲出的數字，從最底下的初爻往上填。附 6、7、8、9 對照表與一組例題，可用易見網頁練習對答案。",
+    lang: "zh-Hant",
+    when: new Date("2026-12-13T04:32:00Z"),
+    campaign: "yijian_casting_worksheet_rss",
+  },
+  {
     title: "I Ching Use Nine and Use Six: Four practice cases",
     link: "https://mm7382.github.io/learn/en/use-nine-use-six.html",
     description: "Read four sets of coin-cast numbers and choose which passage to read. Check the answers with YiJian\u2019s free English casting tool.",
