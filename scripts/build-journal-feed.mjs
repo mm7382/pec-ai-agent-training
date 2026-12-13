@@ -35,6 +35,14 @@ function gitDate(file) {
 
 const items = [
   {
+    title: "Zi Wei Dou Shu practice: find the opposite palace and trines",
+    link: "https://mm7382.github.io/learn/en/ziwei-twelve-palaces.html#four-positions-practice",
+    description: "Find the Life Palace on a fictional chart, count around the twelve cells and check the opposite palace and the two trines. Continue in the free English workshop.",
+    lang: "en",
+    when: new Date("2026-12-13T11:31:26Z"),
+    campaign: "ziwei_four_positions_rss",
+  },
+  {
     title: "AI Agent Workflow Kit · Three Markdown Templates",
     link: SITE + "ai-agent-workflow-kit.html",
     description: "Download English Markdown templates for writing a clear task brief, reviewing code independently, and sharing reviewed decisions between Claude Code and Codex. Traditional Chinese downloads are available on the same page.",
