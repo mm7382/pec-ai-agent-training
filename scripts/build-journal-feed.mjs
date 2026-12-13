@@ -13,6 +13,7 @@ const STANDALONE_RESOURCES = new Set([
   "connector-offset-clearance-calculator.html",
   "django-form-acceptance-tests-en.html",
   "ai-task-brief-en.html",
+  "pec-training/usb-production-test-false-pass-en.html",
 ]);
 // Preserve the timestamp from the already published bilingual challenge entries.
 const CHALLENGE_PUBLISHED_AT = "2026-12-07T07:20:46Z";
@@ -80,8 +81,8 @@ const items = [
     campaign: "first_lesson_quiz",
   },
 ];
-for (const file of readdirSync(root)) {
-  if (!/^journal-.+\.html$/.test(file) && !STANDALONE_RESOURCES.has(file)) continue;
+const journalFiles = readdirSync(root).filter((file) => /^journal-.+\.html$/.test(file));
+for (const file of new Set([...journalFiles, ...STANDALONE_RESOURCES])) {
   const html = readFileSync(new URL(file, root), "utf8");
   if (/<meta[^>]+name="robots"[^>]+noindex/i.test(html)) continue;
   const title = pick(html, /<title>([^<]+)<\/title>/);
