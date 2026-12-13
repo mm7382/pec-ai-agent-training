@@ -14,6 +14,7 @@ const STANDALONE_RESOURCES = new Set([
   "django-form-acceptance-tests-en.html",
   "ai-task-brief-en.html",
   "pec-training/usb-production-test-false-pass-en.html",
+  "pec-training/ai-enclosure-acceptance-workflow-en.html",
 ]);
 // Preserve the timestamp from the already published bilingual challenge entries.
 const CHALLENGE_PUBLISHED_AT = "2026-12-07T07:20:46Z";
