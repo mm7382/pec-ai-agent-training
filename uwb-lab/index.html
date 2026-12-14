@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="親手設計超寬頻脈波，觀察頻譜，再與遺傳演算法比一場。Shape a UWB pulse and compete with a genetic algorithm.">
+<title>超寬頻脈波實驗室｜未來實驗室</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--ink:#e9f4f5;--muted:#a4bac1;--line:#28414a;--mint:#7dffdf;--amber:#ffcb83}
+body{margin:0;background:#091317;color:var(--ink);font:16px/1.55 system-ui,sans-serif} a{color:var(--mint);text-underline-offset:.25em}
+main,nav{width:min(1140px,calc(100% - 32px));margin:auto} nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+nav a{text-decoration:none} button,select{font:inherit;color:inherit;background:#172a31;border:1px solid #49616b;border-radius:8px;padding:.55em .85em;cursor:pointer} button:hover{border-color:var(--mint)} button:disabled{opacity:.6;cursor:wait} :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+header{padding:clamp(24px,5vw,62px);border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse at 85% 13%,#1a554e 0%,transparent 58%),linear-gradient(135deg,#131f2b,#10272c)}
+header p{margin:0;max-width:47ch;color:#cee2e6} .kicker{color:var(--mint);font:600 .82rem ui-monospace,monospace;letter-spacing:.12em}
+h1{font-size:clamp(2.05rem,6.5vw,5.1rem);line-height:1.08;letter-spacing:-.045em;margin:.2em 0 .3em;text-wrap:balance} h2,h3,p{margin:.35em 0 .6em}
+.layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;margin:20px 0}
+.panel{min-width:0;border:1px solid var(--line);border-radius:16px;background:#101e25;padding:clamp(14px,2.2vw,24px)}
+canvas{width:100%;height:210px;display:block} .legend,.actions,.stats{display:flex;gap:10px;flex-wrap:wrap} .legend{font-size:.85rem;color:var(--muted)} .legend span::before{content:'';display:inline-block;width:14px;border-top:2px solid var(--swatch);margin-right:6px;vertical-align:middle}
+.stats{margin:1em 0} .stats div{flex:1 1 120px;background:#09171d;border-radius:10px;padding:.55em .75em}
+.stats output{display:block;font:700 1.7rem ui-monospace,monospace;color:var(--mint)} .muted,small{color:var(--muted)} .primary{background:var(--mint);color:#08231e;border-color:var(--mint);font-weight:750}
+fieldset{border:1px solid var(--line);margin:.65em 0;padding:.35em .7em;border-radius:9px} fieldset label{display:grid;grid-template-columns:4.3em 1fr 5.7em;gap:.35em;align-items:center;margin:.3em 0;font-size:.85rem}
+input[type=range]{width:100%;min-width:0;accent-color:var(--mint)} label output{text-align:right;font-variant-numeric:tabular-nums} #status{min-height:3.1em;color:var(--mint);font-size:.89rem} footer{padding:1em 0 2.5em} .story{margin-top:20px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}canvas{height:185px}}
+</style>
+</head>
+<body>
+<nav><a id="back" href="../works.html" data-en="← Future Lab / Selected work">← 未來實驗室／作品</a><button id="language" type="button" lang="en">English</button></nav>
+<main>
+<header>
+  <span class="kicker">DS-UWB · MICHAEL CHUANG</span>
+  <h1 data-en="How much signal can you fit?">有限頻帶，能放進多少訊號？</h1>
+  <p data-en="Mix three pulses. Watch their spectrum change. Then race a genetic algorithm to see who can fill more of the allowed band.">混合三道脈波，看它們的頻譜怎麼變。親手調出一組波形，再跟遺傳演算法比一場，看誰能把可用頻帶填得更滿。</p>
+</header>
+<div class="layout">
+  <section class="panel">
+    <h2 data-en="Spectrum">頻譜</h2>
+    <div class="legend">
+      <span style="--swatch:var(--mint)" data-en="Current design">目前設計</span>
+      <span style="--swatch:var(--amber)" data-en="Demo mask">示範上限</span>
+      <span style="--swatch:#a4bac1" data-en="Reference">對照波形</span>
+    </div>
+    <canvas id="spectrum" role="img" aria-label="相對頻譜圖"></canvas>
+    <div class="stats">
+      <div><small data-en="Band fill">頻帶填充率</small><output id="score"></output></div>
+      <div><small data-en="Reference">對照波形</small><output id="reference"></output></div>
+      <div><small data-en="Difference">較對照波形</small><output id="delta"></output></div>
+    </div>
+    <h3 data-en="Time-domain pulse">時域脈波</h3>
+    <canvas id="pulse" role="img" aria-label="時域脈波圖"></canvas>
+  </section>
+  <section class="panel">
+    <h2 data-en="Shape your pulse">動手調波形</h2>
+    <label for="band" data-en="Design target">設計目標</label>
+    <select id="band">
+      <option value="wide" data-en="Wideband · 3.1–10.6 GHz">超寬頻 · 3.1–10.6 GHz</option>
+      <option value="narrow" data-en="Constrained band · 6–9 GHz">受限頻帶 · 6–9 GHz</option>
+    </select>
+    <div id="controls"></div>
+    <p class="muted" data-en="Try moving a delay slider first. Energy can shift between frequencies even when you keep the same amplitudes.">先拉一個延遲滑桿試試。振幅維持原樣，頻譜上的能量也會重新分布。</p>
+    <div class="actions">
+      <button id="run" class="primary" data-en="Race the algorithm →">和演算法比一場 →</button>
+      <button id="reset" data-en="Reset">重設</button>
+      <button id="download" data-en="Export CSV">匯出 CSV</button>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+</div>
+<section class="panel story">
+  <h2 data-en="From the paper to the browser">從論文到瀏覽器</h2>
+  <p data-en="The 2009 IEEE paper combined third-derivative Gaussian pulses and used a genetic algorithm to find pulse parameters under a spectral mask. This interactive version uses the same idea for exploring a design trade-off before simulation: can you fit more energy inside the selected band? Export the relative spectrum and pulse samples for Excel or Python.">2009 年的 IEEE 會議論文把多個高斯三階微分脈波疊加，再用遺傳演算法搜尋符合頻譜限制的參數。這個網頁把同樣的想法用在初步設計比較：試著讓更多能量放進指定頻帶，再匯出相對頻譜和時域取樣，拿到 Excel 或 Python 分析。</p>
+  <p class="muted" data-en="The demo scales each spectrum to touch its illustrative mask at a sampled frequency. Band fill is the mean ratio of normalized power to the mask across the selected band. The browser model simplifies the mask and search and does not simulate a radio link or verify regulatory compliance.">每個設計的相對功率會縮放到剛好碰到示範上限的取樣點。填充率是所選頻帶內，正規化功率相對於上限的平均比例。網頁使用簡化的頻譜上限和搜尋方法，未模擬通訊鏈路，也不能用來驗證法規符合性。</p>
+  <a href="https://doi.org/10.1109/ICFCC.2009.128" data-en="2009 IEEE conference paper ↗">2009 IEEE 會議論文 ↗</a> ·
+  <a href="https://teacher.tku.edu.tw/PsnDtl.aspx?tid=277843&amp;u=t712175" data-en="2008 thesis record ↗">2008 碩士論文紀錄 ↗</a>
+</section>
+<footer class="muted">Future Lab · Michael Chuang</footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const controls = byId('controls');
+const starts = [1, 45, 0, .42, 62, 110, -.25, 30, 210];
+const limits = [[-1, 1, .01], [20, 100, 1], [0, 360, 1]];
+const grid = Array.from({length: 241}, (_, index) => index / 16);
+const times = Array.from({length: 241}, (_, index) => -400 + index * 5);
+const bands = {wide: [3.1, 10.6], narrow: [6, 9]};
+const generations = 65;
+let genes = starts.slice();
+let baseline = null;
+let running = false;
+let stage = 'ready';
+let generation = 0;
+let english = new URLSearchParams(location.search).get('lang') === 'en';
+
+function spectrum(vector, band) {
+  let cap = Infinity;
+  const inBand = frequency => frequency >= band[0] && frequency <= band[1];
+  const ceiling = grid.map(frequency => inBand(frequency) ? 1 : .025);
+  const raw = grid.map((frequency, index) => {
+    let real = 0, imaginary = 0;
+    for (let offset = 0; offset < 9; offset += 3) {
+      const omega = 2 * Math.PI * frequency / 1000;
+      const width = vector[offset + 1];
+      const angularWidth = omega * width;
+      const magnitude = vector[offset] * width * angularWidth ** 3 * Math.exp(-(angularWidth ** 2) / 2);
+      const phase = omega * vector[offset + 2];
+      real += magnitude * Math.cos(phase);
+      imaginary += magnitude * Math.sin(phase);
+    }
+    const power = real * real + imaginary * imaginary;
+    if (power > 0) cap = Math.min(cap, ceiling[index] / power);
+    return power;
+  });
+  const power = raw.map(value => Number.isFinite(cap) ? value * cap : 0);
+  const samples = power.filter((_, index) => inBand(grid[index]));
+  return {power, ceiling, score: samples.reduce((sum, value) => sum + value, 0) / samples.length};
+}
+
+function timeSeries(vector) {
+  const values = times.map(time => {
+    let value = 0;
+    for (let offset = 0; offset < 9; offset += 3) {
+      const x = (time - vector[offset + 2]) / vector[offset + 1];
+      value += vector[offset] * (3 * x - x ** 3) * Math.exp(-(x ** 2) / 2);
+    }
+    return value;
+  });
+  const peak = Math.max(...values.map(Math.abs)) || 1;
+  return values.map(value => value / peak);
+}
+
+function paint(canvas, series, xLabels, yLabels, min, max) {
+  const {width, height} = canvas.getBoundingClientRect();
+  const scale = devicePixelRatio || 1;
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
+  const ctx = canvas.getContext('2d');
+  ctx.scale(scale, scale);
+  const left = 42, top = 12, w = width - 53, h = height - 42;
+  ctx.font = '11px system-ui';
+  ctx.fillStyle = '#a4bac1';
+  ctx.strokeStyle = '#28414a';
+  yLabels.forEach((label, index) => {
+    const y = top + h * index / (yLabels.length - 1);
+    ctx.fillText(label, 0, y + 4);
+    ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(left + w, y); ctx.stroke();
+  });
+  xLabels.forEach((label, index) => {
+    const x = left + w * index / (xLabels.length - 1);
+    ctx.textAlign = index === xLabels.length - 1 ? 'right' : 'left';
+    ctx.fillText(label, x, height - 8);
+  });
+  ctx.save();
+  ctx.beginPath(); ctx.rect(left, top, w, h); ctx.clip();
+  series.forEach(({values, color, dash = [], steps = false}) => {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.setLineDash(dash);
+    ctx.beginPath();
+    let lastY = 0;
+    values.forEach((value, index) => {
+      const x = left + index * w / (values.length - 1);
+      const y = top + (max - value) * h / (max - min);
+      if (!index) ctx.moveTo(x, y);
+      else {
+        if (steps) ctx.lineTo(x, lastY);
+        ctx.lineTo(x, y);
+      }
+      lastY = y;
+    });
+    ctx.stroke();
+  });
+  ctx.restore();
+}
+
+const choose = (zh, en) => english ? en : zh;
+const percent = value => (100 * value).toFixed(1) + '%';
+const db = power => Math.max(-48, 10 * Math.log10(power));
+function render() {
+  const band = bands[byId('band').value];
+  const current = spectrum(genes, band);
+  const reference = spectrum(baseline || [1, 45, 0, 0, 62, 110, 0, 30, 210], band);
+  const delta = (current.score - reference.score) * 100;
+  byId('score').value = percent(current.score);
+  byId('reference').value = percent(reference.score);
+  byId('delta').value = (delta >= 0 ? '+' : '−') + Math.abs(delta).toFixed(1) + ' pp';
+  paint(byId('spectrum'), [
+    {values: reference.power.map(db), color: '#a4bac1', dash: [5, 4]},
+    {values: current.power.map(db), color: '#7dffdf'},
+    {values: current.ceiling.map(db), color: '#ffcb83', dash: [4, 3], steps: true},
+  ], ['0', '5', '10', '15 GHz'], ['0 dB', '−16', '−32', '−48'], -48, 0);
+  paint(byId('pulse'), [
+    {values: timeSeries(genes), color: '#7dffdf'},
+  ], ['−400', '0', '400', '800 ps'], ['+1', '0', '−1'], -1, 1);
+  byId('spectrum').setAttribute('aria-label', choose('相對頻譜圖，填充率 ', 'Relative spectrum. Band fill ') + percent(current.score));
+  byId('pulse').setAttribute('aria-label', choose('時域脈波圖，峰值正規化', 'Time-domain pulse, normalized to peak amplitude'));
+  const messages = {
+    ready: choose('對照線是單一脈波。開跑後，對照線會保留你目前的設計。', 'The reference starts as one pulse. The race saves your design as the reference.'),
+    running: choose('搜尋中，第 ', 'Searching, generation ') + generation + ' / ' + generations,
+    done: choose('搜尋完成。灰色虛線保留你開跑前的波形。', 'Search complete. The dashed gray line shows your pre-race design.'),
+  };
+  if (byId('status').textContent !== messages[stage]) byId('status').textContent = messages[stage];
+}
+
+const labels = [['振幅','Gain'], ['寬度','Width'], ['延遲','Delay']];
+const rangeInputs = [];
+for (let pulse = 0; pulse < 3; pulse++) {
+  const group = document.createElement('fieldset');
+  const legend = document.createElement('legend');
+  group.append(legend);
+  legend.dataset.pulse = pulse + 1;
+  limits.forEach(([low, high, step], parameter) => {
+    const index = pulse * 3 + parameter;
+    const label = document.createElement('label');
+    const title = document.createElement('span');
+    title.dataset.parameter = parameter;
+    const slider = document.createElement('input');
+    slider.type = 'range';
+    slider.min = low;
+    slider.max = high;
+    slider.step = step;
+    const output = document.createElement('output');
+    rangeInputs.push({slider, output});
+    slider.addEventListener('input', () => {
+      genes[index] = Number(slider.value);
+      refreshControls();
+      render();
+    });
+    label.append(title, slider, output);
+    group.append(label);
+  });
+  controls.append(group);
+}
+
+function refreshControls() {
+  rangeInputs.forEach(({slider, output}, index) => {
+    slider.value = genes[index];
+    output.value = index % 3 ? genes[index] + ' ps' : genes[index].toFixed(2);
+  });
+}
+
+function localize() {
+  document.documentElement.lang = english ? 'en' : 'zh-Hant';
+  document.title = choose('超寬頻脈波實驗室｜未來實驗室', 'UWB Pulse Lab | Future Lab');
+  document.querySelectorAll('[data-en]').forEach(element => {
+    element.dataset.zh ||= element.textContent;
+    element.textContent = choose(element.dataset.zh, element.dataset.en);
+  });
+  document.querySelectorAll('[data-pulse]').forEach(element => {
+    element.textContent = choose('脈波 ', 'Pulse ') + element.dataset.pulse;
+  });
+  document.querySelectorAll('[data-parameter]').forEach(element => {
+    element.textContent = labels[element.dataset.parameter][Number(english)];
+  });
+  byId('back').href = '../works.html?lang=' + document.documentElement.lang;
+  byId('language').textContent = choose('English', '繁體中文');
+  byId('language').lang = english ? 'zh-Hant' : 'en';
+  render();
+}
+
+function mutate(vector, chance, strength) {
+  return vector.map((value, index) => {
+    if (Math.random() > chance) return value;
+    const [low, high, step] = limits[index % 3];
+    const changed = value + (Math.random() * 2 - 1) * (high - low) * strength;
+    return Number(Math.min(high, Math.max(low, Math.round(changed / step) * step)).toFixed(2));
+  });
+}
+
+byId('run').addEventListener('click', () => {
+  if (running) return;
+  running = true;
+  stage = 'running';
+  generation = 0;
+  baseline = genes.slice();
+  const band = bands[byId('band').value];
+  const populationSize = 40;
+  const eliteSize = 8;
+  let population = [genes.slice(), ...Array.from({length: populationSize - 1}, () => mutate(genes, 1, .8))];
+  const locked = [byId('run'), byId('reset'), byId('band'), ...rangeInputs.map(({slider}) => slider)];
+  locked.forEach(control => control.disabled = true);
+  function advance() {
+    const ranked = population.map(vector => ({ vector, score: spectrum(vector, band).score }))
+      .sort((a, b) => b.score - a.score);
+    const elites = ranked.slice(0, eliteSize).map(candidate => candidate.vector);
+    genes = elites[0].slice();
+    generation++;
+    if (generation >= generations) {
+      stage = 'done';
+      running = false;
+      locked.forEach(control => control.disabled = false);
+    } else {
+      const parent = () => elites[Math.floor(Math.random() * eliteSize)];
+      const strength = .28 * (1 - generation / generations) + .025;
+      population = elites.slice(0, 2);
+      while (population.length < populationSize) {
+        const a = parent(), b = parent();
+        const pivot = 1 + Math.floor(Math.random() * (a.length - 1));
+        population.push(mutate(a.slice(0, pivot).concat(b.slice(pivot)), .38, strength));
+      }
+      requestAnimationFrame(advance);
+    }
+    refreshControls();
+    render();
+  }
+  requestAnimationFrame(advance);
+});
+
+byId('reset').addEventListener('click', () => {
+  genes = starts.slice();
+  baseline = null;
+  stage = 'ready';
+  refreshControls();
+  render();
+});
+byId('band').addEventListener('change', () => {
+  baseline = null;
+  stage = 'ready';
+  render();
+});
+byId('language').addEventListener('click', () => {
+  english = !english;
+  const url = new URL(location.href);
+  url.searchParams.set('lang', english ? 'en' : 'zh-Hant');
+  if (url.protocol !== 'file:') history.replaceState(null, '', url);
+  localize();
+});
+byId('download').addEventListener('click', () => {
+  const {power, ceiling} = spectrum(genes, bands[byId('band').value]);
+  const waveform = timeSeries(genes);
+  const rows = grid.map((frequency, index) =>
+    [frequency, power[index], ceiling[index], times[index], waveform[index]].join(','));
+  const header = 'frequency_GHz,relative_power,demo_mask,time_ps,normalized_amplitude\n';
+  const url = URL.createObjectURL(new Blob([header, rows.join('\n')], {type:'text/csv'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'uwb-pulse.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+refreshControls();
+localize();
+new ResizeObserver(render).observe(byId('spectrum'));
+</script>
+</body>
+</html>
