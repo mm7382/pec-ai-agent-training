@@ -31,3 +31,10 @@ figcaption{padding:.7rem 1rem;font-size:.92rem}
 .replay-round p:empty{display:none}
 .replay-choices button[aria-disabled=true]{cursor:default}
 .replay-choices button[aria-disabled=true]:not([aria-pressed=true]):hover{background:#101e26;color:#f4edda;border-color:#7b9298}
+
+figure canvas{width:100%;height:auto;display:block}
+figure{position:sticky;top:1rem}
+header{padding:.5rem 0 1rem}h1{line-height:1.22;text-wrap:balance}
+.replay-round button{margin:.25rem .2rem .25rem 0}
+[data-round-share] button{background:#ffdb8d;color:#101e26;font-weight:700}
+@media(max-width:760px){figure{position:static}.replay-nav{padding-bottom:.25rem}header p:last-child{margin:.5rem 0}h1{font-size:1.85rem}.replay-card{padding:.85rem}.replay-choices button{flex:1 1 100%;text-align:left}}
