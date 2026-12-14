@@ -36,6 +36,14 @@ function gitDate(file) {
 
 const items = [
   {
+    title: "I Ching coin toss worksheet: Record the six lines",
+    link: "https://mm7382.github.io/learn/en/i-ching-casting-worksheet.html",
+    description: "Print a practice sheet for the three-coin method. Record six throws from bottom to top, mark changing lines, and check a worked example with the free YiJian casting tool.",
+    lang: "en",
+    when: new Date("2026-12-14T03:34:43Z"),
+    campaign: "yijian_en_casting_worksheet_rss",
+  },
+  {
     title: "工程團隊 AI Agent 試做驗收表｜五種情境",
     link: SITE + "engineering-agent-workflows.html",
     description: "用一份可下載的 Markdown 表測試工程 Agent 是否能處理正常輸入、證據缺漏、規格版本衝突、權限不足和重跑。附虛構測試資料與預期結果，可把實際輸出和人工判定記在同一表。",
