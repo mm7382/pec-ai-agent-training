@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - '*.html'
+      - 'scripts/notify-new-pages.py'
       - '.github/workflows/new-public-pages.yml'
 permissions:
   contents: read

@@ -37,14 +37,16 @@ def main():
     def diff(kind):
         return subprocess.check_output(['git','diff','--name-only','--diff-filter='+kind,before,'HEAD'],text=True).splitlines()
     new={f for f in diff('A') if eligible(f)}
-    if '.github/workflows/new-public-pages.yml' in diff('A'):
-        new.update(['discussion-cards.html','discussion-cards-en.html'])
+    # Only backfill the two published Lucy pages on the migration commit.
+    if before=='1166697da6b558455d3d739509fb5344fa0fd669' and 'scripts/notify-new-pages.py' in diff('M'):
+        new.update(['same-lucy.html','same-lucy-en.html'])
     if not new:
         print('No new pages')
         return
     if len(new)>20:
         raise ValueError('Review bulk change')
-    assert get(ROOT+KEY+'.txt').strip()==KEY
+    if get(ROOT+KEY+'.txt').strip()!=KEY:
+        raise ValueError('Public site verification failed')
     robots=RobotFileParser()
     robots.parse(get(ROOT+'robots.txt').splitlines())
     ready=set()
