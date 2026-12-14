@@ -35,6 +35,13 @@ function gitDate(file) {
 }
 
 const items = [
+  {
+    title: "Eden log exercise: Test why an AI resident failed to drink",
+    link: SITE + "eden-ai-agents-shelter-water.html",
+    description: "Use a saved Eden simulation log to separate what happened from what remains unknown. Design a two-case test that changes only the resident’s distance from water, then check your reasoning against a worked answer.",
+    lang: "en",
+    when: new Date("2026-12-14T09:59:54Z"),
+  },
   {title: "Three questions for a five-minute debate",link: SITE + "discussion-cards-en.html",description: "Pick a question about identity, AI survival or engineering. Make a prediction before opening the link. Print the cards or copy one into your newsletter.",lang:"en",when:new Date("2026-12-14T06:21:00Z")},
   {title: "五分鐘討論，三道沒有直覺那麼簡單的題目",link: SITE + "discussion-cards.html",description: "選一道題，先各自寫下答案，再打開連結。可列印成課堂討論卡，也能把單題放進電子報。",lang:"zh-Hant",when:new Date("2026-12-14T06:21:00Z")},
   {
