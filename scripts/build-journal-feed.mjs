@@ -36,6 +36,13 @@ function gitDate(file) {
 
 const items = [
   {
+    title: "Which USB test should pass? Six Python cases for a lab class",
+    link: "https://github.com/mm7382/pec-ai-agent-training/blob/main/usb_port_acceptance.py",
+    description: "Predict the verdict for each case before running the exercise. Can you spot a stale reading, a device on the next socket, and duplicate evidence? Compare your answers with six checks in Python 3.7 or later. All data is synthetic. No hardware or extra packages needed. English and Traditional Chinese.",
+    lang: "en",
+    when: new Date("2026-12-14T14:19:50Z"),
+  },
+  {
     title: "Eden log exercise: Test why an AI resident failed to drink",
     link: SITE + "eden-ai-agents-shelter-water.html",
     description: "Use a saved Eden simulation log to separate what happened from what remains unknown. Design a two-case test that changes only the resident’s distance from water, then check your reasoning against a worked answer.",
