@@ -36,6 +36,13 @@ function gitDate(file) {
 
 const items = [
   {
+    title: "Can you spot a 1 mm shift? Check a STEP file with Python",
+    link: SITE + "pec-training/learn-sculta-en.html",
+    description: "A bore moves but the count stays at 13 cylindrical faces. Download an enclosure tray and use Python’s standard library to check the original STEP file. Then shift one measured center in memory and find the mismatch. The file stays unchanged.",
+    lang: "en",
+    when: new Date("2026-12-14T16:06:17Z"),
+  },
+  {
     title: "Which USB test should pass? Six Python cases for a lab class",
     link: "https://github.com/mm7382/pec-ai-agent-training/blob/main/usb_port_acceptance.py",
     description: "Predict the verdict for each case before running the exercise. Can you spot a stale reading, a device on the next socket, and duplicate evidence? Compare your answers with six checks in Python 3.7 or later. All data is synthetic. No hardware or extra packages needed. English and Traditional Chinese.",
