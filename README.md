@@ -11,6 +11,10 @@ Choose one of three prompts on identity, survival or engineering. Think for one 
 
 [Print the English cards](https://mm7382.github.io/pec-ai-agent-training/discussion-cards-en.html) · [列印繁中討論卡](https://mm7382.github.io/pec-ai-agent-training/discussion-cards.html)
 
+**[Can one rule change the verdict? ／ 換一個條件，結論會變嗎？](eden-evidence.ipynb)**  
+Use Python to test seven rules against three saved simulations. Then change one observation and see which verdicts move. 用三份存檔測試七種條件組合，再改一筆證據，看看哪些結論會變。  
+[Compare the maps and print the worksheet](https://mm7382.github.io/pec-ai-agent-training/journal-eden-civilization-en.html) · [繁中地圖與學習單](https://mm7382.github.io/pec-ai-agent-training/journal-eden-civilization.html)
+
 ## 近期作品與每日日記 / Recent work and daily journal
 
 - **聖誕襪裡的信 / A Letter in the Stocking** · 兩個孩子等聖誕老人，爸爸卻在半夜偷偷縫好玩具狗的耳朵。While two children wait for Santa, their father quietly mends their toy dog’s ear. [看 2 分 40 秒無對白正片](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/?utm_source=github&utm_medium=referral&utm_campaign=stocking_readme) · [Watch the complete 2:40 wordless film](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/en/?utm_source=github&utm_medium=referral&utm_campaign=stocking_readme) · [編輯資料 / Press kit](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/press.html)
