@@ -36,6 +36,38 @@ function gitDate(file) {
 
 const items = [
   {
+    title: "她還是原來的 Lucy 嗎？",
+    link: SITE + "same-lucy.html",
+    description: "更新後的 AI 記得每一個睡前故事。這時，另一個 Lucy 也醒了。三個問題，找一個了解你的人一起回答。",
+    lang: "zh-Hant",
+    when: new Date("2026-12-14T06:04:00Z"),
+    campaign: "same_lucy",
+  },
+  {
+    title: "Is it still Lucy?",
+    link: SITE + "same-lucy-en.html",
+    description: "An AI remembers every bedtime story after an update. Then a second copy wakes up. Three questions to ask someone who knows you well.",
+    lang: "en",
+    when: new Date("2026-12-14T06:04:00Z"),
+    campaign: "same_lucy",
+  },
+  {
+    title: "夏娃試了四次，為什麼還是喝不到水？",
+    link: SITE + "eden-decision-replay.html",
+    description: "猜三題，看看你和兩位 AI 居民的行動紀錄有多接近。答案來自伊甸園的一次模擬存檔。",
+    lang: "zh-Hant",
+    when: new Date("2026-12-14T06:00:00Z"),
+    campaign: "eden_water_challenge",
+  },
+  {
+    title: "Eve tried to drink four times. Why did she fail?",
+    link: SITE + "eden-decision-replay-en.html",
+    description: "Three guesses. Two AI residents. Compare your answers with a saved run of Eden.",
+    lang: "en",
+    when: new Date("2026-12-14T06:00:00Z"),
+    campaign: "eden_water_challenge",
+  },
+  {
     title: "I Ching coin toss worksheet: Record the six lines",
     link: "https://mm7382.github.io/learn/en/i-ching-casting-worksheet.html",
     description: "Print a practice sheet for the three-coin method. Record six throws from bottom to top, mark changing lines, and check a worked example with the free YiJian casting tool.",
