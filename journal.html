@@ -443,12 +443,48 @@ html[data-site-language="en"] :is(.journal-topic-nav,#journal-contents-title,#re
 #recentNotesTitle,#journal-contents-title{scroll-margin-top:6rem}
 @media(max-width:760px){.journal-topic-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<style>
-html body #journal-latest .ed-story {display:grid;grid-template-columns:clamp(4rem,10vw,8rem) minmax(0,1fr);align-items:center;padding:.7rem;gap:.75rem}
-html body #journal-latest .ed-story .ed-image {height:auto;min-height:0;aspect-ratio:4/3;width:100%}
-html body #journal-latest .ed-story .ed-image img {height:100%;min-height:0;width:100%;object-fit:cover}
-html body #journal-latest .ed-story .ed-copy {padding:0;min-width:0}
-html body #journal-latest .ed-story .ed-copy p {display:block;overflow:visible}
+<style id="journal-thumbnail-balance">
+html body #journal-latest .ed-story {
+  display: grid;
+  grid-template-columns: minmax(0, 39%) minmax(0, 1fr);
+  align-items: center;
+  gap: .75rem;
+  padding: .7rem;
+}
+html body #journal-latest .ed-lead {
+  grid-template-columns: minmax(0, 45%) minmax(0, 1fr);
+}
+html body #journal-latest .ed-story .ed-image {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  background: #efe3c8;
+}
+html body #journal-latest .ed-story .ed-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+html body #journal-latest .ed-story .ed-copy { padding: 0; min-width: 0; }
+html body #journal-latest .ed-lead h2 {
+  font-size: clamp(1.08rem, 1.9vw, 1.35rem);
+  line-height: 1.25;
+}
+html body #journal-latest .ed-side h3 {
+  font-size: clamp(.95rem, 1.4vw, 1.06rem);
+  line-height: 1.25;
+}
+html body #journal-latest .ed-story .ed-copy p {
+  display: block;
+  overflow: visible;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+@media (max-width: 480px) {
+  html body #journal-latest .ed-lead { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 <style>
 .journal-shell .lucy-invite{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;border-radius:12px;padding:14px 20px;background:linear-gradient(115deg,#18202d,#492e43);color:#fff4dd;margin:1rem 0;font-size:clamp(16px,1.55vw,21px);text-decoration:none;line-height:1.5}
