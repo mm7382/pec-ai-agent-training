@@ -39,6 +39,17 @@ figure{margin:1.5rem 0}figure img{width:100%;height:auto;display:block}figcaptio
 <h2>Watch the 15-second recap</h2>
 <video controls playsinline preload="none" width="720" height="1280" aria-label="Silent recap with English and Traditional Chinese captions"><source src="assets/journal/eden-field-notes.mp4" type="video/mp4"></video>
 <p><a href="assets/journal/eden-field-notes.mp4" download>Download the captioned clip</a></p>
+<section aria-labelledby="eden-log-exercise">
+<h2 id="eden-log-exercise">Five-minute exercise: Test one explanation for a failed action</h2>
+<p>Read the saved run and write down three things: what the log shows, what it leaves open, and one result that would change your mind.</p>
+<ol>
+<li><strong>Find the evidence.</strong> By 07:18 on day two the log had recorded four failed attempts to drink. What does it give as the reason for the most recent failure? Can you tell whether the same thing happened on the other three attempts?</li>
+<li><strong>Change one condition.</strong> Sketch two test states with the same resident, available water and rules. In one state the resident is within reach of the water. In the other, only its position changes so the water is out of reach. Write down what the simulator should record for each attempt.</li>
+<li><strong>Decide what to check next.</strong> If the attempt still fails when the resident is within reach, which part of the new log would you ask to see?</li>
+</ol>
+<details><summary>Compare with a worked answer</summary><p>The log identifies distance for the latest attempt. It leaves the other three causes open. If all other requirements are met, the within-reach attempt should succeed and the out-of-reach attempt should be rejected. Record the position, the outcome and the reason returned by the simulator for both. If the within-reach attempt fails, check which rule rejected it before attributing the failure to distance.</p></details>
+<p>This exercise designs a follow-up test using the saved record. The paired test states are hypothetical.</p>
+</section>
 <h2>What would count as progress?</h2>
 <p>A resident can build a shelter once and still struggle the next morning. The next questions are smaller than founding a civilization: Will a resident seek cover when cold? Remember yesterday’s water source? If both are tired, who goes to fetch water? The map and action log let you check each decision.</p>
 <p><a href="worlds.html?lang=en">Explore Eden, Atlantis, and Ancient Egypt at Future Lab</a></p>
