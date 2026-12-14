@@ -1,5 +1,16 @@
 # 未來實驗室 / Future Lab
 
+## 五分鐘課堂討論 / Five-minute classroom activity
+
+Lucy 更新後還記得故事，卻忘了等孩子說最後一句。她還是原本的 Lucy 嗎？  
+An AI remembers the story but forgets to let a child finish the last line. Is it still Lucy?
+
+[直接回答 / Try it in English](https://mm7382.github.io/pec-ai-agent-training/same-lucy-en.html) · [繁中互動題](https://mm7382.github.io/pec-ai-agent-training/same-lucy.html)
+
+Choose one of three prompts on identity, survival or engineering. Think for one minute, discuss in pairs for two, then scan the printed QR code to compare for two more. No account required.
+
+[Print the English cards](https://mm7382.github.io/pec-ai-agent-training/discussion-cards-en.html) · [列印繁中討論卡](https://mm7382.github.io/pec-ai-agent-training/discussion-cards.html)
+
 ## 近期作品與每日日記 / Recent work and daily journal
 
 - **聖誕襪裡的信 / A Letter in the Stocking** · 兩個孩子等聖誕老人，爸爸卻在半夜偷偷縫好玩具狗的耳朵。While two children wait for Santa, their father quietly mends their toy dog’s ear. [看 2 分 40 秒無對白正片](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/?utm_source=github&utm_medium=referral&utm_campaign=stocking_readme) · [Watch the complete 2:40 wordless film](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/en/?utm_source=github&utm_medium=referral&utm_campaign=stocking_readme) · [編輯資料 / Press kit](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/press.html)
