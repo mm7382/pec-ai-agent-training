@@ -67,6 +67,14 @@
       <p><a href="./journal-connector-fit-en.html#fit-checklist">Open the physical connector fit checklist</a> · <a href="https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/214/214468/2144680009_sd.pdf#page=7">See an example of a manufacturer's mating-clearance drawing</a></p>
       <p>For USB, follow the clearance check with three checks on the assembled unit: verify that an empty port does not pass, connect a known-good device, and record which physical port the test detected. <a href="./pec-training/usb-production-test-false-pass-en.html">See the USB production-test case and its three checks</a>.</p>
     </section>
+    <section class="notes" aria-labelledby="batch-python">
+      <h2 id="batch-python">Check a batch of openings with Python</h2>
+      <p>Use the calculator above for one opening. To screen a table of measurements, <a href="https://github.com/mm7382/pec-ai-agent-training/blob/main/connector_clearance.py">download the Python 3 script from GitHub</a> and run these commands in the directory where you saved it. It uses the standard library and reads the dimensions locally.</p>
+      <pre><code>python3 connector_clearance.py --example &gt; ports.csv
+python3 connector_clearance.py ports.csv &gt; gaps.csv</code></pre>
+      <p>The examples keep the plug and offsets fixed and increase the opening height from 9.000 to 9.200 to 9.600 mm. Their tighter vertical gaps are −0.100, 0.000 and 0.200 mm. Check that the output labels them <code>overlap</code>, <code>touch</code> and <code>free</code> before replacing the sample rows.</p>
+      <p>Use one row per connector and keep the header. Enter the smallest opening, the largest plug envelope and the maximum absolute offsets in millimetres. Review the two axis gaps for each row and test the actual assembly separately.</p>
+    </section>
   </main>
   <script>
     const form = document.getElementById('calculator');
