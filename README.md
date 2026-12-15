@@ -15,6 +15,31 @@ Choose one of three prompts on identity, survival or engineering. Think for one 
 Use Python to test seven rules against three saved simulations. Then change one observation and see which verdicts move. 用三份存檔測試七種條件組合，再改一筆證據，看看哪些結論會變。  
 [Compare the maps and print the worksheet](https://mm7382.github.io/pec-ai-agent-training/journal-eden-civilization-en.html) · [繁中地圖與學習單](https://mm7382.github.io/pec-ai-agent-training/journal-eden-civilization.html)
 
+### Pythagorean theorem challenge
+
+**Will a round plug fit? · 圓孔與畢氏定理**
+
+A circular opening is 18 mm across. A round plug is 17 mm across. The plug centre moves 0.30 mm right. How far up can it move before the edges touch? Predict **clear, touching or overlapping** for each row, then open the matching model.
+
+圓孔直徑 18 mm，圓形插頭直徑 17 mm。插頭中心已向右偏 0.30 mm，再往上移多少就會碰到孔邊？先預測每組有間隙、剛好接觸或干涉，再開模型核對。
+
+| Case | Upward shift 上移量 | 3D model |
+| --- | ---: | --- |
+| A | 0.00 mm | [Check A](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=en#fit=7,18,18,17,17,0.3,0) · [繁中驗算](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=zh-Hant#fit=7,18,18,17,17,0.3,0) |
+| B | 0.40 mm | [Check B](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=en#fit=7,18,18,17,17,0.3,0.4) · [繁中驗算](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=zh-Hant#fit=7,18,18,17,17,0.3,0.4) |
+| C | 0.45 mm | [Check C](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=en#fit=7,18,18,17,17,0.3,0.45) · [繁中驗算](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=zh-Hant#fit=7,18,18,17,17,0.3,0.45) |
+
+<details>
+<summary>Show the reasoning · 展開解答</summary>
+
+The centred gap is (18 − 17) ÷ 2 = 0.50 mm. Draw a right triangle with legs 0.30 and *y*. At contact its hypotenuse is 0.50, so *y* = √(0.50² − 0.30²) = **0.40 mm**. A has 0.20 mm of clearance and B just touches. In C both offsets are below 0.50 mm, yet the centre distance reaches about 0.5408 mm, giving 0.0408 mm of overlap. These illustrative dimensions assume straight insertion.
+
+圓孔要看兩個中心的直線距離。置中時每側空出 0.50 mm。畫出直角三角形，以 0.50 mm 為斜邊、0.30 mm 為水平邊，就能算出接觸時的上移量為 **0.40 mm**。A 還有 0.20 mm 間隙，B 剛好接觸，C 干涉約 0.0408 mm。這是直插截面的幾何練習，尺寸為假設值。
+
+</details>
+
+**For teachers · 教師延伸** — Switch to rectangular cutouts with the [ten-minute lesson](teaching/connector-clearance/) or [six Moodle questions with feedback](https://raw.githubusercontent.com/mm7382/pec-ai-agent-training/main/teaching/connector-clearance/clearance.xml). 矩形開孔分別檢查兩軸，試著說明原因。
+
 ## 近期作品與每日日記 / Recent work and daily journal
 
 - **[你是哪一種未來人？](https://mm7382.github.io/pec-ai-agent-training/journal-one-message.html) / [What kind of future human are you?](https://mm7382.github.io/pec-ai-agent-training/journal-one-message-en.html)** · 天快黑了，要告訴夏娃河在哪裡，還是讓她再試一次？做七個選擇，拆開來自 2150 年的信。Night is falling. Do you show Eve the river or let her try again? Make seven choices and open a letter from 2150.
