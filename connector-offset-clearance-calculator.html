@@ -8,128 +8,115 @@
   <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html">
   <link rel="icon" href="./favicon.svg">
   <script defer src="/assets/site-analytics.js"></script>
-  <style>
-    :root { color-scheme: dark; --ink: #f3ece4; --muted: #d4c5bb; --panel: #221d21; --edge: #554743; --accent: #ffcb99; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #151316; color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
-    main { width: min(100% - 2rem, 53rem); margin: 0 auto; padding: 1.25rem 0 3rem; }
-    a { color: var(--accent); text-underline-offset: .2em; }
-    :focus-visible { outline: 3px solid #a9dcec; outline-offset: 3px; }
-    nav { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .9rem; }
-    h1, h2 { line-height: 1.15; text-wrap: balance; font-family: Georgia, serif; }
-    h1 { font-size: clamp(2.2rem, 7vw, 4rem); margin: 1.5rem 0 .7rem; }
-    h2 { font-size: 1.5rem; }
-    .intro, .notes { color: var(--muted); max-width: 68ch; }
-    .axes, .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    fieldset, .results p { min-width: 0; margin: 0; background: var(--panel); border: 1px solid var(--edge); border-radius: .65rem; padding: 1rem; }
-    legend { font-weight: 700; padding: 0 .35rem; }
-    label { display: block; margin-bottom: .7rem; }
-    input { display: block; margin-top: .2rem; padding: .55rem .7rem; width: 100%; font: inherit; min-height: 2.75rem; background: #171519; color: var(--ink); border: 1px solid #806d68; border-radius: .3rem; }
-    .results { margin-top: 1rem; }
-    output { display: block; font: 700 clamp(1.4rem, 4vw, 2rem)/1.25 system-ui, sans-serif; color: var(--accent); }
-    .notes { margin-top: 1.7rem; }
-    @media (max-width: 39rem) { .axes { grid-template-columns: 1fr; } }
-    @media (max-width: 23rem) { .results { grid-template-columns: 1fr; } }
-    #switch-lang {margin-inline-start:auto}
-    html:lang(zh) h1 {font-size:clamp(1.85rem,5vw,3.1rem);line-height:1.35}
-    input {min-width:0;max-width:100%;box-sizing:border-box}
-    pre { overflow-x:auto; padding:.75rem; background:var(--panel); }
-    .results output {overflow-wrap:anywhere}
-    #calculator {scroll-margin-top:1rem}
-  #batch{scroll-margin-top:5rem}#batch textarea{display:block;width:100%;max-width:100%;background:#171519;color:var(--ink);padding:.8em;font:16px/1.6 monospace;border:1px solid #978278;border-radius:6px;resize:vertical}#batch button{border:1px solid #ffda9c;border-radius:6px;background:#ffda9c;color:#221821;font:650 1rem system-ui;padding:.75rem 1rem;cursor:pointer;margin:.8rem .5rem 0 0}#batch #batch-example{background:transparent;color:#ffda9c}#batch-summary{color:var(--ink);font-weight:600;overflow-wrap:anywhere}#batch-summary:empty{margin:0}
-:root{--ink:#f2f8ff;--muted:#afc0cf;--panel:#10202e;--edge:#314554;--accent:#70ead4}
-body{background:radial-gradient(ellipse at top left,#122b3a,transparent 48rem),#08121c}
-main{width:min(1180px,94%)}nav{border-bottom:1px solid var(--edge);padding-bottom:.9rem}nav a{text-decoration:none}nav a:first-child{margin-right:auto;color:white;font-weight:bold}
-.title,.cap,.actions,#types,.viewtools{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
-.title,.cap{justify-content:space-between}.title{margin:1.6rem 0 1.4rem}.title small,.drag{color:var(--accent);font:600 .76rem/1.5 ui-monospace,monospace;letter-spacing:.13em}
-.title h1{font:700 clamp(2rem,4vw,3.4rem)/1.2 system-ui;margin:.25em 0;letter-spacing:-.03em}
-.title p{color:var(--muted);margin:.35rem 0 0}.studio{display:grid;grid-template-columns:1.65fr 1fr;gap:18px}
-.viewport,#calculator{border:1px solid var(--edge);border-radius:18px;overflow:hidden;min-width:0;background:#101f2d;display:flex;flex-direction:column}
-.studio button{cursor:pointer;font:600 .93rem system-ui;padding:.65rem .85rem;background:#182e3f;color:#dcebf6;border:1px solid #395262;border-radius:8px;min-height:40px}
-.studio button:hover{border-color:#75ebd6}.studio button:disabled{opacity:.45;cursor:default}
-#types{padding:.8rem 1rem;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}#types button{padding:.55rem 0}
-#types button[aria-pressed=true],#report{color:#072220;background:var(--accent);border-color:var(--accent)}
-.stage{position:relative;flex:1;min-height:clamp(300px,34vw,450px);background:#081622}
-#model{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
-.viewtools{position:absolute;top:10px;right:12px;gap:4px}.viewtools button,.cap button{font-size:.83rem;min-height:35px;padding:.4rem .7rem}.drag{position:absolute;left:15px;top:18px;pointer-events:none;font-size:12px;letter-spacing:.03em;color:#b7cbd8}
-#verdict{padding:1rem 1.3rem;border-top:1px solid var(--edge);background:#0c1b27;min-height:96px}
-#verdict b{display:block;font-size:clamp(1.2rem,2.1vw,1.65rem);line-height:1.3}#tip{font-size:.93rem;color:#d5e1e9}
-#calculator{padding:clamp(14px,2vw,26px);gap:1rem}#calculator h2{margin:0;font:650 1.15rem system-ui}
-#calculator input{margin:0;min-width:0;min-height:40px;font-variant-numeric:tabular-nums;background:#081522;border-color:#3a5366}
-.offset,.dims{display:grid;align-items:center;gap:.5rem;font-size:.94rem;color:#cad8e4}
-.offset{grid-template-columns:1fr 6.4rem auto}.offset label{margin:0}
-#calculator input[type=range]{grid-column:1/-1;accent-color:#72efd7;padding:0;cursor:pointer;min-height:26px;width:100%}
-.dims{grid-template-columns:1.35fr 1fr 1fr}.dims.round{grid-template-columns:1fr 1fr}.round #tall,.round input[id$="-height"]{display:none}
-.hint{font-size:.88rem;color:var(--muted);margin:.8rem 0}#calculator .hint{margin:0}.actions{margin-top:auto}#report{flex:1;min-height:46px}
-.readings{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:14px 0}
-.readings div{border-left:3px solid currentColor;background:#122433;padding:.65rem 1rem;border-radius:5px}
-.readings span{font-size:.88rem;color:#bbccda}.readings b{display:block;font:650 1.15rem/1.6 ui-monospace,monospace}
-.notes{margin:2.5rem auto;max-width:52rem}.notes h2{font-family:system-ui}.notes pre{overflow:auto}
-@media(max-width:860px){.studio{grid-template-columns:1fr;gap:10px}.stage{min-height:clamp(222px,65vw,370px)}#calculator{gap:.7rem}.title{margin:1rem 0}.title p,.title a{font-size:.9rem}.title h1{font-size:1.9rem}#types{padding:.55rem}#verdict{min-height:0;padding:.65rem 1rem}.offset{gap:.3rem}#tip{font-size:.86rem}.readings div{padding:.5rem .65rem}}
+  <style>*{box-sizing:border-box}
+:root{color-scheme:dark;--a:#66f3dc;--edge:#2c3740;--muted:#a7b6bf;--surface:#11191f}
+body{margin:0;background:radial-gradient(ellipse 78% 57% at 50% 31%,#17232b,transparent),#080c10;color:#f2f6f8;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+main{width:min(94%,1390px);margin:auto;padding-bottom:20px}
+nav,nav a,.viewtools,.toolrow,.cap,.sources,.motion>div,.logo,#types button{display:flex;align-items:center}
+a,button{color:inherit;transition:background .16s,color .16s,border-color .16s;text-decoration:none;cursor:pointer}
+button,input,textarea{font:inherit}button{border:1px solid var(--edge);border-radius:8px;background:#172127;font-size:.92rem;font-weight:600;padding:9px 14px}button:hover{border-color:#7bc5c1}button:disabled{opacity:.43;cursor:default}a:hover{color:var(--a)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+nav{gap:20px;min-height:72px;font-size:.89rem;color:#b5c3cd}
+nav h1{font-size:1.06rem;margin:0 auto 0 0;color:#edf3f7;font-weight:580;border-left:1px solid #3a444f;padding-left:20px}
+.logo{gap:10px;font:bold 16px/1 Arial;letter-spacing:.075em;color:white}.logo svg{color:var(--a)}
+#switch-lang{border:1px solid var(--edge);border-radius:6px;padding:5px 12px;color:white}
+.stage{position:relative;isolation:isolate;border:1px solid #34404a;border-radius:18px;overflow:hidden;height:clamp(360px,min(51vw,58svh),670px);background:#10171d}
+#model{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#model:active{cursor:grabbing}
+#verdict,.viewtools,#challenge,.drag{position:absolute;z-index:2}
+#verdict{top:5%;left:3%;pointer-events:none;text-shadow:0 2px 9px #020407}
+#part{font:660 clamp(24px,2.6vw,44px)/1.15 system-ui;letter-spacing:-.045em;display:block}
+#state{font-size:clamp(14px,1.22vw,19px);display:block;margin-top:.32rem;letter-spacing:.01em}#state:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;box-shadow:0 0 10px currentColor;border-radius:50%;vertical-align:middle;margin-right:9px;margin-bottom:3px}
+#tip{display:block;font-size:.87rem;color:#becfd7;margin-top:.26rem;max-width:34ch}
+.viewtools{right:2.2%;top:5%;background:#080f15cf;border:1px solid #3a454d;padding:3px;border-radius:9px;gap:3px}
+.viewtools button{background:transparent;color:#c2d1d8;border:0;padding:6px 13px;font-weight:550;border-radius:6px;font-size:.84rem}
+.viewtools button:hover{color:white}.viewtools button[aria-pressed=true]{background:#294346;color:#91fff1}
+#challenge,.drag{bottom:4%;font-size:.8rem;letter-spacing:.03em}
+#challenge{right:2.2%;background:#091118b8;padding:7px 12px;color:#e0e8eb}
+.drag{left:3%;color:#a6b6c0;pointer-events:none}.drag:before{content:"↔";margin-right:8px;color:var(--a)}
+#types{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+#types button{position:relative;min-width:0;gap:3%;border-radius:12px;border:1px solid #2b373f;height:clamp(80px,7.5vw,110px);padding:0 5% 0 0;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 23% 32%,#2a353f,#141c23 75%);font-size:clamp(1rem,1.35vw,1.32rem)}
+#types button[aria-pressed=true]{color:#94fff1;background:linear-gradient(110deg,#1a4145,#102324);border-color:var(--a);box-shadow:inset 0 0 26px #1ac7b114}
+#types button:hover{border-color:#609797}
+#types button[aria-pressed=true]:after{content:"";position:absolute;width:6px;height:6px;background:var(--a);border-radius:50%;right:10px;top:10px;box-shadow:0 0 11px #7afff1}
+.sample{width:56%;height:99%;object-fit:contain;min-width:0;filter:drop-shadow(0 7px 6px #0009)}
+#station,#calculator,.offset,.dims,.motion{display:grid;align-items:center;gap:clamp(12px,2vw,30px)}
+#station{grid-template-columns:1fr minmax(178px,24%);border:1px solid #303940;border-radius:14px;background:linear-gradient(122deg,#151d24,#10171d);padding:18px 24px}
+#calculator{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+.offset{grid-template-columns:1fr 5rem auto;gap:5px;color:#cad8e1;font-size:.9rem}
+.offset label{font-weight:600;white-space:nowrap}.offset label:first-letter{color:var(--a);font-family:monospace;font-size:1rem}
+input[type=number],textarea{min-width:0;width:100%;border:1px solid #34434c;color:#eef8fc;background:#091015;font:500 15px/1.5 ui-monospace,monospace;border-radius:6px;padding:6px 8px}
+input[type=range]{margin:0;width:100%;height:26px;min-width:0;grid-column:1/-1;accent-color:var(--a);cursor:pointer;background:transparent}
+#zero{color:var(--a);white-space:nowrap}
+.motion{gap:4px;grid-template-columns:1fr}
+.motion>div{gap:10px;font:12px ui-monospace,monospace;color:#c3d5dc}
+#depthPct{min-width:4ch;white-space:nowrap;text-align:right}
+#tryFit{padding:12px 18px;background:var(--a);border:0;color:#002321;font-size:1.06rem;font-weight:750;letter-spacing:.02em;box-shadow:0 0 24px #08ffe315;white-space:nowrap}
+#tryFit:hover{background:#b4fff3}
+.toolrow{justify-content:center;flex-wrap:wrap;gap:8px 26px;padding:18px 0;color:#aec0c9;font-size:.9rem}
+#report{background:none;border:0;padding:3px;font:inherit;color:var(--a)}
+.drawers details:not([open]){display:none}
+.drawers details{border:1px solid var(--edge);border-radius:14px;background:var(--surface);max-width:800px;margin:12px auto;scroll-margin:18px}
+summary{list-style:none;border-bottom:1px solid var(--edge);padding:14px 22px;cursor:pointer;font-weight:640}summary:after{content:'×';float:right;color:var(--a);font:22px/1 Arial}summary::-webkit-details-marker{display:none}
+.pad{padding:20px}.pad a{color:var(--a)}.pad h2{font:620 1.15rem/1.35 system-ui;margin:0}.pad p{color:#b9c6d1}.sources{flex-wrap:wrap;gap:12px 20px;margin:16px 0 24px}.cap{justify-content:space-between}
+.dims{grid-template-columns:1.24fr 1fr 1fr;gap:8px;margin:12px 0}.dims.round{grid-template-columns:1fr 1fr}.round #tall,.round input[id$="-height"]{display:none}.readings{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.readings div{flex:1;background:#0b1219;padding:14px;border-radius:7px;white-space:nowrap}.readings b{display:block}.readings span{font-size:.85rem;color:var(--muted)}
+textarea{margin:12px 0;resize:vertical}#batch button{margin-bottom:6px}#batch-summary{color:var(--a)}
+@media(max-width:930px){.offset{grid-template-columns:1fr 4.2rem auto;font-size:.85rem}#station{padding:14px;gap:14px}#calculator{gap:14px}#zero{padding:9px}.offset input{font-size:.85rem}#types{gap:7px}#types button{height:78px}#tip{font-size:.8rem}}
+@media(max-width:760px){
+main{width:95%}nav{gap:12px;min-height:59px;font-size:.81rem}.logo span{display:none}nav h1{border:0;padding:0;font-size:1rem}
+.stage{height:clamp(294px,71vw,420px);border-radius:13px}#part{font-size:22px}#verdict{top:13px;left:13px}#state{font-size:13px;margin-top:3px}#tip{font-size:12px;max-width:38ch}
+.viewtools{top:12px;right:10px;gap:1px}.viewtools button{padding:6px 9px;font-size:12px}
+#challenge,.drag{font-size:12px;bottom:12px}.drag{left:12px}#challenge{padding:6px 10px}
+#types{margin:9px 0;gap:6px}#types button{flex-direction:column;height:84px;gap:0;padding:1px 0 6px;font-size:14px;border-radius:9px}.sample{height:76%;width:100%}
+#types button[aria-pressed=true]:after{right:6px;top:6px;width:4px;height:4px}
+#station{grid-template-columns:1fr;gap:13px;padding:12px}#calculator{grid-template-columns:1fr 1fr auto;gap:12px}
+.motion{grid-template-columns:1fr 1fr;gap:14px}#tryFit{padding:12px 6px}.toolrow{gap:8px 16px;font-size:.84rem;padding:14px 0}
+.pad{padding:13px}.cap h2{font-size:1rem}}
+@media(max-width:590px){
+#calculator{grid-template-columns:1fr 1fr;gap:9px 15px}#station{position:relative;gap:11px;display:flex;flex-direction:column;align-items:stretch}#calculator{order:2}
+.motion{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;padding-right:84px;gap:12px}
+#zero{position:absolute;top:12px;right:12px;height:44px;font-size:.81rem}
+#tryFit{flex:1;min-width:95px;font-size:15px;height:44px}.motion>div{width:42%;gap:4px}.offset{font-size:13px;grid-template-columns:1fr 54px auto;gap:4px}.offset input{padding:5px 4px}.offset label{font-size:12px}.offset small{font-size:11px}.offset label:first-letter{font-size:13px}
+.toolrow{gap:7px 12px;font-size:12px}.sample{height:70%}#types button{height:76px}#tip{font-size:11.5px}.drag{font-size:11px}
+}
+@media(max-width:405px){.offset small{display:none}.offset{grid-template-columns:1fr 53px}.viewtools button{padding:6px 7px}.toolrow{gap:6px 8px}#switch-lang{padding:4px 7px}.motion>div{width:38%}nav{gap:8px}}
 
-:root{--accent:#9cf4ce;--edge:#374451;--muted:#b4c4d2}
-body{background:linear-gradient(166deg,#17222c 0,#0c1016 37rem)}
-main{width:min(1380px,95%);padding-top:1rem}
-.title{margin:1rem 0 1.3rem}.title h1,html:lang(zh) .title h1{font:700 clamp(2rem,3.5vw,3.25rem)/1.2 system-ui;margin:.14em 0}
-.viewport,#calculator{background:#151e28;border-radius:14px}.studio{grid-template-columns:minmax(0,1.85fr) minmax(330px,1fr);gap:14px}
-.stage{min-height:clamp(350px,33vw,545px);background:#0c1016}
-.drag{background:#10161eaa;color:white;padding:4px 9px;border-radius:5px;top:12px;left:10px}
-.studio button{border-color:#3c4956;background:#232e3b;color:#f0f4fa}
-.viewtools button{background:#111922db}#types{padding:9px}
-#types button[aria-pressed=true]{background:#e1e8ec;color:#141b22;border-color:#fff}
-#verdict{background:#141d27;padding:12px 18px;min-height:84px}
-#calculator{padding:18px;gap:.8rem}
-#calculator h2{font-size:1.02rem}
-#calculator input{background:#0e151c}
-#report{background:#293948;color:white;border-color:#495e73}
-.motion{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#101720}
-#tryFit{background:var(--accent);color:#0a2419;min-width:7rem;border:0;letter-spacing:.04em}
-.motion button{flex-shrink:0}.motion input{margin:0;padding:0;min-width:0;flex:1;cursor:pointer;accent-color:var(--accent)}
-.motion span{font:600 13px ui-monospace,monospace;min-width:4ch;text-align:right;color:#c5d6de}
-.readings div{background:#17202b}#model{touch-action:none}
-@media(max-width:910px){.studio{grid-template-columns:1fr}.stage{min-height:clamp(248px,54vw,410px)}#calculator{padding:14px;gap:.6rem}.title p{font-size:.92rem}
-.viewport{position:relative}.viewtools button{min-height:32px}.drag{font-size:11px}#verdict{min-height:0}}
-@media(max-width:540px){.motion{gap:6px;padding:6px 9px}.motion button{padding:6px 9px;font-size:.84rem}#tryFit{min-width:4.8rem}.title small,.drag{display:none}main{width:95%;padding-top:.7rem}nav{font-size:.79rem;gap:.55rem;padding:0 .25rem .6rem}.title{display:block;padding:0 4px;margin:.6rem 0}.title h1,html:lang(zh) .title h1{font-size:1.64rem}.title p{font-size:.87rem}.title a{font-size:.81rem}.viewtools{top:6px;right:7px}.viewtools button{padding:.28rem .55rem;font-size:.77rem}#verdict{padding:.6rem .8rem}#verdict b{font-size:1.02rem}#tip{line-height:1.4;display:block;margin-top:4px}.readings{grid-template-columns:1fr 1fr}#types{padding:6px}#types button{font-size:.84rem;min-height:36px}.offset{gap:.24rem}}
+#verdict.float{background:#071117e8;border:1px solid #ffffff22;padding:11px 15px 12px;border-radius:10px;backdrop-filter:blur(8px);top:3.2%;left:1.65%}
+#verdict.float #part{font-size:1.23rem}.float #state{margin-top:.14rem}
+.stage:has(.float) .drag{border-radius:5px;background:#0a131bd9;padding:4px 8px}
+@media(max-width:590px){#verdict.float{padding:6px 9px;top:8px;left:8px}#verdict.float #part{font-size:.95rem}.float #tip{display:none}#verdict.float #state{font-size:12px}.drag{font-size:11px}}
 
-.viewtools button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}.motion span{white-space:nowrap}#tryFit{white-space:nowrap}#travel{width:0}#challenge{white-space:nowrap}</style>
+@media(max-width:450px){.float #state{max-width:135px}.offset label{white-space:normal}#tip{max-width:26ch}}</style>
 </head>
 <body>
-  <main>
-    <nav aria-label="Site navigation"><a href="./index.html?lang=en" data-zh="未來實驗室">Future Lab</a><a href="./journal-connector-fit-en.html" data-zh="接頭試裝案例">Connector fit case study</a><a id="switch-lang" lang="zh-Hant" href="?lang=zh-Hant">繁中</a></nav>
-    <header class="title"><div><small>FUTURE LAB　 /　 FIT STUDIO　 02</small><h1 data-zh="插頭卡在哪裡？">Where does the plug catch?</h1>
-<p data-zh="按「試插」看哪裡卡住。調整 X、Y 偏移，再試一次，讓插頭順利通過開孔。">Try inserting the plug. Find the obstruction, adjust X and Y, then try again.</p></div><a href="#batch" data-zh="Excel 批次試算 ↓">Excel batch check ↓</a></header>
+  <main><nav><a class="logo" href="./index.html?lang=en"><svg viewBox="0 0 40 40" width="32" fill="currentColor" aria-hidden="true"><path d="M3 32 16 7h8L11 32zm12 0L28 7h8L23 32zm12 0 9-17v17z"/></svg><span>FUTURE LAB</span></a><h1 data-zh="3D 接頭試裝台">3D Connector Lab</h1><a href="#references" data-zh="實物參考">References</a><a id="switch-lang" lang="zh-Hant" href="?lang=zh-Hant">繁中</a></nav>
 <div class="studio">
-<div class="viewport">
-<div id="types" role="group" aria-label="Connector"><button type="button" aria-pressed="true">USB-A</button><button type="button" aria-pressed="false">HDMI</button><button type="button" aria-pressed="false">RJ45</button><button type="button" aria-pressed="false">M12</button></div>
-<div class="stage"><canvas id="model" width="1200" height="800" aria-label="3D connector and panel"></canvas><div class="viewtools"><button type="button" id="zoom">Zoom</button><button type="button" id="angle" data-zh="截面">Section</button><button type="button" id="homeview">3D</button></div><span id="drag" class="drag" data-zh="左右拖曳旋轉">Drag to rotate</span></div>
-<div class="motion"><button id="tryFit" type="button"></button><input type="range" min="0" max="100" value="0" step="1" id="travel" aria-label="Insertion progress"><span id="depthPct">0%</span><button id="challenge" type="button" data-zh="換一題">New challenge</button></div><div id="verdict" role="status"><b id="state"></b><span id="tip"></span></div>
+<div class="stage">
+<canvas id="model" width="1200" height="600" aria-label="3D industrial PC and connector"></canvas>
+<div id="verdict" role="status"><strong id="part">USB-A</strong><b id="state"></b><span id="tip"></span></div>
+<div class="viewtools"><button type="button" id="homeview" data-zh="全機">Full</button><button type="button" id="zoom">Zoom</button><button type="button" id="angle" data-zh="截面">Section</button></div>
+<span id="drag" class="drag">Drag to orbit</span>
+<button id="challenge" type="button" data-zh="⤨　換一題">⤨　Shuffle</button>
 </div>
-<form id="calculator" autocomplete="off">
-<div class="cap"><h2 data-zh="接頭中心偏移">Centre offset</h2><button type="button" id="zero" data-zh="置中">Centre</button></div>
-<div class="offset"><label for="range-width" data-zh="X　左 ↔ 右">X　Left ↔ Right</label><input id="offset-width" aria-label="X (mm)" type="number" min="-1000000" max="1000000" step="0.001" required value="0.5"><small>mm</small><input id="range-width" type="range" min="-2" max="2" step="0.001" value="0.5"></div><div class="offset"><label for="range-height" data-zh="Y　下 ↔ 上">Y　Down ↔ Up</label><input id="offset-height" aria-label="Y (mm)" type="number" min="-1000000" max="1000000" step="0.001" required value="0.4"><small>mm</small><input id="range-height" type="range" min="-2" max="2" step="0.001" value="0.4"></div>
+<div id="types" role="group" aria-label="Connector"><button type="button" aria-pressed="true"><canvas class="sample" aria-hidden="true" width="380" height="192"></canvas><span>USB-A</span></button><button type="button" aria-pressed="false"><canvas class="sample" aria-hidden="true" width="380" height="192"></canvas><span>HDMI</span></button><button type="button" aria-pressed="false"><canvas class="sample" aria-hidden="true" width="380" height="192"></canvas><span>RJ45</span></button><button type="button" aria-pressed="false"><canvas class="sample" aria-hidden="true" width="380" height="192"></canvas><span>M12</span></button></div>
+<div id="station">
+<form id="calculator" autocomplete="off"><div class="offset"><label for="range-width" data-zh="X　左右">X　Horizontal</label><input id="offset-width" aria-label="X (mm)" type="number" min="-1000000" max="1000000" step="0.001" required value="0.5"><small>mm</small><input id="range-width" type="range" min="-2" max="2" step="0.001" value="0.5"></div><div class="offset"><label for="range-height" data-zh="Y　上下">Y　Vertical</label><input id="offset-height" aria-label="Y (mm)" type="number" min="-1000000" max="1000000" step="0.001" required value="0.4"><small>mm</small><input id="range-height" type="range" min="-2" max="2" step="0.001" value="0.4"></div>
+<button type="button" id="zero" data-zh="◎ 置中">◎ Centre</button></form>
+<div class="motion"><button id="tryFit" type="button" data-ready="0"></button><div><input type="range" min="0" max="100" value="0" step="1" id="travel" aria-label="Insertion progress"><span id="depthPct">0%</span></div></div>
+</div>
+</div>
+<noscript>Please enable JavaScript.</noscript>
+<div class="toolrow"><a href="#settings" data-zh="尺寸與間隙">Dimensions</a><button id="report" type="button" data-zh="下載檢查報告 ↓">Get report ↓</button><a href="#batch" data-zh="Excel 批次">Excel batch</a><a href="services.html?lang=en&amp;utm_source=gap_tool&amp;utm_medium=internal&amp;utm_campaign=lab_project#project-contact" data-zh="工程合作 ↗">Work with us ↗</a></div>
+<div class="drawers">
+<details id="settings"><summary data-zh="工程設定">Engineering settings</summary><div class="pad">
 <div class="cap"><h2 data-zh="尺寸（mm）">Dimensions (mm)</h2><button type="button" id="resetFit" data-zh="重設範例">Reset example</button></div>
 <div class="dims"><span></span><span id="wide"></span><span id="tall"></span>
-<span data-zh="開孔最小值">Min opening</span><input id="opening-width" type="number" aria-label="opening width" step="0.001" min="0.001" max="1000000" value="16" required><input id="opening-height" type="number" aria-label="opening height" step="0.001" min="0.001" max="1000000" value="9" required><span data-zh="接頭最大值">Max plug</span><input id="plug-width" type="number" aria-label="plug width" step="0.001" min="0.001" max="1000000" value="14.6" required><input id="plug-height" type="number" aria-label="plug height" step="0.001" min="0.001" max="1000000" value="8.4" required></div>
-<p class="hint" data-zh="尺寸為範例，請依圖面修改。切換接頭會保留各自的輸入，重新載入頁面後清除。">Use your drawing in place of the examples. Each type keeps your edits until you reload this page.</p>
-<div class="actions"><button type="button" id="report" data-zh="下載工程檢查報告">Download fit report</button><button type="button" id="export-gap">CSV</button></div>
-</form></div>
-<div class="readings" id="readings"></div>
-<p class="hint" data-zh="數值為單側間隙，負數表示重疊。報告含目前視角、尺寸和計算結果，可離線開啟並列印為 PDF。尺寸只在此裝置計算。">Negative values indicate overlap. Your offline HTML report includes the current view, inputs and results. Print it to PDF. All dimensions stay on this device.</p>
-<noscript>Please enable JavaScript to calculate clearances.</noscript>
-<section class="notes" aria-labelledby="formula">
-      <h2 id="formula" data-zh="怎麼看結果？">How to read the result</h2>
-      <p data-zh="最小間隙等於開孔與接頭外殼的尺寸差除以二，再減去最大中心偏移量。零表示剛好接觸，重疊表示外殼超出開孔邊緣。">The gap at the tighter edge is half the difference between the opening and plug dimensions, minus the maximum centre offset. Zero means the edges touch at the entered limits. Overlap shows how far the plug extends into the edge.</p>
-      <p data-zh="USB-A、HDMI、RJ45 採矩形外廓，M12 採圓形，徑向間隙等於直徑差的一半減去中心距。只檢查平行直插的截面。還要核對圓角、內縮深度、卡扣和線材空間，並用實物試裝。">USB-A, HDMI and RJ45 use rectangular envelopes. M12 uses half the diameter difference minus the radial offset. All assume straight insertion. Use the component drawing to check corner radii, recess depth, latch access and cable space, then repeat the fit check on the intended parts.</p>
-      <p data-zh="試插百分比表示動畫進度。模型假設插頭與內部插座對準，兩者一起相對面板偏移。金屬前端、插座深度與線材為外觀示意，不判斷電氣接觸、卡扣變形、螺紋鎖合或防水性。">Travel is shown as a percentage of the animation. The plug and socket stay aligned and move together relative to the panel. Nose dimensions, socket depth and cable are illustrative. This does not validate electrical engagement, latch flex, threads or sealing.</p>
-      <details><summary data-zh="查看實物與圖面參考">Hardware and drawing references</summary><p data-zh="以下資料用於參考外觀。預設的外殼和開孔尺寸只用於練習，請依實際料號圖面輸入。">These references inform the appearance. The example housing and cutout dimensions are for practice. Enter your own drawing values.</p>
-      <a href="https://www.adlinktech.com/Products/Download.ashx?file=1699%5CMXE-210_Series_Manual_en_20171201_v1.pdf&amp;isManual=yes&amp;type=MDownload">ADLINK MXE-210</a> · <a href="https://commons.wikimedia.org/wiki/File:Connector_USB_3_IMGP6024_wp.jpg">USB-A</a> · <a href="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8458/BD-02BFMM-SL7A03.pdf#page=179">HDMI</a> · <a href="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6161/MPL8_8K.pdf">8P8C</a> · <a href="https://www.phoenixcontact.com/us/products/1406158">M12</a></details>
-      <p><a href="./journal-connector-fit-en.html?utm_source=gap_tool&amp;utm_medium=internal&amp;utm_campaign=lab_tools#fit-checklist" data-zh="核對實際試裝步驟">Open the physical connector fit checklist</a> · <a href="https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/214/214468/2144680009_sd.pdf#page=7" data-zh="查看原廠配合間隙圖範例（英文）">See an example of a manufacturer's mating-clearance drawing</a></p>
-      <p><span data-zh="若是 USB，組裝後先確認空埠不會誤判通過，再插入已知正常的裝置，記錄實際偵測到的連接埠。">For USB, follow the clearance check with three checks on the assembled unit: verify that an empty port does not pass, connect a known-good device, and record which physical port the test detected. </span><a href="./pec-training/usb-production-test-false-pass-en.html" data-zh="查看 USB 產測案例（英文）">See the USB production-test case and its three checks</a>.</p>
-    </section>
-    <section class="notes"><h2 data-zh="試裝時遇到問題？">Have a fit problem to investigate?</h2><p><a href="services.html?lang=en&amp;utm_source=gap_tool&amp;utm_medium=internal&amp;utm_campaign=lab_project#project-contact" data-zh="填寫機殼合作需求 →">Start an enclosure project brief →</a><span data-zh=" 請描述卡住的位置，不必提供機密圖面或尺寸。"> Describe the interference without sending confidential drawings or dimensions.</span></p><a href="journal.html?lang=en&amp;utm_source=gap_tool&amp;utm_medium=internal&amp;utm_campaign=lab_follow#subscribe" data-zh="訂閱最新工程日誌 ↗">Get new field notes by email ↗</a></section>
-    <section class="notes" id="batch" aria-labelledby="batch-title">
+<span data-zh="開孔最小值">Min opening</span><input form="calculator" id="opening-width" type="number" aria-label="opening width" step="0.001" min="0.001" max="1000000" value="16" required><input form="calculator" id="opening-height" type="number" aria-label="opening height" step="0.001" min="0.001" max="1000000" value="9" required><span data-zh="接頭最大值">Max plug</span><input form="calculator" id="plug-width" type="number" aria-label="plug width" step="0.001" min="0.001" max="1000000" value="14.6" required><input form="calculator" id="plug-height" type="number" aria-label="plug height" step="0.001" min="0.001" max="1000000" value="8.4" required></div>
+<div id="readings" class="readings"></div>
+<p data-zh="示例尺寸，請換成零件圖面數值。負數代表干涉。">Example dimensions. Use your part drawings. Negative values indicate interference.</p>
+<button type="button" id="export-gap" data-zh="下載 CSV">Download CSV</button></div></details>
+<details id="batch"><summary>Excel</summary><div class="pad">
 <h2 id="batch-title" data-zh="矩形開孔批次試算（不適用 M12 圓孔）">Excel batch · Rectangular openings only</h2>
-<p data-zh="依序貼上最小開孔寬、高，最大接頭寬、高，水平、垂直最大偏移量（取絕對值）。單位 mm，請用小數點。每列六欄，用 Tab 或逗號分隔。資料只在瀏覽器內計算。">Paste six columns in mm, separated by tabs or commas. Use minimum opening width and height, maximum plug width and height, then absolute horizontal and vertical offsets. Use a decimal point. Calculations stay in your browser.</p>
+<p data-zh="貼上六欄數值，單位 mm。偏移請填絕對值。">Paste six columns in mm. Use absolute offsets.</p>
 <label for="batch-values" data-zh="開孔寬、高　接頭寬、高　偏移 X、Y">Opening W, H · Plug W, H · Offset X, Y</label>
 <textarea id="batch-values" aria-describedby="batch-summary" rows="4" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="16,9,14.6,8.4,0.5,0.4"></textarea>
 <button id="batch-run" type="button" data-zh="批次試算">Check rows</button>
@@ -137,16 +124,19 @@ main{width:min(1380px,95%);padding-top:1rem}
 <p role="status" id="batch-summary"></p>
 <button type="button" id="batch-fix" aria-controls="batch-values" hidden data-zh="定位錯誤">Go to error</button>
 <button type="button" id="batch-export" hidden data-zh="下載整批結果 CSV">Download batch CSV</button>
-</section>
-    <section class="notes" aria-labelledby="batch-python">
-      <h2 id="batch-python" data-zh="用 Python 批次試算矩形開孔">Check rectangular openings with Python</h2>
-      <p><span data-zh="單筆請用上方試算工具。要一次檢查多組尺寸，請">Use the calculator above for one opening. To screen a table of measurements, </span><a href="https://github.com/mm7382/pec-ai-agent-training/blob/main/connector_clearance.py" data-zh="從 GitHub 下載 Python 3 程式">download the Python 3 script from GitHub</a><span data-zh="，在儲存程式的資料夾中執行以下指令。程式使用標準函式庫，在本機讀取尺寸。"> and run these commands in the directory where you saved it. It uses the standard library and reads the dimensions locally.</span></p>
-      <pre tabindex="0"><code>python3 connector_clearance.py --example &gt; ports.csv
-python3 connector_clearance.py ports.csv &gt; gaps.csv</code></pre>
-      <p data-zh="範例把開孔高度從 9.000 改為 9.200 和 9.600 mm，其他尺寸不變。垂直最小間隙依序為 −0.100、0.000、0.200 mm，輸出應為 overlap（重疊）、touch（接觸）、free（有間隙）。">The examples keep the plug and offsets fixed and increase the opening height from 9.000 to 9.200 to 9.600 mm. Their tighter vertical gaps are −0.100, 0.000 and 0.200 mm. Check that the output labels them <code>overlap</code>, <code>touch</code> and <code>free</code> before replacing the sample rows.</p>
-      <p data-zh="保留表頭，每個接頭填一列。尺寸採用最小開孔、最大接頭外廓與最大偏移量的絕對值，單位為 mm。檢查每列的水平與垂直間隙後，仍需實際試裝。">Use one row per connector and keep the header. Enter the smallest opening, the largest plug envelope and the maximum absolute offsets in millimetres. Review the two axis gaps for each row and test the actual assembly separately.</p>
-    </section>
-  </main>
+</div></details>
+    
+<details id="references"><summary data-zh="實物參考">References</summary><div class="pad">
+<p data-zh="參考下列產品的外觀。畫面為 3D 示意，僅檢查直插外廓，不驗證卡扣、螺紋與電氣接觸。">Visual references only. This model checks straight-in envelope clearance, excluding latches, threads and electrical contact.</p>
+<div class="sources">
+<a target="_blank" rel="noopener" href="https://cdn.adlinktech.com/webupd/products/images/1699/MXE-210_R.jpg">ADLINK MXE-210 ↗</a>
+<a target="_blank" rel="noopener" href="https://media.startech.com/cms/pdfs/usb3saa3mbk_datasheet.pdf">USB-A · StarTech ↗</a>
+<a target="_blank" rel="noopener" href="https://images.monoprice.com/productlargeimages/60794.jpg">HDMI · Monoprice ↗</a>
+<a target="_blank" rel="noopener" href="https://media.startech.com/cms/products/main/n6patc10mbl.b.jpg">RJ45 · StarTech ↗</a>
+<a target="_blank" rel="noopener" href="https://www.phoenixcontact.com/en-us/products/sensor-actuator-cable-sac-5p-m12ms-10-186-bk-1788668">M12 · Phoenix Contact ↗</a></div>
+<a href="./journal-connector-fit-en.html" data-zh="實際試裝案例 →">Read the fit case study →</a>　<a href="https://github.com/mm7382/pec-ai-agent-training/blob/main/connector_clearance.py" data-zh="Python 工具 ↗">Python tool ↗</a>
+</div></details>
+</div></main>
   <script>
     const toggle = document.getElementById('switch-lang');
     const englishTitle = document.title;
@@ -156,7 +146,7 @@ python3 connector_clearance.py ports.csv &gt; gaps.csv</code></pre>
     function renderLanguage(lang = new URLSearchParams(location.search).get('lang')) {
       zh = lang === 'zh-Hant';
       document.documentElement.lang = zh ? 'zh-Hant' : 'en';
-      document.title = zh ? '3D 接頭試插與間隙試算｜未來實驗室' : englishTitle;
+      document.title = zh ? '3D 接頭試裝台｜未來實驗室' : englishTitle;
       for (const [el, en] of labels) el.textContent = zh ? el.dataset.zh : en;
       for (const [el, href] of links) {
         el.setAttribute('href', zh ? href.replace('journal-connector-fit-en.html', 'journal-connector-fit.html').replace('lang=en', 'lang=zh-Hant') : href);
@@ -188,135 +178,105 @@ python3 connector_clearance.py ports.csv &gt; gaps.csv</code></pre>
     const form = document.getElementById('calculator');
 let engine=null,progress=0,anim=0,zoom=1,front=false,failed=false,trial=false;
 function resetTravel(){
- if(anim)cancelAnimationFrame(anim);anim=0;progress=0;trial=false
+ if(progress>0&&!front)zoom=1.72;if(anim)cancelAnimationFrame(anim);anim=0;progress=0;trial=false
 }
 function draw(m){
  const c=$('model'),r=c.getBoundingClientRect(),w=Math.max(260,r.width),h=Math.max(200,r.height);
+ $('part').textContent=names[type];$('verdict').classList.toggle('float',!front&&(progress>0||zoom!==1||Math.abs(yaw-.649)>.08||Math.abs(tilt-.31)>.04));
  const active=!!engine&&!front&&!!m;
  const stopLabel=m&&progress===1&&m.min<=0?(m.min<0?tr('卡住','STOP'):tr('接觸','EDGE')):'';
  const travelText=stopLabel||Math.round(progress*100)+'%';
  $('tryFit').disabled=$('travel').disabled=!engine||!m;
  $('travel').value=Math.round(progress*100);$('depthPct').textContent=travelText;$('travel').setAttribute('aria-valuetext',travelText);
  $('tryFit').textContent=!engine?(failed?tr('截面圖','Section'):tr('載入中','Loading')):progress===1?tr('← 拔出','← Remove'):tr('▶ 試插','▶ Insert');
- $('zoom').textContent=zoom===1?tr('放大','Zoom'):tr('還原','Reset');
+ $('zoom').textContent=tr('特寫','Zoom');
  $('zoom').disabled=!engine;$('homeview').disabled=failed;
  $('challenge').disabled=!m||m.W<=m.P||m.H<=m.Q||Math.max(m.W,m.H)>=999995;
- $('angle').setAttribute('aria-pressed',String(front));$('homeview').setAttribute('aria-pressed',String(!front));
- $('drag').textContent=failed?tr('3D 無法載入，顯示截面','3D unavailable · Section'):front?tr('正面外廓','Front profile'):tr('拖曳旋轉視角','Drag to orbit');
+ $('angle').setAttribute('aria-pressed',String(front));$('homeview').setAttribute('aria-pressed',String(!front&&zoom===1&&progress===0));$('zoom').setAttribute('aria-pressed',String(!front&&(zoom!==1||progress>0)));
+ $('drag').textContent=failed?tr('3D 無法載入，顯示截面','3D unavailable · Section'):front?tr('截面 · mm','Section · mm'):tr('拖曳旋轉視角','Drag to orbit');
  if(m){
- const tested=progress===1?(m.min>0?tr('通過','Clear'):m.min<0?tr('卡住了','Blocked'):tr('剛好碰到','Touching'))+'  /  ':'';
- $('state').textContent=tested+verdict(m);
- $('tip').textContent=progress===1?(m.min>0?tr('外廓通過。換一題，挑戰一次對準。','Envelope clears. Try a new challenge.'):tr('調整 X、Y 或按「置中」，再試插一次。','Adjust X and Y or tap Centre, then try again.')):trial?tr('挑戰：調到不會碰邊，再按試插。','Challenge: adjust until all edges clear, then insert.'):advice(m)
+ const tested=progress===1;
+ const v=precise(Math.abs(m.min));
+ const side=direction(m);
+ $('state').textContent=m.min<0?(tested?tr('卡住了','Blocked'):side)+' · '+tr('干涉 ','Overlap ')+v+' mm':m.min===0?tr('剛好接觸 · 0 mm','Touching · 0 mm'):(tested?tr('通過','Clear'):tr('可試插','Ready'))+tr(' · 間隙 ',' · Gap ')+v+' mm';
+ $('tip').textContent=failed?tr('3D 無法載入，請看截面。','3D unavailable. Showing section.'):m.min>0?(tested?tr('換一題，再試一次。','Try another alignment.'):tr('按試插，檢查能否通過。','Insert to check the fit.')):m.W<=m.P||m.H<=m.Q?tr('請放大開孔。','Enlarge the opening.'):tested?tr('按置中，再試一次。','Centre the plug and try again.'):trial?tr('調整 X、Y，避開紅線。','Adjust X and Y to clear the edge.'):tr('按試插，看哪裡卡住。','Insert to see where it catches.');
  }
  if(!active){drawLegacy(m);return}
- const scale=Math.min(2,Math.max(1,window.devicePixelRatio||1),1500/w);
+ const scale=Math.min(2,Math.max(1.5,window.devicePixelRatio||1),2050/w);
  const cw=Math.round(w*scale),ch=Math.round(h*scale);
  if(c.width!==cw)c.width=cw;if(c.height!==ch)c.height=ch;
  const g=c.getContext('2d');g.setTransform(scale,0,0,scale,0,0);
- const bg=g.createLinearGradient(0,0,w*.2,h);bg.addColorStop(0,'#465262');bg.addColorStop(.49,'#222e3d');bg.addColorStop(1,'#080e15');g.fillStyle=bg;g.fillRect(0,0,w+1,h+1);
+ const bg=g.createRadialGradient(w*.51,h*.48,0,w*.49,h*.54,w*.66);bg.addColorStop(0,'#384b59');bg.addColorStop(.58,'#17252f');bg.addColorStop(1,'#0a1117');g.fillStyle=bg;g.fillRect(0,0,w+1,h+1);
+ g.save();const horizon=h*.42;
+ const fade=g.createLinearGradient(0,horizon,0,h);fade.addColorStop(0,'#aacdd100');fade.addColorStop(1,'#bedef61b');g.lineWidth=.65;g.strokeStyle=fade;
+ g.beginPath();for(let i=-32;i<=32;i++){g.moveTo(w*.52+i*12,horizon);g.lineTo(w*.52+i*68,h)}
+ for(let j=0;j<18;j++){let yy=horizon+(h-horizon)*Math.pow(j/17,2);g.moveTo(0,yy);g.lineTo(w,yy)}
+ g.stroke();g.restore();
  try{
  const layer=engine(c,m,type,yaw,tilt,progress,zoom);
  g.drawImage(layer,0,0,w,h)
  }catch(e){engine=null;failed=true;front=true;console.error(e);draw(m);return}
- const grad=g.createLinearGradient(0,h-40,0,h);grad.addColorStop(0,'transparent');grad.addColorStop(1,'#060b10bc');g.fillStyle=grad;g.fillRect(0,h-40,w,40);
- g.font='600 12px ui-monospace, monospace';g.fillStyle='#ffffff';g.textAlign='left';g.fillText(names[type]+'  /  '+travelText,13,h-12);
- g.textAlign='right';g.fillText('X '+fmt(m.x)+'   Y '+fmt(m.y)+' mm',w-13,h-12)
+ const [ax,ay,ex,ey,pct]=engine.pin;
+ if(pct<.85&&ex>ax&&Math.abs(yaw-.59)<.27&&Math.abs(tilt-.31)<.25){
+ const col=tone(m.min);g.save();g.globalAlpha=.9*(1-pct);g.lineWidth=1.45;g.strokeStyle=col;g.fillStyle=col;
+ const px=ax*w,py=ay*h,dx=ex*w,dy=ey*h;g.lineWidth=w<550?1:1.45;g.beginPath();g.arc(px,py,w<550?2.4:4.2,0,Math.PI*2);g.fill();
+ g.beginPath();g.arc(px,py,w<550?5:8.6,0,Math.PI*2);g.stroke();
+ g.setLineDash([4,5]);g.beginPath();g.moveTo(px+10,py+3);g.lineTo(dx,dy);g.stroke();g.restore()
+ }
 }
 
 function drawLegacy(m){
- const c=$('model'),r=c.getBoundingClientRect(),w=Math.max(260,r.width),h=Math.max(200,r.height),dpr=Math.min(3,Math.max(2,window.devicePixelRatio||1));
- c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
- const g=c.getContext('2d');g.scale(dpr,dpr);
- const bg=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w*.75);
- bg.addColorStop(0,'#254156');bg.addColorStop(1,'#07131f');g.fillStyle=bg;g.fillRect(0,0,w,h);
- for(let x=0;x<w;x+=22)for(let y=0;y<h;y+=22){g.fillStyle='#80ccff26';g.fillRect(x,y,1.2,1.2)}
- if(!m)return;
+ const c=$('model'),r=c.getBoundingClientRect(),w=Math.max(260,r.width),h=Math.max(200,r.height),s=Math.min(2,Math.max(1.5,window.devicePixelRatio||1));
+ c.width=Math.round(w*s);c.height=Math.round(h*s);
+ const g=c.getContext('2d');g.setTransform(s,0,0,s,0,0);
+ g.fillStyle='#09141c';g.fillRect(0,0,w,h);if(!m)return;
  const {W,H,P,Q,x,y,round}=m;
- const unit=Math.max(W,H,P,Q),width=Math.max(W+unit*.92,unit*1.64),height=Math.max(H+unit*.56,unit),depth=unit*.38;
- const ca=Math.cos(yaw),sa=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt);
- const projected=([x,y,z])=>[x*ca-z*sa,-y*ct+(z*ca+x*sa)*st];
- const bounds=[];
- function corners(a,b,z,u=0,v=0){return [[u-a/2,v-b/2,z],[u+a/2,v-b/2,z],[u+a/2,v+b/2,z],[u-a/2,v+b/2,z]]}
- for(const z of [0,-depth])bounds.push(...corners(width,height,z));
- const nose=unit*.23;
- for(const z of [0,nose])bounds.push(...corners(P,Q,z,x,y));
- const xs=bounds.map(p=>projected(p)[0]),ys=bounds.map(p=>projected(p)[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
- const scale=Math.min(w*.87/(maxX-minX),(h-76)/(maxY-minY));
- const point=p=>{let [a,b]=projected(p);return [w/2+(a-(maxX+minX)/2)*scale,h/2+10+(b-(maxY+minY)/2)*scale]};
- function trace(ps){ps.forEach((p,i)=>g[i?'lineTo':'moveTo'](...point(p)));g.closePath()}
- function fill(ps,color,edge,l=1){g.beginPath();trace(ps);g.fillStyle=color;g.fill();if(edge){g.strokeStyle=edge;g.lineWidth=l;g.stroke()}}
- function line(ps,color,l=1){g.beginPath();ps.forEach((p,i)=>g[i?'lineTo':'moveTo'](...point(p)));g.strokeStyle=color;g.lineWidth=l;g.stroke()}
- function grad(colors,vertical=false){let a=g.createLinearGradient(0,0,vertical?0:w,vertical?h:0);colors.forEach((c,i)=>a.addColorStop(i/(colors.length-1),c));return a}
- function ellipse(a,b,z,u=0,v=0){return Array.from({length:96},(_,i)=>[u+a*.5*Math.cos(i*Math.PI/48),v+b*.5*Math.sin(i*Math.PI/48),z])}
- function sides(back,front,colors){
-  let all=back.map((p,i)=>{const j=(i+1)%back.length;return [p,back[j],front[j],front[i]]});
-  all.forEach((face,i)=>{const [a,b,c]=face.map(point);if((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])<0){
-    let color=colors[i%colors.length];fill(face,color,back.length>4?color:'#60859c',.65)
-  }});
- }
- const face=corners(width,height,0),back=corners(width,height,-depth);
- g.save();g.shadowColor='#0009';g.shadowBlur=22;g.shadowOffsetY=14;fill(back,'#0d1721');g.restore();
- sides(back,face,['#132232','#344e63',grad(['#6e8193','#bac7d0','#637587']),'#35495e']);
- for(let i=0;i<11;i++){
-  const X=(i-5)*width*.06;
-  fill([[X,height/2,-depth*.82],[X+width*.018,height/2,-depth*.82],[X+width*.018,height/2,-depth*.22],[X,height/2,-depth*.22]],'#223344')
- }
- fill(face,grad(['#435568','#c1cdd5','#7f92a4','#51677e'],true),'#dceaf4',1.2);
- g.save();g.beginPath();trace(face);g.clip();g.globalAlpha=.13;
- for(let i=0;i<130;i++)line([[-width/2,height*(i/130-.5),0],[width/2,height*(i/130-.5),0]],i%2?'#fff':'#0b1922',.55);g.restore();
- for(let a of [-1,1])for(let b of [-1,1]){
-  const u=a*(width*.5-unit*.103),v=b*(height*.5-unit*.102),q=unit*.074;
-  fill(ellipse(q,q,0,u,v),'#1a2d40','#e2eef8',.8);fill(ellipse(q*.73,q*.73,0,u,v),grad(['#e8edf0','#8795a5'],true));
-  line([[u-q*.23,v-q*.12,0],[u+q*.23,v+q*.12,0]],'#263746',1.6);
- }
- const shape=round?ellipse:corners;
- const hole=shape(W,H,0);fill(hole,'#06111d','#d2dee7',2);
- g.save();g.beginPath();trace(hole);g.clip();fill(shape(W,H,-unit*.04),'#03080e','#495f72',3);g.restore();
- const at=z=>shape(P,Q,z,x,y);
- const metals=Array.from({length:96},(_,i)=>{const k=Math.round(100+88*Math.sin(i*.065)+30*Math.cos(i*.4));return 'rgb('+k+','+(k+9)+','+(k+15)+')'});
- const start=at(0),end=at(nose);
- sides(start,end,round?metals:['#273747','#465c71','#73899c','#31465a']);
- if(round)for(let i=0;i<6;i++)line(ellipse(P,Q,nose*i/6,x,y),'#293f54',1);
- fill(end,grad(['#596b81','#ecf3f7','#778899','#d5e2e9','#6a7b8c']),'#e9f3fa',1);
- const local=ps=>ps.map(([u,v])=>[x+u*P,y+v*Q,nose]);
- const box=(u,v,a,b,col,stroke)=>fill(corners(a*P,b*Q,nose,x+u*P,y+v*Q),col,stroke);
- const gold='#f4bf61';
- if(type===3){
-  fill(ellipse(P*.83,Q*.83,nose,x,y),'#152536','#6b8093',2);
-  fill(ellipse(P*.7,Q*.7,nose,x,y),'#293b4a','#07131e',2);
-  for(const [u,v] of [[0,0],[.17,.17],[.17,-.17],[-.17,.17],[-.17,-.17]])fill(ellipse(P*.09,Q*.09,nose,x+u*P,y+v*Q),gold,'#080e15',1.6);
-  box(0,.34,.09,.075,'#080d14')
- }else if(type===1){
-  fill(local([[-.43,.33],[.43,.33],[.43,-.1],[.31,-.33],[-.31,-.33],[-.43,-.1]]),'#08141e','#454b52',2);
-  box(0,.045,.69,.16,'#3b3834');for(let i=0;i<19;i++)box((i-9)*.034,.045,.019,.13,gold)
- }else if(type===2){
-  fill(local([[-.41,-.29],[-.15,-.29],[-.15,-.42],[.15,-.42],[.15,-.29],[.41,-.29],[.41,.37],[-.41,.37]]),'#071523','#13222e',1);
-  for(let i=0;i<8;i++)box((i-3.5)*.089,.13,.04,.32,gold);
-  box(-.36,-.385,.13,.065,'#66edb3');box(.36,-.385,.13,.065,'#ffbb48')
+ const compact=w<600,top=compact?94:65,bottom=compact?52:54,pad=compact?75:148;
+ const sw=Math.max(W,P+Math.abs(x)*2),sh=Math.max(H,Q+Math.abs(y)*2);
+ const scale=Math.min(Math.max(90,w-pad*2)/sw,(h-top-bottom-34)/sh);
+ const cx=w/2,cy=(h+top-bottom)/2;
+ const lines=(x1,y1,x2,y2,col,l=1)=>{g.strokeStyle=col;g.lineWidth=l;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
+ for(let a=-25;a<=25;a++){lines(cx+22*a,0,cx+22*a,h,'#132735');lines(0,cy+22*a,w,cy+22*a,'#132735')}
+ const rect=(a,b,d,e)=>{
+ if(round){g.moveTo(a+d/2,b);g.arc(a,b,d/2,0,Math.PI*2)}
+ else g.rect(a-d/2,b-e/2,d,e)
+ };
+ const panel=()=>rect(cx,cy,W*scale,H*scale),plug=()=>rect(cx+x*scale,cy-y*scale,P*scale,Q*scale);
+ g.beginPath();g.rect(0,0,w,h);panel();g.fillStyle='#8aabbe16';g.fill('evenodd');
+ g.beginPath();panel();g.strokeStyle='#bccfd9';g.lineWidth=1.6;g.stroke();
+ g.setLineDash([4,5]);lines(0,cy,w,cy,'#839aab75');lines(cx,0,cx,h,'#839aab75');g.setLineDash([]);
+ g.beginPath();plug();g.fillStyle='#36e9dd2e';g.fill();g.strokeStyle='#62e7d1';g.lineWidth=1.7;g.stroke();
+ if(m.min<0){g.save();g.beginPath();plug();g.clip();g.beginPath();g.rect(0,0,w,h);panel();g.fillStyle='#ff4051';g.fill('evenodd');g.restore()}
+ const label=(key,value,ax,ay,tx,ty)=>{
+ const color=tone(value);lines(ax,ay,tx,ty,color);
+ g.beginPath();g.arc(ax,ay,3.1,0,Math.PI*2);g.fillStyle=color;g.fill();
+ const txt=key+' '+precise(value)+(compact?'':' mm');
+ g.font='600 '+(compact?11:14)+'px ui-monospace,monospace';
+ const tw=Math.min(w*.4,g.measureText(txt).width+12);tx=Math.min(w-tw/2-4,Math.max(tw/2+4,tx));
+ g.fillStyle='#081119';g.fillRect(tx-tw/2,ty-11,tw,22);
+ g.textAlign='center';g.textBaseline='middle';g.fillStyle=color;g.fillText(txt,tx,ty,tw-4)
+ };
+ if(round){
+ const a=Math.atan2(-y,x);const edge=W*scale/2;
+ let X=cx+Math.cos(a)*edge,Y=cy+Math.sin(a)*edge;
+ g.lineWidth=4;g.strokeStyle=tone(m.min);g.beginPath();g.arc(cx,cy,edge,a-.21,a+.21);g.stroke();
+ label(tr('徑向','Gap'),m.min,X,Y,X+(Math.cos(a)<0?-1:1)*(compact?48:82),Y);
  }else{
-  box(0,0,.86,.72,'#061120','#5b6571');box(0,.12,.79,.265,'#1482c6');for(let i=0;i<4;i++)box((i-1.5)*.167,.08,.062,.14,gold)
+ const a=W*scale/2,b=H*scale/2,d=compact?41:80;
+ const names=sidesText();
+ m.edges.forEach((v,i)=>{
+ const dir=i===0||i===2?-1:1;
+ if(i<2){if(v<=0)lines(cx+dir*a,cy-b,cx+dir*a,cy+b,tone(v),3);label(names[i],v,cx+dir*a,cy,cx+dir*(sw*scale/2+d),cy)}
+ else{if(v<=0)lines(cx-a,cy+dir*b,cx+a,cy+dir*b,tone(v),3);label(names[i],v,cx,cy+dir*b,cx,cy+dir*(sh*scale/2+19))}
+ })
  }
- // Project the part of the moving profile outside the opening onto the visible connector face.
- if(m.min<=0){
-  const col=m.min<0?'#ff263e':'#ffbf39';
-  g.save();g.beginPath();trace(end);g.clip();g.beginPath();trace(end);trace(shape(W,H,nose));g.fillStyle=col;g.fill('evenodd');g.restore();
-  function hot(ps){g.save();g.shadowColor=col;g.shadowBlur=12;line(ps,col,4);g.restore()}
-  if(!round){
-   for(const [i,j] of [[0,1],[1,2],[2,3],[3,0]])if(m.edges[[3,1,2,0][i]]<=0){hot([end[i],end[j]]);hot([start[i],start[j]])}
-  }else{
-   for(let i=0;i<96;i++){
-    const a=end[i],b=end[(i+1)%96];if(Math.hypot(a[0],a[1])>=W/2-1e-8)line([a,b],col,4)
-   }
-   const u=Math.atan2(y,x);hot([-.05,.05].map(t=>[x+P/2*Math.cos(u+t),y+P/2*Math.sin(u+t),nose]))
-  }
- }
- g.fillStyle='#bdd7e5';g.font='600 12px monospace';g.fillText(names[type]+'   /   '+(yaw||tilt?'3D':'XY'),16,h-13);
- g.textAlign='right';g.fillText('X '+fmt(x)+'   Y '+fmt(y)+' mm',w-15,h-13);
+ const u=cx+x*scale,v=cy-y*scale;
+ lines(u-6,v,u+6,v,'#8afef1',1.5);lines(u,v-6,u,v+6,'#8afef1',1.5);
 }
 const $=id=>document.getElementById(id),tr=(z,e)=>zh?z:e;
 const names=['USB-A','HDMI','RJ45','M12'],presets=[[16,9,14.6,8.4,.5,.4],[18,8.5,16.6,7.5,.85,0],[17,16,15.6,14.6,0,-.9],[18,18,17,17,.4,.4]];
 const keys=['opening-width','opening-height','plug-width','plug-height','offset-width','offset-height'];
-let type=0,yaw=.885,tilt=.32;
+let type=0,yaw=.649,tilt=.31;
 const fmt=n=>Number(n.toFixed(4)).toString();
 const precise=n=>n!==0&&Math.abs(n)<.00005?(n<0?'−':'')+'<0.00005':fmt(n);
 function geometry(values,round){
@@ -356,7 +316,7 @@ function metrics(m){
 function refresh(){
  const round=type===3;
  $('wide').textContent=round?tr('直徑','Diameter'):tr('寬','Width');$('tall').textContent=tr('高','Height');
- form.querySelector('.dims').classList.toggle('round',round);
+ document.querySelector('.dims').classList.toggle('round',round);
  for(const k of ['opening','plug']){
   const h=$(k+'-height');h.disabled=round;if(round)h.value=$(k+'-width').value;
   for(const axis of ['width','height'])$(k+'-'+axis).setAttribute('aria-label',(k==='opening'?tr('開孔最小值','Min opening '):tr('接頭最大值','Max plug '))+$(axis==='width'?'wide':'tall').textContent+' mm')
@@ -412,10 +372,10 @@ form.addEventListener('input',e=>{resetTravel();if(e.target.type==='range')$(e.t
 document.addEventListener('site-language-change',refresh);
 $('export-gap').onclick=()=>{const m=measure();if(m)download(exportCsv(m),'text/csv;charset=utf-8','connector-clearance-mm.csv')};
 $('report').onclick=()=>{const m=measure();if(m)download(report(m),'text/html;charset=utf-8','Fit-'+names[type]+'-'+new Date().toISOString().slice(0,10)+'.html')};
-function showScene(){front=false;yaw=.885;tilt=.32;zoom=1;draw(measure())}
-$('homeview').onclick=showScene;
+function showScene(){front=false;yaw=.649;tilt=.31;zoom=1;draw(measure())}
+$('homeview').onclick=()=>{resetTravel();showScene()};
 $('angle').onclick=()=>{front=true;yaw=tilt=0;draw(measure())};
-$('zoom').onclick=()=>{if(front)showScene();zoom=zoom===1?1.72:1;draw(measure())};
+$('zoom').onclick=()=>{if(front)showScene();zoom=1.72;draw(measure())};
 $('challenge').onclick=()=>{
  const m=measure();if(!m)return;
  const a=Math.random()*Math.PI*2,dx=(m.W-m.P)/2,dy=(m.H-m.Q)/2;
@@ -432,21 +392,33 @@ $('tryFit').onclick=()=>{
  const m=measure();if(!m||!engine)return;
  if(front)showScene();
  if(anim)return;
- const start=progress,end=start===1?0:1,now=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:end?1000:620;
+ const start=progress,end=start===1?0:1,now=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:end?1550:970;
  function move(t){
  const f=duration?Math.min(1,Math.max(0,(t-now)/duration)):1;
  progress=f===1?end:start+(end-start)*f*f*(3-2*f);
  draw(m);anim=f<1&&engine?requestAnimationFrame(move):0
  }anim=requestAnimationFrame(move)
 };
+const panels=['settings','batch','references'];
+function openPanel(id){
+ if(!panels.includes(id))return;
+ for(let p of panels)$(p).open=p===id;
+ requestAnimationFrame(()=>$(id).scrollIntoView({block:'start'}))
+}
+for(const id of panels){
+ $(id).addEventListener('toggle',()=>{if(!$(id).open&&location.hash==='#'+id)history.replaceState(null,'',location.pathname+location.search)});
+ document.querySelector('a[href="#'+id+'"]').onclick=e=>{e.preventDefault();history.replaceState(null,'','#'+id);openPanel(id)}
+}
+window.addEventListener('hashchange',()=>openPanel(location.hash.slice(1)));openPanel(location.hash.slice(1));
+$('settings').addEventListener('input',()=>{resetTravel();refresh()});
 const canvas=$('model');let drag;
 canvas.onpointerdown=e=>{if(front||!engine)return;drag=[e.clientX,e.clientY,yaw,tilt];canvas.setPointerCapture(e.pointerId)};
 canvas.onpointermove=e=>{if(drag){yaw=Math.max(-1.47,Math.min(1.48,drag[2]+(e.clientX-drag[0])*.008));tilt=Math.max(-.85,Math.min(1.1,drag[3]+(e.clientY-drag[1])*.008));draw(measure())}};
 canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
 new ResizeObserver(()=>draw(measure())).observe(canvas);
 refresh();
-Promise.all([import('./fit-studio/vendor/three.module.min.js'),import('./fit-studio/scene.js?v=22')]).then(([T,app])=>{
- engine=app.bench(T);showScene()
+Promise.all([import('./fit-studio/vendor/three.module.min.js'),import('./fit-studio/machine.js?v=32')]).then(([T,app])=>{
+ engine=app.bench(T);engine.catalog(document.querySelectorAll(".sample"));if(front)draw(measure());else showScene()
 }).catch(e=>{console.error(e);failed=true;front=true;yaw=tilt=0;draw(measure())});
   </script>
 <script>(() => {
