@@ -4,7 +4,8 @@
   const lang = params.get('lang') === 'en' ? 'en' : 'zh-Hant';
   const en = lang === 'en';
   const words = en ? {
-    brand:'Future Lab', subscribe:'Get new articles by email', kicker:'FUTURE LAB · SITE INDEX', heading:'Search Future Lab',
+    brand:'Future Lab', subscribe:'Get new articles by email', kicker:'Future Lab · Winter Post　 /　SITE SEARCH', heading:'Send me a keyword',
+    explore:'Start exploring', film:'A Letter in the Stocking ↗', quiz:'What kind of future human are you? ↗', test:'Am I talking to a human or AI? ↗',
     intro:'Find a past article, or follow an idea from a journal to a project or tutorial.',
     keyword:'Search keyword', submit:'Search', try:'Try:', results:'Search results',
     filter:'Filter by category', all:'All', journal:'Learning Journal', lesson:'Learning Resources',
@@ -14,7 +15,8 @@
     empty:q=>`No results for “${q}” in this category. Try another keyword or choose All.`,
     count:(n,q)=>`${n} ${n===1?'result':'results'} for “${q}”`, other:'In Traditional Chinese', first:'BEST MATCH', open:'Open result'
   } : {
-    brand:'未來實驗室', subscribe:'新文章寄給我', kicker:'未來實驗室 · 站內索引', heading:'全站搜尋',
+    brand:'未來實驗室', subscribe:'新文章寄給我', kicker:'未來實驗室・冬日郵局　 /　全站搜尋', heading:'寄給我一個關鍵字',
+    explore:'也可以從這裡開始', film:'聖誕襪裡的信 ↗', quiz:'你是哪一種未來人？ ↗', test:'跟我說話的是人，還是 AI？ ↗',
     intro:'找回想讀的舊文，或從一個關鍵字逛到作品與教學。',
     keyword:'搜尋關鍵字', submit:'搜尋', try:'試試：', results:'搜尋結果',
     filter:'顯示類別', all:'全部', journal:'學習日誌', lesson:'教學分享',
@@ -32,6 +34,11 @@
   const matches = document.querySelector('#matches');
   const status = document.querySelector('#search-status');
   const more = document.querySelector('#more');
+  const discover = document.querySelector('#discover');
+  const heading = document.querySelector('#results-heading');
+  for(const link of discover.querySelectorAll('[data-story]')){
+    link.href = './' + link.dataset.story + (en ? '-en' : '') + '.html?lang=' + lang;
+  }
   const PAGE = 16;
   let loaded, limit = PAGE, updateID = 0;
   document.documentElement.lang = lang;
@@ -145,7 +152,9 @@
     if(push && location.search!==loc(q,type)) history.pushState(null,'',loc(q,type));
     more.hidden = true;
     matches.replaceChildren();
-    if(!q){status.textContent=words.idle;return;}
+    discover.hidden = Boolean(q);
+    heading.textContent = q ? words.results : words.explore;
+    if(!q){status.textContent='';return;}
     status.textContent=words.loading;
     if(!loaded) loaded=fetch('./search-index.json').then(r=>{if(!r.ok)throw new Error();return r.json();});
     let records;
@@ -162,6 +171,7 @@
     limit=PAGE;
     update(true);
   }
+  input.addEventListener('input',()=>{if(!input.value.trim())search()});
   document.querySelector('form').addEventListener('submit',event=>{event.preventDefault();search();});
   document.querySelector('#types').addEventListener('change',search);
   for(const a of document.querySelectorAll('[data-pick]')){

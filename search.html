@@ -7,8 +7,8 @@
   <meta name="description" content="在未來實驗室搜尋學習日誌、教學分享與作品。Search Future Lab journals, tutorials and projects.">
   <meta name="robots" content="noindex,follow">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./search.css?v=editorial1">
-  <script defer src="./search.js?v=editorial1"></script>
+  <link rel="stylesheet" href="./search.css?v=winter2150">
+  <script defer src="./search.js?v=winter2150"></script>
 </head>
 <body>
   <header class="search-header">
@@ -17,8 +17,8 @@
   </header>
   <main>
     <section class="search-intro" aria-labelledby="search-heading">
-      <p class="kicker" data-i18n="kicker">未來實驗室 · 站內索引</p>
-      <h1 id="search-heading" data-i18n="heading">全站搜尋</h1>
+      <p class="kicker" data-i18n="kicker">未來實驗室・冬日郵局　 /　全站搜尋</p>
+      <h1 id="search-heading" data-i18n="heading">寄給我一個關鍵字</h1>
       <p data-i18n="intro">找回想讀的舊文，或從一個關鍵字逛到作品與教學。</p>
       <form id="site-search" role="search" action="./search.html" method="get">
         <input type="hidden" name="lang" id="search-lang" value="zh-Hant">
@@ -48,6 +48,11 @@
           <label><input type="radio" name="type" value="site"><span data-i18n="site">網站頁面</span></label>
         </div>
       </fieldset>
+      <nav id="discover" aria-labelledby="results-heading">
+        <a href="./christmas-letter/" data-site-page="christmas-letter/"><img src="christmas-letter/cover.webp" alt=""><span data-i18n="film">聖誕襪裡的信 ↗</span></a>
+        <a href="./journal-one-message.html" data-story="journal-one-message"><img src="assets/letters/2150/scene-3.webp" alt=""><span data-i18n="quiz">你是哪一種未來人？ ↗</span></a>
+        <a href="./journal-turing-test.html" data-story="journal-turing-test"><img src="assets/journal/turing-test/night-train.webp" alt=""><span data-i18n="test">跟我說話的是人，還是 AI？ ↗</span></a>
+      </nav>
       <ul id="matches" role="list"></ul>
       <button id="more" type="button" data-i18n="more" hidden>顯示更多</button>
       <noscript><p>請開啟 JavaScript 使用搜尋。Enable JavaScript to use search.</p></noscript>
