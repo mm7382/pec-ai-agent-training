@@ -195,11 +195,12 @@ main{width:95%}nav{gap:12px;min-height:59px;font-size:.81rem}.logo span{display:
 <h2 id="batch-python" tabindex="-1" data-zh="用 Python 核對同三筆資料">Check the same three rows with Python</h2>
 <p data-zh="按上方「試算三筆範例」。只改矩形開孔高度，從 9.0、9.2 到 9.6 mm。哪一筆剛好碰到邊緣？">Select “Try three examples” above. Only the opening height changes, from 9.0 to 9.2 to 9.6 mm. Which plug just touches the edge?</p>
 <a href="./connector_clearance.py" download="connector_clearance.py" data-zh="下載 Python 3 程式 ↓">Download the Python 3 script ↓</a>
-<p data-zh="把程式放進空資料夾，在該資料夾開啟終端機。只需 Python 3 標準函式庫。試跑範例請執行兩行。已有自己的 ports.csv 時，放進同一資料夾，只執行第二行。第一行會覆寫尺寸，第二行會覆寫結果。">Save the script in an empty folder and open a terminal there. Python 3 needs no extra packages. Run both lines for the example. If you already have ports.csv, put it in that folder and run only the second line. The first overwrites your inputs, the second overwrites your results.</p>
-<pre><code>python3 connector_clearance.py --example &gt; ports.csv
-python3 connector_clearance.py ports.csv &gt; gaps.csv</code></pre>
+<p data-zh="把新版程式放進空資料夾，在該處開啟終端機。只需 Python 3。試跑範例請執行兩行。已有自己的 ports.csv 時，只執行第二行。">Download the latest script and open a terminal in its folder. Only Python 3 is needed. Run both lines for the example in an empty folder. If you already have ports.csv, run only the second line.</p>
+<pre><code>python3 connector_clearance.py --example -o ports.csv
+python3 connector_clearance.py ports.csv -o gaps.csv</code></pre>
+<p data-zh="整批驗證通過才建立結果檔。-o 不會覆寫舊檔，重算時請換新檔名，例如 gaps-2.csv。若出現 Invalid record 3，請檢查欄名下方第三筆資料。">The script checks all rows before creating the result file. The -o option keeps existing files intact. For another run, use a fresh output name such as gaps-2.csv. If you see “Invalid record 3”, check the third entry below the header.</p>
 <p data-zh="比對 gaps.csv 和網頁下載的結果。三筆水平間隙都是 0.2 mm，垂直間隙依序為 −0.1（重疊）、0（接觸）、0.2 mm（有間隙）。第二筆剛好接觸。">Compare gaps.csv with the browser export. All three X gaps are 0.2 mm. The Y gaps are −0.1 mm (overlap), 0 mm (touch) and 0.2 mm (free). Row 2 just touches.</p>
-<p data-zh="換成自己的矩形開孔尺寸時，保留 ports.csv 第一列欄名，偏移填絕對值，再執行第二行即可。">For your own rectangular openings, keep the header in ports.csv and use absolute offsets. Rerun only the second line.</p>
+<p data-zh="換成自己的矩形開孔尺寸時，保留 ports.csv 第一列欄名，偏移填絕對值。">For your own rectangular openings, keep the header in ports.csv and use absolute offsets.</p>
 </section>
 </div></details>
     

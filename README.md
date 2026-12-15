@@ -66,11 +66,11 @@ A 9 mm cutout around an 8.4 mm plug leaves 0.3 mm per side. Move the plug up 0.4
 - **AI 機殼 CAD 實作 / AI enclosure CAD exercise** · 下載可開啟的機殼托盤 STEP（毫米），跟著檢查板柱、風扇孔與 I/O 開口。Download the sample STEP and follow the CAD checks before moving on to assembly clearance. [繁中教學](https://mm7382.github.io/pec-ai-agent-training/pec-training/learn-sculta.html?utm_source=github&utm_medium=referral&utm_campaign=sculta_step) · [English tutorial](https://mm7382.github.io/pec-ai-agent-training/pec-training/learn-sculta-en.html?utm_source=github&utm_medium=referral&utm_campaign=sculta_step) · [STEP](assets/learning/sculta/tray.step) · [原始模型 / Source model](assets/learning/sculta/tray.sculta) · [接頭開孔試算 / Panel clearance calculator](https://mm7382.github.io/pec-ai-agent-training/journal-connector-fit-en.html?utm_source=github&utm_medium=referral&utm_campaign=connector_fit_checklist#fit-clearance)
 - **多組接頭間隙批次檢查 / Batch connector clearance** · [Python 3 離線工具與三組範例 / Offline script and examples](connector_clearance.py) · [開孔與接頭尺寸 / Check dimensions](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html#settings)
   
-  產生範例後修改 CSV，再執行第二行。負值表示干涉，零表示接觸。Edit the generated CSV before running the second command. All dimensions stay on your computer.
+  產生範例後修改 CSV，再執行第二行。負值表示干涉，零表示接觸。整批驗證通過才建立結果，每次重算請換新的輸出檔名。Edit the generated CSV before running the second command. The script checks every row locally before writing results. Use a new output name on each run.
 
   ```sh
-  python3 connector_clearance.py --example > ports-example.csv
-  python3 connector_clearance.py ports-example.csv > gaps.csv
+  python3 connector_clearance.py --example -o ports-example.csv
+  python3 connector_clearance.py ports-example.csv -o gaps.csv
   ```
 
 - **USB 產測驗收 / USB port acceptance** · 空埠、鄰埠、舊紀錄、速率不足，都可能造成判讀錯誤。用六組合成案例練習。Run six synthetic observations through a port-specific acceptance check. [Download the Python exercise](usb_port_acceptance.py) · [英文案例 / English case](https://mm7382.github.io/pec-ai-agent-training/pec-training/usb-production-test-false-pass-en.html) · [繁中案例](https://mm7382.github.io/pec-ai-agent-training/pec-training/usb-production-test-false-pass.html)
