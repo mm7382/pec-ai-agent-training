@@ -8,7 +8,7 @@
   const base='/pec-ai-agent-training/';
   const pagePath=location.pathname;
   const page=pagePath.slice(base.length)||'index.html';
-  const groups=[{"title":["作品","Works"],"pages":["works.html","uwb-lab/","uwb-lab/index.html","journal-one-message.html","journal-one-message-en.html","christmas-letter/","christmas-letter/index.html","worlds.html","yijian-app.html","ziwei-app.html","costume.html"],"items":[["全部作品","All works","works.html"],["波形製造所","Pulse Studio","uwb-lab/",null,"2026-12-15"],["你是哪一種未來人？","What kind of future human are you?","journal-one-message.html","journal-one-message-en.html"],["AI 世界","AI Worlds","worlds.html"],["回來以後","Upon Returning","https://mm7382.github.io/future-world/",null,"2026-11-30"],["聖誕襪裡的信","A Letter in the Stocking","christmas-letter/",null,"2026-12-03"],["易見・2027 年度指南","YiJian · 2027 annual guide","yijian-app.html"],["時來・紫微（含 2027 年度指南）","Shilai Zi Wei (2027 Annual Guide included)","ziwei-app.html"],["古裝留影","Period Costume Portraits","costume.html"]]},{"title":["教學分享","Learning Resources"],"pages":["learning.html","tutorial-library.html"],"items":[["資源總覽","Learning overview","learning.html"],["最新教材","Latest lessons","learning.html#reading-latest"],["教材目錄","Lesson catalog","learning.html#reading-catalog"],["AI 學習雷達","AI Learning Radar","learning.html#learningRadar",null,"2026-12-02","ai-agent-daily.json"]]},{"title":["學習日誌","Learning Journal"],"pages":["journal.html"],"items":[["日誌總覽","Journal overview","journal.html"],["全部文章","All articles","journal.html#topic-all",null,"2026-11-30","journal.html"],["人與 AI","People & AI","journal.html#topic-people"],["未來科技","Future Tech","journal.html#topic-future"],["工程現場","Engineering in Practice","journal.html#topic-engineering"],["創作幕後","Behind the Scenes","journal.html#topic-making"]]},{"title":["關於本站","About this site"],"pages":["about.html","privacy.html"],"items":[["本站介紹","About Future Lab","about.html"],["隱私說明","Privacy","privacy.html"]]},{"title":["技術合作","Technical Collaboration"],"pages":["services.html"],"items":[["合作介紹","Collaboration overview","services.html"],["聯絡方式","Contact","services.html#project-contact"]]}];
+  const groups=[{"title":["作品","Works"],"pages":["works.html","uwb-lab/","uwb-lab/index.html","journal-one-message.html","journal-one-message-en.html","christmas-letter/","christmas-letter/index.html","worlds.html","yijian-app.html","ziwei-app.html","costume.html"],"items":[["全部作品","All works","works.html"],["波形製造所","Pulse Studio","uwb-lab/",null,"2026-12-15"],["你是哪一種未來人？","What kind of future human are you?","journal-one-message.html","journal-one-message-en.html","2026-12-15"],["AI 世界","AI Worlds","worlds.html"],["回來以後","Upon Returning","https://mm7382.github.io/future-world/",null,"2026-11-30"],["聖誕襪裡的信","A Letter in the Stocking","christmas-letter/",null,"2026-12-03"],["易見・2027 年度指南","YiJian · 2027 annual guide","yijian-app.html"],["時來・紫微（含 2027 年度指南）","Shilai Zi Wei (2027 Annual Guide included)","ziwei-app.html"],["古裝留影","Period Costume Portraits","costume.html"]]},{"title":["教學分享","Learning Resources"],"pages":["learning.html","tutorial-library.html"],"items":[["資源總覽","Learning overview","learning.html"],["最新教材","Latest lessons","learning.html#reading-latest"],["教材目錄","Lesson catalog","learning.html#reading-catalog"],["AI 學習雷達","AI Learning Radar","learning.html#learningRadar",null,"2026-12-02","ai-agent-daily.json"]]},{"title":["學習日誌","Learning Journal"],"pages":["journal.html"],"items":[["日誌總覽","Journal overview","journal.html"],["全部文章","All articles","journal.html#topic-all",null,"2026-11-30","journal.html"],["人與 AI","People & AI","journal.html#topic-people"],["未來科技","Future Tech","journal.html#topic-future"],["工程現場","Engineering in Practice","journal.html#topic-engineering"],["創作幕後","Behind the Scenes","journal.html#topic-making"]]},{"title":["關於本站","About this site"],"pages":["about.html","privacy.html"],"items":[["本站介紹","About Future Lab","about.html"],["隱私說明","Privacy","privacy.html"]]},{"title":["技術合作","Technical Collaboration"],"pages":["services.html"],"items":[["合作介紹","Collaboration overview","services.html"],["聯絡方式","Contact","services.html#project-contact"]]}];
   const activeLink=previous.querySelector('a[aria-current]');
   const activePage=activeLink ? new URL(activeLink.href).pathname.slice(base.length) : page;
   const style=document.createElement('style');
@@ -40,10 +40,11 @@
   }
   registerLink(home,'首頁','Home','index.html');
   const now=Date.now();
+  const newBadgeDays=7;
   const isRecent=(date)=>{
    if(!date)return false;
    const age=now-Date.parse(date.length===10?date+'T00:00:00+08:00':date);
-   return age>=0&&age<30*86400000;
+   return age>=0&&age<newBadgeDays*86400000;
   };
   for(const group of groups){
    const details=document.createElement('details');
@@ -100,8 +101,8 @@
    nav.setAttribute('aria-label',english?'Main navigation':'主要分頁');
    for(const [element,zh,en] of texts)element.textContent=english?en:zh;
    for(const badge of badges){
-    badge.textContent=english?'N':'新';
-    badge.title=english?'Updated in the past 30 days':'近 30 天有更新';
+    badge.textContent=english?'New':'新';
+    badge.title=english?`Updated in the past ${newBadgeDays} days`:`近 ${newBadgeDays} 天有更新`;
    }
    for(const [link,path,englishPath] of links){
     const url=new URL(english&&englishPath?englishPath:path,new URL(base,location.origin));
