@@ -175,6 +175,7 @@ main{width:95%}nav{gap:12px;min-height:59px;font-size:.81rem}.logo span{display:
 <div class="dims"><span></span><span id="wide"></span><span id="tall"></span>
 <span data-zh="開孔最小值">Min opening</span><input form="calculator" id="opening-width" type="number" aria-label="opening width" step="0.001" min="0.001" max="1000000" value="16" required><input form="calculator" id="opening-height" type="number" aria-label="opening height" step="0.001" min="0.001" max="1000000" value="9" required><span data-zh="接頭最大值">Max plug</span><input form="calculator" id="plug-width" type="number" aria-label="plug width" step="0.001" min="0.001" max="1000000" value="14.6" required><input form="calculator" id="plug-height" type="number" aria-label="plug height" step="0.001" min="0.001" max="1000000" value="8.4" required></div>
 <div id="readings" class="readings"></div>
+<p id="radial-note" hidden></p>
 <p data-zh="示例尺寸，請換成圖面數值。負數代表干涉。超出面板範圍時，3D 會縮放示意，請以截面與數值為準。">Use dimensions from your drawings. Negative values mean interference. Oversize 3D parts are scaled to fit. Check the section and numeric results.</p>
 <button type="button" id="export-gap" data-zh="下載 CSV">Download CSV</button></div></details>
 <details id="batch"><summary data-zh="批次試算 · Excel 與 Python">Batch checks · Excel &amp; Python</summary><div class="pad">
@@ -277,7 +278,7 @@ function draw(m){
  $('drag').textContent=failed?tr('3D 無法載入，顯示截面','3D unavailable · Section'):front?tr('截面 · mm','Section · mm'):tr('拖曳旋轉 · 點 ⏻ 開關機','Drag to orbit · Tap ⏻ for power');
  if(m){
  const tested=progress===1;
- const v=precise(Math.abs(m.min));
+ const v=magnitude(m.min);
  const side=direction(m);
  $('state').textContent=m.min<0?(tested?tr('卡住了','Blocked'):side)+' · '+tr('干涉 ','Overlap ')+v+' mm':m.min===0?tr('剛好接觸 · 0 mm','Touching · 0 mm'):(tested?tr('通過','Clear'):tr('可試插','Ready'))+tr(' · 間隙 ',' · Gap ')+v+' mm';
  $('tip').textContent=failed?tr('3D 無法載入，請看截面。','3D unavailable. Showing section.'):m.min>0?(tested?tr('可下載報告，或保存這組尺寸。','Get a report or save this setup.'):tr('按試插，檢查能否通過。','Insert to check the fit.')):m.W<=m.P||m.H<=m.Q?tr('請放大開孔。','Enlarge the opening.'):tested?tr('按置中，再試一次。','Centre the plug and try again.'):trial?tr('調整 X、Y，避開紅線。','Adjust X and Y to clear the edge.'):tr('按試插，看哪裡卡住。','Insert to see where it catches.');
@@ -358,12 +359,30 @@ const names=['USB-A','HDMI','RJ45','M12','DB9','DC-3P'],presets=[[16,9,14.6,8.4,
 const keys=['opening-width','opening-height','plug-width','plug-height','offset-width','offset-height'];
 let type=0,yaw=.649,tilt=.31;
 const fmt=n=>Number(n.toFixed(4)).toString();
-const precise=n=>n!==0&&Math.abs(n)<.00005?(n<0?'−':'')+'<0.00005':fmt(n);
+const tiny=n=>n!==0&&Math.abs(n)<.00005;
+const precise=n=>tiny(n)?'≈ '+n.toExponential(2):fmt(n);
+const magnitude=n=>tiny(n)?'<0.00005':fmt(Math.abs(n));
+function radialNote(m){
+ if(!m?.round||m.W<m.P||Math.abs(m.min)>=.00005)return '';
+ const relation=m.min<0?'>':m.min>0?'<':'=';
+ const check='('+Math.abs(m.x)+'² + '+Math.abs(m.y)+'²) mm² '+relation+' '+fmt((m.W-m.P)/2)+'² mm²';
+ return tr('以未四捨五入的數值比較中心距和單邊餘量的平方。','Compare squared centre distance with squared radial allowance before rounding. ')+check+
+  tr('。這是幾何判定，實物仍須核對公差與量測精度。','. Check tolerances and measurement resolution before judging actual parts.');
+}
 function geometry(values,round){
  const [w,h,p,q,a,b]=values.map(n=>Math.round(n*1000));
  const edges=[w-p+2*a,w-p-2*a,h-q-2*b,h-q+2*b].map(v=>v/2000);
- const radius=(w-p)/2,delta=Math.sqrt(a*a+b*b);
- const min=round?(radius-delta)/1000:Math.min(...edges);
+ let min=Math.min(...edges);
+ if(round){
+  const radius=(w-p)/2,delta=Math.hypot(a,b);
+  // Rationalize r - d. Integer micrometres are exact, but their squares
+  // can exceed MAX_SAFE_INTEGER. Subtract before converting back to Number.
+  if(radius>0){
+   const square=v=>BigInt(v)*BigInt(v);
+   const diff=square(w-p)-BigInt(4)*(square(a)+square(b));
+   min=Number(diff)/(4000*(radius+delta));
+  }else min=(radius-delta)/1000;
+ }
  return {W:w/1000,H:h/1000,P:p/1000,Q:q/1000,x:a/1000,y:b/1000,edges,min,round};
 }
 function measure(){
@@ -380,7 +399,7 @@ function direction(m){
 const tone=n=>n<0?'#ff7b85':n===0?'#ffcb6e':'#6ef1c4';
 function verdict(m){
  const v=m.min;
- return direction(m)+' · '+(v<0?tr('干涉 ','Overlap '):v>0?tr('間隙 ','Clearance '):tr('剛好接觸','Touching'))+(v===0?'':precise(Math.abs(v))+' mm')
+ return direction(m)+' · '+(v<0?tr('干涉 ','Overlap '):v>0?tr('間隙 ','Clearance '):tr('剛好接觸','Touching'))+(v===0?'':magnitude(v)+' mm')
 }
 function advice(m){
  const {W,H,P,Q,min,round}=m;
@@ -392,6 +411,10 @@ function advice(m){
 }
 function metrics(m){
  return m.round?[[tr('中心距','Centre distance'),Math.hypot(m.x,m.y)],[tr('最小徑向間隙','Radial gap'),m.min]]:sidesText().map((v,i)=>[v,m.edges[i]])
+}
+function metricText(m,i,v){
+ if(m.round&&i===0&&tiny(m.min))return (m.min<0?'> ':'< ')+fmt((m.W-m.P)/2);
+ return precise(v)
 }
 function refresh(){
  const round=type===3;
@@ -410,10 +433,12 @@ function refresh(){
  $('state').textContent=m?verdict(m):tr('請修正尺寸','Check the dimensions');
  $('state').style.color=m?tone(m.min):'#ffcb6e';$('tip').textContent=m?advice(m):tr('開孔與接頭尺寸須大於零，最多三位小數。','Use positive dimensions with up to three decimal places.');
  caseUI();
+ const note=$('radial-note');
+ note.textContent=radialNote(m);note.hidden=!note.textContent;
  $('readings').replaceChildren();
  if(m)metrics(m).forEach(([key,value],i)=>{
  const item=document.createElement('div'),head=document.createElement('span'),v=document.createElement('b');
- item.style.color=m.round&&!i?'#c8e5ff':tone(value);head.textContent=key;v.textContent=precise(value)+' mm';item.append(head,v);$('readings').append(item)
+ item.style.color=m.round&&!i?'#c8e5ff':tone(value);head.textContent=key;v.textContent=metricText(m,i,value)+' mm';item.append(head,v);$('readings').append(item)
  });
  draw(m)
 }
@@ -436,10 +461,10 @@ function exportCsv(m){
 function report(m){
  const date=new Date().toISOString(),title=tr('接頭裝配間隙檢查報告','Connector clearance report'),mode=m.round?tr('圓形外廓','Circular profile'):tr('矩形外廓','Rectangular envelope');
  const inputs=[[tr('開孔最小尺寸','Minimum opening'),m.round?'Ø '+m.W:m.W+' × '+m.H],[tr('接頭最大尺寸','Maximum plug'),m.round?'Ø '+m.P:m.P+' × '+m.Q],['X (+ →)',m.x],['Y (+ ↑)',m.y]];
- const rows=[...inputs,...metrics(m).map(([k,v])=>[k,precise(v)])].map(([k,v])=>'<tr><th>'+k+'</th><td>'+v+' mm</td></tr>').join('');
+ const rows=[...inputs,...metrics(m).map(([k,v],i)=>[k,metricText(m,i,v).replaceAll("<","&lt;")])].map(([k,v])=>'<tr><th>'+k+'</th><td>'+v+' mm</td></tr>').join('');
  const eq=m.round?'(D − d) / 2 − √(X² + Y²)':'min((W − w) / 2 − |X|, (H − h) / 2 − |Y|)';
  const limit=tr('示意外型，依目前輸入值計算。試插進度為示意，未驗證電氣接觸及螺紋鎖合。僅檢查平行直插時的截面間隙，未計旋轉、圓角、深度、卡扣及線材彎曲。負值表示重疊。須依零件圖面與實物確認。','Illustrative shape and travel. Electrical contact and thread engagement are not checked. Straight insertion only. Rotation, radii, depth, clips and cable bend are excluded. Negative means overlap. Verify drawings and real parts.');
- return '<!doctype html><html lang="'+(zh?'zh-Hant':'en')+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>body{margin:4% auto;padding:0 4%;max-width:730px;font:16px/1.45 system-ui;color:#142439}h1{font-size:26px}h2{color:'+(m.min<0?'#b3172a':'#075361')+'}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:5px;border-bottom:1px solid #ccd4de}td{text-align:right}img{display:block;max-width:100%;max-height:270px;margin:12px auto}small{color:#475464}@media print{body{margin:0;font-size:11pt}img{max-height:58mm}}</style><body><small>FUTURE LAB　 /　FIT STUDIO　 ·　'+date+'</small><h1>'+title+' · '+portTitle()+'</h1><h2>'+verdict(m)+'</h2><p>'+advice(m).replaceAll('<','&lt;')+'</p><img alt="3D" src="'+$('model').toDataURL('image/png')+'"><table>'+rows+'</table><p>'+mode+'　'+eq+'</p><small>'+limit+'</small></body></html>'
+ return '<!doctype html><html lang="'+(zh?'zh-Hant':'en')+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>body{margin:4% auto;padding:0 4%;max-width:730px;font:16px/1.45 system-ui;color:#142439}h1{font-size:26px}h2{color:'+(m.min<0?'#b3172a':'#075361')+'}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:5px;border-bottom:1px solid #ccd4de}td{text-align:right}img{display:block;max-width:100%;max-height:270px;margin:12px auto}small{color:#475464}@media print{body{margin:0;font-size:11pt}img{max-height:58mm}}</style><body><small>FUTURE LAB　 /　FIT STUDIO　 ·　'+date+'</small><h1>'+title+' · '+portTitle()+'</h1><h2>'+verdict(m).replaceAll('<','&lt;')+'</h2><p>'+advice(m).replaceAll('<','&lt;')+'</p><img alt="3D" src="'+$('model').toDataURL('image/png')+'"><table>'+rows+'</table><p>'+mode+'　'+eq+'</p>'+(radialNote(m)?'<p>'+radialNote(m).replaceAll('<','&lt;')+'</p>':'')+'<small>'+limit+'</small></body></html>'
 }
 const socketNames=['USB 1','USB 2','USB 3','USB 4','HDMI','LAN 1','LAN 2','M12','COM 1','COM 2','DC IN'];
 const families=[0,0,0,0,1,2,2,3,4,4,5],lastPort=[0,4,5,7,8,10];
