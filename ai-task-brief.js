@@ -103,8 +103,16 @@
         starts.some((i, k) => lines[i] !== headings[k] || lines[i - 1] !== '' || lines[i + 1] !== '')) {
       return null;
     }
-    const values = starts.map((i, k) => lines.slice(i + 2, starts[k + 1]).join('\n').trim());
-    if (values.some(value => !value || value.includes('\0'))) return null;
+    // Remove only the separator emitted by render(). Indented code and
+    // Markdown hard breaks depend on whitespace at the edges of a field.
+    const values = starts.map((i, k) => {
+      const next = starts[k + 1];
+      const end = next === undefined
+        ? lines.length - (lines[lines.length - 1] === '' ? 1 : 0)
+        : next - 1;
+      return lines.slice(i + 2, end).join('\n');
+    });
+    if (values.some(value => !value.trim() || value.includes('\0'))) return null;
     return values.map(value => value === source.empty ? '' : value);
   }
 
@@ -137,7 +145,7 @@
   function render() {
     const copy = translations[language];
     const sections = fields.map((field, index) =>
-      `## ${copy.labels[index]}\n\n${field.value.trim() || copy.empty}`
+      `## ${copy.labels[index]}\n\n${field.value.trim() ? field.value : copy.empty}`
     );
     output.value = [`# ${copy.title}`, ...sections].join('\n\n') + '\n';
     exampleButton.disabled = fields.some(field => field.value.length > 0);
