@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>3D connector fit simulator & clearance calculator | Future Lab</title>
-  <meta name="description" content="Explore USB-A, HDMI, RJ45 and M12 panel clearances in 3D. Adjust offsets, locate interference and export an engineering report. Includes Excel batch checks for rectangular openings.">
+  <meta name="description" content="Test USB-A, HDMI, RJ45, M12, DB9 and three-pin DC cables on 11 industrial PC ports in 3D. Adjust offsets, locate interference and export an engineering report. Includes Excel batch checks for rectangular openings.">
   <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html">
   <link rel="icon" href="./favicon.svg">
   <script defer src="/assets/site-analytics.js"></script>
@@ -85,10 +85,45 @@ main{width:95%}nav{gap:12px;min-height:59px;font-size:.81rem}.logo span{display:
 .stage:has(.float) .drag{border-radius:5px;background:#0a131bd9;padding:4px 8px}
 @media(max-width:590px){#verdict.float{padding:6px 9px;top:8px;left:8px}#verdict.float #part{font-size:.95rem}.float #tip{display:none}#verdict.float #state{font-size:12px}.drag{font-size:11px}}
 
-@media(max-width:450px){.float #state{max-width:135px}.offset label{white-space:normal}#tip{max-width:26ch}}</style>
+@media(max-width:450px){.float #state{max-width:135px}.offset label{white-space:normal}#tip{max-width:26ch}}
+.workbar{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.workbar p{margin:0 auto 0 0;line-height:1.55;font-size:clamp(13px,1.18vw,16px);color:#c6d5df}
+.workbar label{font-size:13px;color:#adbdc9;white-space:nowrap}
+#sockets,#power{font:600 13px system-ui;color:#e4f0f7;border:1px solid #36444c;border-radius:8px;background:#10191f;padding:0 10px;height:36px;cursor:pointer}
+#sockets{margin-left:7px}#power{min-width:92px;white-space:nowrap}
+#power[aria-pressed=true]{color:#8cffdc;background:#11322e;border-color:#296556}
+#power:hover,#sockets:hover{border-color:var(--a)}
+#types{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:12px 0}
+#types button{height:clamp(76px,6.8vw,96px);font-size:clamp(.8rem,1.1vw,1rem);padding:0 6px 0 0;gap:0}
+#types .sample{width:60%;height:92%}
+@media(max-width:1080px){
+ #types button{flex-direction:column;height:81px;padding:2px 0 6px}
+ #types .sample{width:99%;height:72%}
+ #types button[aria-pressed=true]:after{top:6px;right:6px;width:4px;height:4px}
+}
+@media(max-width:850px){
+ .workbar{gap:8px}.workbar p{font-size:13px}
+ #power,#sockets{font-size:12px;height:34px;min-width:0}
+}
+@media(max-width:640px){
+ .workbar{display:grid;grid-template-columns:1fr auto;margin-bottom:9px;gap:8px}
+ .workbar p{grid-column:1/-1;font-size:13px}.workbar label{display:flex;align-items:center}
+ #sockets{min-width:110px}#power{min-width:88px}
+ #types{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}
+ #types button{height:50px;flex-direction:row;font-size:12px;gap:0;padding:0 4px 0 0}
+ #types .sample{width:55%;height:97%}
+ #part{font-size:17px}#state{font-size:12px}
+ #tip{max-width:42ch;font-size:11px}
+}
+@media(max-width:370px){#types button{font-size:11px}#types .sample{width:51%}#part{font-size:15px}}
+</style>
 </head>
 <body>
-  <main><nav><a class="logo" href="./index.html?lang=en"><svg viewBox="0 0 40 40" width="32" fill="currentColor" aria-hidden="true"><path d="M3 32 16 7h8L11 32zm12 0L28 7h8L23 32zm12 0 9-17v17z"/></svg><span>FUTURE LAB</span></a><h1 data-zh="3D 接頭試裝台">3D Connector Lab</h1><a href="#references" data-zh="實物參考">References</a><a id="switch-lang" lang="zh-Hant" href="?lang=zh-Hant">繁中</a></nav>
+  <main><nav><a class="logo" href="./index.html?lang=en"><svg viewBox="0 0 40 40" width="32" fill="currentColor" aria-hidden="true"><path d="M3 32 16 7h8L11 32zm12 0L28 7h8L23 32zm12 0 9-17v17z"/></svg><span>FUTURE LAB</span></a><h1 data-zh="3D 接頭試裝台">3D Connector Lab</h1><a href="#references" data-zh="實物參考">References</a><a id="switch-lang" lang="zh-Hant" href="?lang=zh-Hant">繁中</a></nav><div class="workbar">
+<p data-zh="打樣前，先看接頭會不會卡到機殼。點機身上的插座換線，調整偏移後按「試插」。">Check for clashes before building a prototype. Pick a port on the PC, adjust the offset and press Insert.</p>
+<label><span data-zh="測試孔位">Test port</span><select id="sockets"><option value="0">USB 1</option><option value="1">USB 2</option><option value="2">USB 3</option><option value="3">USB 4</option><option value="4">HDMI</option><option value="5">LAN 1</option><option value="6">LAN 2</option><option value="7">M12</option><option value="8">COM 1</option><option value="9">COM 2</option><option value="10">DC IN</option></select></label>
+<button type="button" id="power" aria-pressed="true">⏻ ON</button>
+</div>
 <div class="studio">
 <div class="stage">
 <canvas id="model" width="1200" height="600" aria-label="3D industrial PC and connector"></canvas>
@@ -97,7 +132,7 @@ main{width:95%}nav{gap:12px;min-height:59px;font-size:.81rem}.logo span{display:
 <span id="drag" class="drag">Drag to orbit</span>
 <button id="challenge" type="button" data-zh="⤨　換一題">⤨　Shuffle</button>
 </div>
-<div id="types" role="group" aria-label="Connector"><button type="button" aria-pressed="true"><canvas class="sample" aria-hidden="true" width="380" height="192"></canvas><span>USB-A</span></button><button type="button" aria-pressed="false"><canvas class="sample" aria-hidden="true" width="380" height="192"></canvas><span>HDMI</span></button><button type="button" aria-pressed="false"><canvas class="sample" aria-hidden="true" width="380" height="192"></canvas><span>RJ45</span></button><button type="button" aria-pressed="false"><canvas class="sample" aria-hidden="true" width="380" height="192"></canvas><span>M12</span></button></div>
+<div id="types" role="group" aria-label="Connector"><button type="button" aria-pressed="true"><canvas class="sample" aria-hidden="true" width="380" height="192"></canvas><span>USB-A</span></button><button type="button" aria-pressed="false"><canvas class="sample" aria-hidden="true" width="380" height="192"></canvas><span>HDMI</span></button><button type="button" aria-pressed="false"><canvas class="sample" aria-hidden="true" width="380" height="192"></canvas><span>RJ45</span></button><button type="button" aria-pressed="false"><canvas class="sample" aria-hidden="true" width="380" height="192"></canvas><span>M12</span></button><button type="button" aria-pressed="false"><canvas class="sample" aria-hidden="true" width="380" height="192"></canvas><span>DB9</span></button><button type="button" aria-pressed="false"><canvas class="sample" aria-hidden="true" width="380" height="192"></canvas><span>DC 3P</span></button></div>
 <div id="station">
 <form id="calculator" autocomplete="off"><div class="offset"><label for="range-width" data-zh="X　左右">X　Horizontal</label><input id="offset-width" aria-label="X (mm)" type="number" min="-1000000" max="1000000" step="0.001" required value="0.5"><small>mm</small><input id="range-width" type="range" min="-2" max="2" step="0.001" value="0.5"></div><div class="offset"><label for="range-height" data-zh="Y　上下">Y　Vertical</label><input id="offset-height" aria-label="Y (mm)" type="number" min="-1000000" max="1000000" step="0.001" required value="0.4"><small>mm</small><input id="range-height" type="range" min="-2" max="2" step="0.001" value="0.4"></div>
 <button type="button" id="zero" data-zh="◎ 置中">◎ Centre</button></form>
@@ -112,7 +147,7 @@ main{width:95%}nav{gap:12px;min-height:59px;font-size:.81rem}.logo span{display:
 <div class="dims"><span></span><span id="wide"></span><span id="tall"></span>
 <span data-zh="開孔最小值">Min opening</span><input form="calculator" id="opening-width" type="number" aria-label="opening width" step="0.001" min="0.001" max="1000000" value="16" required><input form="calculator" id="opening-height" type="number" aria-label="opening height" step="0.001" min="0.001" max="1000000" value="9" required><span data-zh="接頭最大值">Max plug</span><input form="calculator" id="plug-width" type="number" aria-label="plug width" step="0.001" min="0.001" max="1000000" value="14.6" required><input form="calculator" id="plug-height" type="number" aria-label="plug height" step="0.001" min="0.001" max="1000000" value="8.4" required></div>
 <div id="readings" class="readings"></div>
-<p data-zh="示例尺寸，請換成零件圖面數值。負數代表干涉。">Example dimensions. Use your part drawings. Negative values indicate interference.</p>
+<p data-zh="示例尺寸，請換成圖面數值。負數代表干涉。超出面板範圍時，3D 會縮放示意，請以截面與數值為準。">Use dimensions from your drawings. Negative values mean interference. Oversize 3D parts are scaled to fit. Check the section and numeric results.</p>
 <button type="button" id="export-gap" data-zh="下載 CSV">Download CSV</button></div></details>
 <details id="batch"><summary>Excel</summary><div class="pad">
 <h2 id="batch-title" data-zh="矩形開孔批次試算（不適用 M12 圓孔）">Excel batch · Rectangular openings only</h2>
@@ -181,7 +216,11 @@ function resetTravel(){
 }
 function draw(m){
  const c=$('model'),r=c.getBoundingClientRect(),w=Math.max(260,r.width),h=Math.max(200,r.height);
- $('part').textContent=names[type];$('verdict').classList.toggle('float',!front&&(progress>0||zoom!==1||Math.abs(yaw-.649)>.08||Math.abs(tilt-.31)>.04));
+ $('sockets').value=String(slot);
+ $('power').setAttribute('aria-pressed',String(power));$('power').disabled=!engine||front||!m;
+ $('power').textContent=power?tr('⏻ 已開機','⏻ ON'):tr('⏻ 已關機','⏻ OFF');
+ $('power').title=power?tr('按機身或這裡關機','Click here or on the PC to switch off'):tr('按機身或這裡開機','Click here or on the PC to switch on');
+ $('part').textContent=portTitle();$('verdict').classList.toggle('float',!front&&(progress>0||zoom!==1||Math.abs(yaw-.649)>.08||Math.abs(tilt-.31)>.04));
  const active=!!engine&&!front&&!!m;
  const stopLabel=m&&progress===1&&m.min<=0?(m.min<0?tr('卡住','STOP'):tr('接觸','EDGE')):'';
  const travelText=stopLabel||Math.round(progress*100)+'%';
@@ -192,7 +231,7 @@ function draw(m){
  $('zoom').disabled=!engine;$('homeview').disabled=failed;
  $('challenge').disabled=!m||m.W<=m.P||m.H<=m.Q||Math.max(m.W,m.H)>=999995;
  $('angle').setAttribute('aria-pressed',String(front));$('homeview').setAttribute('aria-pressed',String(!front&&zoom===1&&progress===0));$('zoom').setAttribute('aria-pressed',String(!front&&(zoom!==1||progress>0)));
- $('drag').textContent=failed?tr('3D 無法載入，顯示截面','3D unavailable · Section'):front?tr('截面 · mm','Section · mm'):tr('拖曳旋轉視角','Drag to orbit');
+ $('drag').textContent=failed?tr('3D 無法載入，顯示截面','3D unavailable · Section'):front?tr('截面 · mm','Section · mm'):tr('拖曳旋轉 · 點 ⏻ 開關機','Drag to orbit · Tap ⏻ for power');
  if(m){
  const tested=progress===1;
  const v=precise(Math.abs(m.min));
@@ -211,15 +250,15 @@ function draw(m){
  const halo=g.createRadialGradient(w*.53,h*.48,w*.12,w*.52,h*.54,w*.66);
  halo.addColorStop(0,'#798b9417');halo.addColorStop(1,'#02070c99');g.fillStyle=halo;g.fillRect(0,0,w+1,h+1);
  try{
- const layer=engine(c,m,type,yaw,tilt,progress,zoom);
+ const layer=engine(c,m,type,yaw,tilt,progress,zoom,slot,power);
  g.drawImage(layer,0,0,w,h)
  }catch(e){engine=null;failed=true;front=true;console.error(e);draw(m);return}
  const [ax,ay,ex,ey,pct]=engine.pin;
- if(pct<.85&&ex>ax&&Math.abs(yaw-.59)<.27&&Math.abs(tilt-.31)<.25){
+ if(pct<.85&&Math.abs(ex-ax)>.005&&Math.abs(yaw-.59)<.27&&Math.abs(tilt-.31)<.25){
  const col=tone(m.min);g.save();g.globalAlpha=.9*(1-pct);g.lineWidth=1.45;g.strokeStyle=col;g.fillStyle=col;
  const px=ax*w,py=ay*h,dx=ex*w,dy=ey*h;g.lineWidth=w<550?1:1.45;g.beginPath();g.arc(px,py,w<550?2.4:4.2,0,Math.PI*2);g.fill();
  g.beginPath();g.arc(px,py,w<550?5:8.6,0,Math.PI*2);g.stroke();
- g.setLineDash([4,5]);g.beginPath();g.moveTo(px+10,py+3);g.lineTo(dx,dy);g.stroke();g.restore()
+ g.setLineDash([4,5]);g.beginPath();g.moveTo(px+Math.sign(ex-ax)*10,py+3);g.lineTo(dx,dy);g.stroke();g.restore()
  }
 }
 
@@ -272,7 +311,7 @@ function drawLegacy(m){
  lines(u-6,v,u+6,v,'#8afef1',1.5);lines(u,v-6,u,v+6,'#8afef1',1.5);
 }
 const $=id=>document.getElementById(id),tr=(z,e)=>zh?z:e;
-const names=['USB-A','HDMI','RJ45','M12'],presets=[[16,9,14.6,8.4,.5,.4],[18,8.5,16.6,7.5,.85,0],[17,16,15.6,14.6,0,-.9],[18,18,17,17,.4,.4]];
+const names=['USB-A','HDMI','RJ45','M12','DB9','DC-3P'],presets=[[16,9,14.6,8.4,.5,.4],[18,8.5,16.6,7.5,.85,0],[17,16,15.6,14.6,0,-.9],[18,18,17,17,.4,.4],[34,15,33,13.7,-.75,0],[16.6,12.4,15.24,11,0,.86]];
 const keys=['opening-width','opening-height','plug-width','plug-height','offset-width','offset-height'];
 let type=0,yaw=.649,tilt=.31;
 const fmt=n=>Number(n.toFixed(4)).toString();
@@ -356,12 +395,31 @@ function report(m){
  const rows=[...inputs,...metrics(m).map(([k,v])=>[k,precise(v)])].map(([k,v])=>'<tr><th>'+k+'</th><td>'+v+' mm</td></tr>').join('');
  const eq=m.round?'(D − d) / 2 − √(X² + Y²)':'min((W − w) / 2 − |X|, (H − h) / 2 − |Y|)';
  const limit=tr('示意外型，依目前輸入值計算。試插進度為示意，未驗證電氣接觸及螺紋鎖合。僅檢查平行直插時的截面間隙，未計旋轉、圓角、深度、卡扣及線材彎曲。負值表示重疊。須依零件圖面與實物確認。','Illustrative shape and travel. Electrical contact and thread engagement are not checked. Straight insertion only. Rotation, radii, depth, clips and cable bend are excluded. Negative means overlap. Verify drawings and real parts.');
- return '<!doctype html><html lang="'+(zh?'zh-Hant':'en')+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>body{margin:4% auto;padding:0 4%;max-width:730px;font:16px/1.45 system-ui;color:#142439}h1{font-size:26px}h2{color:'+(m.min<0?'#b3172a':'#075361')+'}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:5px;border-bottom:1px solid #ccd4de}td{text-align:right}img{display:block;max-width:100%;max-height:270px;margin:12px auto}small{color:#475464}@media print{body{margin:0;font-size:11pt}img{max-height:58mm}}</style><body><small>FUTURE LAB　 /　FIT STUDIO　 ·　'+date+'</small><h1>'+title+' · '+names[type]+'</h1><h2>'+verdict(m)+'</h2><p>'+advice(m).replaceAll('<','&lt;')+'</p><img alt="3D" src="'+$('model').toDataURL('image/png')+'"><table>'+rows+'</table><p>'+mode+'　'+eq+'</p><small>'+limit+'</small></body></html>'
+ return '<!doctype html><html lang="'+(zh?'zh-Hant':'en')+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>body{margin:4% auto;padding:0 4%;max-width:730px;font:16px/1.45 system-ui;color:#142439}h1{font-size:26px}h2{color:'+(m.min<0?'#b3172a':'#075361')+'}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:5px;border-bottom:1px solid #ccd4de}td{text-align:right}img{display:block;max-width:100%;max-height:270px;margin:12px auto}small{color:#475464}@media print{body{margin:0;font-size:11pt}img{max-height:58mm}}</style><body><small>FUTURE LAB　 /　FIT STUDIO　 ·　'+date+'</small><h1>'+title+' · '+portTitle()+'</h1><h2>'+verdict(m)+'</h2><p>'+advice(m).replaceAll('<','&lt;')+'</p><img alt="3D" src="'+$('model').toDataURL('image/png')+'"><table>'+rows+'</table><p>'+mode+'　'+eq+'</p><small>'+limit+'</small></body></html>'
 }
+const socketNames=['USB 1','USB 2','USB 3','USB 4','HDMI','LAN 1','LAN 2','M12','COM 1','COM 2','DC IN'];
+const families=[0,0,0,0,1,2,2,3,4,4,5],lastPort=[0,4,5,7,8,10];
+let slot=0,power=true;
+function portTitle(){
+ return ['USB-A '+(slot+1),'HDMI','RJ45 · '+socketNames[slot],'M12 A','DB9 · '+socketNames[slot],tr('三芯電源','DC IN · 3P')][type]
+}
+function choosePort(n,focus=false){
+ if(!Number.isInteger(n)||n<0||n>=families.length)return;
+ drafts[slot]=keys.map(k=>$(k).value);
+ slot=n;const i=families[n];lastPort[i]=n;
+ const close=focus||(!front&&(zoom!==1||progress>0));
+ if(focus)front=false;
+ yaw=.649;tilt=.31;resetTravel();zoom=close?1.72:1;
+ showConnector(i,drafts[slot]??presets[i])
+}
+$('sockets').onchange=e=>choosePort(+e.target.value);
+function flipPower(){power=!power;draw(measure())}
+$('power').onclick=flipPower;
 Array.from($('types').children).forEach((b,i)=>b.onclick=()=>{
- if(i===type)return;
- drafts[type]=keys.map(k=>$(k).value);
- showConnector(i,drafts[i]??presets[i]);
+ let n=lastPort[i];if(i===type){
+  if(families[slot+1]===type)n=slot+1;else n=families.indexOf(i)
+ }
+ choosePort(n)
 });
 $('zero').onclick=()=>{resetTravel();$('offset-width').value=$('offset-height').value=0;refresh()};
 $('resetFit').onclick=()=>showConnector(type,presets[type]);
@@ -369,7 +427,7 @@ form.addEventListener('submit',e=>e.preventDefault());
 form.addEventListener('input',e=>{resetTravel();if(e.target.type==='range')$(e.target.id.replace('range','offset')).value=e.target.value;refresh()});
 document.addEventListener('site-language-change',refresh);
 $('export-gap').onclick=()=>{const m=measure();if(m)download(exportCsv(m),'text/csv;charset=utf-8','connector-clearance-mm.csv')};
-$('report').onclick=()=>{const m=measure();if(m)download(report(m),'text/html;charset=utf-8','Fit-'+names[type]+'-'+new Date().toISOString().slice(0,10)+'.html')};
+$('report').onclick=()=>{const m=measure();if(m)download(report(m),'text/html;charset=utf-8','Fit-'+socketNames[slot].replace(' ','-')+'-'+new Date().toISOString().slice(0,10)+'.html')};
 function showScene(){front=false;yaw=.649;tilt=.31;zoom=1;draw(measure())}
 $('homeview').onclick=()=>{resetTravel();showScene()};
 $('angle').onclick=()=>{front=true;yaw=tilt=0;draw(measure())};
@@ -410,12 +468,32 @@ for(const id of panels){
 window.addEventListener('hashchange',()=>openPanel(location.hash.slice(1)));openPanel(location.hash.slice(1));
 $('settings').addEventListener('input',()=>{resetTravel();refresh()});
 const canvas=$('model');let drag;
-canvas.onpointerdown=e=>{if(front||!engine)return;drag=[e.clientX,e.clientY,yaw,tilt];canvas.setPointerCapture(e.pointerId)};
-canvas.onpointermove=e=>{if(drag){yaw=Math.max(-1.47,Math.min(1.48,drag[2]+(e.clientX-drag[0])*.008));tilt=Math.max(-.85,Math.min(1.1,drag[3]+(e.clientY-drag[1])*.008));draw(measure())}};
-canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+function hit(e){
+ if(!engine||front||!measure())return null;
+ const r=canvas.getBoundingClientRect();return engine.pick((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)
+}
+canvas.onpointerdown=e=>{
+ if(e.button!==0||!e.isPrimary||front||!engine)return;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,tilt,moved:false};canvas.setPointerCapture(e.pointerId)
+};
+canvas.onpointermove=e=>{
+ if(!drag){canvas.style.cursor=hit(e)!==null?'pointer':'grab';return}
+ if(e.pointerId!==drag.id)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(!drag.moved&&Math.hypot(dx,dy)<5)return;
+ drag.moved=true;canvas.style.cursor='grabbing';
+ yaw=Math.max(-1.47,Math.min(1.48,drag.yaw+dx*.008));tilt=Math.max(-.85,Math.min(1.1,drag.tilt+dy*.008));draw(measure())
+};
+canvas.onpointerup=e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ const click=!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6;
+ drag=null;canvas.style.cursor='grab';
+ if(click){const target=hit(e);if(target==='power')flipPower();else if(target!==null)choosePort(target,true)}
+};
+canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null};
 new ResizeObserver(()=>draw(measure())).observe(canvas);
 refresh();
-Promise.all([import('./fit-studio/vendor/three.module.min.js'),import('./fit-studio/forge.js?v=45')]).then(([T,app])=>{
+Promise.all([import('./fit-studio/vendor/three.module.min.js'),import('./fit-studio/ports.js?v=53')]).then(([T,app])=>{
  engine=app.bench(T);engine.catalog(document.querySelectorAll(".sample"));if(front)draw(measure());else showScene()
 }).catch(e=>{console.error(e);failed=true;front=true;yaw=tilt=0;draw(measure())});
   </script>
