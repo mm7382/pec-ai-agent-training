@@ -35,6 +35,8 @@ function gitDate(file) {
 }
 
 const items = [
+  {"title":"Eden daily challenge · What would two AI residents do next?","link":"https://mm7382.github.io/pec-ai-agent-training/daily-eden-en.html","description":"Would you split up to gather food or wait for your partner? Make one prediction, check the saved simulation log and send a friend the same question without revealing the answer. Seven questions rotate daily.","lang":"en",when:new Date("2026-12-15T03:48:23Z")},
+  {"title":"伊甸園每日一題｜換成你，會等同伴還是分頭採集？","link":"https://mm7382.github.io/pec-ai-agent-training/daily-eden.html","description":"每天花十秒猜一次，答完就能對照 AI 居民的模擬紀錄。把同一題傳給朋友，不會透露你的答案。七題一輪。","lang":"zh-Hant",when:new Date("2026-12-15T03:48:23Z")},
   {
     title: "One timeout. Two bookings? Test a retry with Python and SQLite",
     link: SITE + "ai-task-brief-verification-checklist-en.html",
