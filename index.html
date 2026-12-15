@@ -492,18 +492,6 @@ html.sunlit body.home-issue.atelier.atelier header.christmas-box-office .lab-mai
   background: #14261e
 }
 @media(max-width:620px){html.sunlit body.home-issue.atelier.atelier header.christmas-box-office{background-image:url("assets/campaign/christmas-box-office-mobile.webp") !important;background-size:100% auto;padding-top:67vw}html.sunlit body.home-issue.atelier.atelier header.christmas-box-office .lab-brand{left:12%;width:76%;top:22vw}}
-html.sunlit body.home-issue.atelier.atelier header.christmas-box-office .bo-ticket-link {
-  position: absolute;
-  right: 5%;
-  top: 48%;
-  width: 18%;
-  padding: .28em;
-  background: #e6b970;
-  color: #401e12;
-  text-align: center;
-  transform: rotate(-7deg);
-  font-weight: 700
-}
 @media(max-width:620px){html.sunlit body.home-issue.atelier.atelier header.christmas-box-office .bo-ticket-link{display:none}}
 </style>
 <style id="selected-christmas-art-10">
@@ -627,21 +615,32 @@ html[lang="zh-Hant"] body.atelier .atelier-night-signs :is(h2,.atelier-sign-copy
 <meta name="christmas-finish-4" content="approved-artwork">
 <style>
 @media(min-width:621px) {
-  html[lang="zh-Hant"] body .christmas-box-office .bo-ticket-link {
-    top: 12vw;
-    right: 4%;
-    width: 19%;
-    height: 9vw;
-    display: grid;
-    place-items: center;
-    padding: 0;
-    transform: none;
-    border: 0;
-    background: transparent;
-    color: transparent;
-    box-shadow: none;
+  /* Anchor the link to the printed ticket on the 923 × 225 facade. */
+  html.sunlit body.home-issue header.christmas-box-office .bo-ticket-link {
+    position:absolute;
+    right:5.9%;
+    top:13.45vw;
+    width:16.4%;
+    height:6.2vw;
+    display:grid;
+    place-items:center;
+    padding:0;
+    border:0;
+    transform:rotate(-7deg);
+    color:transparent;
+    background:transparent;
+    box-shadow:none;
+    text-decoration:none;
   }
-  html[lang="zh-Hant"] body .christmas-box-office .bo-ticket-link span { color: transparent; }
+  html[lang="zh-Hant"] .bo-ticket-link span {opacity:0}
+  html[lang^="en"] .bo-ticket-link span[lang="en"] {
+    background:#f2c87d;
+    color:#421d0c;
+    padding:.16em 0;
+    width:90%;
+    text-align:center;
+    font:700 1.94vw/1.35 Georgia,serif;
+  }
   html body .christmas-box-office .bo-ticket-link:focus-visible { outline: 3px solid #fff3ae; }
 }</style>
 <style>html[lang^="en"] .fl-zh,html:not([lang^="en"]) .fl-en{display:none!important}.home-issue .issue-contents a.fl-quick{justify-content:flex-start;gap:.75rem}.issue-contents .fl-quick img{width:65px;height:48px;object-fit:cover;object-position:95% center;border-radius:5px}.fl-quick small{display:block;font-size:.79em;font-weight:400;line-height:1.5}.issue-contents .fl-quick:after{margin-left:auto}</style></head>
