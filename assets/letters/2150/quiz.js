@@ -197,55 +197,18 @@ if(classic){
    '你選了共用溫室，也把合唱錄音寄給全班。假如由你設計這座溫室，你會在花圃旁留一間能打開整面拉門的教室。白天大家在長桌上分苗，傍晚把桌子收起來，隔壁的孩子就有地方練唱。你讓同一棟建築容得下兩種生活。',
    'You chose a shared greenhouse and sent your class a recording of the choir. Imagine adding a classroom beside the planting beds, with a sliding wall that opens onto the garden. Neighbors pot seedlings at long tables by day. In the evening, the tables fold away and the children next door have a place to rehearse.');
  }
- function evidence(id){
-  if(id===0)return architectEvidence();
-  const actions=en?[
-   ['sent Eve the coordinates','gave Eve one more try'],
-   ['saved the sound of the taps','tapped a new rhythm back'],
-   ['broadcast a meeting point','listened for a distant signal'],
-   ['restored Lucy’s familiar pause','let the child invent a cue for Lucy'],
-   ['chose a shared greenhouse','gave each household seeds to try'],
-   ['led the group on a detour','waited for fresh radar data'],
-   ['sent the class its song','sent your younger self the key']
-  ]:[
-   ['直接告訴夏娃水源在哪裡','多給夏娃一次自己找水的機會'],
-   ['錄下對岸的敲擊聲','敲出新節奏，等對岸回應'],
-   ['用廣播通知大家集合','先用接收器聽遠方的訊號'],
-   ['換回會等孩子接話的舊版 Lucy','讓孩子跟新版 Lucy 約定暫停的暗號'],
-   ['讓大家一起照顧同一座溫室','把種子分給各家自己試種'],
-   ['提早帶隊繞路','等下一張雷達圖再決定'],
-   ['把合唱錄音寄給全班','把教室鑰匙寄給年少的自己']
-  ];
-  const order=[[2,0],[1,0],[1,2],[0,1],[0,2],[1,0],[1,2],[0,1]][id];
-  const examples=order.map(axis=>axes[axis].filter(k=>choices[k]===((id>>(2-axis))&1)));
-  const pairs=examples[0].flatMap(a=>examples[1].filter(b=>a!==b).map(b=>[a,b]));
-  const preferred=[[4,2,0,5],[3,1,5,0],[3,4,1,2],[1,5,0,3],[0,2,4,5],[1,3,2,0],[3,4,2,1],[5,2,1,3]][id];
-  const rank=pair=>pair.reduce((v,k)=>v+(preferred.includes(k)?preferred.indexOf(k):6),0);
-  const [a,b]=pairs.sort((x,y)=>rank(x)-rank(y))[0].sort((x,y)=>x-y);
-  const meaning=(en?[
-   null,
-   'You take action while keeping something familiar to guide you.',
-   'When a routine changes, you try a new way to bring people together.',
-   'You would rather try a new idea now and see where it leads.',
-   'You take time to understand what is happening before deciding for the group.',
-   'You pause to notice what you would miss if it disappeared.',
-   'You try new ways to let different people have a say.',
-   'You wait for clues and stay open to a different approach.'
-  ]:[
-   null,
-   '你願意馬上處理問題，也會留住過去對你有用的經驗。',
-   '你想換個做法，也希望大家還能一起參與。',
-   '有了新點子，你傾向先試一次，看看會發生什麼。',
-   '事情牽涉到一群人時，你願意先看清楚狀況，再替大家做決定。',
-   '你願意多停一會兒，留意哪些熟悉的細節值得留下來。',
-   '你願意讓不同的人參與，也樂意調整彼此合作的方式。',
-   '你習慣多看一點線索，再試試原本沒想過的做法。'
-  ])[id];
-  return (en?'You '+actions[a][choices[a]]+' and '+actions[b][choices[b]]+'.':'你選擇'+actions[a][choices[a]]+'，也選擇'+actions[b][choices[b]]+'。')+(en?' ':'')+meaning;
+ // Story question numbers follow the visible quiz (1–7). Always include the gift.
+ function storyFor(id,bank){
+  if(id===0) return {insight:architectEvidence(),letter:bank[choices[6]]};
+  // A page cached before the story bank was introduced has two gift letters.
+  if(Array.isArray(bank)) return {insight:profiles[id][1],letter:bank[choices[6]]};
+  const route=bank.questions.map(q=>'AB'[choices[q-1]]).join('');
+  return bank.stories[route];
  }
  function finish(){
  const id=type(choices),[name,trait,blind,move,letters]=profiles[id];
 
+ const story=storyFor(id,letters);
  const k=invite?choices.findIndex((v,i)=>v!==+invite[i]):-1;
  const q=prompts[k];
  const compare=!invite?'':`<div class="match"><small>${tr('雙人比對','YOUR TWO PATHS')}</small><h2>${name} × ${resultName(invite)}</h2>
@@ -256,12 +219,12 @@ if(classic){
  ${btn('download',tr('海報製作中…','Preparing poster…'),'primary')}</div>
  <div>${compare}<details class="mail"><summary><span>2150.12.31　 ✦　 FUTURE LAB</span><b aria-hidden="true">✧</b><strong>${tr('拆開來自 2150 年的信','Open your letter from 2150')}</strong></summary>
  <article class="letter arrive"><small>2150.12.31　 /　 ${tr('寄給今天的你','TO YOU, TODAY')}</small>
- ${(letters?letters[choices[6]]:[evidence(id),trait,blind]).map(paragraph=>`<p>${paragraph}</p>`).join("")}
+ ${story.letter.map(paragraph=>`<p>${paragraph}</p>`).join("")}
  <p style="text-align:right">— ${tr('來自 2150 年的你','Your future self')}</p></article></details>
  <div class="insight"><small>${tr('你的未來人格','YOUR FUTURE SELF')}　 /　0${id+1}</small><h2>${name}</h2>
- <p>${evidence(id)}</p>
+ <p>${story.insight}</p>
  <p><b>${tr('給你的提醒','Keep in mind')}</b>　${blind}</p>${letters?`<p><b>${tr('可以這樣做','Try this')}</b>　${move}</p>`:''}
- <details><summary>${tr('這個結果怎麼算出來的？','Which choices shaped my profile?')}</summary>${reading()}<small>${tr('每個面向各看三題，其中兩題以上選擇的方向決定該面向。部分題目會重複計入。結果僅供娛樂。','Two or more matching choices out of three decide each theme. Some questions count twice. Just for fun.')}</small></details></div>
+ <details><summary>${tr('這個結果怎麼算出來的？','Which choices shaped my profile?')}</summary>${reading()}<small>${tr('七題共同決定人格。每個面向看三題，取多數方向，部分題目會重複計入。回信依你的選擇虛構，僅供娛樂。','All seven choices shape your profile. Each theme uses the majority of three answers. Some overlap. The letter is fiction inspired by your choices.')}</small></details></div>
  ${sharing(invite&&!paired)}
  ${btn('previous','← '+c.back)} ${btn('reset',c.reset)}</div></div>`;
  poster(id);
