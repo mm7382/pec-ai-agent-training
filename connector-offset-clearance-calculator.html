@@ -59,6 +59,9 @@
         <p>Vertical edge gap <output id="result-height" for="opening-height plug-height offset-height">0.1 mm overlap</output></p>
       </div>
     </form>
+    <div style="margin:1.2rem 0"><button hidden id="export-gap" style="padding:.8rem 1.1rem;background:#ffda9c;color:#211822;border:0;border-radius:6px;font:650 1rem system-ui;cursor:pointer">Download results (.csv)</button>
+    <p id="export-info" role="status">Your dimensions stay in this browser. The file includes both axes and the signed gaps in mm.</p>
+    <a href="journal-connector-fit-en.html?utm_source=gap_tool&amp;utm_medium=internal&amp;utm_campaign=lab_tools#fit-checklist">Check the real assembly →</a></div>
     <noscript><p>The example results are shown above. Enable JavaScript to calculate with your own dimensions.</p></noscript>
     <section class="notes" aria-labelledby="formula">
       <h2 id="formula">How to read the result</h2>
@@ -67,6 +70,7 @@
       <p><a href="./journal-connector-fit-en.html#fit-checklist">Open the physical connector fit checklist</a> · <a href="https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/214/214468/2144680009_sd.pdf#page=7">See an example of a manufacturer's mating-clearance drawing</a></p>
       <p>For USB, follow the clearance check with three checks on the assembled unit: verify that an empty port does not pass, connect a known-good device, and record which physical port the test detected. <a href="./pec-training/usb-production-test-false-pass-en.html">See the USB production-test case and its three checks</a>.</p>
     </section>
+    <section class="notes"><h2>Have a fit problem to investigate?</h2><p><a href="services.html?lang=en&amp;utm_source=gap_tool&amp;utm_medium=internal&amp;utm_campaign=lab_project#project-contact">Start an enclosure project brief →</a> Describe the interference without sending confidential drawings or dimensions.</p><a href="journal.html?lang=en&amp;utm_source=gap_tool&amp;utm_medium=internal&amp;utm_campaign=lab_follow#subscribe">Get new field notes by email ↗</a></section>
     <section class="notes" aria-labelledby="batch-python">
       <h2 id="batch-python">Check a batch of openings with Python</h2>
       <p>Use the calculator above for one opening. To screen a table of measurements, <a href="https://github.com/mm7382/pec-ai-agent-training/blob/main/connector_clearance.py">download the Python 3 script from GitHub</a> and run these commands in the directory where you saved it. It uses the standard library and reads the dimensions locally.</p>
@@ -100,6 +104,20 @@ python3 connector_clearance.py ports.csv &gt; gaps.csv</code></pre>
     form.addEventListener('input', updateResults);
     form.addEventListener('submit', event => event.preventDefault());
     updateResults();
+    const save=document.getElementById('export-gap');
+    save.hidden=false;
+    save.onclick=()=>{
+      if(!form.reportValidity())return;
+      const rows=['axis,opening_min_mm,plug_max_mm,abs_offset_mm,tight_gap_mm,status'];
+      for(const axis of ['width','height']){
+        const [o,p,d]=['opening','plug','offset'].map(field=>Math.round(document.getElementById(field+'-'+axis).valueAsNumber*1000));
+        const g=(o-p-2*d)/2000;
+        rows.push([axis,o/1000,p/1000,d/1000,g.toFixed(4),g<0?'overlap':g>0?'free':'touch'].join(','));
+      }
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(new Blob([rows.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+      link.download='connector-clearance-mm.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+    };
   </script>
 </body>
 </html>

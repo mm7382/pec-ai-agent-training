@@ -372,6 +372,11 @@ html body .workshop-note .trial-samples .bench-mail {
         renderDraft();
       });
     }
+    if(new URLSearchParams(location.search).get('utm_source')==='gap_tool'){
+      prompts.enclosure.en='I am checking a connector opening. The plug catches at __. I have tried __. Could we start by checking __?';
+      prompts.enclosure.zh='我正在確認接頭開孔。插頭會卡在＿＿，已試過＿＿。想先一起確認＿＿，可以嗎？';
+      bench.querySelector('[data-example="enclosure"]')?.click();
+    }
     document.addEventListener('site-language-change', () => {
       renderDraft();
       document.getElementById('copyContactStatus').textContent = '';
