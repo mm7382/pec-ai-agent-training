@@ -95,6 +95,21 @@
     .collab-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .collab-email, .collab-copy { min-height: 38px; box-sizing: border-box; padding: 6px 10px; border: 1px solid #d7ab7d; color: #2a1e14; background: #ffdfb0; font: 650 .92rem/1.5 system-ui, sans-serif; text-decoration: none; }
     .collab-copy { color: #fff2dd; background: transparent; cursor: pointer; }
+    #manualContact:not([hidden]) {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      max-width: 24rem;
+      box-sizing: border-box;
+      margin-top: .4rem;
+      padding: .6rem;
+      border: 1px solid #ddb477;
+      border-radius: .3rem;
+      font: 1rem/1.4 system-ui, sans-serif;
+      color: #322519;
+      background: #fff1d5;
+    }
+    #manualContact:focus { outline: 2px solid #ddb477; outline-offset: 2px; }
     .collab-status:not(:empty) { margin-top: 6px; }
     .workshop :is(summary, a, button):focus-visible { outline: 2px solid #ffe0af; outline-offset: 4px; }
     @media (max-width: 620px) {
@@ -336,7 +351,7 @@ html body #christmas-workbench.trial-samples .bench-mail {
                 <button type="button" data-example="web" aria-pressed="false"><img src="assets/about-project-home.webp" alt="" loading="lazy"><span lang="zh-Hant">小型網頁</span><span lang="en">Small website</span></button>
                 <button type="button" data-example="enclosure" aria-pressed="false"><img src="assets/learning/sculta/tray-isometric.png" alt="" loading="lazy"><span lang="zh-Hant">機構外殼</span><span lang="en">Enclosure</span></button>
                 <button type="button" data-example="film" aria-pressed="false"><img src="assets/learning/christmas-film/ball-in.jpg" alt="" loading="lazy"><span lang="zh-Hant">剪輯短片</span><span lang="en">Short film</span></button>
-                <a class="bench-mail" href="#christmas-mail-slot"><span lang="zh-Hant">寫信</span><span lang="en">Write an email</span></a>
+                <a class="bench-mail" data-static-mail href="#christmas-mail-slot"><span lang="zh-Hant">寫信</span><span lang="en">Write an email</span></a>
               </div>
               <p class="trial-opening" role="status" hidden></p>
             </div>
@@ -347,6 +362,7 @@ html body #christmas-workbench.trial-samples .bench-mail {
               <button class="collab-copy" type="button" id="copyContactAddress"><span lang="zh-Hant">複製信箱</span><span lang="en">Copy email address</span></button>
             </div>
             <p class="collab-status" id="copyContactStatus" role="status" data-user-content></p>
+            <input id="manualContact" type="text" readonly hidden autocomplete="off" spellcheck="false" aria-labelledby="copyContactStatus" data-user-content>
           </section>
         </details>
       </div>
@@ -387,11 +403,11 @@ html body #christmas-workbench.trial-samples .bench-mail {
       const text = prompts[sample][english ? 'en' : 'zh'];
       opening.textContent = text;
       opening.hidden = false;
+      // Both controls must open the visible sample. Mail clients can read "+" as a literal.
+      const subject = english ? 'Project collaboration' : '共同試作';
       const draft = new URL(email.href);
-      draft.searchParams.set('subject', english ? 'Project collaboration' : '共同試作');
-      draft.searchParams.set('body', text);
-      email.href = draft.href;
-      benchMail.href = draft.href;
+      draft.search = '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+      email.href = benchMail.href = draft.href;
     }
     bench.hidden = false;
     for (const button of bench.querySelectorAll('[data-example]')) {
@@ -408,18 +424,26 @@ html body #christmas-workbench.trial-samples .bench-mail {
       prompts.enclosure.zh='我正在確認接頭開孔。插頭會卡在＿＿，已試過＿＿。想先一起確認＿＿，可以嗎？';
       bench.querySelector('[data-example="enclosure"]')?.click();
     }
+    const manualContact = document.getElementById('manualContact');
+    manualContact.addEventListener('click', () => manualContact.select());
     document.addEventListener('site-language-change', () => {
       renderDraft();
       document.getElementById('copyContactStatus').textContent = '';
+      manualContact.hidden = true;
     });
     document.getElementById('copyContactAddress').addEventListener('click', async () => {
       const status = document.getElementById('copyContactStatus');
       const address = new URL(document.querySelector('.collab-email').href).pathname;
       try {
         await navigator.clipboard.writeText(address);
+        manualContact.hidden = true;
         status.textContent = document.documentElement.lang === 'en' ? 'Email address copied.' : '已複製信箱。';
       } catch {
-        status.textContent = document.documentElement.lang === 'en' ? 'Copy unavailable. Use “Open email draft”.' : '無法自動複製，請使用「開啟郵件草稿」。';
+        status.textContent = document.documentElement.lang === 'en' ? 'Copy this email address manually.' : '請手動複製下方信箱。';
+        manualContact.value = address;
+        manualContact.hidden = false;
+        manualContact.focus();
+        manualContact.select();
       }
     });
   </script>
