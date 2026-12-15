@@ -24,7 +24,7 @@
     } };
   </script>
   <script defer src="assets/site-languages.js?v=20261209-teaching"></script>
-  <script defer src="/pec-ai-agent-training/future-lab-nav.js?v=41d4ff35-update-badges"></script>
+  <script defer src="/pec-ai-agent-training/future-lab-nav.js?v=20261215-connector-lab"></script>
   <script defer src="/assets/site-analytics.js?v=20261205-chimes"></script>
 <link rel="stylesheet" href="/pec-ai-agent-training/christmas-atelier.css?v=20261205-layout">
 <link rel="stylesheet" href="works-foldout.css?v=20261210-work-windows">
@@ -368,6 +368,20 @@ html:not([lang^="en"]) #pulse-studio [lang="en"],html[lang^="en"] #pulse-studio 
  .fl-show a.fl-hero div{max-width:100%}
 }
 </style><link rel="stylesheet" href="returning-cover.css?v=1">
+<style>
+html:not([lang^="en"]) #connector-lab [lang="en"],html[lang^="en"] #connector-lab [lang="zh-Hant"]{display:none!important}
+#connector-lab{margin:clamp(22px,3vw,48px) var(--folio-gutter,4vw);scroll-margin-top:6rem}
+#connector-lab .connector-lab-feature{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;overflow:hidden;background:#101b25;color:#f4f7f9;text-decoration:none;border-radius:12px;border:1px solid #344854}
+#connector-lab .connector-lab-copy{padding:clamp(22px,4vw,64px);z-index:1}
+#connector-lab small{font:700 clamp(12px,1.2vw,15px)/1.4 system-ui;color:#80f5dd;letter-spacing:.08em}
+#connector-lab h2{font:800 clamp(25px,4vw,52px)/1.2 system-ui!important;letter-spacing:-.035em;color:#f6fafe!important;margin:12px 0!important}
+#connector-lab p{font:500 clamp(14px,1.5vw,19px)/1.65 system-ui!important;color:#d0dbe1!important;margin:0!important}
+#connector-lab img{width:100%;height:100%;object-fit:contain;display:block;align-self:stretch}
+#connector-lab .connector-lab-cta{display:inline-flex;align-items:center;gap:10px;margin-top:23px;padding:10px 17px;background:#65f1d7;color:#061915;border-radius:7px;font:750 15px/1.4 system-ui}
+#connector-lab a:hover .connector-lab-cta{background:#b5fff0}
+#connector-lab a:focus-visible{outline:3px solid #258e83;outline-offset:4px}
+@media(max-width:700px){#connector-lab .connector-lab-feature{grid-template-columns:1fr}#connector-lab img{grid-row:1}#connector-lab .connector-lab-copy{padding:22px 24px 28px}#connector-lab h2{font-size:30px!important}#connector-lab p{font-size:15px!important}}
+</style>
 </head>
 <body class="lab-page arcade-page atelier atelier-works">
   <header class="lab-header">
@@ -417,6 +431,17 @@ html:not([lang^="en"]) #pulse-studio [lang="en"],html[lang^="en"] #pulse-studio 
         <div class="work-foldout-caption"><h2><span lang="zh-Hant">古裝留影</span><span lang="en">Costume Portraits</span></h2><p><span lang="zh-Hant">欣賞造型與開發紀錄</span><span lang="en">Explore the styling and development</span></p><span class="work-foldout-arrow" aria-hidden="true">→</span></div>
       </a></article>
     </div>
+    <section id="connector-lab" aria-label="3D Connector Lab">
+      <a class="connector-lab-feature" href="connector-offset-clearance-calculator.html">
+        <div class="connector-lab-copy">
+          <small><span lang="zh-Hant">互動工程工具</span><span lang="en">Interactive engineering</span></small>
+          <h2><span lang="zh-Hant">3D 接頭試裝台</span><span lang="en">3D Connector Lab</span></h2>
+          <p><span lang="zh-Hant">打樣前，先確認接頭會不會卡到機殼。<br>六種線材、11 個孔位，直接在 3D 機身上試插。</span><span lang="en">Check for interference before prototyping. Test six connector types across 11 ports in 3D.</span></p>
+          <span class="connector-lab-cta"><span lang="zh-Hant">立即試裝</span><span lang="en">Try the lab</span> →</span>
+        </div>
+        <img src="fit-studio/cover.svg" alt="" width="960" height="552" loading="lazy" decoding="async">
+      </a>
+    </section>
     <section id="pulse-studio" aria-label="DS-UWB">
       <a class="pulse-link" href="uwb-lab/">
         <svg class="pulse-field" aria-hidden="true" viewBox="0 0 1200 420" fill="none" preserveAspectRatio="none" xmlns:xlink="http://www.w3.org/1999/xlink">
