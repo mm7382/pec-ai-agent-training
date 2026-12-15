@@ -201,16 +201,15 @@ function draw(m){
  $('tip').textContent=failed?tr('3D 無法載入，請看截面。','3D unavailable. Showing section.'):m.min>0?(tested?tr('換一題，再試一次。','Try another alignment.'):tr('按試插，檢查能否通過。','Insert to check the fit.')):m.W<=m.P||m.H<=m.Q?tr('請放大開孔。','Enlarge the opening.'):tested?tr('按置中，再試一次。','Centre the plug and try again.'):trial?tr('調整 X、Y，避開紅線。','Adjust X and Y to clear the edge.'):tr('按試插，看哪裡卡住。','Insert to see where it catches.');
  }
  if(!active){drawLegacy(m);return}
- const scale=Math.min(2,Math.max(1.5,window.devicePixelRatio||1),2050/w);
+ const scale=w<520?2.5:Math.min(2,Math.max(1.5,window.devicePixelRatio||1),2050/w);
  const cw=Math.round(w*scale),ch=Math.round(h*scale);
  if(c.width!==cw)c.width=cw;if(c.height!==ch)c.height=ch;
  const g=c.getContext('2d');g.setTransform(scale,0,0,scale,0,0);
- const bg=g.createRadialGradient(w*.51,h*.48,0,w*.49,h*.54,w*.66);bg.addColorStop(0,'#384b59');bg.addColorStop(.58,'#17252f');bg.addColorStop(1,'#0a1117');g.fillStyle=bg;g.fillRect(0,0,w+1,h+1);
- g.save();const horizon=h*.42;
- const fade=g.createLinearGradient(0,horizon,0,h);fade.addColorStop(0,'#aacdd100');fade.addColorStop(1,'#bedef61b');g.lineWidth=.65;g.strokeStyle=fade;
- g.beginPath();for(let i=-32;i<=32;i++){g.moveTo(w*.52+i*12,horizon);g.lineTo(w*.52+i*68,h)}
- for(let j=0;j<18;j++){let yy=horizon+(h-horizon)*Math.pow(j/17,2);g.moveTo(0,yy);g.lineTo(w,yy)}
- g.stroke();g.restore();
+ const bg=g.createLinearGradient(0,0,w*.14,h);
+ bg.addColorStop(0,'#0a1017');bg.addColorStop(.26,'#26333e');bg.addColorStop(.535,'#434f5a');bg.addColorStop(.74,'#2a343e');bg.addColorStop(1,'#10161c');
+ g.fillStyle=bg;g.fillRect(0,0,w+1,h+1);
+ const halo=g.createRadialGradient(w*.53,h*.48,w*.12,w*.52,h*.54,w*.66);
+ halo.addColorStop(0,'#798b9417');halo.addColorStop(1,'#02070c99');g.fillStyle=halo;g.fillRect(0,0,w+1,h+1);
  try{
  const layer=engine(c,m,type,yaw,tilt,progress,zoom);
  g.drawImage(layer,0,0,w,h)
@@ -374,7 +373,7 @@ $('report').onclick=()=>{const m=measure();if(m)download(report(m),'text/html;ch
 function showScene(){front=false;yaw=.649;tilt=.31;zoom=1;draw(measure())}
 $('homeview').onclick=()=>{resetTravel();showScene()};
 $('angle').onclick=()=>{front=true;yaw=tilt=0;draw(measure())};
-$('zoom').onclick=()=>{if(front)showScene();zoom=1.72;draw(measure())};
+$('zoom').onclick=()=>{front=false;yaw=.649;tilt=.31;zoom=1.72;draw(measure())};
 $('challenge').onclick=()=>{
  const m=measure();if(!m)return;
  const a=Math.random()*Math.PI*2,dx=(m.W-m.P)/2,dy=(m.H-m.Q)/2;
@@ -416,7 +415,7 @@ canvas.onpointermove=e=>{if(drag){yaw=Math.max(-1.47,Math.min(1.48,drag[2]+(e.cl
 canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
 new ResizeObserver(()=>draw(measure())).observe(canvas);
 refresh();
-Promise.all([import('./fit-studio/vendor/three.module.min.js'),import('./fit-studio/machine.js?v=32')]).then(([T,app])=>{
+Promise.all([import('./fit-studio/vendor/three.module.min.js'),import('./fit-studio/forge.js?v=45')]).then(([T,app])=>{
  engine=app.bench(T);engine.catalog(document.querySelectorAll(".sample"));if(front)draw(measure());else showScene()
 }).catch(e=>{console.error(e);failed=true;front=true;yaw=tilt=0;draw(measure())});
   </script>
