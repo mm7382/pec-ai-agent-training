@@ -40,6 +40,13 @@ section { margin-top: 1.85rem; }
 aside { margin-top: 1.2rem; padding: .85rem 1rem; background: #29232a; border-inline-start: .2rem solid #ffc78f; }
 footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #594a45; }
 footer a { display: inline-block; margin: .2rem 1.25rem .2rem 0; }
+
+.offset-example {margin:1.5rem 0; padding:clamp(1rem,4vw,1.8rem); background:#102932; border-left:3px solid #ffc78f; color:#fff6e9}
+.offset-example h3 {margin:0;font-size:clamp(1.18rem,3vw,1.45rem);line-height:1.4}
+.offset-example p {margin:.65rem 0 1rem;color:#e0edf0}
+.offset-example a {display:inline-block;background:#ffd59e;color:#28190d;padding:.65rem 1rem;text-decoration:none;font-weight:700;border-radius:.3rem;line-height:1.5}
+.offset-example a:hover {background:#ffebcd;text-decoration:underline}
+#offset-example {scroll-margin-top:1rem}
 </style>
 </head>
 <body>
@@ -50,9 +57,15 @@ footer a { display: inline-block; margin: .2rem 1.25rem .2rem 0; }
   <a href="./journal-connector-fit-en.html" lang="en" hreflang="en">English</a>
 </nav>
 <main><article>
-<header><p class="eyebrow">工程日誌 · <time datetime="2026-12-11">2026.12.11</time></p><h1>同一個機殼，為什麼圖面看起來對，接頭卻插不進去？</h1><p class="deck">從圖面上的開孔，到手上那條線，用三張圖找出接頭可能卡住的位置。</p></header>
+<header><p class="eyebrow">工程日誌 · <time datetime="2026-12-11">2026.12.11</time></p><h1>同一個機殼，為什麼圖面看起來對，接頭卻插不進去？</h1><p class="deck">從圖面上的開孔，到手上那條線，用三張圖找出接頭可能卡住的位置。</p><p><a href="#offset-example">看 0.4 mm 的偏移怎麼讓接頭卡住 ↓</a></p></header>
 <section><h2>圖上，穿過去的是哪一部分？</h2><figure><img src="./assets/learning-studio/cad.webp" alt="機殼的 CAD 模型示意" loading="lazy"></figure><p>從正面看，金屬插頭能穿過開孔，後面較寬的塑膠外殼卻可能撞到面板。在圖上分別畫出這兩個輪廓，再標出插座離面板外側有多深。</p></section>
-<section><h2>拿起那條線，先量哪裡？</h2><figure><img src="./assets/learning-studio/port.webp" alt="電路板邊緣的接頭位置" loading="lazy"></figure><p>先拔下線，量需要伸進開孔的接頭外殼最寬、最高的地方，和開孔的寬高對照。再從側面看深度：插座若縮在面板後方，金屬頭還差一截，塑膠肩部就可能先碰到面板。</p></section>
-<section><h2>怎麼知道這次真的裝得進去？</h2><figure><img src="./assets/learning-studio/fit.webp" alt="機殼與零件的試裝情境示意" loading="lazy"></figure><p>把板子固定在預定位置，裝上面板，斷電後用實際要用的線徒手插拔。確認接頭能插到底、板子沒有被推動、面板沒有彎曲。記下線材、機殼版本與最先碰到的位置，下次改圖才知道要動哪裡。這三張圖是驗收示意，實際結果要用手上的零件確認。</p></section>
+<section><h2>拿起那條線，先量哪裡？</h2><figure><img src="./assets/learning-studio/port.webp" alt="電路板邊緣的接頭位置" loading="lazy"></figure><p>先拔下線，量需要伸進開孔的接頭外殼最寬、最高的地方，和開孔的寬高對照。再從側面看深度：插座若縮在面板後方，金屬頭還差一截，塑膠肩部就可能先碰到面板。</p>
+<aside class="offset-example" id="offset-example" aria-labelledby="offset-title">
+  <h3 id="offset-title">開孔多了 0.6 mm，怎麼還會卡住？</h3>
+  <p>開孔高 9 mm，接頭外殼高 8.4 mm。對準中心時，上下各剩 0.3 mm。接頭往上偏 0.4 mm，上緣就會撞到面板，重疊 0.1 mm。試著把垂直偏移改成 0.2 mm，看看還剩多少空間。</p>
+  <a href="./connector-offset-clearance-calculator.html?lang=zh-Hant&amp;utm_source=fit_notes&amp;utm_medium=internal&amp;utm_campaign=lab_tools&amp;utm_content=offset_example">試算偏移後的間隙 →</a>
+</aside>
+</section>
+<section id="fit-checklist"><h2>怎麼知道這次真的裝得進去？</h2><figure><img src="./assets/learning-studio/fit.webp" alt="機殼與零件的試裝情境示意" loading="lazy"></figure><p>把板子固定在預定位置，裝上面板，斷電後用實際要用的線徒手插拔。確認接頭能插到底、板子沒有被推動、面板沒有彎曲。記下線材、機殼版本與最先碰到的位置，下次改圖才知道要動哪裡。這三張圖是驗收示意，實際結果要用手上的零件確認。</p></section>
 <footer><a href="./pec-training/learn-sculta.html">跟著 Sculta 做出托盤，核對 STEP 尺寸 →</a></footer></article></main>
 </body></html>

@@ -47,6 +47,13 @@ footer a { display: inline-block; margin: .2rem 1.25rem .2rem 0; }
 #fit-clearance-form label { display:grid; gap:.2rem; }
 #fit-clearance-form input, #fit-clearance-form button { font:inherit; padding:.35rem .5rem; max-width:100%; }
 #fit-clearance-result { grid-column:1/-1; }
+
+.offset-example {margin:1.5rem 0; padding:clamp(1rem,4vw,1.8rem); background:#102932; border-left:3px solid #ffc78f; color:#fff6e9}
+.offset-example h3 {margin:0;font-size:clamp(1.18rem,3vw,1.45rem);line-height:1.4}
+.offset-example p {margin:.65rem 0 1rem;color:#e0edf0}
+.offset-example a {display:inline-block;background:#ffd59e;color:#28190d;padding:.65rem 1rem;text-decoration:none;font-weight:700;border-radius:.3rem;line-height:1.5}
+.offset-example a:hover {background:#ffebcd;text-decoration:underline}
+#offset-example {scroll-margin-top:1rem}
 </style>
 </head>
 <body>
@@ -57,9 +64,15 @@ footer a { display: inline-block; margin: .2rem 1.25rem .2rem 0; }
   <a href="./journal-connector-fit-en.html" lang="en" hreflang="en" aria-current="page">English</a>
 </nav>
 <main><article>
-<header><p class="eyebrow">Engineering journal · <time datetime="2026-12-11">2026.12.11</time></p><h1>The port is visible. Why won’t the plug fit?</h1><p class="deck">Follow the plug housing from the drawing to the panel, then repeat the fit check with the cable you will use.</p><p><a href="#fit-checklist">Jump to the connector fit checklist</a> · <a href="connector-offset-clearance-calculator.html?utm_source=fit_notes&amp;utm_medium=internal&amp;utm_campaign=lab_tools">Try the example and export a CSV</a></p></header>
+<header><p class="eyebrow">Engineering journal · <time datetime="2026-12-11">2026.12.11</time></p><h1>The port is visible. Why won’t the plug fit?</h1><p class="deck">Follow the plug housing from the drawing to the panel, then repeat the fit check with the cable you will use.</p><p><a href="#fit-checklist">Jump to the connector fit checklist</a> · <a href="#offset-example">See why a 0.4 mm shift matters ↓</a></p></header>
 <section><h2>What fits on the drawing?</h2><figure><img src="./assets/learning-studio/cad.webp" alt="A CAD view of the enclosure" loading="lazy"></figure><p>Look straight at the port. The metal tip can clear the opening while the wider plug housing still hits the panel. In the drawing, mark both outlines and note how far the socket sits behind the panel.</p></section>
-<section><h2>Where does the plug first touch?</h2><figure><img src="./assets/learning-studio/port.webp" alt="The connector edge of the board" loading="lazy"></figure><p>With the cable unplugged, measure the widest part of its housing that must enter the opening. Compare that width and height with the opening. Check the depth too: a recessed socket can bring the housing up against the panel before the tip seats.</p></section>
+<section><h2>Where does the plug first touch?</h2><figure><img src="./assets/learning-studio/port.webp" alt="The connector edge of the board" loading="lazy"></figure><p>With the cable unplugged, measure the widest part of its housing that must enter the opening. Compare that width and height with the opening. Check the depth too: a recessed socket can bring the housing up against the panel before the tip seats.</p>
+<aside class="offset-example" id="offset-example" aria-labelledby="offset-title">
+  <h3 id="offset-title">The opening is 0.6 mm taller. Why does the plug still catch?</h3>
+  <p>A 9 mm opening leaves 0.3 mm above and below a centred 8.4 mm housing. Shift the plug up 0.4 mm and the top edge overlaps the panel by 0.1 mm. Try a vertical offset of 0.2 mm instead.</p>
+  <a href="./connector-offset-clearance-calculator.html?lang=en&amp;utm_source=fit_notes&amp;utm_medium=internal&amp;utm_campaign=lab_tools&amp;utm_content=offset_example">Try the offset calculator →</a>
+</aside>
+</section>
 <section><h2>What counts as a pass?</h2><figure><img src="./assets/learning-studio/fit.webp" alt="Illustration of how the parts sit in the enclosure" loading="lazy"></figure><p>Fix the board in its intended position and fit the panel. With the power off, insert and remove the intended cable by hand. Check that it seats fully without pushing the board or bending the panel. Record the cable, the enclosure revision and the first contact point. These illustrations show the check; a physical fit result requires the parts in hand.</p></section>
 <section id="fit-clearance" aria-labelledby="fit-clearance-title">
   <h2 id="fit-clearance-title">Connector cutout clearance calculator</h2>
@@ -73,7 +86,7 @@ footer a { display: inline-block; margin: .2rem 1.25rem .2rem 0; }
     <output id="fit-clearance-result" aria-live="polite"></output>
   </form>
   <p>Example: a 14.00 × 8.50 mm opening and a 13.60 × 8.20 mm housing leave 0.40 mm of total width clearance and 0.30 mm of total height clearance. Check socket recess, corner radii, misalignment and full seating on the physical assembly.</p>
-  <p>When the plug and cutout can shift relative to one another, <a href="./connector-offset-clearance-calculator.html">calculate the tightest gap with centre offset</a>.</p>
+  <p>This check assumes the plug is centred. <a href="#offset-example">What if it shifts?</a></p>
 </section>
 <aside id="fit-checklist" aria-labelledby="fit-checklist-title">
   <h2 id="fit-checklist-title">Connector fit checklist</h2>
