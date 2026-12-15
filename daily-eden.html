@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>伊甸園每日一題 | Future Lab</title><meta name="description" content="猜猜兩位 AI 居民遇到難題時做了什麼，再對照伊甸園的模擬紀錄。七天七題。"><link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/daily-eden.html"><link rel="alternate" hreflang="en" href="https://mm7382.github.io/pec-ai-agent-training/daily-eden-en.html"><link rel="alternate" hreflang="zh-Hant" href="https://mm7382.github.io/pec-ai-agent-training/daily-eden.html"><meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/letters/eden.webp"><meta property="og:title" content="伊甸園每日一題"><meta property="og:description" content="猜猜兩位 AI 居民遇到難題時做了什麼，再對照伊甸園的模擬紀錄。七天七題。"><script defer src="/assets/site-analytics.js?v=lucy1214"></script>
 <style>*{box-sizing:border-box}body{margin:0;background:#06111a;color:#fff6e5;font:18px/1.6 system-ui}main{min-height:90svh;background:linear-gradient(90deg,#05121bf7,#05121bea 32%,#06111a18 86%),linear-gradient(transparent 65%,#06111a),url(assets/letters/eden.webp) 82% center/cover;padding:1.5rem 6vw 3rem}nav,footer{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}a,small{color:#ffda9c;text-underline-offset:4px;font-weight:650}nav,footer,small{font-size:15px}nav a{color:white;text-shadow:0 1px 5px #000}article{max-width:35rem;width:55%;margin-top:clamp(3rem,10vh,9rem)}h1{font:600 clamp(2rem,3.7vw,4.2rem)/1.24 Georgia,"Songti TC",serif;text-wrap:balance;margin:.35em 0 .6em}button{color:inherit;background:#091d29da;border:1px solid #a6b4b9;border-radius:8px;display:block;width:100%;padding:14px 18px;text-align:left;margin:10px 0;font:600 1.05rem/1.4 system-ui;cursor:pointer}button:enabled:hover,button.match{color:#06111a;background:#ffda9c}button:disabled{cursor:default;opacity:1}button.chosen{border:2px solid white}button:focus-visible,a:focus-visible{outline:3px solid #82f5ed;outline-offset:4px}#note{font-size:.88rem;color:#d2e0e4}footer{padding:1.5rem 6vw 3rem}#send{width:auto;border-radius:40px;font-size:1rem}button[hidden]{display:none}
-#note a{display:block;margin-top:.4rem}
+#note a{display:block;margin-top:.4rem;min-height:44px;padding:.4rem 0}#note:has(+h1){background:#06111aed;border-left:3px solid #ffda9c;padding:.5rem .8rem}
 #manual-link{display:block;width:100%;margin-top:.5rem;padding:.65rem;border:1px solid #ffda9c;border-radius:8px;background:#091d29;color:inherit;font:1rem/1.45 system-ui;overflow-wrap:anywhere;resize:vertical}
 #manual-link:focus{outline:3px solid #82f5ed;outline-offset:3px}@media(max-width:760px){main{background:linear-gradient(#06111a77,transparent 12rem,#06111ae8 19rem,#06111a 26rem),url(assets/letters/eden.webp) 93% top/auto 23rem no-repeat;min-height:0;padding-bottom:1rem}article{width:100%;margin-top:12rem}h1{font-size:clamp(1.7rem,7vw,2.3rem)}small{background:#06111aab;padding:4px}}</style></head>
 <body><main><nav><a href="works.html?lang=zh-Hant">← 作品總覽</a><a id="lang" href="daily-eden-en.html">English</a></nav><article><small>伊甸園每日一題　/　<span id="number"></span></small><h1 id="question">伊甸園每日一題</h1><div id="choices"></div><div aria-live="polite" id="feedback"></div><p id="note">選一個答案，對照 AI 模擬存檔。台北時間每天午夜換題，七天一輪。</p><a id="source" href="journal-ai-world-lab-civilization-test.html">查看原始紀錄 ↗</a><button id="send" hidden>分享題目，不透露答案</button><span role="status" id="sent"></span></article></main>
@@ -8,45 +8,86 @@
 <script>
 const rounds=[["夏娃第四次喝水沒成功，紀錄寫了什麼？","她離水太遠","河水乾了",0,"第二天早上 7:18，四次都沒喝到水。只有最近一次的紀錄指出她不在水邊。"],["亞當想走到夏娃身旁，但路被擋住了。他提議怎麼辦？","留在原地等","兩人分頭採集",1,"他提議先分頭找資源，後來換了條路，在 13:08 採到野果。"],["夏娃第一次搭棚失敗後，接著做了什麼？","回去補木材","等亞當來蓋",0,"她又去採木，12:38 搭好了一座兩個人都能用的棚子。"],["在「新芽世界」，誰先蓋好住處？","亞當","夏娃",1,"夏娃先蓋好，亞當後來也蓋了一間。地圖上留下了兩個可以回去休息的地方。"],["在「曙光世界」，兩人都有了住處，最後都活下來了嗎？","都活下來了","都沒能活下來",1,"最後兩人都離世了。亞當最後一次成功的動作是喝水，單靠這筆紀錄無法判斷死因。"],["亞當回棚休息後，疲勞值從 66 變成多少？","54","78",0,"疲勞值下降了 12。這次休息確實有效，能不能長久生存還要繼續觀察。"],["三次模擬中，有哪一次記錄到居民把技能教給下一代嗎？","有一次","都沒記錄到",1,"三次都有人蓋出住處。要證明技能傳承，還需要看到其他居民如何學會同樣的做法。"]],sources=["journal-ai-world-lab-civilization-test.html","journal-ai-world-lab-civilization-test.html","journal-ai-world-lab-civilization-test.html","journal-eden-civilization.html","journal-eden-civilization.html","journal-ai-world-lab-civilization-test.html","journal-eden-civilization.html"],get=id=>document.getElementById(id);
 const taipeiDay=()=>Math.floor((Date.now()+28800000)/86400000);
-const day=taipeiDay(),today=((day-20802)%7+7)%7;
-// When an old tab wakes up, leave the current answer intact.
-function showNewDay(){
- if(taipeiDay()===day)return;
- showDailyLink('新的一天，挑戰今天這一題 →');
-}
+const dayIndex=d=>((d-20802)%rounds.length+rounds.length)%rounds.length;
+const param=new URLSearchParams(location.search).get('q');
+const pinned=/^[1-7]$/.test(param);
+const dailyIntro=get('note').textContent;
+const fixedIntro='這個連結會固定開啟同一題。選一個答案，對照 AI 模擬存檔。';
+if(pinned) get('lang').href+='?q='+param;
+let shownDay, index, answeredDay, timer;
+
 function showDailyLink(label, intro=''){
  const link=document.createElement('a');
  link.href='daily-eden.html';
  link.textContent=label;
  get('note').replaceChildren(intro,link);
 }
-window.addEventListener('pageshow',showNewDay);
-document.addEventListener('visibilitychange',showNewDay);
-setTimeout(showNewDay,(day+1)*86400000-28800000-Date.now()+100);
-const param=new URLSearchParams(location.search).get('q'),pinned=/^[1-7]$/.test(param),index=pinned?Number(param)-1:today;
-const [q,a,b,key,why]=rounds[index];
-// Keep daily bookmarks rotating. Only shared questions should stay fixed.
-if (pinned) {
- get('lang').href+='?q='+param;
- get('note').textContent='這個連結會固定開啟同一題。選一個答案，對照 AI 模擬存檔。';
- if (index!==today) showDailyLink('挑戰今天這一題 →',get('note').textContent);
+
+function renderQuestion(day){
+ shownDay=day;
+ index=pinned?Number(param)-1:dayIndex(day);
+ const [q,a,b,key,why]=rounds[index];
+ get('number').textContent=(index+1)+' / 7';
+ get('question').textContent=q;
+ get('source').href=sources[index];
+ get('choices').replaceChildren();
+ const buttons=[a,b].map((answer,i)=>{
+  const el=document.createElement('button');
+  el.textContent=(i?'B　':'A　')+answer;
+  get('choices').append(el);
+  el.onclick=()=>{
+   if(answeredDay!==undefined)return;
+   answeredDay=taipeiDay();
+   buttons.forEach(x=>x.disabled=true);
+   el.classList.add('chosen');
+   buttons[key].classList.add('match');
+   get('feedback').textContent=(key===i?'猜對了！':'紀錄裡的答案是'+[a,b][key]+'。')+why;
+   get('send').hidden=false;
+   // Only a click on the current Taipei question counts, even for a fixed link.
+   if(index!==dayIndex(answeredDay)){
+    showDailyLink('挑戰今天這一題 →',pinned?'這是分享的固定題。':'這是先前的題目。');
+    return;
+   }
+   const note=get('note');
+   note.textContent='明日預告　'+rounds[(index+1)%rounds.length][0];
+   try{
+    const id='futurelab.eden.days';
+    const days=JSON.parse(localStorage.getItem(id)||'[]').filter(d=>Number.isInteger(d)&&d>answeredDay-7&&d<answeredDay);
+    days.push(answeredDay);
+    localStorage.setItem(id,JSON.stringify(days));
+    note.textContent+=' 這台裝置近七天已挑戰 '+days.length+' / 7';
+   }catch{}
+   if(pinned) showDailyLink('開啟每日換題頁，加入書籤 →',note.textContent);
+  };
+  return el;
+ });
 }
-get('number').textContent=(index+1)+' / 7';get('question').textContent=q;get('source').href=sources[index];
-const buttons=[a,b].map((answer,i)=>{
- const el=document.createElement('button');el.textContent=(i?'B　':'A　')+answer;get('choices').append(el);
- el.onclick=()=>{
- buttons.forEach(x=>x.disabled=true);el.classList.add('chosen');buttons[key].classList.add('match');
- get('feedback').textContent=(key===i?'猜對了！':'紀錄裡的答案是'+[a,b][key]+'。')+why;
- get('send').hidden=false;
- if(taipeiDay()!==day){showNewDay();return}
- if(index!==today) showDailyLink('挑戰今天這一題 →');
- else{get('note').textContent='明日預告　'+rounds[(today+1)%rounds.length][0];try{
- const id='futurelab.eden.days',days=JSON.parse(localStorage.getItem(id)||'[]').filter(d=>Number.isInteger(d)&&d>day-7&&d<day);days.push(day);localStorage.setItem(id,JSON.stringify(days));
- get('note').textContent+=' 這台裝置近七天已挑戰 '+days.length+' / 7'}catch{}
- if(pinned) showDailyLink('開啟每日換題頁，加入書籤 →',get('note').textContent);
+
+// Never swap choices under an active reader's finger at midnight.
+// On return, refresh only unanswered daily tabs, keeping shares and answers intact.
+function syncDay(resuming){
+ clearTimeout(timer);
+ if(document.hidden && shownDay!==undefined)return;
+ const day=taipeiDay();
+ if(shownDay===undefined || (resuming && !pinned && answeredDay===undefined && day!==shownDay)){
+  renderQuestion(day);
  }
- };return el});
-get('send').onclick=async()=>{const url='https://mm7382.github.io/pec-ai-agent-training/daily-eden.html?q='+(index+1)+'&utm_source=reader_share&utm_medium=referral&utm_campaign=eden_daily';
+ if(answeredDay!==undefined){
+  if(answeredDay!==day){
+   if(window.scrollY<80) get('question').before(get('note'));
+   showDailyLink('挑戰今天這一題 →','已保留先前的作答。');
+  }
+ }else if(index!==dayIndex(day)){
+  showDailyLink('挑戰今天這一題 →',pinned?fixedIntro:'這是先前的題目。');
+ }else{
+  get('note').textContent=pinned?fixedIntro:dailyIntro;
+ }
+ timer=setTimeout(()=>syncDay(false),(day+1)*86400000-28800000-Date.now()+100);
+}
+window.addEventListener('pageshow',()=>syncDay(true));
+document.addEventListener('visibilitychange',()=>syncDay(true));
+syncDay(true);
+get('send').onclick=async()=>{const q=rounds[index][0];const url='https://mm7382.github.io/pec-ai-agent-training/daily-eden.html?q='+(index+1)+'&utm_source=reader_share&utm_medium=referral&utm_campaign=eden_daily';
  const status=get('sent');
  status.replaceChildren();
  get('manual-link')?.remove();
