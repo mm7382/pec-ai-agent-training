@@ -12,6 +12,22 @@
   <meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/ai-task-brief-verification-checklist-en.html">
   <link rel="stylesheet" href="./journal-article.css?v=20260813-bilingual-2">
   <link rel="stylesheet" href="./sunlit.css?v=20261124b">
+  <style>
+    #retry-lab { border:1px solid #cfbfa5; border-top:4px solid #704623; padding:clamp(16px,4vw,32px); margin:2rem 0; background:#fffdf7; scroll-margin-top:1rem; }
+    #retry-lab h2 { margin: .4em 0; line-height:1.15; }
+    #retry-lab .label { font: bold .78rem system-ui; letter-spacing:.12em; color:#704623; }
+    #retry-lab details { border-block:1px solid #cfbfa5; padding:.8rem 0; margin:1.2rem 0; }
+    #retry-lab summary { cursor:pointer; font: bold 1rem/1.6 system-ui; color:#254b40; }
+    #retry-lab details p, #retry-lab a[download] + p { margin-top:1em; }
+    #retry-lab th + th, #retry-lab td { padding-left:.5rem; }
+    #retry-lab table { width:100%; font: 1rem/1.4 system-ui; border-collapse:collapse; }
+    #retry-lab th, #retry-lab td { padding:.55em .15em; text-align:left; border-bottom:1px solid #e0d8ca; }
+    #retry-lab td { font-variant-numeric:tabular-nums; white-space:nowrap; }
+    #retry-lab a[download] { display:inline-block; padding:.65em 1em; background:#254b40; color:white; font:bold 1rem/1.5 system-ui; border-radius:5px; text-decoration:none; }
+    #retry-lab code { overflow-wrap:anywhere; font-size:.94rem; }
+    #retry-lab :focus-visible { outline:3px solid #9c631a; outline-offset:3px; }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
   <script defer src="/assets/site-analytics.js?v=workflow-share"></script>
 </head>
 <body class="journal-article-page">
@@ -21,7 +37,7 @@
     <header class="journal-article-header">
       <h1>Free AI Task Brief Checklist for Coding Agents</h1>
       <p class="journal-article-lede">An AI task brief says what should change, what should stay stable, and how someone can verify the result. Use these five fields with any coding assistant, then compare the reported checks with the brief.</p>
-      <a href="./ai-task-brief-challenge.html?lang=en">Try the three practice questions</a>
+      <p><a href="#retry-lab">Try the timeout experiment ↓</a></p>
     </header>
     <article class="journal-article-body">
       <h2>Copy these five fields</h2>
@@ -32,6 +48,28 @@
         <dt><strong>Boundaries</strong></dt><dd>List the behavior and content the change should preserve.</dd>
         <dt><strong>Acceptance checks</strong></dt><dd>Describe the expected result for a successful action, a plausible failure, and a nearby behavior that could regress.</dd>
       </dl>
+      <section id="retry-lab" aria-labelledby="retry-heading">
+        <div class="label">5 MINUTES · PYTHON + SQLITE</div>
+        <h2 id="retry-heading">One timeout. Two bookings?</h2>
+        <p>You reserve a seat in a morning class. Your phone shows “No reply.” You tap Retry once. How many seats did you book?</p>
+        <p>Make two predictions. First, imagine the request never reached the database. Then imagine the database saved your booking but the reply never reached your phone.</p>
+        <details>
+          <summary>Reveal the four test results</summary>
+          <p>Each cell shows the number of bookings before and after one retry. Both attempts use request ID A. Only the last column checks for an existing booking with that ID.</p>
+          <table aria-label="Bookings before and after retry">
+            <thead><tr><th scope="col">Timeout</th><th scope="col">Always insert</th><th scope="col">Check ID</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Before save</th><td>0 → 1</td><td>0 → 1</td></tr>
+              <tr><th scope="row">After save</th><td><strong>1 → 2</strong></td><td>1 → 1</td></tr>
+            </tbody>
+          </table>
+          <p>The phone sees the same error in both cases. After a saved booking, checking the ID returns receipt 1 again. Inserting blindly creates receipt 2 and takes another seat.</p>
+        </details>
+        <a href="./assets/learning-studio/retry_lab.py" download>Download retry_lab.py</a>
+        <p>In the download folder, run <code>python3 retry_lab.py</code> or <code>py retry_lab.py</code> on Windows. The exercise uses Python’s standard library and a temporary database in memory. It makes no network requests.</p>
+        <p><strong>Give a coding agent this test.</strong> Retry A for the morning class and return the original receipt. Reject A for the afternoon class without changing the booking. Accept B as a new morning booking. Show the saved rows and receipt IDs after each step.</p>
+        <p>This is a small model of idempotency. It tests sequential requests from one user. Simultaneous requests and real network failures need separate tests.</p>
+      </section>
       <h2>Worked example for a form on mobile</h2>
       <p>This practice case uses a fictional registration form. At 390 pixels wide, submit valid test data and expect a confirmation only after the server accepts it. Simulate a failed response and expect a retry message while the entered values remain in the form. Open the same form on desktop and check that its fields and layout still work.</p>
       <p>At handoff, ask for the actual result of each check. Record any check the agent could not run as pending. A success toast by itself does not establish that the submission succeeded.</p>

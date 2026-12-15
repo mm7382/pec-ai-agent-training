@@ -36,6 +36,13 @@ function gitDate(file) {
 
 const items = [
   {
+    title: "One timeout. Two bookings? Test a retry with Python and SQLite",
+    link: SITE + "ai-task-brief-verification-checklist-en.html",
+    description: "A student taps Retry after a booking times out. Predict how many seats are taken, then run four offline cases in Python. Compare a lost reply with a failed write and give a coding agent a test that checks the saved rows.",
+    lang: "en",
+    when: new Date("2026-12-15T03:00:25Z"),
+  },
+  {
     title: "Can you spot a 1 mm shift? Check a STEP file with Python",
     link: SITE + "pec-training/learn-sculta-en.html",
     description: "A bore moves but the count stays at 13 cylindrical faces. Download an enclosure tray and use Python’s standard library to check the original STEP file. Then shift one measured center in memory and find the mismatch. The file stays unchanged.",
