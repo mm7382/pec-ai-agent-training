@@ -55,6 +55,14 @@ The centred gap is (18 − 17) ÷ 2 = 0.50 mm. Draw a right triangle with legs 0
 
 **For teachers · 教師延伸** — Switch to rectangular cutouts with the [ten-minute lesson](teaching/connector-clearance/) or [six Moodle questions with feedback](https://raw.githubusercontent.com/mm7382/pec-ai-agent-training/main/teaching/connector-clearance/clearance.xml). 矩形開孔分別檢查兩軸，試著說明原因。
 
+### Which window answered? · 哪扇窗回應了？
+
+One partner saw the lights. The other heard the taps. Which window tapped twice before 6:20 pm? Open different cards on two phones and ask each other in English. Keep your screen hidden.
+
+兩人各開一張卡，一人知道亮燈時間，一人知道敲擊次數。用英文問出答案，再說明為什麼剛好 6:20 不算。紙本每組印一張，沿虛線剪開。
+
+[Card A · 亮燈時間](https://mm7382.github.io/pec-ai-agent-training/journal-skybridge-information-gap-en.html#card-a) · [Card B · 敲擊次數](https://mm7382.github.io/pec-ai-agent-training/journal-skybridge-information-gap-en.html#card-b) · [Print both cards and view teacher notes · 列印與教師解答](https://mm7382.github.io/pec-ai-agent-training/journal-skybridge-information-gap-en.html)
+
 ## 近期作品與每日日記 / Recent work and daily journal
 
 - **[你是哪一種未來人？](https://mm7382.github.io/pec-ai-agent-training/journal-one-message.html) / [What kind of future human are you?](https://mm7382.github.io/pec-ai-agent-training/journal-one-message-en.html)** · 天快黑了，要告訴夏娃河在哪裡，還是讓她再試一次？做七個選擇，拆開來自 2150 年的信。Night is falling. Do you show Eve the river or let her try again? Make seven choices and open a letter from 2150.
