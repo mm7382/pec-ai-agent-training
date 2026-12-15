@@ -26,8 +26,19 @@ Use Python to test seven rules against three saved simulations. Then change one 
 
 ## AI 教材與技術專案 / AI learning and technical projects
 
+### 3D Connector Lab · 接頭試裝台
+
+[Try the 0.1 mm USB clash](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=en) · [繁中試插](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=zh-Hant)
+
+A 9 mm cutout around an 8.4 mm plug leaves 0.3 mm per side. Move the plug up 0.4 mm and it catches. Choose **Insert**, then **Centre** and try again. Test six cable types across eleven ports, save one case locally, or export a report. This is a straight-in clearance check, excluding latch and electrical engagement.
+
+插頭卡住時，先按「置中」再試插。可改用自己的圖面尺寸、保存設定或下載報告。只檢查直插外廓，卡扣與電氣接觸仍需實物驗證。
+
+[![USB fit check on a 3D industrial PC](fit-studio/preview.jpg)](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=en)
+
+
 - **AI 機殼 CAD 實作 / AI enclosure CAD exercise** · 下載可開啟的機殼托盤 STEP（毫米），跟著檢查板柱、風扇孔與 I/O 開口。Download the sample STEP and follow the CAD checks before moving on to assembly clearance. [繁中教學](https://mm7382.github.io/pec-ai-agent-training/pec-training/learn-sculta.html?utm_source=github&utm_medium=referral&utm_campaign=sculta_step) · [English tutorial](https://mm7382.github.io/pec-ai-agent-training/pec-training/learn-sculta-en.html?utm_source=github&utm_medium=referral&utm_campaign=sculta_step) · [STEP](assets/learning/sculta/tray.step) · [原始模型 / Source model](assets/learning/sculta/tray.sculta) · [接頭開孔試算 / Panel clearance calculator](https://mm7382.github.io/pec-ai-agent-training/journal-connector-fit-en.html?utm_source=github&utm_medium=referral&utm_campaign=connector_fit_checklist#fit-clearance)
-- **多組接頭間隙批次檢查 / Batch connector clearance** · [Python 3 離線工具與三組範例 / Offline script and examples](connector_clearance.py) · [單筆試算與公式 / Check one row in the browser](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html#formula)
+- **多組接頭間隙批次檢查 / Batch connector clearance** · [Python 3 離線工具與三組範例 / Offline script and examples](connector_clearance.py) · [開孔與接頭尺寸 / Check dimensions](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html#settings)
   
   產生範例後修改 CSV，再執行第二行。負值表示干涉，零表示接觸。Edit the generated CSV before running the second command. All dimensions stay on your computer.
 

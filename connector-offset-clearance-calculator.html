@@ -6,6 +6,17 @@
   <title>3D connector fit simulator & clearance calculator | Future Lab</title>
   <meta name="description" content="Test USB-A, HDMI, RJ45, M12, DB9 and three-pin DC cables on 11 industrial PC ports in 3D. Adjust offsets, locate interference and export an engineering report. Includes Excel batch checks for rectangular openings.">
   <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Future Lab">
+  <meta property="og:title" content="Will the plug fit? Try the 3D Connector Lab">
+  <meta property="og:description" content="A 0.4 mm offset leaves a 0.1 mm clash. Fix it on a 3D industrial PC, test 11 ports and download a clearance report for free.">
+  <meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html">
+  <meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/fit-studio/preview.jpg">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="552">
+  <meta property="og:image:alt" content="3D industrial PC with a red interference mark above the USB port">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"3D Connector Lab","url":"https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html","applicationCategory":"DesignApplication","operatingSystem":"Web","inLanguage":["en","zh-Hant"],"image":"https://mm7382.github.io/pec-ai-agent-training/fit-studio/preview.jpg","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}</script>
   <link rel="icon" href="./favicon.svg">
   <script defer src="/assets/site-analytics.js"></script>
   <style>*{box-sizing:border-box}
@@ -116,11 +127,12 @@ main{width:95%}nav{gap:12px;min-height:59px;font-size:.81rem}.logo span{display:
  #tip{max-width:42ch;font-size:11px}
 }
 @media(max-width:370px){#types button{font-size:11px}#types .sample{width:51%}#part{font-size:15px}}
+.caseActions{display:flex;flex-wrap:wrap;gap:8px}#caseURL{width:100%;margin-top:10px;padding:9px}#caseNotice:not(:empty){margin-top:10px;color:var(--a)}#copyFit{color:var(--a)}#cases button{min-height:42px}#cases .pad{font-size:.92rem}.toolrow a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
   <main><nav><a class="logo" href="./index.html?lang=en"><svg viewBox="0 0 40 40" width="32" fill="currentColor" aria-hidden="true"><path d="M3 32 16 7h8L11 32zm12 0L28 7h8L23 32zm12 0 9-17v17z"/></svg><span>FUTURE LAB</span></a><h1 data-zh="3D 接頭試裝台">3D Connector Lab</h1><a href="#references" data-zh="實物參考">References</a><a id="switch-lang" lang="zh-Hant" href="?lang=zh-Hant">繁中</a></nav><div class="workbar">
-<p data-zh="打樣前，先看接頭會不會卡到機殼。點機身上的插座換線，調整偏移後按「試插」。">Check for clashes before building a prototype. Pick a port on the PC, adjust the offset and press Insert.</p>
+<p data-zh="打樣前，先看插頭會不會卡住。按「試插」，再按「置中」重試。點插座可換線。">Test a plug before prototyping. Select Insert, then Centre and try again. Click a port to swap cables.</p>
 <label><span data-zh="測試孔位">Test port</span><select id="sockets"><option value="0">USB 1</option><option value="1">USB 2</option><option value="2">USB 3</option><option value="3">USB 4</option><option value="4">HDMI</option><option value="5">LAN 1</option><option value="6">LAN 2</option><option value="7">M12</option><option value="8">COM 1</option><option value="9">COM 2</option><option value="10">DC IN</option></select></label>
 <button type="button" id="power" aria-pressed="true">⏻ ON</button>
 </div>
@@ -134,14 +146,20 @@ main{width:95%}nav{gap:12px;min-height:59px;font-size:.81rem}.logo span{display:
 </div>
 <div id="types" role="group" aria-label="Connector"><button type="button" aria-pressed="true"><canvas class="sample" aria-hidden="true" width="380" height="192"></canvas><span>USB-A</span></button><button type="button" aria-pressed="false"><canvas class="sample" aria-hidden="true" width="380" height="192"></canvas><span>HDMI</span></button><button type="button" aria-pressed="false"><canvas class="sample" aria-hidden="true" width="380" height="192"></canvas><span>RJ45</span></button><button type="button" aria-pressed="false"><canvas class="sample" aria-hidden="true" width="380" height="192"></canvas><span>M12</span></button><button type="button" aria-pressed="false"><canvas class="sample" aria-hidden="true" width="380" height="192"></canvas><span>DB9</span></button><button type="button" aria-pressed="false"><canvas class="sample" aria-hidden="true" width="380" height="192"></canvas><span>DC 3P</span></button></div>
 <div id="station">
-<form id="calculator" autocomplete="off"><div class="offset"><label for="range-width" data-zh="X　左右">X　Horizontal</label><input id="offset-width" aria-label="X (mm)" type="number" min="-1000000" max="1000000" step="0.001" required value="0.5"><small>mm</small><input id="range-width" type="range" min="-2" max="2" step="0.001" value="0.5"></div><div class="offset"><label for="range-height" data-zh="Y　上下">Y　Vertical</label><input id="offset-height" aria-label="Y (mm)" type="number" min="-1000000" max="1000000" step="0.001" required value="0.4"><small>mm</small><input id="range-height" type="range" min="-2" max="2" step="0.001" value="0.4"></div>
+<form id="calculator" autocomplete="off"><div class="offset"><label for="range-width" data-zh="X　左右">X　Horizontal</label><input id="offset-width" aria-label="X (mm)" type="number" min="-1000000" max="1000000" step="0.001" required value="0"><small>mm</small><input id="range-width" type="range" min="-2" max="2" step="0.001" value="0"></div><div class="offset"><label for="range-height" data-zh="Y　上下">Y　Vertical</label><input id="offset-height" aria-label="Y (mm)" type="number" min="-1000000" max="1000000" step="0.001" required value="0.4"><small>mm</small><input id="range-height" type="range" min="-2" max="2" step="0.001" value="0.4"></div>
 <button type="button" id="zero" data-zh="◎ 置中">◎ Centre</button></form>
 <div class="motion"><button id="tryFit" type="button" data-ready="0"></button><div><input type="range" min="0" max="100" value="0" step="1" id="travel" aria-label="Insertion progress"><span id="depthPct">0%</span></div></div>
 </div>
 </div>
 <noscript>Please enable JavaScript.</noscript>
-<div class="toolrow"><a href="#settings" data-zh="尺寸與間隙">Dimensions</a><button id="report" type="button" data-zh="下載檢查報告 ↓">Get report ↓</button><a href="#batch" data-zh="Excel 批次">Excel batch</a><a href="services.html?lang=en&amp;utm_source=gap_tool&amp;utm_medium=internal&amp;utm_campaign=lab_project#project-contact" data-zh="工程合作 ↗">Work with us ↗</a></div>
+<div class="toolrow"><a href="#settings" data-zh="尺寸與間隙">Dimensions</a><button id="report" type="button" data-zh="下載檢查報告 ↓">Get report ↓</button><a href="#cases" data-zh="保存與分享">Save &amp; share</a><a href="#batch" data-zh="Excel 批次">Excel batch</a><a href="services.html?lang=en&amp;utm_source=gap_tool&amp;utm_medium=internal&amp;utm_campaign=lab_project#project-contact" data-zh="一起檢查開孔 ↗">Discuss a fit issue ↗</a></div>
 <div class="drawers">
+<details id="cases"><summary data-zh="保存與分享">Save &amp; share</summary><div class="pad">
+<div class="caseActions"><button id="keep" type="button" data-zh="存在此裝置">Save on device</button><button id="recall" hidden type="button"></button><button id="forget" hidden type="button" data-zh="清除存檔">Clear saved case</button></div>
+<p data-zh="只保存目前孔位、尺寸與偏移。分享連結會包含這些數值，請勿分享機密資料。">Only the active port, dimensions and offsets are saved. The link includes these values. Keep confidential dimensions private.</p>
+<button id="copyFit" type="button" data-zh="複製這組尺寸的連結">Copy link with dimensions</button>
+<input id="caseURL" type="text" aria-label="URL" readonly hidden><div id="caseNotice" role="status"></div>
+</div></details>
 <details id="settings"><summary data-zh="工程設定">Engineering settings</summary><div class="pad">
 <div class="cap"><h2 data-zh="尺寸（mm）">Dimensions (mm)</h2><button type="button" id="resetFit" data-zh="重設範例">Reset example</button></div>
 <div class="dims"><span></span><span id="wide"></span><span id="tall"></span>
@@ -237,7 +255,7 @@ function draw(m){
  const v=precise(Math.abs(m.min));
  const side=direction(m);
  $('state').textContent=m.min<0?(tested?tr('卡住了','Blocked'):side)+' · '+tr('干涉 ','Overlap ')+v+' mm':m.min===0?tr('剛好接觸 · 0 mm','Touching · 0 mm'):(tested?tr('通過','Clear'):tr('可試插','Ready'))+tr(' · 間隙 ',' · Gap ')+v+' mm';
- $('tip').textContent=failed?tr('3D 無法載入，請看截面。','3D unavailable. Showing section.'):m.min>0?(tested?tr('換一題，再試一次。','Try another alignment.'):tr('按試插，檢查能否通過。','Insert to check the fit.')):m.W<=m.P||m.H<=m.Q?tr('請放大開孔。','Enlarge the opening.'):tested?tr('按置中，再試一次。','Centre the plug and try again.'):trial?tr('調整 X、Y，避開紅線。','Adjust X and Y to clear the edge.'):tr('按試插，看哪裡卡住。','Insert to see where it catches.');
+ $('tip').textContent=failed?tr('3D 無法載入，請看截面。','3D unavailable. Showing section.'):m.min>0?(tested?tr('可下載報告，或保存這組尺寸。','Get a report or save this setup.'):tr('按試插，檢查能否通過。','Insert to check the fit.')):m.W<=m.P||m.H<=m.Q?tr('請放大開孔。','Enlarge the opening.'):tested?tr('按置中，再試一次。','Centre the plug and try again.'):trial?tr('調整 X、Y，避開紅線。','Adjust X and Y to clear the edge.'):tr('按試插，看哪裡卡住。','Insert to see where it catches.');
  }
  if(!active){drawLegacy(m);return}
  const scale=w<520?2.5:Math.min(2,Math.max(1.5,window.devicePixelRatio||1),2050/w);
@@ -311,7 +329,7 @@ function drawLegacy(m){
  lines(u-6,v,u+6,v,'#8afef1',1.5);lines(u,v-6,u,v+6,'#8afef1',1.5);
 }
 const $=id=>document.getElementById(id),tr=(z,e)=>zh?z:e;
-const names=['USB-A','HDMI','RJ45','M12','DB9','DC-3P'],presets=[[16,9,14.6,8.4,.5,.4],[18,8.5,16.6,7.5,.85,0],[17,16,15.6,14.6,0,-.9],[18,18,17,17,.4,.4],[34,15,33,13.7,-.75,0],[16.6,12.4,15.24,11,0,.86]];
+const names=['USB-A','HDMI','RJ45','M12','DB9','DC-3P'],presets=[[16,9,14.6,8.4,0,.4],[18,8.5,16.6,7.5,.85,0],[17,16,15.6,14.6,0,-.9],[18,18,17,17,.4,.4],[34,15,33,13.7,-.75,0],[16.6,12.4,15.24,11,0,.86]];
 const keys=['opening-width','opening-height','plug-width','plug-height','offset-width','offset-height'];
 let type=0,yaw=.649,tilt=.31;
 const fmt=n=>Number(n.toFixed(4)).toString();
@@ -366,6 +384,7 @@ function refresh(){
  const m=measure();$('report').disabled=$('export-gap').disabled=!m;
  $('state').textContent=m?verdict(m):tr('請修正尺寸','Check the dimensions');
  $('state').style.color=m?tone(m.min):'#ffcb6e';$('tip').textContent=m?advice(m):tr('開孔與接頭尺寸須大於零，最多三位小數。','Use positive dimensions with up to three decimal places.');
+ caseUI();
  $('readings').replaceChildren();
  if(m)metrics(m).forEach(([key,value],i)=>{
  const item=document.createElement('div'),head=document.createElement('span'),v=document.createElement('b');
@@ -455,7 +474,66 @@ $('tryFit').onclick=()=>{
  draw(m);anim=f<1&&engine?requestAnimationFrame(move):0
  }anim=requestAnimationFrame(move)
 };
-const panels=['settings','batch','references'];
+// A case contains one port and six millimetre values. No batch data, names or tracking parameters.
+const caseKey='futurelab.fit.v1';
+function parseCase(s){
+ if(typeof s!=='string'||s.length>100||!/^\d{1,2}(,-?\d{1,7}(\.\d{1,3})?){6}$/.test(s))return null;
+ const [port,...vals]=s.split(',').map(Number);
+ if(port>=families.length||vals.some((v,j)=>Math.abs(v)>1e6||(j<4&&v<=0)))return null;
+ if(families[port]===3&&(vals[0]!==vals[1]||vals[2]!==vals[3]))return null;
+ return {port,vals}
+}
+function caseText(){
+ const m=measure();
+ return m?[slot,m.W,m.H,m.P,m.Q,m.x,m.y].join(','):''
+}
+function savedCase(){try{return parseCase(localStorage.getItem(caseKey))}catch{return null}}
+function caseUI(){
+ const saved=savedCase();
+ $('recall').hidden=$('forget').hidden=!saved;
+ if(saved)$('recall').textContent=tr('載入 ','Load ')+socketNames[saved.port];
+ $('keep').disabled=$('copyFit').disabled=!measure();
+ $('caseNotice').textContent='';$('caseURL').hidden=true;$('caseURL').value='';
+}
+function loadCase(item){
+ if(!item)return;
+ choosePort(item.port);
+ showConnector(families[item.port],item.vals);
+ $('caseNotice').textContent=portTitle()+' · '+verdict(measure())
+}
+$('keep').onclick=()=>{
+ const data=caseText();
+ if(!parseCase(data))return;
+ try{
+  if(savedCase()&&localStorage.getItem(caseKey)!==data&&!confirm(tr('要取代這台裝置上的舊設定嗎？','Replace the saved case on this device?')))return;
+  localStorage.setItem(caseKey,data);caseUI();
+  $('caseNotice').textContent=tr('已存在這個瀏覽器，下次按「載入」。','Saved in this browser. Use Load when you return.')
+ }catch{$('caseNotice').textContent=tr('無法儲存，請改用複製連結。','Storage unavailable. Copy the link instead.')}
+};
+$('recall').onclick=()=>loadCase(savedCase());
+$('forget').onclick=()=>{
+ try{localStorage.removeItem(caseKey);caseUI();$('caseNotice').textContent=tr('已清除儲存的設定。','Saved case removed.')}
+ catch{$('caseNotice').textContent=tr('無法清除設定。','Storage unavailable.')}
+};
+$('copyFit').onclick=async()=>{
+ const data=caseText();if(!parseCase(data))return;
+ const link=new URL(location.pathname,location.origin);
+ link.searchParams.set('lang',zh?'zh-Hant':'en');link.hash='fit='+data;
+ const notice=$('caseNotice'),out=$('caseURL');
+ try{await navigator.clipboard.writeText(link.href);
+ if(caseText()===data)notice.textContent=tr('已複製。開啟連結可還原這組尺寸。','Copied. Open the link to restore these dimensions.')}
+ catch{if(caseText()!==data)return;out.hidden=false;out.value=link.href;out.select();notice.textContent=tr('請手動複製連結。','Copy the selected link.')}
+};
+function readFit(){
+ if(!location.hash.startsWith('#fit='))return;
+ const item=parseCase(location.hash.slice(5));
+ if(item)loadCase(item);
+ else{$('cases').open=true;$('caseNotice').textContent=tr('連結格式錯誤，未載入設定。','Invalid link. No settings loaded.')}
+}
+window.addEventListener('hashchange',readFit);
+window.addEventListener('storage',e=>{if(!e.key||e.key===caseKey)caseUI()});
+
+const panels=['settings','batch','references','cases'];
 function openPanel(id){
  if(!panels.includes(id))return;
  for(let p of panels)$(p).open=p===id;
@@ -492,7 +570,7 @@ canvas.onpointerup=e=>{
 };
 canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null};
 new ResizeObserver(()=>draw(measure())).observe(canvas);
-refresh();
+refresh();readFit();
 Promise.all([import('./fit-studio/vendor/three.module.min.js'),import('./fit-studio/ports.js?v=53')]).then(([T,app])=>{
  engine=app.bench(T);engine.catalog(document.querySelectorAll(".sample"));if(front)draw(measure());else showScene()
 }).catch(e=>{console.error(e);failed=true;front=true;yaw=tilt=0;draw(measure())});
