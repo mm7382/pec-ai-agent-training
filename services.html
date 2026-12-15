@@ -286,6 +286,37 @@ html body .workshop-note .trial-samples .bench-mail {
 <link rel="preload" as="image" href="assets/campaign/christmas-interactive-workbench.webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/campaign/christmas-mail-slot-selected.webp" fetchpriority="high">
 <meta name="christmas-finish-14" content="approved-artwork">
+<style>
+
+/* Three objects and the writing pad have different centres in the photograph. */
+html body #christmas-workbench.trial-samples {
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1vw,14px);
+ background:none;aspect-ratio:auto;min-height:0
+}
+html body #christmas-workbench.trial-samples button {
+ display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+ background:#312017;padding:0;color:#fff0d5;overflow:hidden
+}
+html body #christmas-workbench.trial-samples button img {display:block;width:100%;aspect-ratio:1.4;object-fit:cover}
+html body #christmas-workbench.trial-samples button span {background:none;color:inherit;text-align:center;padding:.6em .2em}
+html body #christmas-workbench.trial-samples .bench-mail {
+ grid-column:1/-1;min-height:44px;justify-self:stretch;margin:0;display:grid;place-items:center;
+ text-decoration:none;background:#244334;color:#ffedcb
+}
+@media(min-width:800px) and (forced-colors:none){
+ html[lang="zh-Hant"] body #christmas-workbench.trial-samples {
+ grid-template-columns:7% 22% 22% 22% 24% 3%;gap:0;aspect-ratio:4.25;
+ background:#352011 url("assets/campaign/christmas-interactive-workbench.webp") center/100% 100% no-repeat
+ }
+ html[lang="zh-Hant"] body #christmas-workbench.trial-samples button:first-child{grid-column:2}
+ html[lang="zh-Hant"] body #christmas-workbench.trial-samples .bench-mail{grid-column:5;align-self:stretch}
+ html[lang="zh-Hant"] body #christmas-workbench.trial-samples :is(button,.bench-mail){background:transparent;border:0;box-shadow:none;cursor:pointer}
+ html[lang="zh-Hant"] body #christmas-workbench.trial-samples button img{display:none}
+ html[lang="zh-Hant"] body #christmas-workbench.trial-samples span{opacity:0}
+ html[lang="zh-Hant"] body #christmas-workbench.trial-samples :is(button,.bench-mail):is(:hover,:focus-visible){box-shadow:inset 0 0 24px #ffce7766;outline:2px solid #ffe1a0;outline-offset:-3px}
+}
+
+</style>
 </head>
 <body class="services-page atelier atelier-services">
   <header class="lab-header"><a href="index.html" class="lab-brand">未來實驗室</a><nav aria-label="主要分頁"><a href="index.html">首頁</a><a href="worlds.html">AI 世界</a><a href="works.html">作品</a><a href="learning.html">教學分享</a><a href="journal.html">學習日誌</a><a href="about.html">關於本站</a><a aria-current="page" href="services.html">技術合作</a></nav></header>
