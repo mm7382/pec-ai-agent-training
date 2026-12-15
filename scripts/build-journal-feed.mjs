@@ -36,6 +36,13 @@ function gitDate(file) {
 
 const items = [
   {
+    title: "Why did 007 become 7? A Python CSV lab for code review",
+    link: "https://github.com/mm7382/pec-ai-agent-training/blob/main/teaching/csv-leading-zeros.md",
+    description: "An inventory import passes the total count but merges two bins. Find the bug in ten minutes with four Python checks. Save the Markdown brief and reopen it next class to test a fourth spelling of the same number.",
+    lang: "en",
+    when: new Date("2026-12-15T16:10:08Z"),
+  },
+  {
     title: "Will the plug fit? Six Moodle questions for a ten-minute tolerance lab",
     link: "https://github.com/mm7382/pec-ai-agent-training/tree/main/teaching/connector-clearance",
     description: "A plug tip fits but the housing catches. Download a Moodle XML question bank with feedback for every choice, or use the board exercise to find the smallest cutout that keeps a 0.05 mm margin.",
