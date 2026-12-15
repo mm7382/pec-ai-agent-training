@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="multichoice">
+    <name><text>Fit 01 – Choose the envelope</text></name>
+    <questiontext format="html"><text><![CDATA[<p>A plug has an 11.8 mm metal tip and a 15.2 mm moulded housing. The recessed socket requires both to enter a 15.0 mm panel cutout. Assume parallel edges and perfect centring. What happens along the width?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>The housing controls the fit because it must enter the cutout. Each side overlaps by (15.2 − 15.0) / 2 = 0.10 mm.</p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>1.60 mm clear on each side</text>
+      <feedback format="html"><text><![CDATA[<p>That checks only the tip. Trace the entire insertion path.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>0.10 mm overlap on each side</text>
+      <feedback format="html"><text><![CDATA[<p>Correct. The housing is 0.20 mm too wide overall.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>0.20 mm overlap on each side</text>
+      <feedback format="html"><text><![CDATA[<p>The 0.20 mm excess spans both edges. Split it equally for a centred plug.</p>]]></text></feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name><text>Fit 02 – Find the tight edge</text></name>
+    <questiontext format="html"><text><![CDATA[<p>A 14.4 mm wide rectangular housing enters a 16.0 mm opening. Its centre is 0.55 mm to the right of the opening centre. Edges stay parallel. How much space remains at the right edge?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Start with (16.0 − 14.4) / 2 = 0.80 mm on each side. A shift to the right closes the right gap and opens the left gap.</p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>1.35 mm</text>
+      <feedback format="html"><text><![CDATA[<p>This is the left gap, which grows as the plug moves right.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>1.05 mm</text>
+      <feedback format="html"><text><![CDATA[<p>First split the 1.60 mm total across the two edges.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>0.25 mm</text>
+      <feedback format="html"><text><![CDATA[<p>Correct. The right gap is 0.80 − 0.55 = 0.25 mm.</p>]]></text></feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name><text>Fit 03 – Check both axes</text></name>
+    <questiontext format="html"><text><![CDATA[<p>All dimensions are in mm. A 16.0 × 9.0 opening takes a 14.6 × 8.4 housing, width first. Absolute centre offsets are 0.50 horizontally and 0.40 vertically. For parallel edges, which result should the inspection report show?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>The tight horizontal gap is (16.0 − 14.6) / 2 − 0.50 = 0.20 mm. The tight vertical gap is (9.0 − 8.4) / 2 − 0.40 = −0.10 mm. Both axes must clear.</p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>0.10 mm vertical overlap</text>
+      <feedback format="html"><text><![CDATA[<p>Correct. A negative gap indicates overlap.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>0.20 mm clear overall</text>
+      <feedback format="html"><text><![CDATA[<p>The horizontal result alone misses the vertical collision.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>0.10 mm vertical clearance</text>
+      <feedback format="html"><text><![CDATA[<p>Keep the sign. The offset exceeds the centred gap.</p>]]></text></feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name><text>Fit 04 – Decide at the limit</text></name>
+    <questiontext format="html"><text><![CDATA[<p>A parallel-sided plug is 8.40 mm tall. The cutout is 9.20 mm tall and the vertical centre offset is 0.40 mm. The other axis clears. The drawing requires at least 0.05 mm at every edge. What is the result?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>At the tight edge the gap is (9.20 − 8.40) / 2 − 0.40 = 0.00 mm. Contact fails a positive clearance requirement.</p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Pass with 0.40 mm to spare</text>
+      <feedback format="html"><text><![CDATA[<p>That is the gap before applying the offset.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Fail at contact</text>
+      <feedback format="html"><text><![CDATA[<p>Correct. The design falls 0.05 mm short of the required gap.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Fail with 0.05 mm of physical overlap</text>
+      <feedback format="html"><text><![CDATA[<p>A shortfall against the requirement is different from physical overlap.</p>]]></text></feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name><text>Fit 05 – Set the minimum opening</text></name>
+    <questiontext format="html"><text><![CDATA[<p>A design must leave at least 0.20 mm on both sides of a housing up to 14.60 mm wide. Its centre can shift by up to 0.45 mm in either direction. Assume parallel sides. What is the smallest permitted cutout width at its lower manufacturing limit?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Require (width − 14.60) / 2 − 0.45 ≥ 0.20. Rearranging gives width ≥ 14.60 + 2 × (0.45 + 0.20) = 15.90 mm.</p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>15.25 mm</text>
+      <feedback format="html"><text><![CDATA[<p>This budgets for one side only. The plug can shift in either direction.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>15.50 mm</text>
+      <feedback format="html"><text><![CDATA[<p>This leaves zero gap at maximum offset. Include the required clearance.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>15.90 mm</text>
+      <feedback format="html"><text><![CDATA[<p>Correct. Each centred side starts with 0.65 mm.</p>]]></text></feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name><text>Fit 06 – Challenge a passing result</text></name>
+    <questiontext format="html"><text><![CDATA[<p>A parallel-edge calculation shows 0.30 mm clearance horizontally and 0.25 mm vertically at the limits. A sample plug still catches near a rounded corner. Which next check best tests the suspected cause?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>The rectangular model omits corner profiles and insertion depth. Compare the actual outlines at the plane of contact, then verify seating on the assembled unit. <a href="https://mm7382.github.io/pec-ai-agent-training/journal-connector-fit-en.html#fit-checklist">Use the assembly checklist</a> to plan a physical check.</p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>Overlay the plug and cutout profiles at the contact depth and inspect the assembled fit.</text>
+      <feedback format="html"><text><![CDATA[<p>Correct. This tests the missing corner geometry directly.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Average the two positive gaps and accept the fit.</text>
+      <feedback format="html"><text><![CDATA[<p>Averaging cannot expose interference at a curved corner.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Repeat the calculation using only the metal tip width.</text>
+      <feedback format="html"><text><![CDATA[<p>A smaller envelope can hide the collision with the housing.</p>]]></text></feedback>
+    </answer>
+  </question>
+</quiz>
