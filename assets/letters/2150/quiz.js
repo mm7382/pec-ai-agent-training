@@ -84,6 +84,12 @@ if(classic){
  again.textContent=tr('試試七題未來人格測驗 →','Try the seven-choice quiz →');
  document.querySelector('footer').prepend(again);
 }else{
+ function fallbackCover(){
+  scene.onerror=null;
+  if(scene.src?.endsWith('lucy-2150.webp'))scene.src='assets/letters/lucy-2150.png';
+ }
+ scene.onerror=fallbackCover;
+ if(scene.complete && !scene.naturalWidth)fallbackCover();
  main.id='future';
  main.replaceChildren();
  other.hash=invite?location.hash:'';
@@ -119,11 +125,13 @@ if(classic){
  function cover(){
   main.innerHTML=`<div class="screen intro2150"><div class="cover">
    <h1 tabindex="-1">${tr('你是哪一種<b>未來人？</b>','What kind of<b>future human</b>are you?')}</h1>
-   <div class="portrait"><img alt="" src="assets/letters/lucy-2150.png"></div>
+   <div class="portrait"></div>
    <div class="start"><p class="${invite?'invite':''}">${invite?tr('朋友已經選好了。完成七題，再看你們在哪裡分岔。','A friend has chosen. Make seven choices to see where you differ.'):tr('做七個選擇，讓 2150 年的你告訴你，哪一刻可能改變你的一生。','Make seven choices. Your future self will write to you about a moment that could change your life.')}</p>
    ${btn('start',tr('開始測驗 →','Start the quiz →'),'primary')}
    <small style="display:block;margin-top:16px">${tr('約 2 分鐘 ・ 8 種人格 ・ 娛樂體驗','2 min · 8 profiles · Just for fun')}</small>
    <a href="#classic" class="back" style="display:inline-block">${old}</a></div></div></div>`;
+  // Reuse the high-priority cover from the HTML on entry and restart.
+  main.querySelector('.portrait')?.append(scene);
   el('start').onclick=question;warm(0);
  }
 

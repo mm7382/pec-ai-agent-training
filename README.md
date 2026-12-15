@@ -17,6 +17,7 @@ Use Python to test seven rules against three saved simulations. Then change one 
 
 ## 近期作品與每日日記 / Recent work and daily journal
 
+- **[你是哪一種未來人？](https://mm7382.github.io/pec-ai-agent-training/journal-one-message.html) / [What kind of future human are you?](https://mm7382.github.io/pec-ai-agent-training/journal-one-message-en.html)** · 天快黑了，要告訴夏娃河在哪裡，還是讓她再試一次？做七個選擇，拆開來自 2150 年的信。Night is falling. Do you show Eve the river or let her try again? Make seven choices and open a letter from 2150.
 - **伊甸園每日一題 / Eden Daily Challenge** · 從七天輪換的模擬存檔選一題，先猜居民怎麼做，再看當時的決策紀錄。Make a choice, then compare it with a saved AI resident’s decision. [繁中每日題](https://mm7382.github.io/pec-ai-agent-training/daily-eden.html) · [English daily challenge](https://mm7382.github.io/pec-ai-agent-training/daily-eden-en.html)
 - **聖誕襪裡的信 / A Letter in the Stocking** · 兩個孩子等聖誕老人，爸爸卻在半夜偷偷縫好玩具狗的耳朵。While two children wait for Santa, their father quietly mends their toy dog’s ear. [看 2 分 40 秒無對白正片](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/?utm_source=github&utm_medium=referral&utm_campaign=stocking_readme) · [Watch the complete 2:40 wordless film](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/en/?utm_source=github&utm_medium=referral&utm_campaign=stocking_readme) · [編輯資料 / Press kit](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/press.html)
 - **回來以後 / Upon Returning** · 從三種視角探索未來城市 / Explore a future city through three perspectives. [進入作品 / Enter the story](https://mm7382.github.io/future-world/)
