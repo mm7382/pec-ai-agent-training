@@ -97,24 +97,43 @@ python3 connector_clearance.py ports.csv &gt; gaps.csv</code></pre>
     </section>
   </main>
   <script>
-    const zh = new URLSearchParams(location.search).get('lang') === 'zh-Hant';
-    if (zh) {
-      document.documentElement.lang = 'zh-Hant';
-      document.title = '接頭偏移間隙試算｜未來實驗室';
-      document.querySelectorAll('[data-zh]').forEach(el => { el.textContent = el.dataset.zh; });
-      document.querySelector('nav').setAttribute('aria-label','站內導覽');
-      document.querySelector('#calculator').setAttribute('aria-label','接頭與開孔尺寸');
-      const toggle = document.querySelector('#switch-lang');
-      toggle.textContent = 'English';
-      toggle.lang = 'en';
-      toggle.href = '?lang=en';
-      document.querySelectorAll('a[href*="journal-connector-fit-en"]').forEach(link => {
-        link.href = link.href.replace('journal-connector-fit-en.html','journal-connector-fit.html');
-      });
-      document.querySelectorAll('a[href*="lang=en"]:not(#switch-lang)').forEach(link => {
-        link.href = link.href.replace('lang=en','lang=zh-Hant');
-      });
+    const toggle = document.getElementById('switch-lang');
+    const englishTitle = document.title;
+    const labels = Array.from(document.querySelectorAll('[data-zh]'), el => [el, el.textContent]);
+    const links = Array.from(document.querySelectorAll('a[href*="journal-connector-fit-en"], a[href*="lang=en"]:not(#switch-lang)'), el => [el, el.getAttribute('href')]);
+    let zh;
+    function renderLanguage(lang = new URLSearchParams(location.search).get('lang')) {
+      zh = lang === 'zh-Hant';
+      document.documentElement.lang = zh ? 'zh-Hant' : 'en';
+      document.title = zh ? '接頭偏移間隙試算｜未來實驗室' : englishTitle;
+      for (const [el, en] of labels) el.textContent = zh ? el.dataset.zh : en;
+      for (const [el, href] of links) {
+        el.setAttribute('href', zh ? href.replace('journal-connector-fit-en.html', 'journal-connector-fit.html').replace('lang=en', 'lang=zh-Hant') : href);
+      }
+      document.querySelector('nav').setAttribute('aria-label', zh ? '站內導覽' : 'Site navigation');
+      document.querySelector('#calculator').setAttribute('aria-label', zh ? '接頭與開孔尺寸' : 'Clearance dimensions');
+      toggle.textContent = zh ? 'English' : '繁中';
+      toggle.lang = zh ? 'en' : 'zh-Hant';
+      toggle.href = '?lang=' + toggle.lang;
     }
+    renderLanguage();
+    function refreshLanguage(lang) {
+      renderLanguage(lang);
+      updateResults();
+      document.dispatchEvent(new Event('site-language-change'));
+    }
+    // Keep both input sets in the current document. Only change the language in the URL.
+    toggle.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      const url = new URL(location.href);
+      url.searchParams.set('lang', toggle.lang);
+      if (location.protocol !== 'file:') history.replaceState(history.state, '', url);
+      refreshLanguage(toggle.lang);
+    });
+    window.addEventListener('popstate', () => {
+      if (zh !== (new URLSearchParams(location.search).get('lang') === 'zh-Hant')) refreshLanguage();
+    });
     const form = document.getElementById('calculator');
     const format = new Intl.NumberFormat('en', { maximumFractionDigits: 4 });
 
@@ -192,6 +211,10 @@ function calculate(){
  save.hidden=false;
  }catch(e){summary.textContent=e.message}
 }
+// Translate a previous result or error, but never run an unsubmitted batch.
+document.addEventListener('site-language-change', () => {
+ if (summary.textContent) calculate();
+});
 area.oninput=clear;
 id('batch-run').onclick=calculate;
 id('batch-example').onclick=()=>{if(area.value.trim()&&area.value!==sample&&!confirm(zh?'用範例取代目前資料？':'Replace current rows with the example?'))return;area.value=sample;calculate()};
