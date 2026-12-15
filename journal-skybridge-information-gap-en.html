@@ -27,6 +27,7 @@ p{margin:8px 0}header p{max-width:31ch}
 small{display:block;font:bold 13px/1.5 system-ui;letter-spacing:.11em;color:#9de4db}
 section,footer,details{margin-top:25px}
 .roles,.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.roles[hidden]{display:none}
 .roles button{border-radius:12px;padding:14px 8px}
 .card{background:#f5eedf;color:#122737;padding:22px;border-radius:14px}
 .card small{color:#186258}
@@ -38,7 +39,21 @@ output{display:block;color:#a8f4df;min-height:1.55em}
 summary{padding:10px 0}footer{border-top:1px solid #395065;padding-top:17px}
 .paper{display:none}
 @media(max-width:550px){header{background-image:linear-gradient(90deg,#041322ed,#04132288),url(assets/letters/bridge.webp)}.card{padding:16px}h2{font-size:1.75rem}}
+#invite{width:100%;border-style:dashed}
+#pass{margin:12px auto;text-align:center;padding:16px;background:#102c43;border-radius:14px}
+#pass h2{font-size:1.55rem}
+#pass img{display:block;width:min(200px,100%);height:auto;margin:12px auto}
+#pass input{width:100%;max-width:38em;border:none;border-radius:5px;font:16px/1.5 system-ui;padding:8px}
+#pass button{margin:6px 3px}
+#copy{background:#ffcb80;color:#081a2b}
+#pass output{min-height:0}
 @media print{
+ #cards{display:block!important}
+ .mal-privacy-notice,#pass{display:none!important}
+ .paper img{display:block;width:25mm;height:25mm}
+ .paper a{float:right;margin:0 0 0 3mm;text-decoration:none;color:black;font:9pt Arial;text-align:center}
+ .paper{display:flow-root!important}
+
  @page{margin:13mm}
  body{background:white;color:black;font:11pt/1.32 Arial,sans-serif}
  main{max-width:none;padding:0}main>*:not(#cards){display:none!important}
@@ -55,9 +70,18 @@ summary{padding:10px 0}footer{border-top:1px solid #395065;padding-top:17px}
 <nav><a href="journal.html?lang=en">Future Lab / Journal</a><button type="button" onclick="window.print()">Print both cards</button></nav>
 <header><small>ENGLISH IN PAIRS · 5 MIN</small><h1>Which window answered?</h1><p>At dusk, four windows on the skybridge tapped back. One of you saw the lights. The other heard the taps.</p></header>
 <section id="start"><h2>Choose a role</h2>
-<p>Open this page on two phones. Pick different cards and keep yours secret. Ask in English to find each window together.</p>
+<p>Pick a card, then invite your partner on a second phone. Keep your card secret. Ask each other questions in English to find the window.</p>
 <p>On paper, print one sheet per pair and cut along the line.</p>
-<div class="roles"><button aria-controls="light" aria-pressed="false">A · I saw lights</button><button aria-controls="sound" aria-pressed="false">B · I heard taps</button></div>
+<div class="roles" hidden><button aria-controls="light" aria-pressed="false">A · I saw lights</button><button aria-controls="sound" aria-pressed="false">B · I heard taps</button></div>
+<button id="invite" aria-controls="pass" aria-expanded="false" hidden></button>
+<div id="pass" hidden>
+<h2 id="handoff" tabindex="-1"></h2>
+<p>Scan on the other phone or send the link. Each phone starts at round 1. Move to the next clue together.</p>
+<div id="code"></div>
+<input type="text" readonly aria-label="Partner’s card link" id="partner">
+<div><button id="copy">Copy link</button><button id="back">Back to my card</button></div>
+<output id="notice" aria-live="polite"></output>
+</div>
 <noscript>Use the print option in your browser for the two cards. Check your answers in the teacher notes.</noscript>
 </section>
 <div id="cards">
@@ -73,7 +97,7 @@ summary{padding:10px 0}footer{border-top:1px solid #395065;padding-top:17px}
 </tbody></table>
 <p>Ask “How many taps did you hear from the ___ window?”</p>
 <p>Answer “It lit up at ___.”</p>
-<div class="paper">Ask your partner. Which window fits each clue?<br>1. Before 6:20 pm, two taps. Window __________<br>2. After 6:15 pm, three taps. Window __________<br>Explain your choice with “because”. Then invent a clue for your partner.</div>
+<div class="paper"><a id="link-a" href="https://mm7382.github.io/pec-ai-agent-training/journal-skybridge-information-gap-en.html#card-a"><img alt="Scan for card A" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASYAAAEmAQAAAADnvwB3AAACmklEQVR42u1awY3bQAwcHgX4SXfgUlYdpKTAJaUDuhQXEIB6GqAweXDlu7wSIJ+Y8MIPGcvPaJbDIVdC/HntH/ib9Y56R72j/j1KRERWbAIA27qfgW3dZcUmIrK0wKgkA4tx2Va5+Cmeu4NkE7Y3WYD9fHtcvBhcgBN9AUTWVid6+77gprwysF+u+7lNPi7Pp1xuwNgF+vNGAJtoJ2UyJqAx9C5phFHOqEwkvQfGXUTOxeg43Vdsq97XZVuBm4i8PkbwWErXgJJKJ52kHlv5+hiVZAwNKB0YDMAcxsRIoAdGGFkkxtAA6Yzacm3DYwwNwMgAMDSG0tM47UELjKSnudJhzhjHD0qmead8LDgkOZWHGmAjHmEEMBkkSSc9MQpsl3wcwABGgQWQxjRHG10FlIfVqSMag2QaGUPbaM7spDynuiLN07wRxpKaUQYgzatcVgv5+hg/ACzbKiJyuSYgZ5wCu6xZHiAa9B0gmSgDME1OPVc+olF9LGs6zSqgPNBhtNFVmMN8EhdIIGfzOLrwOMs9jGnE0W7U3y48jonOXOmzStI1kOZt6iOAxMBh3qq90hhteJzNhbFaD1T1L2NgXfwqyUAaNcZROPzr0KPFHMBZDALVT1UyMkaiiZcrLS03/nvtYDbqO/LLoAMlsAGNPn4VRmzrfnHSH2dgEwb2iz8ubONXlX640xrQjZmVMfr41aMUwlg9I4AEnhKUfebkZBFXLeScCTTy5BhppauskU6R28iTswaqzxIJo9J1jtBb6OomS9m2+5rGul1NYBcBbq//PcCn5jCOGV3g6eVaeIDly/MQ+5HLcFAAnOMh0Pj2+vXx8x65zqfyumwybwRizLfQRVfLCTDmiANzLtdAV+X9TeA76h3130T9Arul9zde7PozAAAAAElFTkSuQmCC">Open card A</a>Ask your partner. Which window fits each clue?<br>1. Before 6:20 pm, two taps. Window __________<br>2. After 6:15 pm, three taps. Window __________<br>Explain your choice with “because”. Then invent a clue for your partner.</div>
 </article>
 <article class="card" id="sound" hidden>
 <small>WHICH WINDOW ANSWERED? · B</small>
@@ -87,7 +111,7 @@ summary{padding:10px 0}footer{border-top:1px solid #395065;padding-top:17px}
 </tbody></table>
 <p>Ask “What time did the ___ window light up?”</p>
 <p>Answer “I heard ___ taps.”</p>
-<div class="paper">Ask your partner. Which window fits each clue?<br>1. Before 6:20 pm, two taps. Window __________<br>2. After 6:15 pm, three taps. Window __________<br>Explain your choice with “because”. Then invent a clue for your partner.</div>
+<div class="paper"><a id="link-b" href="https://mm7382.github.io/pec-ai-agent-training/journal-skybridge-information-gap-en.html#card-b"><img alt="Scan for card B" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASYAAAEmAQAAAADnvwB3AAAClklEQVR42u1aQYrcQAwsrQxz1PxgniJ/bX8mP2UfEJCPCzKVg+zZ5JRALlkxjRk8tC5C6lJVtYX48zre8DfrFfWKekX9e5SIiKzYBQD29bgD+3rIil1EZBmRo5JMyN0XQB5xy+eukxxS7V0WANg+Ze0KLsCNsQAi66SO1vQFm/KdiePxftzHnMfl+fa5APBNoD82AthFJyGTsQBN19zKCKPc0SeRjBk5HiJy74r67WPFvurHuuwrsInI988RvJYyNKGkMsggqddWff8clWS6JpQBOBOwgLHgBczIEXYVMV0TZDB7K3RMHbNrRyYA13RllPGkB0N6NWDRv0y/HihZFmN6lellZ2fyRB5qYgzmlAWMjTaaTpIMMgreyc44j5oOOOCw0xgoY1lgDK4CyovqdIumkywj02fUkYz66ttGV5RFWQzKkSQL3kOkLMjQU0UOyPENwLKvInLLrQC545bAvlZzgBygO0CyABi/hIZdlTViynxURuFXqgPllR18CgeIfs7CJQqoUzz6GN1RF+EpIy650X85AnMOkcXiuAPYbrlp4kYu2PRDgG3BDI0cAAqOi7y1vNL0EXU8z6OSZacAQU//JgbGMRxAE2XU9NYgrY6fpsckXAXQeqptAaYXhnA5belBauL32cExfk43KtMBMB1GWNs7c/jq8SD29XgEGXIHdmHieMTng2P4qjaw2AmtlzvXEBRjelXT6zk10gG0ouxkx+jHnhon5lzquO2dGV4H0GMiYGxLp4s7iZMzvYDniDyd8y7uCFy97pEd+1rGvl0t4JA5nFxPWzVOjy7x5HKTOICmN+DU8zuH6+J1SK8ae1IUoHxfdjlvBNLRt+lTcLWZAPO0OHD6cgPqKK9vAl9Rr6j/JuonfUXygDnBC9wAAAAASUVORK5CYII=">Open card B</a>Ask your partner. Which window fits each clue?<br>1. Before 6:20 pm, two taps. Window __________<br>2. After 6:15 pm, three taps. Window __________<br>Explain your choice with “because”. Then invent a clue for your partner.</div>
 </article>
 </div>
 <section class="questions" hidden>
@@ -113,7 +137,7 @@ summary{padding:10px 0}footer{border-top:1px solid #395065;padding-top:17px}
 const roles = [...document.querySelectorAll('.roles button')];
 const panel = document.querySelector('.questions');
 const choices = [...document.querySelectorAll('.choices button')];
-const output = document.querySelector('output');
+const output = panel.querySelector('output');
 const next = document.querySelector('#next');
 const rounds = [
  ['Before 6:20 pm, two taps','Moon','Moon lit up at 6:10 pm and tapped twice. Bell was exactly at 6:20.'],
@@ -128,16 +152,70 @@ function render(){
  next.hidden = true;
  choices.forEach(b=>b.disabled=false);
 }
-roles.forEach(role=>role.onclick=()=>{
+const byId = id=>document.getElementById(id);
+const invite = byId('invite'), pass = byId('pass'), partner = byId('partner');
+const links = [byId('link-a'),byId('link-b')];
+const notes = document.querySelector('main>details');
+const pick = document.querySelector('.roles');
+pick.hidden=false;
+function showInvite(open){
+ pass.hidden=!open;
+ invite.hidden=open;
+ invite.setAttribute('aria-expanded',String(open));
+ byId('cards').hidden=panel.hidden=notes.hidden=pick.hidden=open;
+ byId('notice').textContent='';
+ if(open){byId('handoff').focus();pass.scrollIntoView({block:'center'});}
+ else invite.focus();
+}
+invite.onclick=()=>showInvite(true);
+byId('back').onclick=()=>showInvite(false);
+document.addEventListener('keydown',e=>{
+ if(!pass.hidden && e.key==='Escape')showInvite(false);
+});
+partner.onclick=()=>partner.select();
+byId('copy').onclick=async()=>{
+ const url=partner.value;
+ try{
+  await navigator.clipboard.writeText(url);
+  if(!pass.hidden && partner.value===url)byId('notice').textContent='Link copied.';
+ }catch{
+  if(pass.hidden || partner.value!==url)return;
+  partner.focus();
+  partner.select();
+  byId('notice').textContent='Select Copy from the text menu or press Ctrl+C or ⌘C.';
+ }
+};
+function selectRole(role){
  if(role.getAttribute('aria-pressed')==='true')return;
  roles.forEach(b=>{
    b.setAttribute('aria-pressed',String(role===b));
    document.getElementById(b.getAttribute('aria-controls')).hidden = role!==b;
  });
- panel.hidden=false;
+ const other=role===roles[0]?1:0;
+ const label=other?'B':'A';
+ const link=links[other];
+ invite.textContent='Invite partner · Card '+label;
+ byId('handoff').textContent='Open card '+label+' on the other phone';
+ partner.value=link.href;
+ byId('code').replaceChildren(link.querySelector('img').cloneNode());
+ invite.hidden=panel.hidden=false;
  n=0;
  render();
+}
+roles.forEach((role,i)=>role.onclick=()=>{
+ selectRole(role);
+ if(links.some(l=>l.hash===location.hash))history.replaceState(history.state,'',links[i].hash);
 });
+function openCard(){
+ const i=links.findIndex(l=>l.hash===location.hash);
+ if(i<0)return;
+ if(!pass.hidden)showInvite(false);
+ selectRole(roles[i]);
+ roles[i].focus();
+ byId('start').scrollIntoView();
+}
+openCard();
+window.addEventListener('hashchange',openCard);
 choices.forEach(b=>b.onclick=()=>{
  if(b.textContent!==rounds[n][1]){
   output.textContent='Try again. Ask your partner about '+b.textContent+'. Check both the time and the number of taps.';
