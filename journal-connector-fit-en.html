@@ -46,7 +46,14 @@ footer a { display: inline-block; margin: .2rem 1.25rem .2rem 0; }
 #fit-clearance-form:not([hidden]) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 13rem),1fr)); gap:.75rem; margin:1rem 0; }
 #fit-clearance-form label { display:grid; gap:.2rem; }
 #fit-clearance-form input, #fit-clearance-form button { font:inherit; padding:.35rem .5rem; max-width:100%; }
-#fit-clearance-result { grid-column:1/-1; }
+#fit-clearance-result, #fit-next { grid-column:1/-1; }
+#fit-clearance-form label, #fit-clearance-form input { min-width:0; }
+#fit-clearance-form button { border-radius:.4rem; border:1px solid #ffc78f; background:#29232a; color:#ffc78f; cursor:pointer; }
+#fit-clearance-form button:focus-visible { outline:3px solid #a9dcec; outline-offset:4px; }
+#fit-next { border-top:1px solid #594a45; padding-top:.8rem; }
+#fit-next p { margin-bottom:.6rem; font-size:.95rem; }
+#fit-next button { background:#79ebd3; border-color:#79ebd3; color:#082520; font-weight:700; line-height:1.45; }
+#fit-next a { display:inline-block; padding:.5rem 0; }
 
 .offset-example {margin:1.5rem 0; padding:clamp(1rem,4vw,1.8rem); background:#102932; border-left:3px solid #ffc78f; color:#fff6e9}
 .offset-example h3 {margin:0;font-size:clamp(1.18rem,3vw,1.45rem);line-height:1.4}
@@ -77,14 +84,20 @@ footer a { display: inline-block; margin: .2rem 1.25rem .2rem 0; }
 <section><h2>What counts as a pass?</h2><figure><img src="./assets/learning-studio/fit.webp" alt="Illustration of how the parts sit in the enclosure" loading="lazy"></figure><p>Fix the board in its intended position and fit the panel. With the power off, insert and remove the intended cable by hand. Check that it seats fully without pushing the board or bending the panel. Record the cable, the enclosure revision and the first contact point. These illustrations show the check; a physical fit result requires the parts in hand.</p></section>
 <section id="fit-clearance" aria-labelledby="fit-clearance-title">
   <h2 id="fit-clearance-title">Connector cutout clearance calculator</h2>
-  <p>Enter the smallest panel opening and largest plug housing, aligned in the insertion direction. Include the drawing tolerances in those limits. Use millimetres for all four values.</p>
+  <p>Enter the smallest panel opening and largest plug housing, aligned in the insertion direction. Include the drawing tolerances in those limits. Use millimetres with up to three decimal places.</p>
   <form id="fit-clearance-form" hidden>
-    <label for="openingWidth">Minimum opening width (mm)<input id="openingWidth" name="openingWidth" type="number" inputmode="decimal" min="0.01" max="10000" step="0.01" required></label>
-    <label for="openingHeight">Minimum opening height (mm)<input id="openingHeight" name="openingHeight" type="number" inputmode="decimal" min="0.01" max="10000" step="0.01" required></label>
-    <label for="housingWidth">Maximum housing width (mm)<input id="housingWidth" name="housingWidth" type="number" inputmode="decimal" min="0.01" max="10000" step="0.01" required></label>
-    <label for="housingHeight">Maximum housing height (mm)<input id="housingHeight" name="housingHeight" type="number" inputmode="decimal" min="0.01" max="10000" step="0.01" required></label>
+    <label for="openingWidth">Minimum opening width (mm)<input id="openingWidth" name="openingWidth" type="number" inputmode="decimal" min="0.001" max="10000" step="0.001" required></label>
+    <label for="openingHeight">Minimum opening height (mm)<input id="openingHeight" name="openingHeight" type="number" inputmode="decimal" min="0.001" max="10000" step="0.001" required></label>
+    <label for="housingWidth">Maximum housing width (mm)<input id="housingWidth" name="housingWidth" type="number" inputmode="decimal" min="0.001" max="10000" step="0.001" required></label>
+    <label for="housingHeight">Maximum housing height (mm)<input id="housingHeight" name="housingHeight" type="number" inputmode="decimal" min="0.001" max="10000" step="0.001" required></label>
     <button type="submit">Check clearance</button>
     <output id="fit-clearance-result" aria-live="polite"></output>
+    <div id="fit-next" hidden>
+      <p>Start centred with your four dimensions, then adjust X or Y. The USB-A model illustrates a rectangular opening.</p>
+      <p id="fit-privacy">Opening with dimensions puts them in the URL and browser history. For confidential work, open the example and enter them there.</p>
+      <button type="button" id="fit-transfer" aria-describedby="fit-privacy">Open with my dimensions →</button><br>
+      <a id="fit-demo" href="./connector-offset-clearance-calculator.html?lang=en&amp;utm_source=fit_notes&amp;utm_medium=internal&amp;utm_campaign=lab_tools">Open the example without my dimensions</a>
+    </div>
   </form>
   <p>Example: a 14.00 × 8.50 mm opening and a 13.60 × 8.20 mm housing leave 0.40 mm of total width clearance and 0.30 mm of total height clearance. Check socket recess, corner radii, misalignment and full seating on the physical assembly.</p>
   <p>This check assumes the plug is centred. <a href="#offset-example">What if it shifts?</a></p>
@@ -109,18 +122,46 @@ footer a { display: inline-block; margin: .2rem 1.25rem .2rem 0; }
 (() => {
   const form = document.getElementById('fit-clearance-form');
   const output = document.getElementById('fit-clearance-result');
+  const next = document.getElementById('fit-next');
+  const fields = ['openingWidth', 'openingHeight', 'housingWidth', 'housingHeight'];
+  const dimensions = () => fields.map(name => Math.round(form.elements.namedItem(name).valueAsNumber * 1000));
+  const format = n => n.toFixed(4).replace(/(\.\d{2}\d*?)0+$/, '$1');
+  let checked = null;
+  function clearResult() {
+    checked = null;
+    next.hidden = true;
+    output.textContent = '';
+  }
   form.hidden = false;
-  form.addEventListener('input', () => { output.textContent = ''; });
+  form.addEventListener('input', clearResult);
+  form.addEventListener('reset', clearResult);
+  window.addEventListener('pageshow', () => {
+    if (checked && dimensions().join() !== checked.join()) clearResult();
+  });
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const value = name => Math.round(form.elements.namedItem(name).valueAsNumber * 100);
-    const width = value('openingWidth') - value('housingWidth');
-    const height = value('openingHeight') - value('housingHeight');
-    const result = width < 0 || height < 0 ? 'Interference in at least one dimension.' :
-      width === 0 || height === 0 ? 'Zero clearance in at least one dimension.' :
-      'Positive clearance in both dimensions. Verify fit on the physical assembly.';
-    output.textContent = 'Total clearance: width ' + (width / 100).toFixed(2) +
-      ' mm, height ' + (height / 100).toFixed(2) + ' mm. ' + result;
+    if (!form.reportValidity()) return;
+    checked = dimensions();
+    const [w, h, p, q] = checked;
+    const width = w - p, height = h - q;
+    const result = width < 0 || height < 0 ? 'Negative gaps mean overlap.' :
+      width === 0 || height === 0 ? 'Zero means the edges touch.' :
+      'Verify fit on the physical assembly.';
+    output.textContent = 'Total clearance is ' + format(width / 1000) + ' mm wide by ' + format(height / 1000) +
+      ' mm high. With the plug centred, each side has a gap of ' + format(width / 2000) +
+      ' mm. The top and bottom gaps are each ' + format(height / 2000) + ' mm. ' + result;
+    next.hidden = false;
+  });
+  document.getElementById('fit-transfer').addEventListener('click', () => {
+    if (!checked || !form.reportValidity() || dimensions().join() !== checked.join()) {
+      clearResult();
+      output.textContent = 'Check clearance again before opening the calculator.';
+      return;
+    }
+    // Build the existing case fragment only after the reader opts in.
+    const url = new URL(document.getElementById('fit-demo').href);
+    url.hash = 'fit=' + [0, ...checked.map(n => n / 1000), 0, 0].join(',');
+    location.assign(url.href);
   });
 })();
 </script>
