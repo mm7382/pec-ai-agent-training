@@ -81,10 +81,11 @@
 <h2 id="batch-title" data-zh="從 Excel 貼上多組尺寸">Check multiple rows from Excel</h2>
 <p data-zh="依序貼上最小開孔寬、高，最大接頭寬、高，水平、垂直最大偏移量（取絕對值）。單位 mm，請用小數點。每列六欄，用 Tab 或逗號分隔。資料只在瀏覽器內計算。">Paste six columns in mm, separated by tabs or commas. Use minimum opening width and height, maximum plug width and height, then absolute horizontal and vertical offsets. Use a decimal point. Calculations stay in your browser.</p>
 <label for="batch-values" data-zh="開孔寬、高　接頭寬、高　偏移 X、Y">Opening W, H · Plug W, H · Offset X, Y</label>
-<textarea id="batch-values" rows="4" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="16,9,14.6,8.4,0.5,0.4"></textarea>
+<textarea id="batch-values" aria-describedby="batch-summary" rows="4" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="16,9,14.6,8.4,0.5,0.4"></textarea>
 <button id="batch-run" type="button" data-zh="批次試算">Check rows</button>
 <button id="batch-example" type="button" data-zh="試算三筆範例">Try three examples</button>
 <p role="status" id="batch-summary"></p>
+<button type="button" id="batch-fix" aria-controls="batch-values" hidden data-zh="定位錯誤">Go to error</button>
 <button type="button" id="batch-export" hidden data-zh="下載整批結果 CSV">Download batch CSV</button>
 </section>
     <section class="notes" aria-labelledby="batch-python">
@@ -180,6 +181,12 @@ python3 connector_clearance.py ports.csv &gt; gaps.csv</code></pre>
 const id=x=>document.getElementById(x),area=id('batch-values'),summary=id('batch-summary'),save=id('batch-export');
 const title='opening_w,opening_h,plug_w,plug_h,offset_x,offset_y';
 const sample=title+'\n16,9,14.6,8.4,0.5,0.4\n16,9.2,14.6,8.4,0.5,0.4\n16,9.6,14.6,8.4,0.5,0.4';
+const fix=id('batch-fix');
+const fields=[
+ ['Opening width','開孔寬度'],['Opening height','開孔高度'],
+ ['Plug width','接頭寬度'],['Plug height','接頭高度'],
+ ['Horizontal offset','水平偏移量'],['Vertical offset','垂直偏移量']
+];
 function parseBatch(raw){
  if(raw.length>500000)throw Error(zh?'資料過長，請分批貼上。':'Paste a smaller batch.');
  const lines=raw.replace(/^\uFEFF/,'').replace(/(?:\r\n?|\n)+$/,'').split(/\r\n?|\n/);
@@ -189,9 +196,36 @@ function parseBatch(raw){
  if(!lines.length||lines.length>5000)throw Error(zh?'每批限 1 到 5,000 列。':'Use 1 to 5,000 rows.');
  const counts={overlap:0,touch:0,free:0},issues=[],rows=['record,gap_x_mm,gap_y_mm,tightest_edge'];
  lines.forEach((line,i)=>{
- const vals=line.split(delimiter).map(x=>x.trim());
- if(vals.length!==6||vals.some((v,n)=>!/^(?:\d+(?:\.\d{1,3}0*)?|\.\d{1,3}0*)$/.test(v)||Number(v)>1000000||(n<4&&Number(v)===0))){
- throw Error((zh?'第 '+(i+1+Number(header))+' 行有誤，請輸入六欄數字，精度 0.001 mm。':'Check line '+(i+1+Number(header))+'. Use six numbers in steps of 0.001 mm.'))}
+ const cells=line.split(delimiter), vals=cells.map(x=>x.trim());
+ const number=i+1+Number(header);
+ function invalid(message,column){
+  // Textarea values use LF, even for a Windows clipboard paste.
+  let start=raw.charCodeAt(0)===0xFEFF?1:0;
+  for(let n=1;n<number;n++) start=raw.indexOf('\n',start)+1;
+  if(column!==undefined){
+   for(let k=0;k<column;k++) start+=cells[k].length+1;
+  }
+  const end=start+(column===undefined?line:cells[column]).length;
+  const where=zh?'第 '+number+' 行':'Line '+number;
+  throw Object.assign(new Error(where+' · '+message),{start,end});
+ }
+ if(cells.length!==6){
+  invalid(zh?'需要六欄，目前有 '+cells.length+' 欄。請用 Tab 或逗號分隔。':
+   'Expected 6 columns, found '+cells.length+'. Separate values with tabs or commas.');
+ }
+ vals.forEach((v,n)=>{
+  const field=zh?'第 '+(n+1)+' 欄（'+fields[n][1]+'）':'Column '+(n+1)+' ('+fields[n][0]+')';
+  let reason;
+  if(!v) reason=zh?'請填入數字。':'Enter a number.';
+  else if(!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(v))
+   reason=zh?'請填非負數，例如 8.4，不加單位。':'Use a non-negative number without units (e.g. 8.4).';
+  else if(Number(v)>1000000 || (n<4 && Number(v)===0))
+   reason=zh?'範圍為 '+(n<4?'0.001':'0')+' 到 1,000,000 mm。':
+    'Enter '+(n<4?'0.001':'0')+' to 1,000,000 mm.';
+  else if(/\.\d{3}\d*[1-9]/.test(v))
+   reason=zh?'請以 0.001 mm 為單位。':'Use steps of 0.001 mm.';
+  if(reason) invalid(field+' · '+reason,n);
+ });
  const [w,h,pw,ph,x,y]=vals.map(v=>Math.round(Number(v)*1000));
  const gx=(w-pw-2*x)/2000,gy=(h-ph-2*y)/2000,g=Math.min(gx,gy);
  const state=g<0?'overlap':g===0?'touch':'free';counts[state]++;
@@ -201,7 +235,30 @@ function parseBatch(raw){
  return {counts,issues,csv:rows.join('\r\n')+'\r\n'};
 }
 let csv='';
-function clear(){csv='';save.hidden=true;summary.textContent=''}
+let errorRange=null;
+function clear(){
+ csv='';save.hidden=true;summary.textContent='';
+ fix.hidden=true;errorRange=null;area.removeAttribute('aria-invalid');
+}
+fix.onclick=()=>{
+ if(!errorRange)return;
+ // Measure the wrapped prefix without editing the original or its undo history.
+ const probe=area.cloneNode(false);
+ probe.removeAttribute('id');
+ probe.setAttribute('aria-hidden','true');
+ probe.tabIndex=-1;
+ probe.style.cssText='position:fixed;top:0;left:0;visibility:hidden;pointer-events:none;box-sizing:content-box;height:0;overflow:hidden;min-height:0';
+ const css=getComputedStyle(area);
+ probe.style.width=(area.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight))+'px';
+ probe.value=area.value.slice(0,errorRange.start)+String.fromCharCode(8203);
+ area.after(probe);
+ const y=probe.scrollHeight-parseFloat(css.paddingBottom)-parseFloat(css.lineHeight);
+ probe.remove();
+ area.focus();
+ area.setSelectionRange(errorRange.start,errorRange.end);
+ area.scrollTop=Math.max(0,y-area.clientHeight/3);
+ area.scrollIntoView({block:'nearest'});
+};
 function calculate(){
  clear();
  try{
@@ -209,7 +266,14 @@ function calculate(){
  csv=data;
  summary.textContent=(zh?'重疊 '+c.overlap+' 筆，接觸 '+c.touch+' 筆，有間隙 '+c.free+' 筆。':'Overlap '+c.overlap+' · Touch '+c.touch+' · Free '+c.free+'. ')+(issues.length?(zh?'重疊資料列（不含表頭）':'Overlapping records (header excluded) ')+issues.slice(0,10).join(', ')+(issues.length>10?' …':''):'');
  save.hidden=false;
- }catch(e){summary.textContent=e.message}
+ }catch(e){
+  summary.textContent=e.message;
+  area.setAttribute('aria-invalid','true');
+  if(Number.isInteger(e.start)){
+   errorRange={start:e.start,end:e.end};
+   fix.hidden=false;
+  }
+ }
 }
 // Translate a previous result or error, but never run an unsubmitted batch.
 document.addEventListener('site-language-change', () => {
