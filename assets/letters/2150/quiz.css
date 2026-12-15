@@ -1,0 +1,50 @@
+#future .art{aspect-ratio:1.17;height:auto;box-shadow:0 20px 85px #0009;object-position:center}
+#future .option svg{flex:none}
+#future .option:active{transform:scale(.98)}
+#future .steps i.on{box-shadow:0 0 9px #ff832784}
+#future .outcome{line-height:1.58}
+#future .outcome h2{font:700 clamp(24px,3vw,38px)/1.2 Georgia,serif;margin:8px 0}
+#future .outcome small,.insight b{color:var(--ink)}
+#future .insight,.match{margin:22px 0}
+#future .match{margin-top:0;padding-left:18px;border-left:2px solid var(--ink)}
+#future .mail{filter:drop-shadow(0 12px 18px #0006);text-shadow:none}
+#future .mail summary{
+ position:relative;isolation:isolate;display:grid;justify-items:center;align-content:space-between;
+ min-height:218px;padding:24px 8px 22px;border:6px solid transparent;border-radius:5px;
+ background:linear-gradient(33deg,#f0d6ab 49.7%,transparent 50%) left/52% 100% no-repeat padding-box,
+ linear-gradient(-33deg,#ecd1a3 49.7%,transparent 50%) right/52% 100% no-repeat padding-box,
+ linear-gradient(#b89970,#d9bc8f) padding-box,
+ repeating-linear-gradient(125deg,#9c3726 0 11px,#ffefce 11px 22px,#234659 22px 33px,#ffefce 33px 44px) border-box;
+ color:#572c19;text-align:center;font:bold 18px Georgia,serif}
+.mail summary::-webkit-details-marker{display:none}
+.mail summary:before,.mail summary:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(162deg,#fff4d7,#e2ba83);clip-path:polygon(0 0,100% 0,50% 59%)}
+.mail summary:after{background:linear-gradient(#e4b679,#fff0cf);clip-path:polygon(0 100%,50% 44%,100% 100%)}
+.mail summary span{font:600 12px system-ui;letter-spacing:.16em}
+.mail summary b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);color:#ffcf81;font:46px/59px Georgia;width:65px;border:3px double #ed9a54;border-radius:48% 52% 45% 54%;box-shadow:0 0 0 4px #8c220e,0 6px 8px #47140b88,inset 0 0 9px #430703;background:linear-gradient(40deg,#67100e,#c43d20,#6e120c)}
+#future .mail[open] summary{min-height:48px;padding:10px}
+.mail[open] summary :is(b,strong){display:none}
+.mail[open] summary span:after{content:'　↑'}
+#future .mail .letter small{color:#693c24}
+#future .mail .letter{background:linear-gradient(#eddbbb,#fff6df 10%,#fff5de 49%,#efe0c1 50%,#fff6df 54%);color:#35231b}
+#future .postscript{margin:12px 0;padding:18px}
+#future .postscript h3{font-size:21px;margin:0}
+#future #reply{margin-bottom:10px;width:100%;text-align:center}
+#future .postscript small{color:#cfdfdf}
+#share-status textarea{display:block;width:100%}
+@media(max-width:800px){
+ #future .art{aspect-ratio:1.65;max-height:32svh}
+ #future .quiz h2{font-size:25px;margin:12px 0}
+ #future .quiz p{margin:8px 0;font-size:16px}
+ #future .quiz .option{margin:8px 0;min-height:54px;padding:12px;font-size:16px}
+ #future .mail summary{min-height:187px;font-size:16px}
+ #future .outcome{max-width:530px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #future .quiz .art{animation:arrive .35s ease-out}
+ .mail summary b{transition:transform .2s}
+ .mail summary:hover b{transform:translate(-50%,-50%) rotate(0) scale(1.06)}
+}
+#future .quiz .option{background:linear-gradient(110deg,#142b33,#09191e);color:#fff6e4;border-color:#567078}
+#future .quiz .option svg{color:#ffbd76}
+#future .quiz .option:is(:hover,:focus-visible,:active){border-color:#ffbf76;background:#283a3b}
+#future .quiz .option:active{background:#624120}
