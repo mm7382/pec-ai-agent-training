@@ -603,7 +603,25 @@ html[lang="zh-Hant"] body.atelier .atelier-night-signs :is(h2,.atelier-sign-copy
   }
   html body .christmas-box-office .bo-ticket-link:focus-visible { outline: 3px solid #fff3ae; }
 }</style>
-<style>html[lang^="en"] .fl-zh,html:not([lang^="en"]) .fl-en{display:none!important}.home-issue .issue-contents a.fl-quick{justify-content:flex-start;gap:.75rem}.issue-contents .fl-quick img{width:65px;height:48px;object-fit:cover;object-position:95% center;border-radius:5px}.fl-quick small{display:block;font-size:.79em;font-weight:400;line-height:1.5}.issue-contents .fl-quick:after{margin-left:auto}</style><link rel="stylesheet" href="returning-cover.css?v=1">
+<style>html[lang^="en"] .fl-zh,html:not([lang^="en"]) .fl-en{display:none!important}
+.home-issue .issue-contents { grid-template-columns:minmax(0,1fr); container-type:inline-size }
+.home-issue .issue-contents a.atelier-button {
+  display:grid; grid-template-columns:clamp(56px,23cqi,82px) minmax(0,1fr) 1em;
+  align-items:center; gap:clamp(8px,3.5cqi,14px); padding:.72rem 0;
+  font-size:clamp(1rem,6cqi,1.18rem); line-height:1.35; text-align:start;
+}
+.home-issue .issue-contents a.atelier-button img {
+  display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover;
+  object-position:78% 49%; border-radius:5px;
+}
+.home-issue .issue-contents a.atelier-button small {
+  display:block; color:#655044; font:400 .86rem/1.45 system-ui,sans-serif; margin-top:.18rem;
+}
+.home-issue .issue-contents a.atelier-button::after {justify-self:end}
+.home-issue .issue-contents a.atelier-button:hover {text-decoration:none}
+.home-issue .issue-contents a.atelier-button:hover b {text-decoration:underline;text-underline-offset:.18em}
+.home-issue .issue-contents b {font-weight:inherit}
+</style><link rel="stylesheet" href="returning-cover.css?v=1">
 <style>
 
 /* Keep a single caption on each illuminated window. */
@@ -711,11 +729,32 @@ html body.atelier nav.atelier-windows a:is(:hover,:focus-visible){filter:brightn
 </section>
 <div class="issue-side">
   <nav class="issue-contents" aria-label="首頁精選" data-user-content>
-<a href="journal-one-message.html" class="atelier-button fl-quick fl-zh" data-user-content><img src="assets/letters/lucy-2150.webp" width="65" height="48" alt=""><span>你是哪一種未來人？<small>七個選擇，換一張人格海報和一封信。</small></span></a>
-<a href="journal-one-message-en.html" class="atelier-button fl-quick fl-en" data-user-content><img src="assets/letters/lucy-2150.webp" width="65" height="48" alt=""><span>What kind of future human are you?<small>Seven choices. A poster and a letter from 2150.</small></span></a>
-      <a href="journal-return-dream.html" class="atelier-button fl-zh" data-user-content>敲兩下空橋的玻璃</a><a href="journal-return-dream-en.html" class="atelier-button fl-en" data-user-content>Tap the glass twice</a>
-      <a href="eden-decision-replay.html" class="atelier-button" id="eden-home-replay" data-user-content><span lang="zh-Hant">猜猜 AI 居民怎麼做</span><span lang="en">Guess what Eden’s AI residents did</span></a>
-      <a href="journal.html#journal-latest" class="atelier-button" data-journal-entry data-user-content><span lang="zh-Hant">讀每日更新的日誌</span><span lang="en">Read the daily journal</span></a>
+    <a href="journal-one-message.html" class="atelier-button fl-zh" data-user-content>
+      <img src="assets/letters/lucy-2150.webp" width="80" height="80" alt="">
+      <span><b>你是哪一種未來人？</b><small>七個選擇，換一張人格海報和一封信。</small></span>
+    </a>
+    <a href="journal-one-message-en.html" class="atelier-button fl-en" data-user-content>
+      <img src="assets/letters/lucy-2150.webp" width="80" height="80" alt="">
+      <span><b>What kind of future human are you?</b><small>Seven choices. A poster and a letter from 2150.</small></span>
+    </a>
+    <a href="journal-return-dream.html" class="atelier-button fl-zh" data-user-content>
+      <img src="assets/letters/bridge.webp" width="80" height="80" alt="">
+      <span><b>敲兩下空橋的玻璃</b><small>雲上的城市，誰在另一頭回應？</small></span>
+    </a>
+    <a href="journal-return-dream-en.html" class="atelier-button fl-en" data-user-content>
+      <img src="assets/letters/bridge.webp" width="80" height="80" alt="">
+      <span><b>Tap the glass twice</b><small>Who answers in the city above the clouds?</small></span>
+    </a>
+    <a href="eden-decision-replay.html" class="atelier-button" id="eden-home-replay" data-user-content>
+      <img src="assets/letters/eden.webp" width="80" height="80" alt="">
+      <span lang="zh-Hant"><b>猜猜 AI 居民怎麼做</b><small>猜三題，對照伊甸園的模擬紀錄。</small></span>
+      <span lang="en"><b>Guess what Eden’s AI residents did</b><small>Try three predictions and check the simulation log.</small></span>
+    </a>
+    <a href="journal.html#journal-latest" class="atelier-button" data-journal-entry data-user-content>
+      <img src="assets/campaign/journal-winter-stamp.webp" width="80" height="80" alt="">
+      <span lang="zh-Hant"><b>讀每日更新的日誌</b><small>從最新一篇讀起，聊科技、電影與 AI。</small></span>
+      <span lang="en"><b>Read the daily journal</b><small>New notes on technology, film and AI.</small></span>
+    </a>
   </nav>
 <section class="atelier-tracker" data-user-content aria-labelledby="atelier-tracker-title">
   <figure><img width="1536" height="1024" src="assets/campaign/christmas-globe.webp" alt="" loading="lazy"><figcaption><span lang="zh-Hant">地球儀為視覺示意</span><span lang="en">Illustrative globe</span></figcaption></figure>
