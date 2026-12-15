@@ -6,7 +6,14 @@
     <atom:link href="https://mm7382.github.io/pec-ai-agent-training/journal-feed-en.xml" rel="self" type="application/rss+xml"/>
     <description>Notes on building with AI agents, the AI Worlds experiment and stories about the future, by Michael Chuang. Drafted, translated and edited with heavy help from AI assistants (Claude and Codex); topics and publishing decisions are Michael's own.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 14 Dec 2026 19:02:27 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 02:09:35 GMT</lastBuildDate>
+    <item>
+      <title>Can you see it or are you guessing? A Christmas picture inference activity</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-christmas-picture-inference-en.html</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-christmas-picture-inference-en.html</guid>
+      <pubDate>Tue, 15 Dec 2026 02:09:35 GMT</pubDate>
+      <description>Can a picture prove what a child wants for Christmas? Sort six sentences into observations and guesses using three stills from a wordless film. Free printable English worksheet with Chinese support.</description>
+    </item>
     <item>
       <title>Which window answered? A five-minute English information gap</title>
       <link>https://mm7382.github.io/pec-ai-agent-training/journal-skybridge-information-gap-en.html</link>
@@ -349,13 +356,6 @@
       <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-claude-code-writes-codex-reviews.html</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
       <description>Claude Code vs Codex is the wrong question. I use both on my iOS apps: one writes the code, the other only judges it. Here is the division of work, the handoff format and the failures that shaped it.</description>
-    </item>
-    <item>
-      <title>"Too Many Open Files" on macOS: When an MCP Server Ate the System File Table</title>
-      <link>https://mm7382.github.io/pec-ai-agent-training/journal-mcp-server-file-descriptor-leak.html</link>
-      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-mcp-server-file-descriptor-leak.html</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Every build and test on my Mac started failing at once. The project was fine. A background MCP server launched by my coding agent had opened more than 61,000 files and was exhausting the system-wide limit. How I found it in four commands.</description>
     </item>
   </channel>
 </rss>
