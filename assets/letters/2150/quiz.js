@@ -185,7 +185,20 @@ if(classic){
  save.onclick=()=>{const a=document.createElement('a');a.download='Future-Lab-2150-'+name+'.png';a.href=canvas.toDataURL();a.click()};
  }
  // Cite two actual choices supporting the profile, never an assumed answer.
+ function architectEvidence(){
+  // At least two of the broadcast, greenhouse and recording choices are shared.
+  if(!choices[2] && !choices[4]) return tr(
+   '停電時，你用廣播召集鄰居。花園搬遷時，你選了共用溫室。把這兩個選擇畫成一張設計圖，你會把溫室蓋在幾條街的交會處，門前留一座廣場。平時大家來這裡種菜，停電時，就算廣播只說「老地方見」，鄰居也知道往哪裡走。',
+   'You called the neighbors together during the blackout and chose a shared greenhouse. Put those choices on a city plan and you might draw a greenhouse where several streets meet, with a square out front. People grow food there every day. When the power goes out, everyone knows what “Meet at the usual spot” means.');
+  if(!choices[2]) return tr(
+   '停電時，你用廣播召集鄰居。寄禮物時，你想讓全班再聽一次合唱。假如由你設計街區廣場，你會把舞台旁的空地留給大家集合，把看台做成平時也能坐下聊天的長椅。就算沒有演出，這座廣場每天都有人來。',
+   'You broadcast a meeting point during the blackout and sent your class a song you sang together. Imagine designing a neighborhood square. You might leave an open meeting space beside the stage and shape the seating into benches where neighbors can talk. Even on days without a concert, people have a reason to come.');
+  return tr(
+   '你選了共用溫室，也把合唱錄音寄給全班。假如由你設計這座溫室，你會在花圃旁留一間能打開整面拉門的教室。白天大家在長桌上分苗，傍晚把桌子收起來，隔壁的孩子就有地方練唱。你讓同一棟建築容得下兩種生活。',
+   'You chose a shared greenhouse and sent your class a recording of the choir. Imagine adding a classroom beside the planting beds, with a sliding wall that opens onto the garden. Neighbors pot seedlings at long tables by day. In the evening, the tables fold away and the children next door have a place to rehearse.');
+ }
  function evidence(id){
+  if(id===0)return architectEvidence();
   const actions=en?[
    ['sent Eve the coordinates','gave Eve one more try'],
    ['saved the sound of the taps','tapped a new rhythm back'],
@@ -210,7 +223,7 @@ if(classic){
   const rank=pair=>pair.reduce((v,k)=>v+(preferred.includes(k)?preferred.indexOf(k):6),0);
   const [a,b]=pairs.sort((x,y)=>rank(x)-rank(y))[0].sort((x,y)=>x-y);
   const meaning=(en?[
-   'You act early and give people a way to work together.',
+   null,
    'You take action while keeping something familiar to guide you.',
    'When a routine changes, you try a new way to bring people together.',
    'You would rather try a new idea now and see where it leads.',
@@ -219,7 +232,7 @@ if(classic){
    'You try new ways to let different people have a say.',
    'You wait for clues and stay open to a different approach.'
   ]:[
-   '遇到問題，你傾向先做點什麼，讓大家有辦法一起行動。',
+   null,
    '你願意馬上處理問題，也會留住過去對你有用的經驗。',
    '你想換個做法，也希望大家還能一起參與。',
    '有了新點子，你傾向先試一次，看看會發生什麼。',
