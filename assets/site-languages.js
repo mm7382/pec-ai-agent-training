@@ -163,7 +163,16 @@ function placeLanguageBar(bar) {
  } else if (document.body.firstElementChild !== bar) document.body.prepend(bar);
 }
 function apply(root=document.body){if(!root||applying)return;applying=true;observer?.disconnect();
- try{addReturningLink(root);const bar=document.querySelector('.site-language-bar');if(bar)placeLanguageBar(bar);
+ try{addReturningLink(root);
+ // Localize only the general novel entry. Keep chapter, postcard and explicit language links intact.
+ for(const link of root.querySelectorAll('a[href="/future-world/"],a[href="https://mm7382.github.io/future-world/"],a[data-returning-origin]')){
+   if(link.hasAttribute('hreflang'))continue;
+   const original=link.dataset.returningOrigin || link.getAttribute('href');
+   if(![original,original+'en/'].includes(link.getAttribute('href')))continue;
+   link.dataset.returningOrigin=original;
+   link.setAttribute('href',current==='en'?original+'en/':original);
+ }
+ const bar=document.querySelector('.site-language-bar');if(bar)placeLanguageBar(bar);
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=walker.nextNode())){if(skip(n.parentElement)||!normalize(n.nodeValue))continue;let p=textMemory.get(n);if(!p||n.nodeValue!==p.last){p={source:n.nodeValue,last:n.nodeValue};textMemory.set(n,p)}let val=translated(p.source);if(current==='en'&&normalize(val)&&!n.parentElement.closest('pre'))val=' '+normalize(val)+' ';if(n.nodeValue!==val)n.nodeValue=val;p.last=val;}
  for(const el of [...(root.nodeType===1?[root]:[]),...root.querySelectorAll('[alt],[aria-label],[placeholder],[title]')]){if(el.closest('script,style,code,pre,[data-language-control],[data-language-secondary],[data-user-content]'))continue;let saved=attrMemory.get(el);if(!saved){saved={};attrMemory.set(el,saved)}for(const a of ['alt','aria-label','placeholder','title']){if(!el.hasAttribute(a))continue;let p=saved[a],s=el.getAttribute(a);if(!p||s!==p.last)p=saved[a]={source:s,last:s};const v=translated(p.source);if(s!==v)el.setAttribute(a,v);p.last=v;}}
  for(const el of document.querySelectorAll('img[src],a[href]')){const at=el.tagName==='IMG'?'src':'href';const s=el.getAttribute(at);let o=el.dataset.zhAsset;if(!o){if(!IMAGE_EN[s])continue;o=el.dataset.zhAsset=s}const v=current==='en'?IMAGE_EN[o]:o;if(s!==v)el.setAttribute(at,v)}
