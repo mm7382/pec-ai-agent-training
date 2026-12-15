@@ -21,6 +21,13 @@
 figure{margin:1.5rem 0}figure img{width:100%;height:auto;display:block}figcaption{margin-top:.5rem}video{display:block;width:min(100%,19rem);height:auto;background:#101d26;border-radius:.4rem}.journal-back{margin-inline-end:1.5rem}.journal-article-body li{margin-block:.6rem}
 </style>
 <script defer src="/assets/site-analytics.js?v=20261030"></script>
+<style>
+@media screen {
+html:has(.eden-entry:target){scroll-behavior:auto}
+.eden-entry{scroll-margin-top:6rem}
+.eden-entry:target{background:rgba(224,161,55,.2);box-shadow:0 2px 0 #b98229}
+}
+</style>
 </head>
 <body class="journal-article-page"><main class="journal-article-shell">
 <nav aria-label="Article navigation"><a class="journal-back" href="worlds.html?lang=en">Explore the AI worlds</a><a class="journal-back" lang="zh-Hant" hreflang="zh-Hant" href="journal-ai-world-lab-civilization-test.html">繁體中文原文</a></nav>
@@ -30,8 +37,9 @@ figure{margin:1.5rem 0}figure img{width:100%;height:auto;display:block}figcaptio
 <figure><img src="assets/journal/ai-world-nov20-origin-current.webp" width="1440" height="1000" alt="Saved simulation map showing two shelters, residents, and their activity log"><figcaption>Eden at 05:42 on day two. This snapshot comes from the civilization-origin run.</figcaption></figure>
 <article class="journal-article-body">
 <h2>What changed after a plan failed?</h2>
-<p>Eve invited Adam to gather wood together. He tried to reach her, but someone already occupied his destination. He explained the problem and proposed working separately. Later he took another route and gathered wild fruit at 13:08.</p>
-<p>Eve’s first attempt to put up a shelter failed. She went back for more wood and completed it at 12:38. Adam finished the second shelter at 17:36. He returned there to rest and his fatigue fell from 66 to 54. Finding water was harder. The latest failed attempt had a specific explanation in the log: Eve was too far from the water to drink.</p>
+<p>Eve invited Adam to gather wood together. He tried to reach her, but someone already occupied his destination. <span class="eden-entry" id="eden-gather">He explained the problem and proposed working separately. Later he took another route and gathered wild fruit at 13:08.</span></p>
+<p>Eve’s first attempt to put up a shelter failed. <span class="eden-entry" id="eden-shelter">She went back for more wood and completed it at 12:38.</span> Adam finished the second shelter at 17:36. <span class="eden-entry" id="eden-rest">He returned there to rest and his fatigue fell from 66 to 54.</span> Finding water was harder. <span class="eden-entry" id="eden-water">The latest failed attempt had a specific explanation in the log: Eve was too far from the water to drink.</span></p>
+<p><a href="daily-eden-en.html">Try today’s Eden question →</a> A different question from the saved runs appears at midnight in Taipei. The seven questions repeat each week.</p>
 <h2>What did the other runs show?</h2>
 <ul><li><strong>Sprout.</strong> Eve built first, then Adam. The map showed two places the residents could return to and rest.</li>
 <li><strong>Dawn.</strong> The map was larger and held more resources. Both residents built shelters, but neither survived. Adam’s last successful action was drinking. The log records that his health ran out and leaves the cause unresolved.</li>
