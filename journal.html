@@ -255,12 +255,13 @@ html.sunlit .journal-page #journal-more .journal-feature {
 <link rel="stylesheet" href="./journal-subscribe.css?v=20261210-postcard">
 <style id="selected-christmas-art-11">
 html body #journal-winter-mail {
-  background: url("assets/campaign/winter-journal-letterhead.webp") center / 100% 100% no-repeat;
+  background: linear-gradient(#f5e8ce,#f5e8ce) padding-box,
+    repeating-linear-gradient(135deg,#81252c 0 9px,#f5e8ce 9px 18px,#324f43 18px 27px,#f5e8ce 27px 36px) border-box;
 }
 html body #journal-winter-mail {
   background-size: 100% 100%;
   padding: 1.25rem 3%;
-  border: 0
+  border: 5px solid transparent
 }
 html body #journal-winter-mail .journal-winter-stamp {
   position: relative;
@@ -286,6 +287,13 @@ html body #journal-winter-mail .journal-winter-title {
   gap: .5rem
 }
 @media(max-width:640px){html body #journal-winter-mail{grid-template-columns:28% 1fr;gap:.3rem;padding:4% 3%}html body #journal-winter-mail .journal-winter-title{display:block}}
+</style>
+<style>
+#journal-winter-mail #eden-today {max-width:24rem;line-height:1.4;letter-spacing:normal;text-align:start;text-wrap:pretty}
+#journal-winter-mail #eden-today a {display:block;min-height:44px;color:#233f35;font:500 clamp(.88rem,1.24vw,1rem)/1.4 system-ui;text-decoration:none;padding:.22rem .35rem}
+#journal-winter-mail #eden-today strong {display:block;color:#852c29;text-decoration:underline;text-underline-offset:3px;margin-bottom:.22rem}
+#journal-winter-mail #eden-today a:focus-visible {outline:2px solid #852c29;outline-offset:2px}
+#journal-winter-mail #eden-today a:hover strong {color:#174a3b}
 </style>
 <style id="selected-christmas-art-12">
 html body #journal-latest {
@@ -488,6 +496,7 @@ html body #journal-latest .ed-story .ed-copy p {
 </style>
 <style>
 .journal-shell .lucy-invite{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;border-radius:12px;padding:14px 20px;background:linear-gradient(115deg,#18202d,#492e43);color:#fff4dd;margin:1rem 0;font-size:clamp(16px,1.55vw,21px);text-decoration:none;line-height:1.5}
+html body .journal-shell a.lucy-invite > span{color:#fff4dd!important}
 .journal-shell .lucy-invite strong{color:#ffdc9f;font-size: .85em}
 html[lang^="en"] .lucy-invite[lang="zh-Hant"],html:not([lang^="en"]) .lucy-invite[lang="en"]{display:none!important}
 .journal-shell .lucy-invite:hover,.journal-shell .lucy-invite:focus-visible{outline:3px solid #ba8348;outline-offset:2px}
@@ -498,7 +507,10 @@ html[lang^="en"] .lucy-invite[lang="zh-Hant"],html:not([lang^="en"]) .lucy-invit
       <img class="journal-winter-stamp" src="./assets/campaign/journal-winter-stamp.webp" width="480" height="320" alt="" decoding="async">
       <div class="journal-winter-title">
       <h1 id="journal-title"><span lang="zh-Hant">學習日誌</span><span lang="en">Learning journal</span></h1>
-      <p><span lang="zh-Hant">科技、電影和 AI 實驗。最新一篇先讀。</span><span lang="en">Technology, films, and AI experiments. Start with the newest entry.</span></p>
+      <p id="eden-today">
+        <a lang="zh-Hant" href="./daily-eden.html"><strong>伊甸園每日一題 →</strong><span>猜猜 AI 居民怎麼做</span></a>
+        <a lang="en" href="./daily-eden-en.html"><strong>Eden daily challenge →</strong><span>Predict an AI resident’s next move</span></a>
+      </p>
       </div>
       <nav class="journal-subscriptions">
         <a class="journal-email-jump" href="#subscribe"><span lang="zh-Hant">Email 訂閱</span><span lang="en">Email updates</span></a>
@@ -898,6 +910,56 @@ html[lang^="en"] .lucy-invite[lang="zh-Hant"],html:not([lang^="en"]) .lucy-invit
     arrangeEdition();
     new MutationObserver(arrangeEdition).observe(lane, { childList: true });
   }
+})();
+</script>
+<script id="eden-journal-preview">
+(() => {
+  // Same Taipei rollover and question order as daily-eden(-en).html.
+  const prompts = [
+    [
+        "夏娃第四次喝水沒成功，紀錄寫了什麼？",
+        "亞當想走到夏娃身旁，但路被擋住了。他提議怎麼辦？",
+        "夏娃第一次搭棚失敗後，接著做了什麼？",
+        "在「新芽世界」，誰先蓋好住處？",
+        "在「曙光世界」，兩人都有了住處，最後都活下來了嗎？",
+        "亞當回棚休息後，疲勞值從 66 變成多少？",
+        "三次模擬中，有哪一次記錄到居民把技能教給下一代嗎？"
+    ],
+    [
+        "Why did Eve’s fourth attempt to drink fail?",
+        "Adam couldn’t get to Eve. What did he suggest?",
+        "Eve’s first attempt to build a shelter failed. What did she do next?",
+        "Who built the first shelter in the Sprout run?",
+        "In the Dawn run both residents built shelters. Did they survive?",
+        "Adam rested in the shelter. His fatigue started at 66. Where did it end?",
+        "Did any of the three runs record a resident teaching the next generation?"
+    ]
+];
+  const links = document.querySelectorAll('#eden-today a');
+  let timer;
+  function refresh() {
+    const now = Date.now() + 28800000;
+    const day = Math.floor(now / 86400000);
+    const index = ((day - 20802) % 7 + 7) % 7;
+    let played = false;
+    try {
+      const days = JSON.parse(localStorage.getItem('futurelab.eden.days'));
+      played = Array.isArray(days) && days.includes(day);
+    } catch {}
+    for (const link of links) {
+      const en = link.lang === 'en';
+      link.querySelector('strong').textContent = en
+        ? (played ? 'Eden · Play again →' : 'Eden daily challenge →')
+        : (played ? '伊甸園今日已答，再玩一次 →' : '伊甸園每日一題 →');
+      link.querySelector('span').textContent = prompts[en ? 1 : 0][index];
+    }
+    clearTimeout(timer);
+    timer = setTimeout(refresh, 86400000 - now % 86400000 + 100);
+  }
+  refresh();
+  window.addEventListener('pageshow', refresh);
+  window.addEventListener('storage', e => { if (!e.key || e.key === 'futurelab.eden.days') refresh(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 })();
 </script>
 </body>
