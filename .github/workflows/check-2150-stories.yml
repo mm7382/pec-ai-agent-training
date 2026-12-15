@@ -1,0 +1,34 @@
+name: Check 2150 quiz stories
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'journal-one-message.html'
+      - 'journal-one-message-en.html'
+      - 'assets/letters/2150/quiz.js'
+      - 'tests/future-2150-stories.cjs'
+      - '.github/workflows/check-2150-stories.yml'
+  pull_request:
+    paths:
+      - 'journal-one-message.html'
+      - 'journal-one-message-en.html'
+      - 'assets/letters/2150/quiz.js'
+      - 'tests/future-2150-stories.cjs'
+      - '.github/workflows/check-2150-stories.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /journal-one-message.html
+            /journal-one-message-en.html
+            /assets/letters/2150/quiz.js
+            /tests/future-2150-stories.cjs
+      - run: node tests/future-2150-stories.cjs
