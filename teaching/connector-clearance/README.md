@@ -58,3 +58,26 @@ Ask a partner to propose a smaller offset that would also work at 9.20 mm. The m
 This rectangular screen assumes straight insertion and parallel edges. Verify actual corner profiles, depth, latch access and seating on assembled parts.
 
 </details>
+
+## Optional two-minute check · 四捨五入會藏起什麼？
+
+Three centre distances round to **0.5000 mm**. Do all three plugs touch? Use an 18 mm circular opening and a 17 mm round plug. Compare each squared distance with 0.5² before opening the model. Select **Dimensions** to check the calculation.
+
+圓孔直徑 18 mm，插頭直徑 17 mm。三組中心距取到小數第四位都是 **0.5000 mm**，真的都剛好接觸嗎？先比較 X² + Y² 和 0.5²，再開啟模型，按「尺寸與間隙」核對。
+
+| X (mm) | Y (mm) | Check the model · 核對 |
+| ---: | ---: | --- |
+| 0.031 | 0.499 | [Case 1](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=en#fit=7,18,18,17,17,0.031,0.499) · [第 1 組](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=zh-Hant#fit=7,18,18,17,17,0.031,0.499) |
+| 0 | 0.5 | [Case 2](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=en#fit=7,18,18,17,17,0,0.5) · [第 2 組](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=zh-Hant#fit=7,18,18,17,17,0,0.5) |
+| 0.032 | 0.499 | [Case 3](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=en#fit=7,18,18,17,17,0.032,0.499) · [第 3 組](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=zh-Hant#fit=7,18,18,17,17,0.032,0.499) |
+
+<details>
+<summary>Reveal the comparison · 看平方值與判定</summary>
+
+The squared distances are **0.249962**, **0.250000** and **0.250025 mm²**. The first leaves a gap, the second touches and the third overlaps. Moving X by just 0.001 mm from case 1 to case 3 changes the result. Could a reading of 0.5000 mm alone justify accepting a part?
+
+三組的中心距平方依序小於、等於、大於 0.250000 mm²，所以依序是有間隙、接觸、干涉。第 1 組和第 3 組只差 0.001 mm 的水平偏移。只看儀器顯示的 0.5000 mm，足以判定實物合格嗎？
+
+For a real inspection, check the required margin, part tolerances and instrument resolution. 實物驗收還要核對圖面要求的最小間隙、零件公差和儀器解析度。
+
+</details>
