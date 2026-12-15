@@ -63,7 +63,201 @@ body:has(.intro2150){background:#021416}
  #future canvas{max-width:420px;margin-inline:auto}
 }
 </style><link rel="stylesheet" href="assets/letters/2150/quiz.css"></head><body><nav><a href="journal.html?lang=en">←　<b>FUTURE LAB</b></a><a href="journal-one-message.html">繁體中文 ↗</a></nav><main><figure><img id="scene" alt="" fetchpriority="high" src="assets/letters/lucy-2150.png"></figure><section><noscript>Three choices. A letter from your future. Enable JavaScript to play.</noscript></section></main><footer><h3>Behind the story</h3><div><a href="eden-decision-replay-en.html">Read Eve’s simulation log ↗</a><a href="/future-world/?lang=en">Walk into After the Return ↗</a><a href="same-lucy-en.html">Is it still Lucy? ↗</a></div><p>The four failed attempts to drink are from a saved AI simulation. The rest, including the ending, is fiction.</p><a href="journal.html?lang=en&amp;utm_source=one_message&amp;utm_medium=internal&amp;utm_campaign=lab_follow#subscribe">Get new stories by email ↗</a></footer><script>const c={"lang":"en","title":"One Message to the Future","qs":[["Eden","Simulation log × what if","She can’t find water.","Would you help?","Eve is an AI you built. Four tries, still no water. You can see the river in the valley. But you promised you’d let her learn to survive on her own.",["Tell her where the river is","Wait and let her find it"],["They call the river you showed Eve the Echo. On her first map she drew a star where she heard your voice.","Eve found the river on her own. On her first map she drew every wrong turn, too."],"If you give directions today, will you settle their first argument tomorrow?"],["After the Return","A dream reimagined","Ten seconds left.","What do you save?","In a dream, thousands of years from now, a glass bridge spans the river. A child taps the glass. Two taps come back. You’re waking up. You can keep a picture or a sound.",["Film the city on the river","Record the two taps in reply"],["I know the city you filmed. That tiny light by the river was my bedroom window.","Those last two taps on your recording were mine. I was six. I’d waited all afternoon to hear somebody on the other side."],"Years from now, which recording would convince you that you’d been there?"],["Lucy","Fiction","She remembers every story.","She forgot to wait.","Lucy, your AI reader, used to pause so your child could say the last line. The update took that pause away. The old Lucy still waits, but she’s missing a year of memories.",["Keep the update and teach her to wait","Restore the old Lucy and retell the year"],["Thank you for teaching Lucy to wait one more second. Last night I paused on the last line for my own child.","You told the old Lucy about that year so many times she finally remembered. She still saves the last line for me."],"If you have to teach her how to be with you again, is it the same relationship?"]],"err":"Enter three letters using only A and B.","same":"All three choices match. Which one took your friend the longest?","diff":"Your first difference was in","you":"You","friend":"Friend","back":"Back","reset":"Start over","labels":["Three choices. A letter from your future.","The child on the bridge","A bedtime story","A letter from the child on the bridge","Dear you,","The child you saw on the bridge","","","","Tap one answer to continue."],"greeting":"A friend left you a letter. Choose for yourself first. Then compare your answers."};
-const prompts=[["Valley", "Eve has missed the river four times.", "You promised to let her learn to survive on her own. Night is falling. Only you can see the water.", "Send the coordinates now", "Watch one more attempt"], ["Skybridge", "Ten seconds until you wake up.", "Someone taps twice across a glass bridge. Your device has power for one last action.", "Record the sound to take home", "Send a new rhythm and wait for a reply"], ["Blackout", "The whole street goes dark.", "One battery. You can power the neighbourhood radio station or the receiver in your hand.", "Broadcast a meeting point", "Listen for a distant signal"], ["Bedtime", "Lucy forgets to pause.", "She used to let your child finish each story. The update invents wonderful new worlds but tells every last line.", "Bring back their old ritual", "Let the child teach Lucy a new signal"], ["Greenhouse", "The last garden needs a home.", "You saved a box of seeds. Everyone has a different idea for the next garden.", "Build a greenhouse everyone tends", "Give each household seeds to try"], ["Storm", "An hour before the storm.", "Clouds hide the pass. A detour costs a night. Ten more minutes might bring a clear view.", "Lead the group around the pass now", "Stay for the next radar image"], ["Post", "One last delivery to the present.", "The last mail ship of 2150 is leaving. You have two gifts and room for only one.", "Send the class a recording of our first song", "Send my younger self a key nobody has tried"]];
-const profiles=[["Civilization Architect", "You turn a quick rescue into a system others can use.", "Give people room to change the rules you set.", "The well still stands. Everyone who draws water fills a jug for the next person."], ["Time Traveller", "You find a way forward in things you already know.", "Look again at the road you know by heart.", "I caught the train we missed. The conductor remembered us because you kept the ticket."], ["Rule Breaker", "You bring people together to try a different way of living.", "Listen for the last footsteps when you lead.", "Today children set their own timetable. Someone saved a whole morning for watching clouds."], ["Star Explorer", "You step into the unknown and give places names.", "Leave a map so someone can find you.", "We found an ocean on another planet. The boat you drew in the margin finally has a harbour."], ["Guardian of Life", "You notice who has fallen behind.", "Save a seat for yourself, too.", "The last tree finally bore fruit. We saved the first one for the person who waited."], ["Memory Keeper", "You hear a whole relationship in details others miss.", "Some moments are worth living without recording.", "I fixed a tape player. All I heard was laughter, but I knew the room at once."], ["AI Companion", "You help different minds learn from each other.", "When the room disagrees, say what you want, too.", "Last night Lucy asked me to teach her to dream. I agreed, if she would teach me something too."], ["Future Seer", "You let small clues form a picture of what might come next.", "Try a reversible step before every clue is in.", "Your dotted pencil line became our first skywalk. I walked it today. The wind was fierce."]];
-
-</script><script src="assets/letters/2150/quiz.js"></script><script defer src="/assets/site-analytics.js?v=lucy1214"></script></body></html>
+const prompts=[
+  [
+    "Valley",
+    "Eve has missed the river four times.",
+    "Eve is an AI you built. You promised to let her learn to survive on her own. Night is falling. Only you can see the water.",
+    "Send the coordinates now",
+    "Watch one more attempt"
+  ],
+  [
+    "Skybridge",
+    "Ten seconds until you wake up.",
+    "Someone taps twice across a glass bridge. Your device has power for one last action.",
+    "Record the sound to take home",
+    "Send a new rhythm and wait for a reply"
+  ],
+  [
+    "Blackout",
+    "The whole street goes dark.",
+    "One battery. You can power the neighbourhood radio station or the receiver in your hand.",
+    "Broadcast a meeting point",
+    "Listen for a distant signal"
+  ],
+  [
+    "Bedtime",
+    "Lucy forgets to pause.",
+    "She used to let your child finish each story. The update invents wonderful new worlds but tells every last line.",
+    "Bring back their old ritual",
+    "Let the child teach Lucy a signal to pause"
+  ],
+  [
+    "Greenhouse",
+    "The last garden needs a home.",
+    "You saved a box of seeds. Everyone has a different idea for the next garden.",
+    "Build a greenhouse everyone tends",
+    "Give each household seeds to try"
+  ],
+  [
+    "Storm",
+    "An hour before the storm.",
+    "Clouds hide the pass. A detour costs a night. Ten more minutes might bring a clear view.",
+    "Lead the group around the pass now",
+    "Stay for the next radar image"
+  ],
+  [
+    "A gift",
+    "What would you send back to your school days?",
+    "In 2150 you find a recording of your first class song and a key that lets you use an empty classroom after school. You can send just one back.",
+    "Send the recording to the whole class",
+    "Send my younger self a key to an empty classroom"
+  ]
+];
+const profiles=[
+  [
+    "Civilization Architect",
+    "You make it easy for others to take a turn.",
+    "Before assigning jobs, ask which part each person wants to take on.",
+    "Post the answer to a question you’ve been asked twice. See if someone can use it next time without asking you.",
+    [
+      [
+        "In the last ten seconds of the recording you sent the class, a boy asks, “When can we sing together again?”",
+        "We used to say “Soon!” and leave it there. This time you picked a date, booked a room and asked who wanted to plan the next rehearsal.",
+        "I went to choir today. It’s been three years since I last had to organize it. You gave us a way to keep singing even when you couldn’t make it."
+      ],
+      [
+        "The key you sent your younger self opened an empty classroom. That first week a dozen classmates had to track you down to use it.",
+        "You hung a sign-up sheet on the door. Whoever finished a session would pass the key to the next person on the list.",
+        "On graduation day you went back for a book and saw a first-year student showing a newcomer how to book the room. You could leave knowing the door would still open tomorrow."
+      ]
+    ]
+  ],
+  [
+    "Time Traveller",
+    "You find a way forward in something you’ve done before.",
+    "Consider which parts of an old solution still fit the problem in front of you.",
+    "Find a plan that worked once. Circle one step worth repeating and cross out one that no longer fits.",
+    [
+      [
+        "The recording you sent the class starts with three false starts. On the fourth try our teacher slowed the song down and let us sing one line at a time.",
+        "Years later, before my first big presentation, I went blank. I had that recording in my headphones. “Just the first line,” she said.",
+        "I put my notes away and practiced my opening sentence. Once I said it on stage, I knew exactly what came next."
+      ],
+      [
+        "The key you sent your younger self opened a classroom. Before every school play you’d slip in and rehearse for rows of empty chairs.",
+        "Today I had to show my work to hundreds of people for the first time. I got to the auditorium an hour early.",
+        "I smiled at all those empty chairs. You’d taught me how to get ready for this day years before I knew it was coming."
+      ]
+    ]
+  ],
+  [
+    "Rule Breaker",
+    "You change the rules so more people can take part.",
+    "Ask what the old rule made possible for people who still depend on it.",
+    "At your next meeting, have everyone write down one idea before anyone speaks. Whose idea might you otherwise have missed?",
+    [
+      [
+        "The first reply to the recording you sent the class came from Jay. “I practiced for two months, too. I was sick on the day of the concert.”",
+        "You suggested a second take. Everyone sang a part at home and you put the voices together.",
+        "I just listened to it. Jay sings the opening line. We’d assumed he’d have to wait a year. You asked a much better question. “Do we all have to sing on the same day?”"
+      ],
+      [
+        "The key you sent yourself opened a classroom. You and two friends had spent a semester looking for the ten people required to start a film club.",
+        "With somewhere to meet, you made a three-minute movie and showed it at school. Five other groups asked to use the room.",
+        "The school sent me the new club rules today. Three students can now start a trial club. I still have that wonderfully shaky movie."
+      ]
+    ]
+  ],
+  [
+    "Star Explorer",
+    "You like to try things before anyone knows the outcome.",
+    "Take a moment to share what you found before heading off on the next adventure.",
+    "Give yourself fifteen minutes to make a tiny version of something you’ve wanted to try. Let one person use it.",
+    [
+      [
+        "There’s a stretch in the song you sent the class where all you can hear is rain on the tin roof. Everyone wanted to cut it. You tapped a spoon on the desk in time with the rain.",
+        "That afternoon you made your first song out of a storm. Ever since, I’ve recorded street sounds in every new city I visit.",
+        "Today I made my first track on the Moon. There’s no rain here, so I used the sound of my heartbeat inside my suit."
+      ],
+      [
+        "The key you sent yourself opened a classroom. You drew the curtains and poked a hole in some cardboard to see if you could project the playground onto the wall.",
+        "On your third try a tiny boy ran upside down across the wall. You raced to get a teacher. By the time you came back, the sun had set.",
+        "Today I sent my first photograph of another planet back to Earth. This time I saved the image before I ran to tell anyone."
+      ]
+    ]
+  ],
+  [
+    "Guardian of Life",
+    "You check who needs help before the group moves on.",
+    "Sometimes people want to try on their own and just need to know you’re nearby.",
+    "Ask a busy friend, “Would it help to talk, or is there something I could take off your hands?”",
+    [
+      [
+        "Halfway through the song you sent the class, someone falls two beats behind. That was me. I’d just changed schools and couldn’t read all the lyrics yet.",
+        "I always thought I’d caught up. Today, listening on headphones, I heard the kid beside me slow down. Then the whole row slowed down too.",
+        "I think of those two beats whenever I train someone new. I finished that song because someone was willing to wait."
+      ],
+      [
+        "You sent your younger self a key to an empty classroom. Remember the boy who waited outside school every afternoon for his dad to finish work?",
+        "You asked if he’d like to do homework together inside. He shook his head. “Could I take a nap?” You lined up some chairs and read by the door.",
+        "Today he told me that half hour was his favorite part of school. I’m glad you asked him what he wanted."
+      ]
+    ]
+  ],
+  [
+    "Memory Keeper",
+    "You remember the little things that make people feel known.",
+    "When you share an old memory, leave time to hear what’s happening now.",
+    "Send a friend an old photo. Tell them one thing you remember about that day and ask what stayed with them.",
+    [
+      [
+        "When you sent the class our first song, everyone tried to pick out their own voice. I played the first three seconds over and over.",
+        "A little cough. Then, “Come closer, you in the back. I want to see you too.” I’d just changed schools and always hid in the last row.",
+        "I’ve forgotten the tune. But the moment I heard our teacher, I remembered someone shifting over to make a place for me."
+      ],
+      [
+        "The key you sent yourself opened that empty classroom. The day before graduation you and your best friend went in to write each other’s favorite sayings on the board.",
+        "He wrote “Wait for me.” You wrote “Of course.” You took a picture and moved to different cities.",
+        "Today we arranged to meet outside school. “Wait for me,” he texted. I sent back the photo. I could hear him laughing around the corner."
+      ]
+    ]
+  ],
+  [
+    "AI Companion",
+    "You notice how others respond and adjust how you work together.",
+    "While making room for others, say what you need from them too.",
+    "Ask an AI tutor to give you one question and wait for your answer before offering a hint. Tell it what helped.",
+    [
+      [
+        "Your class asked an AI to clean up the song you sent back. It tuned every note and cut the part where we all burst out laughing.",
+        "You asked everyone which part they most wanted to keep. We all picked the laughter. So you asked the AI to leave the timing alone and just soften the noise from the fan.",
+        "I played it for my son today. He started laughing too. “What was so funny?” That was the story I’d been hoping to tell him."
+      ],
+      [
+        "The key you sent yourself let you practice English with an AI in an empty classroom after school. At first it interrupted every time you made a mistake.",
+        "You made a deal. It could correct you only after you said, “I’m done.” The first time you finished a whole story, you were surprised by how much you had to say.",
+        "Today my students decide when they want a hint. That feature began with your question, “Can I finish first?”"
+      ]
+    ]
+  ],
+  [
+    "Future Seer",
+    "You spot a clue and find a small way to test your hunch.",
+    "If more information won’t change your decision, you may have enough to begin.",
+    "Write down one prediction for tomorrow and one thing that would change your mind. Check back tomorrow.",
+    [
+      [
+        "On the recording you sent the class, the back row came in late on every chorus. You wondered if they were too far from the speaker to hear the cue in time.",
+        "At the next rehearsal you had the front and back rows trade places. Different singers, same delay in the back.",
+        "Our teacher had everyone watch the conductor’s hands. After our first chorus in sync, you wrote, “Glad we switched places before telling anyone to practice harder.”"
+      ],
+      [
+        "You sent your younger self the key to an empty classroom. You thought the stuffy air might explain why you always got sleepy in the afternoon.",
+        "For a week you studied there at the same time each day. Windows open or closed, the yawns started at half past two.",
+        "Today I found your notes. At the bottom, in tiny letters, you wrote, “Tomorrow, try going to bed earlier.” I love that you kept a record of the guess that didn’t work."
+      ]
+    ]
+  ]
+];
+</script><script src="assets/letters/2150/quiz.js?v=letters-20261215b"></script><script defer src="/assets/site-analytics.js?v=lucy1214"></script></body></html>
