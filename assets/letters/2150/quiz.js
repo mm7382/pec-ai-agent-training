@@ -120,7 +120,7 @@ if(classic){
   main.innerHTML=`<div class="screen intro2150"><div class="cover">
    <h1 tabindex="-1">${tr('你是哪一種<b>未來人？</b>','What kind of<b>future human</b>are you?')}</h1>
    <div class="portrait"><img alt="" src="assets/letters/lucy-2150.png"></div>
-   <div class="start"><p class="${invite?'invite':''}">${invite?tr('朋友已經選好了。完成七題，再看你們在哪裡分岔。','A friend has chosen. Make seven choices to see where you differ.'):tr('七個選擇，換一張人格海報和一封信。','Seven choices. A poster and a letter from 2150.')}</p>
+   <div class="start"><p class="${invite?'invite':''}">${invite?tr('朋友已經選好了。完成七題，再看你們在哪裡分岔。','A friend has chosen. Make seven choices to see where you differ.'):tr('做七個選擇，讓 2150 年的你告訴你，哪一刻可能改變你的一生。','Make seven choices. Your future self will write to you about a moment that could change your life.')}</p>
    ${btn('start',tr('開始測驗 →','Start the quiz →'),'primary')}
    <small style="display:block;margin-top:16px">${tr('約 2 分鐘 ・ 8 種人格 ・ 娛樂體驗','2 min · 8 profiles · Just for fun')}</small>
    <a href="#classic" class="back" style="display:inline-block">${old}</a></div></div></div>`;
@@ -158,13 +158,13 @@ if(classic){
  'M12 11a5 5 0 1 1 2 2l-9 9-3-3zM5 16l3 3'];
  return '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.55"><path d="'+paths[i]+'"/></svg>';
  }
- async function poster(id){
+ async function poster(id,trait){
  const canvas=el('poster'),g=canvas.getContext('2d'),save=el('download'),img=new Image(),ink=accents[id];
- const [name,trait]=profiles[id];
+ const [name]=profiles[id];
  save.disabled=true;
  img.src='assets/letters/2150/portrait-'+id+'.webp';
  try{await img.decode()}catch{
- save.textContent=tr('重新載入海報','Reload poster');save.disabled=false;save.onclick=()=>poster(id);return;
+ save.textContent=tr('重新載入海報','Reload poster');save.disabled=false;save.onclick=()=>poster(id,trait);return;
  }
  const s=Math.max(1080/img.width,1350/img.height);
  g.drawImage(img,(1080-img.width*s)/2,(1350-img.height*s)/2,img.width*s,img.height*s);
@@ -175,40 +175,36 @@ if(classic){
  let size=114;do{g.font='bold '+size--+'px system-ui'}while(g.measureText(name).width>955);
  g.fillText(name,60,1080);g.fillStyle=ink;g.fillRect(64,1126,112,6);
  g.font='44px system-ui';g.fillStyle='#fff6e5';
- let line='',y=1212;
- for(const word of (en?trait.split(' '):[...trait])){
- const next=line+(line&&en?' ':'')+word;
- if(g.measureText(next).width>944){g.fillText(line,60,y);line=word;y+=60}else line=next
+ const lines=[];
+ for(let font=44;font>=24;font-=2){
+  lines.length=0;
+  g.font=font+'px system-ui';
+  let line='';
+  for(const word of (en?trait.split(' '):[...trait])){
+   const next=line+(line&&en?' ':'')+word;
+   if(g.measureText(next).width>944){lines.push(line);line=word}else line=next;
+  }
+  lines.push(line);
+  if(lines.length<=2 && !/^[，。！？、]/.test(lines[1]||''))break;
  }
- g.fillText(line,60,y);
+ lines.forEach((line,i)=>g.fillText(line,60,1212+60*i));
  save.disabled=false;save.textContent=tr('下載我的人格海報 ↓','Save my poster ↓');
  save.onclick=()=>{const a=document.createElement('a');a.download='Future-Lab-2150-'+name+'.png';a.href=canvas.toDataURL();a.click()};
  }
- // Cite two actual choices supporting the profile, never an assumed answer.
- function architectEvidence(){
-  // At least two of the broadcast, greenhouse and recording choices are shared.
-  if(!choices[2] && !choices[4]) return tr(
-   '停電時，你用廣播召集鄰居。花園搬遷時，你選了共用溫室。把這兩個選擇畫成一張設計圖，你會把溫室蓋在幾條街的交會處，門前留一座廣場。平時大家來這裡種菜，停電時，就算廣播只說「老地方見」，鄰居也知道往哪裡走。',
-   'You called the neighbors together during the blackout and chose a shared greenhouse. Put those choices on a city plan and you might draw a greenhouse where several streets meet, with a square out front. People grow food there every day. When the power goes out, everyone knows what “Meet at the usual spot” means.');
-  if(!choices[2]) return tr(
-   '停電時，你用廣播召集鄰居。寄禮物時，你想讓全班再聽一次合唱。假如由你設計街區廣場，你會把舞台旁的空地留給大家集合，把看台做成平時也能坐下聊天的長椅。就算沒有演出，這座廣場每天都有人來。',
-   'You broadcast a meeting point during the blackout and sent your class a song you sang together. Imagine designing a neighborhood square. You might leave an open meeting space beside the stage and shape the seating into benches where neighbors can talk. Even on days without a concert, people have a reason to come.');
-  return tr(
-   '你選了共用溫室，也把合唱錄音寄給全班。假如由你設計這座溫室，你會在花圃旁留一間能打開整面拉門的教室。白天大家在長桌上分苗，傍晚把桌子收起來，隔壁的孩子就有地方練唱。你讓同一棟建築容得下兩種生活。',
-   'You chose a shared greenhouse and sent your class a recording of the choir. Imagine adding a classroom beside the planting beds, with a sliding wall that opens onto the garden. Neighbors pot seedlings at long tables by day. In the evening, the tables fold away and the children next door have a place to rehearse.');
- }
- // Story question numbers follow the visible quiz (1–7). Always include the gift.
- function storyFor(id,bank){
-  if(id===0) return {insight:architectEvidence(),letter:bank[choices[6]]};
-  // A page cached before the story bank was introduced has two gift letters.
-  if(Array.isArray(bank)) return {insight:profiles[id][1],letter:bank[choices[6]]};
-  const route=bank.questions.map(q=>'AB'[choices[q-1]]).join('');
-  return bank.stories[route];
+ // One record supplies the poster, the three paragraphs and their meaning.
+ function storyFor(profile){
+  const bank=profile[1];
+  if(typeof bank==='string'){
+   // Keep earlier cached pages playable during a Pages rollout.
+   const previous=profile[4];
+   if(Array.isArray(previous))return {forecast:bank,letter:previous[choices[6]],insight:bank};
+   return {forecast:bank,...previous.stories[previous.questions.map(n=>'AB'[choices[n-1]]).join('')]};
+  }
+  return bank.stories[bank.questions.map(n=>'AB'[choices[n-1]]).join('')];
  }
  function finish(){
- const id=type(choices),[name,trait,blind,move,letters]=profiles[id];
-
- const story=storyFor(id,letters);
+ const id=type(choices),profile=profiles[id],name=profile[0];
+ const story=storyFor(profile),trait=story.forecast;
  const k=invite?choices.findIndex((v,i)=>v!==+invite[i]):-1;
  const q=prompts[k];
  const compare=!invite?'':`<div class="match"><small>${tr('雙人比對','YOUR TWO PATHS')}</small><h2>${name} × ${resultName(invite)}</h2>
@@ -217,17 +213,16 @@ if(classic){
  main.innerHTML=`<div class="screen outcome" style="--ink:${accents[id]}"><div>
  <canvas id="poster" tabindex="-1" width="1080" height="1350" role="img" aria-label="${name} · ${trait}"></canvas>
  ${btn('download',tr('海報製作中…','Preparing poster…'),'primary')}</div>
- <div>${compare}<details class="mail"><summary><span>2150.12.31　 ✦　 FUTURE LAB</span><b aria-hidden="true">✧</b><strong>${tr('拆開來自 2150 年的信','Open your letter from 2150')}</strong></summary>
+ <div>${compare}<details class="mail"><summary><span>2150.12.31　 ✦　 FUTURE LAB</span><b aria-hidden="true">✧</b><strong>${tr('拆開信，看看未來的轉折','Open your letter from the future')}</strong></summary>
  <article class="letter arrive"><small>2150.12.31　 /　 ${tr('寄給今天的你','TO YOU, TODAY')}</small>
  ${story.letter.map(paragraph=>`<p>${paragraph}</p>`).join("")}
  <p style="text-align:right">— ${tr('來自 2150 年的你','Your future self')}</p></article></details>
- <div class="insight"><small>${tr('你的未來人格','YOUR FUTURE SELF')}　 /　0${id+1}</small><h2>${name}</h2>
+ <div class="insight"><small>${tr('你的選擇預示了什麼？','WHAT YOUR CHOICES SUGGEST')}　 /　0${id+1}</small><h2>${name}</h2>
  <p>${story.insight}</p>
- <p><b>${tr('給你的提醒','Keep in mind')}</b>　${blind}</p>${letters?`<p><b>${tr('可以這樣做','Try this')}</b>　${move}</p>`:''}
- <details><summary>${tr('這個結果怎麼算出來的？','Which choices shaped my profile?')}</summary>${reading()}<small>${tr('七題共同決定人格。每個面向看三題，取多數方向，部分題目會重複計入。回信依你的選擇虛構，僅供娛樂。','All seven choices shape your profile. Each theme uses the majority of three answers. Some overlap. The letter is fiction inspired by your choices.')}</small></details></div>
+ <details><summary>${tr('這個結果怎麼算出來的？','Which choices shaped my profile?')}</summary>${reading()}<small>${tr('七題決定人格，每個面向取三題的多數方向，部分題目重複計入。這是一段依照選擇想像的未來，僅供娛樂。','All seven choices shape your profile. Each theme uses the majority of three answers. Some overlap. The letter is fiction inspired by your choices.')}</small></details></div>
  ${sharing(invite&&!paired)}
  ${btn('previous','← '+c.back)} ${btn('reset',c.reset)}</div></div>`;
- poster(id);
+ poster(id,trait);
  bindShare('#with='+key(choices),invite&&!paired?'#pair='+key([...invite].map(Number))+'.'+key(choices):'');
  if(invite)el('copy-invite').parentElement.previousElementSibling.textContent=tr('再邀一位朋友','Invite another friend');
  el('previous').onclick=()=>{choices.pop();question()};
