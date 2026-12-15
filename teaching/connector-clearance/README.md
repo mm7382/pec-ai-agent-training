@@ -14,6 +14,23 @@ If your browser displays the XML, save the linked file as `clearance.xml`. This 
 2. Preview **Fit 01** through **Fit 06**. Add the six questions to a practice quiz. Enable specific and general feedback after attempts so students can see how their reasoning affected the answer.
 3. Keep the questions in sequence for a guided lesson. Each also stands alone. The file contains no student data, remote images or scripts. A link in the final explanation opens a public assembly checklist.
 
+### One-minute check after import
+
+Count six questions in the practice category. Preview **Fit 02** and choose **0.25 mm** by value because the answers shuffle. You should see **1/1** and an explanation of the right-hand gap. Try **Fit 06** and check that the general feedback includes the assembly checklist. If the link is hidden, check your quiz review settings for general feedback before importing anything again.
+
+<details>
+<summary>Compatibility checks for this Moodle XML file</summary>
+
+On 15 December 2026 we imported `clearance.xml` into local question banks with Moodle 5.0.11+ (build 20261111) and 5.2.6+ (build 20261208). In each version we used the Moodle XML importer and question engine from the command line.
+
+- All six questions loaded with one mark each, 18 answer feedback entries and six general explanations.
+- All 108 grading checks passed per version (6 questions × 6 answer orders × 3 selections).
+- Three test attempts retained their expected scores of 6/6, 3/6 and 0/6 after saving and reloading.
+
+These checks cover the importer and scoring engine. The browser upload screen, your site's theme and local review settings still need a preview.
+
+</details>
+
 ## Run the lesson
 
 | Time | Student task | Listen for |
