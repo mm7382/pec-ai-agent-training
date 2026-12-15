@@ -36,7 +36,7 @@
     pre { overflow-x:auto; padding:.75rem; background:var(--panel); }
     .results output {overflow-wrap:anywhere}
     #calculator {scroll-margin-top:1rem}
-  </style>
+  #batch{scroll-margin-top:5rem}#batch textarea{display:block;width:100%;max-width:100%;background:#171519;color:var(--ink);padding:.8em;font:16px/1.6 monospace;border:1px solid #978278;border-radius:6px;resize:vertical}#batch button{border:1px solid #ffda9c;border-radius:6px;background:#ffda9c;color:#221821;font:650 1rem system-ui;padding:.75rem 1rem;cursor:pointer;margin:.8rem .5rem 0 0}#batch #batch-example{background:transparent;color:#ffda9c}#batch-summary{color:var(--ink);font-weight:600;overflow-wrap:anywhere}#batch-summary:empty{margin:0}</style>
 </head>
 <body>
   <main>
@@ -44,7 +44,7 @@
     <header>
       <h1 data-zh="接頭偏移間隙試算">Connector clearance calculator with centre offset</h1>
       <p class="intro" data-zh="開孔高 9 mm、接頭外殼高 8.4 mm，垂直偏移 0.4 mm 時會重疊 0.1 mm。把垂直偏移改成 0.2 mm，或填入自己的尺寸，結果會即時更新。">Will the plug housing clear a rectangular panel opening? Enter the smallest opening, the largest part of the plug that must pass through it, and the maximum centre offset for each axis. The example starts with a 16 × 9 mm opening.</p>
-    </header>
+    <a href="#batch" data-zh="有多組尺寸？直接貼上 Excel 六欄資料 ↓">Checking several openings? Paste six Excel columns ↓</a></header>
     <form id="calculator" aria-label="Clearance dimensions" autocomplete="off">
       <div class="axes">
         <fieldset>
@@ -77,6 +77,16 @@
       <p><span data-zh="若是 USB，組裝後先確認空埠不會誤判通過，再插入已知正常的裝置，記錄實際偵測到的連接埠。">For USB, follow the clearance check with three checks on the assembled unit: verify that an empty port does not pass, connect a known-good device, and record which physical port the test detected. </span><a href="./pec-training/usb-production-test-false-pass-en.html" data-zh="查看 USB 產測案例（英文）">See the USB production-test case and its three checks</a>.</p>
     </section>
     <section class="notes"><h2 data-zh="試裝時遇到問題？">Have a fit problem to investigate?</h2><p><a href="services.html?lang=en&amp;utm_source=gap_tool&amp;utm_medium=internal&amp;utm_campaign=lab_project#project-contact" data-zh="填寫機殼合作需求 →">Start an enclosure project brief →</a><span data-zh=" 請描述卡住的位置，不必提供機密圖面或尺寸。"> Describe the interference without sending confidential drawings or dimensions.</span></p><a href="journal.html?lang=en&amp;utm_source=gap_tool&amp;utm_medium=internal&amp;utm_campaign=lab_follow#subscribe" data-zh="訂閱最新工程日誌 ↗">Get new field notes by email ↗</a></section>
+    <section class="notes" id="batch" aria-labelledby="batch-title">
+<h2 id="batch-title" data-zh="從 Excel 貼上多組尺寸">Check multiple rows from Excel</h2>
+<p data-zh="依序貼上最小開孔寬、高，最大接頭寬、高，水平、垂直最大偏移量（取絕對值）。單位 mm，請用小數點。每列六欄，用 Tab 或逗號分隔。資料只在瀏覽器內計算。">Paste six columns in mm, separated by tabs or commas. Use minimum opening width and height, maximum plug width and height, then absolute horizontal and vertical offsets. Use a decimal point. Calculations stay in your browser.</p>
+<label for="batch-values" data-zh="開孔寬、高　接頭寬、高　偏移 X、Y">Opening W, H · Plug W, H · Offset X, Y</label>
+<textarea id="batch-values" rows="4" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="16,9,14.6,8.4,0.5,0.4"></textarea>
+<button id="batch-run" type="button" data-zh="批次試算">Check rows</button>
+<button id="batch-example" type="button" data-zh="試算三筆範例">Try three examples</button>
+<p role="status" id="batch-summary"></p>
+<button type="button" id="batch-export" hidden data-zh="下載整批結果 CSV">Download batch CSV</button>
+</section>
     <section class="notes" aria-labelledby="batch-python">
       <h2 id="batch-python" data-zh="用 Python 批次試算多組開孔">Check a batch of openings with Python</h2>
       <p><span data-zh="單筆請用上方試算工具。要一次檢查多組尺寸，請">Use the calculator above for one opening. To screen a table of measurements, </span><a href="https://github.com/mm7382/pec-ai-agent-training/blob/main/connector_clearance.py" data-zh="從 GitHub 下載 Python 3 程式">download the Python 3 script from GitHub</a><span data-zh="，在儲存程式的資料夾中執行以下指令。程式使用標準函式庫，在本機讀取尺寸。"> and run these commands in the directory where you saved it. It uses the standard library and reads the dimensions locally.</span></p>
@@ -147,5 +157,44 @@ python3 connector_clearance.py ports.csv &gt; gaps.csv</code></pre>
       link.download='connector-clearance-mm.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
     };
   </script>
-</body>
+<script>(() => {
+const id=x=>document.getElementById(x),area=id('batch-values'),summary=id('batch-summary'),save=id('batch-export');
+const title='opening_w,opening_h,plug_w,plug_h,offset_x,offset_y';
+const sample=title+'\n16,9,14.6,8.4,0.5,0.4\n16,9.2,14.6,8.4,0.5,0.4\n16,9.6,14.6,8.4,0.5,0.4';
+function parseBatch(raw){
+ if(raw.length>500000)throw Error(zh?'資料過長，請分批貼上。':'Paste a smaller batch.');
+ const lines=raw.replace(/^\uFEFF/,'').replace(/(?:\r\n?|\n)+$/,'').split(/\r\n?|\n/);
+ const delimiter=lines[0].includes('\t')?'\t':',';
+ const header=lines[0].split(delimiter).map(x=>x.trim()).join(',')===title;
+ if(header)lines.shift();
+ if(!lines.length||lines.length>5000)throw Error(zh?'每批限 1 到 5,000 列。':'Use 1 to 5,000 rows.');
+ const counts={overlap:0,touch:0,free:0},issues=[],rows=['record,gap_x_mm,gap_y_mm,tightest_edge'];
+ lines.forEach((line,i)=>{
+ const vals=line.split(delimiter).map(x=>x.trim());
+ if(vals.length!==6||vals.some((v,n)=>!/^(?:\d+(?:\.\d{1,3}0*)?|\.\d{1,3}0*)$/.test(v)||Number(v)>1000000||(n<4&&Number(v)===0))){
+ throw Error((zh?'第 '+(i+1+Number(header))+' 行有誤，請輸入六欄數字，精度 0.001 mm。':'Check line '+(i+1+Number(header))+'. Use six numbers in steps of 0.001 mm.'))}
+ const [w,h,pw,ph,x,y]=vals.map(v=>Math.round(Number(v)*1000));
+ const gx=(w-pw-2*x)/2000,gy=(h-ph-2*y)/2000,g=Math.min(gx,gy);
+ const state=g<0?'overlap':g===0?'touch':'free';counts[state]++;
+ if(g<0)issues.push(i+1);
+ rows.push([i+1,gx.toFixed(4),gy.toFixed(4),state].join(','));
+ });
+ return {counts,issues,csv:rows.join('\r\n')+'\r\n'};
+}
+let csv='';
+function clear(){csv='';save.hidden=true;summary.textContent=''}
+function calculate(){
+ clear();
+ try{
+ const {counts:c,issues,csv:data}=parseBatch(area.value);
+ csv=data;
+ summary.textContent=(zh?'重疊 '+c.overlap+' 筆，接觸 '+c.touch+' 筆，有間隙 '+c.free+' 筆。':'Overlap '+c.overlap+' · Touch '+c.touch+' · Free '+c.free+'. ')+(issues.length?(zh?'重疊資料列（不含表頭）':'Overlapping records (header excluded) ')+issues.slice(0,10).join(', ')+(issues.length>10?' …':''):'');
+ save.hidden=false;
+ }catch(e){summary.textContent=e.message}
+}
+area.oninput=clear;
+id('batch-run').onclick=calculate;
+id('batch-example').onclick=()=>{if(area.value.trim()&&area.value!==sample&&!confirm(zh?'用範例取代目前資料？':'Replace current rows with the example?'))return;area.value=sample;calculate()};
+save.onclick=()=>{if(!csv)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='gaps.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+})();</script></body>
 </html>
