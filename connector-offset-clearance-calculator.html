@@ -71,6 +71,9 @@ summary{list-style:none;border-bottom:1px solid var(--edge);padding:14px 22px;cu
 .pad{padding:20px}.pad a{color:var(--a)}.pad h2{font:620 1.15rem/1.35 system-ui;margin:0}.pad p{color:#b9c6d1}.sources{flex-wrap:wrap;gap:12px 20px;margin:16px 0 24px}.cap{justify-content:space-between}
 .dims{grid-template-columns:1.24fr 1fr 1fr;gap:8px;margin:12px 0}.dims.round{grid-template-columns:1fr 1fr}.round #tall,.round input[id$="-height"]{display:none}.readings{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.readings div{flex:1;background:#0b1219;padding:14px;border-radius:7px;white-space:nowrap}.readings b{display:block}.readings span{font-size:.85rem;color:var(--muted)}
 textarea{margin:12px 0;resize:vertical}#batch button{margin-bottom:6px}#batch-summary{color:var(--a)}
+.python-check{margin-top:20px;padding-top:18px;border-top:1px solid var(--edge);line-height:1.55;overflow-wrap:anywhere}
+.python-check pre{padding:12px;background:#0b1219;border-radius:7px;white-space:pre-wrap;font-size:.88rem}
+.python-check p:last-child{margin-bottom:0}#batch-python{scroll-margin-top:20px}
 @media(max-width:930px){.offset{grid-template-columns:1fr 4.2rem auto;font-size:.85rem}#station{padding:14px;gap:14px}#calculator{gap:14px}#zero{padding:9px}.offset input{font-size:.85rem}#types{gap:7px}#types button{height:78px}#tip{font-size:.8rem}}
 @media(max-width:760px){
 main{width:95%}nav{gap:12px;min-height:59px;font-size:.81rem}.logo span{display:none}nav h1{border:0;padding:0;font-size:1rem}
@@ -152,7 +155,7 @@ main{width:95%}nav{gap:12px;min-height:59px;font-size:.81rem}.logo span{display:
 </div>
 </div>
 <noscript>Please enable JavaScript.</noscript>
-<div class="toolrow"><a href="#settings" data-zh="尺寸與間隙">Dimensions</a><button id="report" type="button" data-zh="下載檢查報告 ↓">Get report ↓</button><a href="#cases" data-zh="保存與分享">Save &amp; share</a><a href="#batch" data-zh="Excel 批次">Excel batch</a><a href="services.html?lang=en&amp;utm_source=gap_tool&amp;utm_medium=internal&amp;utm_campaign=lab_project#project-contact" data-zh="一起檢查開孔 ↗">Discuss a fit issue ↗</a></div>
+<div class="toolrow"><a href="#settings" data-zh="尺寸與間隙">Dimensions</a><button id="report" type="button" data-zh="下載檢查報告 ↓">Get report ↓</button><a href="#cases" data-zh="保存與分享">Save &amp; share</a><a href="#batch" data-zh="Excel 與 Python 批次">Excel &amp; Python</a><a href="services.html?lang=en&amp;utm_source=gap_tool&amp;utm_medium=internal&amp;utm_campaign=lab_project#project-contact" data-zh="一起檢查開孔 ↗">Discuss a fit issue ↗</a></div>
 <div class="drawers">
 <details id="cases"><summary data-zh="保存與分享">Save &amp; share</summary><div class="pad">
 <div class="caseActions"><button id="keep" type="button" data-zh="存在此裝置">Save on device</button><button id="recall" hidden type="button"></button><button id="forget" hidden type="button" data-zh="清除存檔">Clear saved case</button></div>
@@ -167,7 +170,7 @@ main{width:95%}nav{gap:12px;min-height:59px;font-size:.81rem}.logo span{display:
 <div id="readings" class="readings"></div>
 <p data-zh="示例尺寸，請換成圖面數值。負數代表干涉。超出面板範圍時，3D 會縮放示意，請以截面與數值為準。">Use dimensions from your drawings. Negative values mean interference. Oversize 3D parts are scaled to fit. Check the section and numeric results.</p>
 <button type="button" id="export-gap" data-zh="下載 CSV">Download CSV</button></div></details>
-<details id="batch"><summary>Excel</summary><div class="pad">
+<details id="batch"><summary data-zh="批次試算 · Excel 與 Python">Batch checks · Excel &amp; Python</summary><div class="pad">
 <h2 id="batch-title" data-zh="矩形開孔批次試算（不適用 M12 圓孔）">Excel batch · Rectangular openings only</h2>
 <p data-zh="貼上六欄數值，單位 mm。偏移請填絕對值。">Paste six columns in mm. Use absolute offsets.</p>
 <label for="batch-values" data-zh="開孔寬、高　接頭寬、高　偏移 X、Y">Opening W, H · Plug W, H · Offset X, Y</label>
@@ -177,6 +180,16 @@ main{width:95%}nav{gap:12px;min-height:59px;font-size:.81rem}.logo span{display:
 <p role="status" id="batch-summary"></p>
 <button type="button" id="batch-fix" aria-controls="batch-values" hidden data-zh="定位錯誤">Go to error</button>
 <button type="button" id="batch-export" hidden data-zh="下載整批結果 CSV">Download batch CSV</button>
+<section class="python-check" aria-labelledby="batch-python">
+<h2 id="batch-python" tabindex="-1" data-zh="用 Python 核對同三筆資料">Check the same three rows with Python</h2>
+<p data-zh="按上方「試算三筆範例」。只改矩形開孔高度，從 9.0、9.2 到 9.6 mm。哪一筆剛好碰到邊緣？">Select “Try three examples” above. Only the opening height changes, from 9.0 to 9.2 to 9.6 mm. Which plug just touches the edge?</p>
+<a href="./connector_clearance.py" download="connector_clearance.py" data-zh="下載 Python 3 程式 ↓">Download the Python 3 script ↓</a>
+<p data-zh="把程式放進空資料夾，在該資料夾開啟終端機執行這兩行。只需 Python 3 標準函式庫。">Save the script in an empty folder. Open a terminal there and run both lines. Only the Python 3 standard library is required.</p>
+<pre><code>python3 connector_clearance.py --example &gt; ports.csv
+python3 connector_clearance.py ports.csv &gt; gaps.csv</code></pre>
+<p data-zh="比對 gaps.csv 和網頁下載的結果。三筆水平間隙都是 0.2 mm，垂直間隙依序為 −0.1（重疊）、0（接觸）、0.2 mm（有間隙）。第二筆剛好接觸。">Compare gaps.csv with the browser export. All three X gaps are 0.2 mm. The Y gaps are −0.1 mm (overlap), 0 mm (touch) and 0.2 mm (free). Row 2 just touches.</p>
+<p data-zh="換成自己的矩形開孔尺寸時，保留 ports.csv 第一列欄名，偏移填絕對值，再執行第二行即可。重跑第一行會覆蓋輸入檔。">For your own rectangular openings, keep the header in ports.csv and use absolute offsets. Rerun only the second line. The first line overwrites your input.</p>
+</section>
 </div></details>
     
 <details id="references"><summary data-zh="實物參考">References</summary><div class="pad">
@@ -186,7 +199,7 @@ main{width:95%}nav{gap:12px;min-height:59px;font-size:.81rem}.logo span{display:
 <a target="_blank" rel="noopener" href="https://images.monoprice.com/productlargeimages/60794.jpg">HDMI · Monoprice ↗</a>
 <a target="_blank" rel="noopener" href="https://media.startech.com/cms/products/main/n6patc10mbl.b.jpg">RJ45 · StarTech ↗</a>
 <a target="_blank" rel="noopener" href="https://www.phoenixcontact.com/en-us/products/sensor-actuator-cable-sac-5p-m12ms-10-186-bk-1788668">M12 · Phoenix Contact ↗</a></div>
-<a href="./journal-connector-fit-en.html" data-zh="實際試裝案例 →">Read the fit case study →</a>　<a href="https://github.com/mm7382/pec-ai-agent-training/blob/main/connector_clearance.py" data-zh="Python 工具 ↗">Python tool ↗</a>
+<a href="./journal-connector-fit-en.html?utm_source=gap_tool&amp;utm_medium=internal&amp;utm_campaign=lab_tools#fit-checklist" data-zh-href="./journal-connector-fit.html#fit-checklist" data-zh="核對實際試裝步驟 →">Open the physical fit checklist →</a>　<a href="https://github.com/mm7382/pec-ai-agent-training/blob/main/connector_clearance.py" data-zh="Python 工具 ↗">Python tool ↗</a>
 </div></details>
 </div></main>
   <script>
@@ -201,7 +214,7 @@ main{width:95%}nav{gap:12px;min-height:59px;font-size:.81rem}.logo span{display:
       document.title = zh ? '3D 接頭試裝台｜未來實驗室' : englishTitle;
       for (const [el, en] of labels) el.textContent = zh ? el.dataset.zh : en;
       for (const [el, href] of links) {
-        el.setAttribute('href', zh ? href.replace('journal-connector-fit-en.html', 'journal-connector-fit.html').replace('lang=en', 'lang=zh-Hant') : href);
+        el.setAttribute('href', zh ? (el.dataset.zhHref || href.replace('lang=en', 'lang=zh-Hant')) : href);
       }
       document.querySelector('nav').setAttribute('aria-label', zh ? '站內導覽' : 'Site navigation');
       document.querySelector('#calculator').setAttribute('aria-label', zh ? '接頭與開孔尺寸' : 'Clearance dimensions');
@@ -534,13 +547,19 @@ window.addEventListener('hashchange',readFit);
 window.addEventListener('storage',e=>{if(!e.key||e.key===caseKey)caseUI()});
 
 const panels=['settings','batch','references','cases'];
-function openPanel(id){
+const panelFor=target=>target==='batch-python'?'batch':target;
+function openPanel(target){
+ const id=panelFor(target);
  if(!panels.includes(id))return;
  for(let p of panels)$(p).open=p===id;
- requestAnimationFrame(()=>$(id).scrollIntoView({block:'start'}))
+ requestAnimationFrame(()=>{
+  if(!$(id).open)return;
+  if(target==='batch-python')$(target).focus({preventScroll:true});
+  $(target).scrollIntoView({block:'start'})
+ })
 }
 for(const id of panels){
- $(id).addEventListener('toggle',()=>{if(!$(id).open&&location.hash==='#'+id)history.replaceState(null,'',location.pathname+location.search)});
+ $(id).addEventListener('toggle',()=>{if(!$(id).open&&panelFor(location.hash.slice(1))===id)history.replaceState(null,'',location.pathname+location.search)});
  document.querySelector('a[href="#'+id+'"]').onclick=e=>{e.preventDefault();history.replaceState(null,'','#'+id);openPanel(id)}
 }
 window.addEventListener('hashchange',()=>openPanel(location.hash.slice(1)));openPanel(location.hash.slice(1));
