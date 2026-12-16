@@ -6,7 +6,8 @@ async function loadGraphics(){
 let T,vec,furnished,perspective,ortho,mapTex,floorMap
 import {samples,quality,slab,clamp,place,signal,defaults,dist,optimize,media,items,objects,wall,shift,moveable,contains,resetRoom,engine,freq,interaction,compare} from './radio.mjs'
 const $=id=>document.getElementById(id),stage=$('stage');let ctx=$('overlay').getContext('2d')
-let en=new URLSearchParams(location.search).get('lang')==='en'
+const requestedLanguage=new URLSearchParams(location.search).get('lang')
+let en=requestedLanguage===null ? /^en(?:-|$)/i.test(navigator.language||'') : requestedLanguage==='en'
 const tr=(zh,eng)=>en?eng:zh
 let scene,renderer,world,camera,view=0,heat=false,rays=true,points=defaults(),band=1,mat=1,W,H,pixel,az=.33,el=.615,zoom=1,report,backup,heatDirty=true,frame=0,timer
 // The floor plan is rendered by the same interaction controller and radio engine.
