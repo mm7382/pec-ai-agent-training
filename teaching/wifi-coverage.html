@@ -1,5 +1,8 @@
 <!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>One laptop, two identical readings • Future Lab</title>
+<link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-coverage.html">
+<title>Wi-Fi coverage experiment | Same laptop signal, different heatmaps | Future Lab</title>
+<meta name="description" content="Compare three simulated Wi-Fi router positions across a concrete wall. See why the same laptop reading can hide a change in coverage across 80 sample points.">
+<noscript><style>#langBtn,.controls,.visual,#explain{display:none!important}</style></noscript>
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#10191e;color:#f5f5ed;font:17px/1.5 system-ui,sans-serif;max-width:1060px;padding:25px 5vw 42px}header,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font:bold 14px monospace;letter-spacing:2px;color:#97ded9}h1{font-size:clamp(29px,4vw,48px);line-height:1.1;letter-spacing:-.035em;margin:26px 0 12px}p{margin:10px 0 17px;color:#d2e0e7}button,a{font:inherit;color:inherit;cursor:pointer}button,.primary{background:#182831;border:1px solid #56727c;border-radius:9px;padding:10px 14px}button:hover,a:hover{filter:brightness(120%)}button:focus-visible,a:focus-visible{outline:3px solid #ffa049}button[aria-pressed=true],.primary{background:#97ded9;color:#112124;font-weight:bold;text-decoration:none}.visual{display:grid;grid-template-columns:1.42fr 1fr;background:#192a33;border-radius:16px;overflow:hidden;align-items:center}img{width:100%;height:100%;object-fit:cover;min-width:0}section{padding:14px 16px;text-align:center}svg{display:block;width:100%;height:176px}output{display:block;font-size:20px;font-weight:700;color:var(--accent)}.controls{display:flex;gap:7px;margin:17px 0 10px}.controls button{flex:1;font-variant-numeric:tabular-nums;padding:10px 3px}small{color:#afc1cd}nav{margin:24px 0 12px}a{color:#97ded9;text-underline-offset:4px}summary{cursor:pointer}details{border-top:1px solid #485b65;margin-top:22px;padding-top:14px;font-size:15px}code{font-size:15px;overflow-wrap:anywhere}#pitch{background:#182831;padding:14px;border-radius:10px;overflow-wrap:anywhere}#explain{min-height:51px}@media(max-width:650px){.visual{display:block}img{height:145px;display:block;object-position:50% 58%}section{padding:7px}svg{height:128px}body{font-size:15px;padding-top:15px}h1{margin-top:16px}.controls{margin-top:12px}nav{margin-top:12px}}
 
@@ -8,6 +11,10 @@ img{height:auto;object-fit:contain;display:block}figure{margin:0;position:relati
 <header>FUTURE LAB　/　WI-FI<button id="langBtn">繁中</button></header>
 <h1 data-zh="筆電訊號一樣，全家收訊也一樣嗎？">Same laptop signal. Same coverage?</h1>
 <p data-zh="先比 A 和 B。路由器（白圈）離筆電（橘點）都只有 0.8 公尺。換個方向，牆另一邊的收訊會變嗎？">Compare A and B. The router (white ring) stays 0.8 m from the laptop (orange dot). What changes across the wall?</p>
+<noscript>
+<p>At 5.18 GHz the laptop reads −28.8 dBm in both A and B. Moving the router inward raises the number of points reaching −65 dBm from 60 to 76 out of 80. At C the laptop drops to −34.8 dBm, yet all 80 points qualify. A single reading cannot tell you how well the room is covered.</p>
+<p lang="zh-Hant">在 5.18 GHz 模擬中，A、B 的筆電讀值都是 −28.8 dBm。路由器往房間中央移時，達到 −65 dBm 的取樣點卻從 60 個增加到 76 個。移到隔牆旁的 C，筆電降到 −34.8 dBm，80 個取樣點反而全都達標。單看一台筆電，無法判斷整間房的收訊。實際情況仍需現場量測。</p>
+</noscript>
 <div class="controls"><button data-zh="A　靠右牆">A · Right</button><button data-zh="B　往中間">B · Inward</button><button data-zh="C　近隔牆">C · Partition</button></div>
 <div class="visual"><figure><img id="render" alt="Wi-Fi Lab heatmap"><span id="mark"></span></figure>
 <section aria-live="polite"><small data-zh="筆電模擬訊號">Laptop estimate</small><b id="signal"></b><small data-zh="達 −65 dBm 的取樣點">Samples ≥ −65 dBm</small><output id="result"></output><div id="meter" aria-hidden="true"></div></section></div>

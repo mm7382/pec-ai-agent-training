@@ -26,7 +26,27 @@ MANUAL = {
     "services.html": ("site", "技術合作", "Technical Collaboration"),
     "privacy.html": ("site", "隱私說明", "Privacy"),
 }
+# The simulator switches via ?lang=. The two standalone lessons use #zh.
+WIFI_SHARED = {
+    "wifi-lab/": (
+        "Wi-Fi 放哪裡最好？", "Wi-Fi Signal Lab",
+        "移動路由器、筆電和家具，從熱圖比較全室收訊。這是模擬估算。",
+        "Move a router, laptop and furniture to compare simulated coverage on a room heatmap."),
+    "teaching/wifi-coverage.html": (
+        "筆電訊號一樣，全家收訊也一樣嗎？", "Same laptop signal. Same Wi-Fi coverage?",
+        "比較三張模擬熱圖，看隔牆如何影響 80 個取樣點。下載後可離線操作。",
+        "Compare three simulated heatmaps and 80 sample points across a concrete wall. Works offline once saved."),
+    "teaching/wifi-course.html": (
+        "Wi-Fi 課堂練習｜差 1 dB，冠軍會換人嗎？", "Wi-Fi classroom module | Can 1 dB change the winner?",
+        "比較兩組座位的訊號差距，可下載中英文 Common Cartridge 課程包。",
+        "Test two seat pairs and see when uncertainty changes the ranking. Includes Common Cartridge downloads."),
+}
 ALIASES = {
+    "wifi-lab/": "Wi-Fi wifi 路由器 收訊 熱圖 模擬器 router placement heatmap simulator",
+    "wifi-lab/guide.html": "wifi Wi-Fi 教學 指南 教室 雙人選位 Moodle classroom guide lesson seats",
+    "field-lab.html": "免費互動實驗 科技 教學 free interactive experiments browser science",
+    "teaching/wifi-coverage.html": "wifi Wi-Fi 離線 隔牆 覆蓋 offline coverage",
+    "teaching/wifi-course.html": "wifi Wi-Fi 教案 課程包 Canvas Common Cartridge imscc",
     "christmas-letter/": "聖誕節 聖誕片 影片 短片 Christmas film holiday animation",
     "journal-christmas-letter-behind-scenes.html": "聖誕節 聖誕影片 電影 製作幕後 Christmas film behind the scenes",
     "pec-training/christmas-film-workflow.html": "聖誕節 聖誕影片 製作教學 分鏡 定裝照 影像生成 Christmas film tutorial",
@@ -112,6 +132,11 @@ class Page(HTMLParser):
             self.parts.append(data)
 
 def group(path):
+    if path == "wifi-lab/":
+        return "work"
+    if path in WIFI_SHARED or path in {"wifi-lab/guide.html", "wifi-lab/guide-en.html",
+                                       "field-lab.html", "field-lab-en.html"}:
+        return "lesson"
     if path in MANUAL:
         return MANUAL[path][0]
     if path.startswith("journal-"):
@@ -162,6 +187,13 @@ def build():
             _, zh, en = MANUAL[path]
             for lang, title in (("zh-Hant", zh), ("en", en)):
                 versions[lang] = {"path": path, "title": title, "summary": "", "terms": entry.description[:300]}
+        if path in WIFI_SHARED:
+            shared = True
+            zh, en, zh_summary, en_summary = WIFI_SHARED[path]
+            for lang, title, summary in (("zh-Hant", zh, zh_summary), ("en", en, en_summary)):
+                fragment = "#zh" if lang == "zh-Hant" and path.startswith("teaching/") else ""
+                versions[lang] = {"path": path + fragment, "title": title, "summary": summary,
+                                  "terms": "", **({"image": entry.image} if entry.image else {})}
         records.append({"kind": group(path), "versions": versions, "aliases": ALIASES.get(path, ""), "shared": shared})
     # This public work has its own Pages project, not a file in this repository.
     records.append({"kind": "work", "versions": {

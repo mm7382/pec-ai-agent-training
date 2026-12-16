@@ -69,7 +69,7 @@
     selected.checked = true;
   }
   function norm(value) {
-    return value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    return value.normalize('NFKC').toLowerCase().replace(/\bwi[\s‐‑–-]+fi\b/gu,'wifi').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   }
   function rank(record, q) {
     const query = norm(q), terms = query.split(/\s+/).filter(Boolean);
