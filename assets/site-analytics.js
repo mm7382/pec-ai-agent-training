@@ -199,8 +199,41 @@
     };
   }
 
+  // Small Web stacks preloaded posts behind the current one. Even a covered
+  // iframe can report visibilityState "visible" and a positive intersection.
+  // Keep this check local: never send visibility or click flags as event data.
+  const inKagiDeck = window.self !== window.top && httpOrigin(document.referrer) === "https://kagi.com";
+  let shown = !inKagiDeck;
+  let visibilityObserver;
+  function markShown() {
+    if (shown) return;
+    shown = true;
+    visibilityObserver?.disconnect();
+    // Time spent underneath the previous article is not reading time.
+    state.activeMilliseconds = 0;
+    state.activeStartedAt = document.visibilityState === "visible" ? Date.now() : null;
+  }
+  function watchDeck() {
+    if (!inKagiDeck) return;
+    shown = false;
+    if (typeof IntersectionObserverEntry === "undefined"
+      || !("isVisible" in IntersectionObserverEntry.prototype)) return;
+    try {
+      visibilityObserver = new IntersectionObserver((entries, observer) => {
+        if (observer !== visibilityObserver || !entries.some(e => e.isVisible && e.intersectionRatio > 0)) return;
+        markShown();
+      }, { trackVisibility: true, delay: 100 });
+      visibilityObserver.observe(document.documentElement);
+    } catch {
+      // Without occlusion detection, require a trusted click in this frame.
+      visibilityObserver?.disconnect();
+    }
+  }
+  watchDeck();
+
   function flush() {
     if (state.sent || !canTrack()) return;
+    if (!shown) return;
     state.sent = true;
     try {
       fetch(endpoint, {
@@ -216,6 +249,7 @@
 
   function resetForRestoredPage() {
     restored = true;
+    watchDeck();
     state.activeStartedAt = Date.now();
     state.activeMilliseconds = 0;
     state.maxScrollDepth = 0;
@@ -254,6 +288,7 @@
     }
   });
   document.addEventListener("click", (event) => {
+    if (!shown && event.isTrusted) markShown();
     const link = event.target.closest?.("a[href]");
     if (!link) return;
     try {
@@ -267,7 +302,11 @@
     }
   }, { capture: true });
   window.addEventListener("scroll", updateScrollDepth, { passive: true });
-  window.addEventListener("pagehide", flush);
+  window.addEventListener("pagehide", () => {
+    visibilityObserver?.disconnect();
+    visibilityObserver = undefined;
+    flush();
+  });
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) resetForRestoredPage();
   });
