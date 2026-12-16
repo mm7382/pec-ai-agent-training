@@ -73,20 +73,30 @@
     return readJson(sessionStorage, campaignKey) || current;
   }
 
-  function landingReferrer() {
-    // Old tabs can hold full URLs. Apply the same origin-only rule on every read.
-    const raw = sessionStorage.getItem(referrerKey) || document.referrer;
-    let value = "";
-    if (raw) {
-      try {
-        const url = new URL(raw);
-        if (url.protocol === "https:" || url.protocol === "http:") value = url.origin;
-      } catch {
-        // A malformed referrer has no usable origin.
-      }
+  function httpOrigin(raw) {
+    if (!raw) return "";
+    try {
+      const url = new URL(raw);
+      return url.protocol === "https:" || url.protocol === "http:" ? url.origin : "";
+    } catch {
+      return "";
     }
-    sessionStorage.setItem(referrerKey, value);
-    return value;
+  }
+
+  // A tab can leave the site and enter again with its previous storage intact.
+  // Keep navigation attribution separate from the anonymous visitor/session IDs.
+  let restored = false;
+  function landingContext() {
+    const incoming = httpOrigin(document.referrer);
+    const stored = sessionStorage.getItem(referrerKey);
+    const navigation = window.performance?.getEntriesByType?.("navigation")?.[0];
+    const newEntry = !restored && navigation?.type === "navigate"
+      && incoming !== window.location.origin;
+    // Keep an explicitly empty source on internal links. Sanitize old tabs, too.
+    const referrer = newEntry || stored === null ? incoming : httpOrigin(stored);
+    if (newEntry) sessionStorage.removeItem(campaignKey);
+    sessionStorage.setItem(referrerKey, referrer);
+    return { referrer, utm: campaignContext() };
   }
 
   function deviceType() {
@@ -173,8 +183,7 @@
         visitorId: visitor.id,
         sessionId: sessionIdentity(),
         contentType: contentType(window.location.pathname),
-        referrer: landingReferrer(),
-        utm: campaignContext(),
+        ...landingContext(),
         deviceType: deviceType(),
         durationSeconds: Math.round(state.activeMilliseconds / 1000),
         maxScrollDepth: state.maxScrollDepth,
@@ -206,6 +215,7 @@
   }
 
   function resetForRestoredPage() {
+    restored = true;
     state.activeStartedAt = Date.now();
     state.activeMilliseconds = 0;
     state.maxScrollDepth = 0;
