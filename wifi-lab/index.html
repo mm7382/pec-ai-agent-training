@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wi-Fi 放哪裡最好？｜未來實驗室</title>
+<meta name="description" content="互動式室內 Wi-Fi 模擬，移動路由器、筆電和家具，探索收訊熱圖與材質比較。"><link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/"><meta property="og:title" content="Wi-Fi 放哪裡最好？ | Future Lab"><meta property="og:description" content="Explore simulated indoor Wi-Fi signal strength with interactive furniture and router placement."><meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/cover.webp"><link rel="stylesheet" href="atelier.css"></head>
+<body>
+<div id="app" data-inactive>
+<header><div class="brand"><a href="../works.html" style="color:inherit;text-decoration:none"><span data-en="Future Lab">未來實驗室</span></a><small data-en="Wi-Fi Lab">WI-FI LAB</small></div>
+<div class="freq"><button id="low">2.4 GHz</button><button id="high">5 GHz</button></div>
+<b class="stamp" data-en="Simulation">模擬估算</b><button id="lang">EN</button><button id="help" aria-label="模擬說明" data-label="Model guide">?</button></header>
+<div id="intro"><section class="opening"><h1 data-en="Where should you put your Wi‑Fi router for a better signal? Try moving it around this living room.">Wi‑Fi 路由器放哪裡，收訊會比較好？先在這個客廳搬搬看。</h1><p data-en="This is a simulation. On a real project, designers could enter the floor plan and specify wall and furniture materials, compare a few router locations, then check the signal on site.">這裡是模擬示範。用在真的案場時，設計師可以輸入房間格局、牆面和家具材質，先比較幾個擺放位置，再到現場確認收訊。</p></section>
+</div>
+<div id="poster"><img src="./lounge.webp" alt="客廳 Living room"></div><div id="boot" role="status">正在建立客廳… / Loading the room…</div>
+<div id="left">
+<nav></nav>
+<main id="stage"><button id="clearRoom" data-en="Original room">看原圖</button><button class="viewName" id="titleView"></button>
+<canvas id="scene" hidden></canvas><img hidden id="angle" src="./angle.webp" alt=""><img hidden id="overhead" src="./overhead.webp" alt=""><img hidden id="clean" src="./clear.webp" alt=""><img hidden id="lounge" src="./lounge.webp" alt=""><img hidden id="hardware" src="./devices.webp" alt=""><canvas id="overlay"></canvas>
+<div class="legend" id="keys"><span><i></i><b id="direct">透射</b></span><span><i></i><b data-en="Bounce">反射</b></span><span><i></i><b data-en="Scatter">散射</b></span></div>
+<div id="heatKey" hidden>−51<i></i>−30 dBm <span data-en="▪ No ray">▪ 無路徑</span></div>
+<div hidden class="toggles"><button id="rays" data-en="Paths">傳播路徑</button><button id="heat" data-en="Heat">熱圖</button></div>
+<button id="tx" class="tag" aria-label="移動路由器" data-label="Move router"><b>Tx</b><span data-en="Router">路由器</span></button>
+<button id="rx" class="tag" aria-label="移動筆電" data-label="Move laptop"><b>Rx</b><span data-en="Laptop">筆電</span></button>
+<div id="notice" role="status" hidden></div>
+<div class="viewTools"><button id="minus" aria-label="縮小" data-label="Zoom out">−</button><button id="plus" aria-label="放大" data-label="Zoom in">＋</button><button id="home" aria-label="重設全部" data-label="Reset all">↺</button></div>
+
+</main>
+<div id="twins">
+<button id="miniA"><canvas></canvas><span class="viewName"></span></button>
+<button id="miniB"><canvas></canvas><span class="viewName"></span><span id="range">−51<i></i>−30 dBm</span></button>
+</div>
+<div class="group" hidden><button id="live"></button><button id="orbit"></button><button id="map"></button></div>
+<div class="under"><button id="front" data-en="Front view">回到正面</button><span id="hint" data-en="Drag Tx or Rx · Tap furniture to edit · Drag empty space to orbit">拖曳 Tx 或 Rx・點家具換材質・拖空白處旋轉</span>
+<button id="rToggle" data-en="Paths">路徑</button><button id="flat" data-en="Floor plan">平面圖</button></div>
+<div class="controls">
+<div class="measure"><div class="small"><span data-en="Rx estimate">筆電估算收訊</span> <span id="quality"></span></div><div id="reading"><span id="db"></span><small> dBm</small></div></div>
+<div class="goals"><span data-en="Target">想改善哪裡</span><button id="single" data-en="Laptop">單一筆電</button><button id="whole" data-en="Room">全室取樣</button>
+<select id="goal" hidden><option>0</option><option>1</option><option>2</option></select></div>
+<button id="best" data-en="Best router spot →">找路由器最佳位置　→</button></div>
+<div id="locations"></div><div id="proposal" role="status" hidden><div id="advice"></div><button id="accept" data-en="Apply suggestion">套用建議</button><button id="dismiss" data-en="Close">關閉</button></div><div class="notes"><span id="dist"></span><span id="why"></span><span id="detail"></span><button id="undo" hidden data-en="Undo placement">還原位置</button></div>
+<div id="metric"></div>
+
+</div>
+<aside id="panel" tabindex="-1" aria-label="材質和訊號" data-label="Materials and signal">
+<h2 data-en="Materials &amp; signal">材質和訊號</h2>
+<div class="edit"><label for="object" data-en="Edit">選取物件</label><select id="object" aria-label="選擇家具或牆面" data-label="Select an object"></select><div id="material"></div></div>
+<div class="tools"><button id="example" data-en="Move chair into signal path →">把單椅移到訊號路徑上 →</button><div id="nudge"></div></div>
+<div id="physics"></div>
+<section class="rank"><div class="caption"><button id="compare" data-en="Compare materials">比較材質</button><div id="subtitle"></div></div>
+<div id="results" aria-live="polite"></div>
+<div class="summary"><b id="suggestion"></b> <span id="interpret"></span></div></section>
+<details id="swatches"><summary data-en="Material samples">材質樣本</summary><div class="tray"><div class="samples" id="samples"><img src="./materials.webp" alt=""><button data-kind="brick" aria-label="磚牆" data-label="Brick"></button><button data-kind="glass" aria-label="玻璃" data-label="Glass"></button><button data-kind="wood" aria-label="木頭" data-label="Wood"></button><button data-kind="metal" aria-label="鐵" data-label="Iron"></button></div>
+<div id="underSamples"></div></div></details>
+</aside>
+<footer><span data-en="Fixed layout · Simulation only, not measured">固定客廳示範・模擬估算，非實測</span><button id="model" data-en="Assumptions & references ↗">模擬假設與資料來源 ↗</button></footer>
+</div><dialog id="info"><h2 data-en="How it works">怎麼看這間客廳？</h2>
+<p data-en="The three preset views use generated photographic backdrops with interactive devices and calculated paths. Its perspective is approximate. The chairs, coffee table and console move on the front view. Drag the background, remove the divider or move other furniture for live 3D. Select a smaller view to enlarge it. Moving furniture or changing materials switches the lower views to live 3D.">三個預設視角使用生成的客廳背景，家具輪廓可能與模型略有差異，疊加可移動設備與模型路徑，透視位置為示意。單椅、茶几、電視櫃與辦公椅可在正面圖直接搬動。在正面圖拖曳背景可旋轉進入 3D，按「回到正面」回正。搬動其他大型家具或移除隔間時會使用 3D。點下方小圖可放大操作，移動家具或換材質後，下方兩圖會切換為即時 3D。</p>
+<p data-en="Drag the room to rotate. Drag the Tx or Rx label to move a device, or use arrow keys. Drag furniture directly or use the arrow controls. Tap a view again to reset its camera. ↺ resets everything.">拖曳空白處旋轉，拖 Tx 或 Rx 標籤搬動設備，也可用方向鍵。直接按住家具就可拖曳，或使用方向按鈕移動。再點一次目前視角可回正。↺ 會重設全部。</p>
+<p data-en="A less negative dBm reading is stronger. The 7.2 × 4.8 m heatmap samples a laptop at desk height. Only the strongest reflected and scattered paths are drawn.">dBm 越接近 0，收訊越強。客廳為 7.2 × 4.8 公尺。熱圖以書桌高度的筆電估算，畫面只標出較強的反射與散射路徑。</p>
+<p data-en="Router search checks the current spot and up to six predefined console, desk, table and shelf locations. Coverage compares the weakest of six fixed samples in the original layout.">路由器模式比較現址與電視櫃、書桌、茶几及書櫃上最多六個預設點。全室模式優先改善原始格局中六個固定取樣點的最低收訊。</p>
+<p data-en="Illustrative 16 dBm link budget with distance loss, simplified obstacle losses, single reflections and discrete scattering. Powers are summed without phase. No diffraction, interference or throughput prediction. Not a site survey.">教學估算，發射功率設為 16 dBm。計入距離、簡化障礙損耗、一次反射與定點散射，將各路徑功率相加。未計相位干涉、繞射及鄰近網路干擾，不能取代現場量測或預測網速。</p>
+<p data-en="Fixed layout only. No floor plan import. Furniture is approximated by boxes or slabs with assumed effective thicknesses. Fabric and plants are ignored in the link budget. Iron is treated as a perfect conductor.">此版限固定客廳，未支援格局匯入。家具以方盒或平板近似，厚度為示範假設。布面及植栽未建模，收訊計算略過。鐵板近似理想導體。</p>
+<p data-en="At 2.437 or 5.18 GHz the model uses free-space loss (minimum 0.4 m), Fresnel power averaged over two polarizations, Snell’s law and material attenuation through one slab. No internal echoes. The remainder includes absorption and untracked power. Figures use unrounded results before display.">頻率採 2.437 或 5.18 GHz。以自由空間損耗（距離下限 0.4 m）、兩種偏振的菲涅耳平均反射、司乃耳定律與單層材料衰減估算。略過內部多重反射，剩餘功率含吸收及未追蹤部分。差值與排名以四捨五入前的數字計算。</p>
+<p data-en="We assign 8% of reflected power to scattering. A furniture or partition face contributes one sample, scaled by 0.12 × the outgoing cosine. Both are illustrative assumptions. Colors and rays illustrate the calculation.">假設反射功率的 8% 轉成散射。家具與隔間各面以中心取樣，乘以 0.12 和出射角餘弦。兩項皆為示範假設。色帶與光線只作圖解。</p>
+<p data-en="Quality is a signal-only guide. Strong ≥ −50, good ≥ −60, fair ≥ −70 dBm, otherwise weak. Material differences under 0.5 dB are flagged as close.">品質只依收訊分級。極佳 ≥ −50、良好 ≥ −60、普通 ≥ −70 dBm，其餘偏弱。差距低於 0.5 dB 視為接近。</p>
+<a target="_blank" rel="noopener" href="https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.2040-4-202509-I%21%21PDF-E.pdf#page=27" data-en="Typical material properties · ITU-R P.2040-4, Table 3 ↗">典型材料參數 · ITU-R P.2040-4 表 3 ↗</a><p id="loadtime"></p>
+<button id="close" data-en="Back to the room">回到客廳 →</button></dialog>
+
+<script>window.bootFail=function(){document.getElementById('boot').hidden=false;document.getElementById('boot').textContent='模擬程式未啟動，請以 Safari 開啟網頁版或重新整理。 / Simulation unavailable. Open in Safari or refresh.'};window.bootWatch=setTimeout(window.bootFail,6500)</script>
+<script type="module" src="main.mjs" onerror="bootFail()"></script>
+<script defer src="../assets/site-analytics.js"></script></body></html>
