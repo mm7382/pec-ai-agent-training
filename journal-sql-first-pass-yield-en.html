@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a retest change first-pass yield? A SQL window function lab | Future Lab</title>
+<meta name="description" content="Five circuit boards, seven tests and three different pass rates. Predict the first-pass yield, then use SQLite ROW_NUMBER() to audit a retest. Includes a printable exercise and a second shift.">
+<link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/journal-sql-first-pass-yield-en.html">
+<link rel="alternate" type="application/rss+xml" title="Future Lab Journal" href="journal-feed-en.xml">
+<link rel="icon" href="favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#142f37;font:1.04rem/1.55 system-ui,sans-serif}main{width:min(94%,800px);margin:auto;padding:1rem 0 3rem}nav,footer,.links{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}nav,footer{justify-content:space-between;padding:1rem 0;border-bottom:1px solid #bac8c6}a{color:#005d61;text-underline-offset:.2em}header{padding:1.6rem 0 .6rem}small,th,.tag{font:700 .82rem/1.5 monospace;letter-spacing:.04em}h1{font-size:clamp(2.2rem,6vw,3.55rem);line-height:1.06;letter-spacing:-.045em;margin:.5rem 0}h2{line-height:1.15;letter-spacing:-.025em;font-size:1.5rem;margin:0 0 .6em}p{margin:.6rem 0 1rem}section{padding:clamp(.85rem,4vw,1.7rem);border:1px solid #c7d2ce;border-radius:14px;background:white;margin-bottom:1.2rem}
+table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums}td,th{padding:.44rem .1rem;border-bottom:1px solid #dce2df}th{color:#34565a}b{font:bold .86rem monospace;display:inline-block;padding:.26rem .5rem;border-radius:4px;background:#daf0e4;color:#0d573c}b.bad{background:#ffe2cf;color:#862e06}button,.run{border:1px solid #186065;background:white;padding:.7rem .9rem;border-radius:8px;font:inherit;font-weight:650;color:#125258;cursor:pointer}.run,button:hover,button[aria-pressed=true]{background:#11585b;color:white}summary{color:#005d61;cursor:pointer;font-weight:bold;padding:.5rem 0}pre{font:clamp(.75rem,2vw,.94rem)/1.6 monospace;background:#132e37;color:#dcf5f2;padding:1rem;border-radius:8px;overflow:auto}#hint{margin-top:.7rem;font-weight:600}aside{border-left:4px solid #eb9849;padding-left:.8rem}footer{font-size:.9rem}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ab4c0d;outline-offset:3px}
+@media print{p{margin:4pt 0}td,th{padding:2pt}b{padding:1pt 3pt}aside{display:none}main>p{display:none}main:after{content:"Future Lab · mm7382.github.io/pec-ai-agent-training/journal-sql-first-pass-yield-en.html";font-size:9pt}nav,footer,details,.links,#hint,.screen,pre,button,script{display:none}body{font:10.5pt/1.27 sans-serif;background:white}main{width:100%;padding:0}header{padding:0}h1{font-size:22pt}h2{font-size:14pt}section{padding:8pt;margin:6pt 0}section:after{content:"";display:block;height:23pt;border-bottom:1px solid #aaa}b,b.bad{color:black}}
+</style>
+<script defer src="/assets/site-analytics.js?v=lucy1214"></script>
+</head>
+<body><main>
+<nav><a href="journal.html?lang=en">Future Lab / Journal</a><a href="journal-feed-en.xml">English RSS</a></nav>
+<header><small>SQL LAB &nbsp; / &nbsp; QUALITY ENGINEERING &nbsp; / &nbsp; 10 MIN</small>
+<h1>Can a retest change first-pass yield?</h1>
+<p>At shift change, the operator says four of five boards passed. A dashboard shows 57.1%. You need to report how often boards passed on their first try. Which number belongs in the report?</p></header>
+<section><h2>01 &nbsp; Read the bench log</h2>
+<p>One station tested five boards against the same limits. Each row below follows one board. A dash means no further test. All data are fictional.</p>
+<table aria-label="Synthetic results for five boards"><thead><tr><th>Board</th><th>Attempt 1</th><th>Attempt 2</th></tr></thead><tbody>
+<tr><th>A</th><td><b>PASS</b></td><td>—</td></tr>
+<tr><th>B</th><td><b class="bad">FAIL</b></td><td><b>PASS</b></td></tr>
+<tr><th>C</th><td><b>PASS</b></td><td>—</td></tr>
+<tr><th>D</th><td><b class="bad">FAIL</b></td><td><b class="bad">FAIL</b></td></tr>
+<tr><th>E</th><td><b>PASS</b></td><td>—</td></tr>
+</tbody></table>
+<p><strong>What is the first-pass yield?</strong> Circle the boards you counted and write down your denominator.</p>
+<div class="links" id="choices" hidden style="display:none"><button>57.1%</button><button>60%</button><button>80%</button></div><div role="status" id="hint"></div>
+<details><summary>Compare the three rates</summary>
+<p><strong>60% first-pass yield.</strong> A, C and E passed on attempt 1. Divide by all five boards. B needed a second attempt.</p>
+<p><strong>80% latest pass rate.</strong> A, B, C and E passed their most recent test. This is the operator’s count.</p>
+<p><strong>57.1% of attempts passed.</strong> Four passes divided by seven test runs gives the dashboard figure. B and D each contribute two runs.</p></details>
+<aside lang="zh-Hant">一次良率要看每塊板第一次的結果。請分別圈出第一次通過和最後一次通過的板子，再找出哪一塊造成差異。</aside></section>
+<section><h2>02 &nbsp; Audit the query</h2>
+<p>The export arrived out of order. B’s second attempt appears before its first. Use the attempt number to put each board’s tests in order. Assume every board has a complete log with one result per attempt.</p>
+<div class="screen"><p class="links"><a class="run" href="https://sqlite.org/fiddle/?sql=WITH%20tests%28board%2C%20attempt%2C%20verdict%29%20AS%20%28%0A%20%20VALUES%20%28%27A%27%2C1%2C%27PASS%27%29%2C%20%28%27B%27%2C2%2C%27PASS%27%29%2C%0A%20%20%20%20%20%20%20%20%20%28%27C%27%2C1%2C%27PASS%27%29%2C%20%28%27D%27%2C1%2C%27FAIL%27%29%2C%0A%20%20%20%20%20%20%20%20%20%28%27B%27%2C1%2C%27FAIL%27%29%2C%20%28%27E%27%2C1%2C%27PASS%27%29%2C%0A%20%20%20%20%20%20%20%20%20%28%27D%27%2C2%2C%27FAIL%27%29%0A%29%2C%20ranked%20AS%20%28%0A%20%20SELECT%20%2A%2C%0A%20%20%20%20ROW_NUMBER%28%29%20OVER%20%28%0A%20%20%20%20%20%20PARTITION%20BY%20board%20ORDER%20BY%20attempt%20ASC%0A%20%20%20%20%29%20AS%20first_row%2C%0A%20%20%20%20ROW_NUMBER%28%29%20OVER%20%28%0A%20%20%20%20%20%20PARTITION%20BY%20board%20ORDER%20BY%20attempt%20DESC%0A%20%20%20%20%29%20AS%20latest_row%0A%20%20FROM%20tests%0A%29%0ASELECT%0A%20%20ROUND%28100.0%20%2A%20AVG%28verdict%3D%27PASS%27%29%2C1%29%0A%20%20%20%20AS%20attempts_pct%2C%0A%20%20ROUND%28100.0%20%2A%20AVG%28verdict%3D%27PASS%27%29%0A%20%20%20%20FILTER%20%28WHERE%20first_row%3D1%29%2C1%29%20AS%20first_pct%2C%0A%20%20ROUND%28100.0%20%2A%20AVG%28verdict%3D%27PASS%27%29%0A%20%20%20%20FILTER%20%28WHERE%20latest_row%3D1%29%2C1%29%20AS%20latest_pct%0AFROM%20ranked%3B%0A" target="_blank" rel="noopener noreferrer">Run in SQLite Fiddle ↗</a> <a href="data:text/plain;charset=utf-8,WITH%20tests%28board%2C%20attempt%2C%20verdict%29%20AS%20%28%0A%20%20VALUES%20%28%27A%27%2C1%2C%27PASS%27%29%2C%20%28%27B%27%2C2%2C%27PASS%27%29%2C%0A%20%20%20%20%20%20%20%20%20%28%27C%27%2C1%2C%27PASS%27%29%2C%20%28%27D%27%2C1%2C%27FAIL%27%29%2C%0A%20%20%20%20%20%20%20%20%20%28%27B%27%2C1%2C%27FAIL%27%29%2C%20%28%27E%27%2C1%2C%27PASS%27%29%2C%0A%20%20%20%20%20%20%20%20%20%28%27D%27%2C2%2C%27FAIL%27%29%0A%29%2C%20ranked%20AS%20%28%0A%20%20SELECT%20%2A%2C%0A%20%20%20%20ROW_NUMBER%28%29%20OVER%20%28%0A%20%20%20%20%20%20PARTITION%20BY%20board%20ORDER%20BY%20attempt%20ASC%0A%20%20%20%20%29%20AS%20first_row%2C%0A%20%20%20%20ROW_NUMBER%28%29%20OVER%20%28%0A%20%20%20%20%20%20PARTITION%20BY%20board%20ORDER%20BY%20attempt%20DESC%0A%20%20%20%20%29%20AS%20latest_row%0A%20%20FROM%20tests%0A%29%0ASELECT%0A%20%20ROUND%28100.0%20%2A%20AVG%28verdict%3D%27PASS%27%29%2C1%29%0A%20%20%20%20AS%20attempts_pct%2C%0A%20%20ROUND%28100.0%20%2A%20AVG%28verdict%3D%27PASS%27%29%0A%20%20%20%20FILTER%20%28WHERE%20first_row%3D1%29%2C1%29%20AS%20first_pct%2C%0A%20%20ROUND%28100.0%20%2A%20AVG%28verdict%3D%27PASS%27%29%0A%20%20%20%20FILTER%20%28WHERE%20latest_row%3D1%29%2C1%29%20AS%20latest_pct%0AFROM%20ranked%3B%0A" download="first-pass-yield.sql">Download SQL</a></p>
+<p>The link sends the sample query to sqlite.org. Keep real logs private. You can also run the file offline with <code>sqlite3 :memory: &lt; first-pass-yield.sql</code>.</p>
+<pre tabindex="0"><code>WITH tests(board, attempt, verdict) AS (
+  VALUES ('A',1,'PASS'), ('B',2,'PASS'),
+         ('C',1,'PASS'), ('D',1,'FAIL'),
+         ('B',1,'FAIL'), ('E',1,'PASS'),
+         ('D',2,'FAIL')
+), ranked AS (
+  SELECT *,
+    ROW_NUMBER() OVER (
+      PARTITION BY board ORDER BY attempt ASC
+    ) AS first_row,
+    ROW_NUMBER() OVER (
+      PARTITION BY board ORDER BY attempt DESC
+    ) AS latest_row
+  FROM tests
+)
+SELECT
+  ROUND(100.0 * AVG(verdict='PASS'),1)
+    AS attempts_pct,
+  ROUND(100.0 * AVG(verdict='PASS')
+    FILTER (WHERE first_row=1),1) AS first_pct,
+  ROUND(100.0 * AVG(verdict='PASS')
+    FILTER (WHERE latest_row=1),1) AS latest_pct
+FROM ranked;
+</code></pre></div>
+<p>Trace B by hand. Which attempt gets rank 1 in ascending order? What happens if you remove failed tests before ranking?</p>
+<details><summary>Check the ordering and the filter</summary><p>B’s first test failed. Sorting by attempt ascending gives that failure rank 1. Descending puts its later pass first. In SQLite, the comparison inside <code>AVG</code> gives 1 for a pass and 0 for a fail.</p><p>Filtering to passes too early drops D and hides B’s failure. All four surviving boards now appear to pass on their first try. Rank all results before filtering.</p></details></section>
+<section id="second-shift"><h2>03 &nbsp; Return for the next shift</h2>
+<p>Tomorrow, D passes attempt 3. No new board enters the station. Predict all three percentages. <span class="screen">Test your answer by adding <code>, ('D',3,'PASS')</code> after the last tuple in the original query.</span></p>
+<p>Attempts _____ % &nbsp; First _____ % &nbsp; Latest _____ %</p>
+<details><summary>Check the second shift</summary><p>Five of eight attempts pass (62.5%). The first-pass yield stays at 3/5 (60%). All five boards now have a passing latest result (100%). D’s new result cannot change its first attempt.</p><p><a href="https://sqlite.org/fiddle/?sql=WITH%20tests%28board%2C%20attempt%2C%20verdict%29%20AS%20%28%0A%20%20VALUES%20%28%27A%27%2C1%2C%27PASS%27%29%2C%20%28%27B%27%2C2%2C%27PASS%27%29%2C%0A%20%20%20%20%20%20%20%20%20%28%27C%27%2C1%2C%27PASS%27%29%2C%20%28%27D%27%2C1%2C%27FAIL%27%29%2C%0A%20%20%20%20%20%20%20%20%20%28%27B%27%2C1%2C%27FAIL%27%29%2C%20%28%27E%27%2C1%2C%27PASS%27%29%2C%0A%20%20%20%20%20%20%20%20%20%28%27D%27%2C2%2C%27FAIL%27%29%2C%20%28%27D%27%2C3%2C%27PASS%27%29%0A%29%2C%20ranked%20AS%20%28%0A%20%20SELECT%20%2A%2C%0A%20%20%20%20ROW_NUMBER%28%29%20OVER%20%28%0A%20%20%20%20%20%20PARTITION%20BY%20board%20ORDER%20BY%20attempt%20ASC%0A%20%20%20%20%29%20AS%20first_row%2C%0A%20%20%20%20ROW_NUMBER%28%29%20OVER%20%28%0A%20%20%20%20%20%20PARTITION%20BY%20board%20ORDER%20BY%20attempt%20DESC%0A%20%20%20%20%29%20AS%20latest_row%0A%20%20FROM%20tests%0A%29%0ASELECT%0A%20%20ROUND%28100.0%20%2A%20AVG%28verdict%3D%27PASS%27%29%2C1%29%0A%20%20%20%20AS%20attempts_pct%2C%0A%20%20ROUND%28100.0%20%2A%20AVG%28verdict%3D%27PASS%27%29%0A%20%20%20%20FILTER%20%28WHERE%20first_row%3D1%29%2C1%29%20AS%20first_pct%2C%0A%20%20ROUND%28100.0%20%2A%20AVG%28verdict%3D%27PASS%27%29%0A%20%20%20%20FILTER%20%28WHERE%20latest_row%3D1%29%2C1%29%20AS%20latest_pct%0AFROM%20ranked%3B%0A" target="_blank" rel="noopener noreferrer">Run the revised query in SQLite Fiddle ↗</a></p></details>
+<p class="screen"><a href="#second-shift">Bookmark this exercise</a> · Print this page for a worksheet without answers.</p>
+</section>
+<p>Next, check whether a PASS should have counted at all. <a href="pec-training/usb-production-test-false-pass-en.html#usb-log-drill">Read three USB test logs</a> · <a href="pec-training/usb-production-test-false-pass.html" lang="zh-Hant">USB 產測案例</a></p>
+<footer><a href="https://www.sqlite.org/windowfunctions.html">SQLite window functions ↗</a><span>16 Dec 2026 · Future Lab · AI-assisted lesson</span></footer>
+</main>
+<script>
+const choices=document.getElementById('choices'),hint=document.getElementById('hint');
+choices.hidden=false;choices.style.removeProperty('display');
+const notes=['You counted test runs. Count each board once, using its first result.','Correct. A, C and E passed on the first try. Three out of five gives 60%.','You included B’s retest. Look only at the first column of results.'];
+const answers=Array.from(choices.querySelectorAll('button'));
+answers.forEach((button,i)=>button.onclick=()=>{answers.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));hint.textContent=notes[i]});
+</script>
+</body></html>
