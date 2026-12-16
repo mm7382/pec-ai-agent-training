@@ -7,8 +7,9 @@ python3 connector_clearance.py ports.csv -o gaps.csv
 Use a new output name for each run. Omit -o to print to stdout.
 The shell operator > can truncate a file before Python starts.
 
-Check a single row and see the geometry explained at
-https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html
+Try changing opening_w in row 3 from 16 to 1__6 in a copy of the example.
+The script must reject that row and leave no output. Compare in the browser at
+https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html#batch-python
 
 Use minimum openings, maximum plug envelopes and absolute worst-case offsets.
 Positive gaps mean free space, zero means contact, negative means overlap.
@@ -32,6 +33,9 @@ def gaps(row):
     values = []
     for i, cell in enumerate(row):
         field = HEADER.split(",")[i]
+        # Decimal silently removes underscores even in malformed input like 1__6.
+        if "_" in cell:
+            raise ValueError(f"{field}: underscores are not allowed, check the drawing")
         try:
             value = Decimal(cell.strip())
         except InvalidOperation:
