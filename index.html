@@ -1004,51 +1004,21 @@ body.home-issue .street-hero {
 .street-destinations a > span {display:flex;align-items:center;gap:7px;padding:.55rem 0;border-bottom:1px solid var(--street-line);color:var(--street-red);font-weight:730;font-size:clamp(.98rem,2.1vw,1.28rem)}
 .street-destinations .street-m {width:23px;height:23px;object-fit:contain}
 .street-destinations .street-arrow {margin-inline-start:auto}
-.street-shortcuts {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid var(--street-line);margin:14px 0 0}
-.street-shortcuts a {display:flex;align-items:center;gap:8px;min-width:0;min-height:67px;padding:9px;color:var(--street-red);text-decoration:none;font-weight:700;border-inline-end:1px solid #baa58288}
-.street-shortcuts a:last-child {border-inline-end:none}
-.street-shortcuts img {width:45px;height:45px;object-fit:cover;flex:none}
-.street-shortcuts small {display:none}
-.street-body .street-cabinets {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 28px}
-.street-cabinets h2 {grid-column:1/-1}
-.street-cabinets > a {display:flex;align-items:center;gap:8px;min-width:0;min-height:46px;color:var(--street-red);font-weight:700;text-decoration:none}
-.street-cabinets .cabinet-art {width:36px;height:36px;flex:none;aspect-ratio:1.5;background-image:url("assets/campaign/christmas-cabinets.webp");background-size:200% 200%;border-radius:3px}
+.street-cabinets .cabinet-art {background-image:url("assets/campaign/christmas-cabinets.webp");background-size:200% 200%}
 .street-cabinets a:nth-of-type(2) .cabinet-art {background-position:100% 0}
 .street-cabinets a:nth-of-type(3) .cabinet-art {background-position:0 100%}
 .street-cabinets a:nth-of-type(4) .cabinet-art {background-position:100% 100%}
-.street-body .street-service {
-  display:grid;grid-template-columns:68px minmax(0,1fr) auto;align-items:center;gap:clamp(12px,2.5vw,27px);
-  border-top:1px solid var(--street-line);padding:clamp(14px,2vw,24px) 0;margin:0;color:var(--street-ink);
-}
-.street-service > img {width:68px;height:68px;object-fit:cover;border-radius:3px}
-.street-service h2 {margin:0;font-size:clamp(1.05rem,2vw,1.55rem)}
-.street-service p {margin:.3rem 0;color:#5e4639}
-.street-service .street-actions {display:flex;flex-wrap:wrap;gap:8px;justify-content:end}
-.street-service :is(.radio-official,.radio-play,.street-subscribe) {
-  display:inline-flex;width:auto;min-height:44px;align-items:center;justify-content:center;padding:.45em .75em;
-  color:#56232a;background:transparent;border:1px solid #ad8458;border-radius:3px;text-decoration:none;
-  font-size:.9rem;font-weight:700;margin:0;
-}
 .street-service .radio-play[hidden], .street-service .radio-status[hidden] {display:none}
 .street-service .radio-status {grid-column:2/-1}
 .street-body #lucy-cinema {display:block;width:100%;max-width:none;margin:0;padding:0;border:none;background:transparent;color:inherit}
-html body.atelier #lucy-cinema > summary.street-service,html body.atelier #lucy-cinema[open] > summary.street-service {
-  display:grid;min-height:0;aspect-ratio:auto;align-items:center;gap:clamp(12px,2.5vw,27px);padding:clamp(14px,2vw,24px) 0;
-  background:none;color:var(--street-ink);
-}
-#lucy-cinema summary.street-service img {display:block;width:68px;height:68px;aspect-ratio:1;object-fit:cover;border:0}
-#lucy-cinema summary.street-service strong {position:static;width:auto;background:none;color:var(--street-red);font-size:clamp(1.05rem,2vw,1.55rem);text-align:start}
 #lucy-cinema .street-lucy-close,#lucy-cinema[open] .street-lucy-open {display:none}
 #lucy-cinema[open] .street-lucy-close {display:inline}
 .street-body .street-subscribe-row {border-bottom:1px solid var(--street-line);margin-bottom:32px}
 html[lang^="en"] body.home-issue main [lang="zh-Hant"],html:not([lang^="en"]) body.home-issue main [lang="en"] {display:none!important}
 @media(max-width:760px){
  .street-body #home-highlights {grid-template-columns:minmax(0,1fr);gap:18px}
- .street-shortcuts,.street-body .street-cabinets {grid-template-columns:repeat(2,minmax(0,1fr))}
- .street-shortcuts a:nth-of-type(2) {border-inline-end:0}
- .street-shortcuts a:nth-of-type(-n+2) {border-bottom:1px solid #baa58288}
 }
-@media(max-width:620px){
+@media(max-width:760px){
  html body.home-issue .street-header {grid-template-columns:minmax(0,1fr) auto auto;gap:.35rem}
  html body.home-issue .street-header .site-language-bar {grid-column:3}
  html body.home-issue .street-header .lab-brand::before {width:30px;height:30px}
@@ -1057,14 +1027,13 @@ html[lang^="en"] body.home-issue main [lang="zh-Hant"],html:not([lang^="en"]) bo
  }
  html body.home-issue .street-header:not(.box-office-open):has(.street-menu:not([hidden])) > nav {display:none}
  html body.home-issue .street-header.box-office-open > nav {display:flex}
+}
+@media(max-width:620px){
  body.home-issue .street-hero {min-height:min(68svh,600px);align-items:end}
  .street-hero > img {object-position:70% center}
  .street-hero::after {background:linear-gradient(0deg,#0b141bf4 8%,#0b141baf 42%,transparent 76%)}
  .street-hero .street-copy {padding:92px 0 27px}
  .street-hero p {margin:.7rem 0}
- .street-body .street-service,html body.atelier #lucy-cinema > summary.street-service {grid-template-columns:52px minmax(0,1fr);gap:9px 12px}
- .street-service > img,#lucy-cinema summary.street-service img {width:52px;height:52px}
- .street-service .street-actions {grid-column:2;justify-content:start}
 }
 
 html.sunlit body.home-issue.atelier header.street-header.lab-header {
@@ -1072,8 +1041,8 @@ html.sunlit body.home-issue.atelier header.street-header.lab-header {
 }
 html.sunlit body.home-issue.atelier header.street-header .street-menu {color:#54232b;background:#fff4df}
 .street-body .street-service .radio-date {color:#6b4937}
-html body.atelier #lucy-cinema > summary.street-service {justify-items:start;text-align:start}
-@media(max-width:620px) {
+
+@media(max-width:760px) {
   html body.home-issue header.street-header > .site-language-bar {
     display:flex!important;position:static!important;
     align-items:center;grid-column:3;grid-row:1;margin:0;
@@ -1126,33 +1095,10 @@ body.home-issue .letter-story .street-hero {
   font-size:clamp(1.05rem,1.6vw,1.5rem);margin:0 0 12px;
 }
 .letter-story .street-destinations {display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,3vw,36px)}
-.letter-story .street-destinations > a {
-  width:min(75%,780px);display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);
-  align-items:center;gap:clamp(12px,4vw,55px);justify-self:start;
-}
-.letter-story .street-destinations > a:nth-child(2) {
-  justify-self:end;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);
-}
-.letter-story .street-destinations > a:nth-child(2) > img {grid-column:2;grid-row:1}
-.letter-story .street-destinations > a > img {
-  border:5px solid #fff5df;aspect-ratio:2.25;object-fit:cover;
-  box-shadow:0 8px 16px #4b2a1933;transform:rotate(-2deg);
-}
-.letter-story .street-destinations > a:nth-child(2) > img {transform:rotate(2deg)}
-.letter-story .street-destinations a > span {
-  background:#fff0dabb;color:#661e28;border:0;padding:.4em .6em;border-radius:3px;
-  font-family:Georgia,"Songti TC",serif;font-size:clamp(1.1rem,2.3vw,2.15rem);line-height:1.16;
-}
-.letter-story .street-destinations a:hover > span {text-decoration:underline;text-underline-offset:4px}
 .letter-story .letter-signoff {display:flex;justify-content:end;margin:26px 0 0}
-.letter-story .letter-signoff a {color:#621b27;background:#fff3e1;padding:.55em .75em;font-weight:700;text-underline-offset:4px}
-.street-body.letter-index {margin-top:clamp(15px,3vw,44px)}
-.letter-index .street-shortcuts a {border-inline-end:0}
-.letter-index .street-shortcuts {gap:2px}
-.letter-index .street-cabinets > a {column-gap:5px}
+.letter-story .letter-signoff a {background:#641922;color:#fff4dd;padding:.6em 1.12em;font-weight:700;text-decoration:none;border:1px solid #d5af79;box-shadow:inset 0 0 0 3px #641922,inset 0 0 0 4px #d5af7980}
 @media(max-width:760px){
  .letter-story .street-hero .street-copy {padding-inline-start:46%}
- .letter-story .street-destinations > a {width:86%}
 }
 @media(max-width:600px){
  body.home-issue .letter-story {background-size:100% 100%;padding-bottom:25px}
@@ -1165,9 +1111,159 @@ body.home-issue .letter-story .street-hero {
  .letter-story #home-highlights > img {order:2;aspect-ratio:1.65}
  .letter-story #home-highlights .atelier-copy {padding:0 0 0 7%}
  .letter-story #home-highlights .atelier-copy p {margin:.3rem 0}
- .letter-story .street-destinations > a,.letter-story .street-destinations > a:nth-child(2) {width:100%;gap:8px}
- .letter-story .street-destinations a > span {font-size:1rem;padding:.4em .2em}
  .letter-story .street-destinations a .street-m {width:17px;height:17px}
+}
+</style>
+<style id="christmas-midnight">
+/* A paired story and action share one photo, with separate natural-height links. */
+.letter-story .letter-print {
+  --space:clamp(12px,3vw,48px);--photo:calc((100% - var(--space)) * .56);--caption:2;
+  position:relative;display:grid;grid-template-columns:var(--photo) minmax(0,1fr);
+  width:min(79%,820px);column-gap:var(--space);align-content:center;
+}
+.letter-print:nth-child(2) {
+  --caption:1;justify-self:end;grid-template-columns:minmax(0,1fr) var(--photo);
+}
+.letter-print::before {content:"";grid-area:1/1/3/2;aspect-ratio:2.25;align-self:center;width:100%}
+.letter-print:nth-child(2)::before {grid-column:2}
+.letter-print > a {grid-column:var(--caption);background:#fff0ddd9}
+.letter-print > a:first-child {grid-row:1;align-self:end}
+.letter-print > a:first-child > img {
+  position:absolute;left:0;top:50%;width:var(--photo);height:auto;aspect-ratio:2.25;object-fit:cover;
+  border:5px solid #fff5df;box-shadow:0 8px 16px #4b2a1933;transform:translateY(-50%) rotate(-2deg)
+}
+.letter-print:nth-child(2) > a:first-child > img {left:auto;right:0;transform:translateY(-50%) rotate(2deg)}
+.letter-print a:first-child > span {
+  color:#661e28;border:0;padding:.45em .52em .15em;min-height:43px;text-wrap:balance;
+  font:700 clamp(1.05rem,2.15vw,2rem)/1.2 Georgia,"Songti TC",serif;
+}
+.letter-print a.postscript {
+  grid-row:2;align-self:start;min-height:44px;padding:.55em 1em .7em;color:#683c2b;
+  font:600 clamp(.88rem,1.32vw,1.15rem)/1.4 Georgia,"Songti TC",serif;text-wrap:pretty;
+}
+.letter-print .postscript > span {display:inline;color:inherit;border:none;padding:0;font:inherit}
+.letter-print a:hover {text-decoration:underline;text-underline-offset:4px}
+@media(max-width:910px){
+  .letter-story .letter-print {width:90%}
+  .letter-print::before,.letter-print > a:first-child > img {aspect-ratio:1.78}
+}
+@media(max-width:610px){
+  .letter-story .street-destinations .letter-print {--space:10px;--photo:48%;width:100%}
+  .letter-print::before,.letter-print > a:first-child > img {aspect-ratio:1.15}
+  .letter-print a:first-child > span {padding:.35em .24em .1em;gap:3px;font-size:1rem}
+  .letter-print a.postscript {font-size:.85rem;padding:.42em .32em}
+  .letter-print .street-arrow {display:none}
+}
+body.home-issue .letter-index {
+ --gold:#efcd94;--pearl:#fff2d9;--pine:#081d1a;
+ --display:Georgia,"Songti TC","Noto Serif TC",serif;
+ background:var(--pine);color:var(--pearl);width:min(100%,1550px);margin:0 auto;
+}
+.letter-index :is(a,summary,button):focus-visible {outline:3px solid #ffdb8a;outline-offset:3px}
+.letter-index .midnight {
+ position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 17% 75%,#11312d,transparent 58%),#041315;
+}
+.midnight::before {
+ content:"";position:absolute;inset:0;z-index:-2;opacity:.65;
+ background:radial-gradient(circle at 11% 25%,#eab771 0.7px,transparent 1.2px) 0 0/167px 119px,
+ radial-gradient(circle at 83% 60%,#ffdd92 0.5px,transparent 1px) 0 0/121px 163px,
+ radial-gradient(circle at 60% 88%,#fffbda 0.5px,transparent 1px) 0 0/207px 189px;
+}
+.midnight::after {
+ content:"";position:absolute;inset:auto 0 0;height:16%;z-index:-1;
+ background:linear-gradient(transparent,var(--pine));pointer-events:none
+}
+.night-portrait {position:absolute;inset:0 0 0 auto;width:56%;z-index:-1;overflow:hidden;
+ mask-image:linear-gradient(90deg,transparent,#000 27%,#000 92%,transparent)}
+.night-portrait img {
+ position:absolute;width:100%;height:auto;max-width:none;top:0;transform:translateY(-25.65%);
+ mask-image:linear-gradient(transparent 25.65%,#000 29%,#000 58%,transparent 82%);
+}
+.night-copy {position:relative;margin:auto;width:84%;padding:clamp(46px,5.2vw,82px) 0 clamp(50px,6vw,96px)}
+.letter-index .night-date {color:var(--gold);font:600 clamp(.86rem,1.2vw,1.15rem)/1.4 var(--display);letter-spacing:.16em;margin:0 0 1.15em;display:flex;align-items:center;gap:12px}
+.night-date::before {content:"";display:block;width:3em;height:1px;background:currentColor}
+.letter-index #night-title {font:600 clamp(3rem,5.5vw,5.4rem)/1.12 var(--display);letter-spacing:.02em;color:var(--pearl);margin:0}
+.letter-index .night-note {color:#e1dbca;font-size:clamp(.96rem,1.4vw,1.2rem);line-height:1.7;max-width:33ch;margin:1em 0 1.4em}
+.night-copy a {
+ display:inline-flex;align-items:center;gap:1.6em;font-size:1.03rem;font-weight:720;
+ background:var(--gold);color:#281a0d;border-radius:2px;padding:.75em 1.35em;min-height:46px;text-decoration:none;
+}
+.night-copy a:hover {background:#ffebbf}
+.night-copy a::after {content:"";position:absolute;inset:0}
+.letter-index .street-cabinets {display:grid;width:92%;margin:0 auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0 0 clamp(15px,2.6vw,42px)}
+.letter-index #atelier-windows-title {
+ grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:1.1em;
+ font:600 clamp(1.3rem,2vw,2rem)/1.2 var(--display);letter-spacing:.14em;color:var(--gold);margin:.7em 0 1em
+}
+#atelier-windows-title::before,#atelier-windows-title::after {content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#b88749)}
+#atelier-windows-title::after {transform:scaleX(-1)}
+.letter-index .street-cabinets a {display:block;min-width:0;text-decoration:none;color:var(--pearl)}
+.letter-index .cabinet-art {display:block;width:100%;aspect-ratio:640/426.5;transition:filter .3s}
+.letter-index .street-cabinets a:is(:hover,:focus-visible) .cabinet-art {filter:brightness(1.2)}
+.letter-index .atelier-window-label {
+ display:flex;align-items:center;justify-content:center;gap:.65em;min-height:48px;padding:.7em .2em;
+ font:600 clamp(1.02rem,1.64vw,1.55rem)/1.2 var(--display);color:inherit;text-align:center;background:none;
+}
+.letter-index .atelier-window-label > [aria-hidden] {color:var(--gold)}
+.letter-index .night-studio {position:relative;display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);
+ gap:3%;align-items:center;background:linear-gradient(105deg,#100e0a,#2e1412 70%,#1b100e);border-top:1px solid #ba904d75;
+ padding-right:4%}
+.letter-index .christmas-radio {
+ display:grid;grid-template-columns:51% minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;
+ gap:0 2%;margin:0;padding:0;border:0;background:none;align-self:stretch;
+}
+.letter-index .radio-photo {grid-area:1/1/5/2;display:block;width:100%;height:100%;aspect-ratio:auto;min-height:0;object-fit:cover;object-position:43% center;mask-image:linear-gradient(90deg,black 69%,transparent)}
+.letter-index .radio-copy {grid-area:2/2;padding:22px 0 0}
+.letter-index .radio-copy .radio-date {color:var(--gold);font-size:.84rem;letter-spacing:.06em;border:0;margin:0 0 .5em;padding:0}
+.letter-index #atelier-tracker-title {color:var(--pearl);font:600 clamp(1.3rem,2.17vw,2.1rem)/1.35 var(--display);margin:0 0 .55em;text-wrap:balance}
+.letter-index .christmas-radio .street-actions {grid-area:3/2;display:flex;flex-wrap:wrap;gap:0 16px;padding:0 0 18px}
+.letter-index .street-actions :is(.radio-play,.radio-official) {
+ display:inline-flex;align-items:center;background:none;padding:0;border:none;border-radius:0;width:auto;min-height:44px;margin:0;
+ color:var(--gold);font-size:.95rem;line-height:1.3;text-align:start;text-decoration:underline;text-underline-offset:.35em;
+}
+.letter-index .street-actions .radio-play[hidden] {display:none}
+.letter-index .street-actions .radio-play {color:var(--pearl);text-decoration:none}
+.letter-index .street-actions :is(.radio-play,.radio-official):hover {color:white}
+html body.atelier .night-studio #lucy-cinema > summary.street-service {
+ display:grid;grid-template-columns:1fr auto;min-height:0;aspect-ratio:auto;align-items:center;gap:10px;
+ position:relative;padding:20px 0;margin:0;background:none;color:var(--pearl);cursor:pointer;border:0;width:100%
+}
+#lucy-cinema summary.street-service img {grid-column:1/-1;grid-row:1;display:block;width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;object-position:50% 30%;outline:1px solid #fcd89393;outline-offset:4px}
+#lucy-cinema summary.street-service strong {position:static;width:auto;background:none;color:var(--pearl);font:600 clamp(1.12rem,1.64vw,1.6rem)/1.3 var(--display);text-align:start}
+#lucy-cinema summary .street-actions {color:var(--gold);font-size:.95rem}
+#lucy-cinema summary .street-lucy-open::before {content:"▶ ";font-size:.8em}
+.night-studio:has(#lucy-cinema[open]) {grid-template-columns:100%;gap:0;padding-right:0}
+.night-studio:has(#lucy-cinema[open]) .christmas-radio {max-width:960px;width:100%;margin:auto}
+.night-studio #lucy-cinema[open] {max-width:870px;margin:auto;padding:0 5% 22px}
+#lucy-cinema[open] summary.street-service img {display:none}
+@media(max-width:940px){
+ .letter-index .night-studio {grid-template-columns:minmax(0,1fr);padding:0;gap:0}
+ .letter-index .christmas-radio {grid-template-columns:46% minmax(0,1fr)}
+ .letter-index #lucy-cinema:not([open]) {width:90%;margin:auto}
+ html body.atelier .night-studio #lucy-cinema:not([open]) > summary.street-service {grid-template-columns:41% 1fr;column-gap:6%;border-top:1px solid #ba904d75;text-align:left}
+ #lucy-cinema:not([open]) summary.street-service img {grid-area:1/1/3/2}
+ #lucy-cinema:not([open]) summary strong {align-self:end}
+ #lucy-cinema:not([open]) .street-actions {align-self:start}
+ .night-copy {width:88%}
+ .letter-index .night-note {max-width:40%}
+}
+@media(max-width:700px){
+ .letter-index .street-cabinets {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:6px}
+ .letter-index .atelier-window-label {font-size:1rem;gap:.3em}
+ .letter-index .night-copy {padding:clamp(210px,60vw,340px) 0 32px}
+ .night-portrait {width:min(100%,560px);height:clamp(275px,86vw,460px);mask-image:linear-gradient(black 49%,transparent 100%)}
+
+ .letter-index .night-date {margin-bottom:10px;text-shadow:0 1px 5px #000}
+ .letter-index #night-title {font-size:clamp(2rem,8.3vw,3rem)}
+ .letter-index #night-title br {display:none}
+ .letter-index #night-title [lang=en] br {display:initial}
+ .letter-index .night-note {max-width:32ch;margin:.6em 0 1em}
+ .letter-index .radio-copy .radio-date {font-size:.77rem;letter-spacing:0}
+ .letter-index .christmas-radio {grid-template-columns:46% minmax(0,1fr);column-gap:3%;padding-right:3%}
+ .letter-index .radio-photo {object-position:41% 50%}
+ .letter-index .street-actions :is(.radio-official,.radio-play) {font-size:.88rem}
+ #lucy-cinema:not([open]) summary.street-service img {aspect-ratio:1.35}
 }
 </style>
 </head>
@@ -1250,48 +1346,37 @@ body.home-issue .letter-story .street-hero {
 <section class="street-explore" data-user-content aria-labelledby="atelier-explore-title">
   <h2 id="atelier-explore-title"><span lang="zh-Hant">繼續探索</span><span lang="en">Keep exploring</span></h2>
   <div class="street-destinations">
+    <div class="letter-print" data-user-content>
     <a class="train-future" href="https://mm7382.github.io/future-world/" data-returning-link>
       <img src="assets/letters/bridge.webp" alt="" width="960" height="540" loading="lazy">
       <span class="street-destination-label"><img src="assets/campaign/future-lab-m.png" class="street-m" width="25" height="25" alt="" loading="lazy"><span lang="zh-Hant">回來以後</span><span lang="en">Upon Returning</span><span class="street-arrow" aria-hidden="true">→</span></span>
     </a>
+      <a class="postscript fl-zh" href="journal-return-dream.html">敲兩下空橋的玻璃 ↗</a>
+      <a class="postscript fl-en" href="journal-return-dream-en.html">Tap the glass twice ↗</a>
+    </div>
+    <div class="letter-print" data-user-content>
     <a class="train-worlds" href="worlds.html">
       <img src="assets/campaign/eden.webp" alt="" width="960" height="540" loading="lazy">
       <span class="street-destination-label"><span lang="zh-Hant">AI 自主世界</span><span lang="en">Autonomous AI Worlds</span><span class="street-arrow" aria-hidden="true">→</span></span>
     </a>
+      <a class="postscript" id="eden-home-replay" href="eden-decision-replay.html"><span lang="zh-Hant">猜猜 AI 居民怎麼做 ↗</span><span lang="en">Predict a resident’s choice ↗</span></a>
+    </div>
   </div>
 </section>
 <p class="letter-signoff"><a href="journal.html#subscribe" data-journal-subscribe><span lang="zh-Hant">訂閱日誌 →</span><span lang="en">Journal updates →</span></a></p>
 </div>
 </div>
 <div class="street-body letter-index">
-  <nav class="street-shortcuts" aria-label="首頁精選" data-user-content>
-    <a href="journal-one-message.html" class="atelier-button fl-zh" data-user-content>
-      <img src="assets/letters/lucy-2150.webp" width="80" height="80" alt="">
-      <span><b>你是哪一種未來人？</b><small>七個選擇，換一張人格海報和一封信。</small></span>
-    </a>
-    <a href="journal-one-message-en.html" class="atelier-button fl-en" data-user-content>
-      <img src="assets/letters/lucy-2150.webp" width="80" height="80" alt="">
-      <span><b>What kind of future human are you?</b><small>Seven choices. A poster and a letter from 2150.</small></span>
-    </a>
-    <a href="journal-return-dream.html" class="atelier-button fl-zh" data-user-content>
-      <img src="assets/letters/bridge.webp" width="80" height="80" alt="">
-      <span><b>敲兩下空橋的玻璃</b><small>雲上的城市，誰在另一頭回應？</small></span>
-    </a>
-    <a href="journal-return-dream-en.html" class="atelier-button fl-en" data-user-content>
-      <img src="assets/letters/bridge.webp" width="80" height="80" alt="">
-      <span><b>Tap the glass twice</b><small>Who answers in the city above the clouds?</small></span>
-    </a>
-    <a href="eden-decision-replay.html" class="atelier-button" id="eden-home-replay" data-user-content>
-      <img src="assets/letters/eden.webp" width="80" height="80" alt="">
-      <span lang="zh-Hant"><b>猜猜 AI 居民怎麼做</b><small>猜三題，對照伊甸園的模擬紀錄。</small></span>
-      <span lang="en"><b>Guess what Eden’s AI residents did</b><small>Try three predictions and check the simulation log.</small></span>
-    </a>
-    <a href="journal.html#journal-latest" class="atelier-button" data-journal-entry data-user-content>
-      <img src="assets/campaign/journal-winter-stamp.webp" width="80" height="80" alt="">
-      <span lang="zh-Hant"><b>讀每日更新的日誌</b><small>從最新一篇讀起，聊科技、電影與 AI。</small></span>
-      <span lang="en"><b>Read the daily journal</b><small>New notes on technology, film and AI.</small></span>
-    </a>
-  </nav>
+  <section class="midnight" data-user-content aria-labelledby="night-title">
+    <div class="night-portrait"><img src="assets/letters/lucy-2150.webp" alt="" loading="lazy" width="887" height="1774"></div>
+    <div class="night-copy">
+      <p class="night-date"><span lang="zh-Hant">一封來自 2150 年的信</span><span lang="en">A letter from 2150</span></p>
+      <h2 id="night-title"><span lang="zh-Hant">你是哪一種<br>未來人？</span><span lang="en">Who are you <br>in 2150?</span></h2>
+      <p class="night-note"><span lang="zh-Hant">做七個選擇，收下你的人格海報，<br>再拆開未來的你寫給你的信。</span><span lang="en">Make seven choices. Get your portrait and open a letter from your future self.</span></p>
+      <a href="journal-one-message.html" class="fl-zh">開始測驗 <span aria-hidden="true">→</span></a>
+      <a href="journal-one-message-en.html" class="fl-en">Take the quiz <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
   <nav class="street-cabinets" aria-labelledby="atelier-windows-title" data-user-content>
     <h2 id="atelier-windows-title"><span lang="zh-Hant">挑一扇窗</span><span lang="en">Choose a window</span></h2>
     <a href="yijian-app.html">
@@ -1311,6 +1396,7 @@ body.home-issue .letter-story .street-hero {
       <div class="atelier-window-label"><span lang="zh-Hant">學習日誌</span><span lang="en">Learning journal</span><span aria-hidden="true">→</span></div>
     </a>
   </nav>
+<div class="night-studio">
 <section class="street-service christmas-radio" data-user-content aria-labelledby="atelier-tracker-title">
   <img class="radio-photo" src="assets/campaign/christmas-radio.webp" width="1200" height="800" loading="lazy" alt="">
   <div class="radio-copy">
@@ -1318,7 +1404,7 @@ body.home-issue .letter-story .street-hero {
     <h2 id="atelier-tracker-title"><span lang="zh-Hant">聖誕老人到哪裡了？</span><span lang="en">Where is Santa?</span></h2>
   </div>
   <div class="street-actions">
-    <a class="radio-official" href="https://www.noradsanta.org/"><span lang="zh-Hant">前往 NORAD 官方追蹤 ↗</span><span lang="en">Open the official NORAD tracker ↗</span></a>
+    <a class="radio-official" href="https://www.noradsanta.org/"><span lang="zh-Hant">前往 NORAD 追蹤 ↗</span><span lang="en">NORAD Santa Tracker ↗</span></a>
     <button class="radio-play" type="button" aria-pressed="false" hidden><span lang="zh-Hant">▶ 播放迎賓音</span><span lang="en">▶ Play welcome chime</span></button>
     <audio preload="none" src="assets/campaign/christmas-radio.wav"></audio>
     <p class="radio-status" role="status" hidden><span lang="zh-Hant">迎賓音暫時無法播放。</span><span lang="en">The welcome chime is unavailable.</span></p>
@@ -1356,10 +1442,10 @@ body.home-issue .letter-story .street-hero {
 </script>
 <details class="atelier-tour atelier-cinema" id="lucy-cinema">
   <summary class="street-service" data-user-content aria-label="播放 Lucy 導覽">
-    <img src="assets/campaign/lucy-tour-poster.webp" width="68" height="68" alt="" loading="lazy">
+    <img src="assets/campaign/lucy-tour-poster.webp" width="480" height="270" alt="" loading="lazy">
     <strong><span lang="zh-Hant">Lucy 導覽</span><span lang="en">Lucy’s tour</span></strong>
     <span class="street-actions">
-      <span class="street-lucy-open"><span lang="zh-Hant">播放導覽 →</span><span lang="en">Play tour →</span></span>
+      <span class="street-lucy-open"><span lang="zh-Hant">播放導覽</span><span lang="en">Play tour</span></span>
       <span class="street-lucy-close"><span lang="zh-Hant">收起導覽 ↑</span><span lang="en">Close tour ↑</span></span>
     </span>
   </summary>
@@ -1380,7 +1466,7 @@ body.home-issue .letter-story .street-hero {
       <p class="tour-note" role="status" data-video-error hidden><span lang="zh-Hant">影片暫時無法播放，請再點一次「播放導覽」。</span><span lang="en">The video could not play. Tap “Play tour” to retry.</span></p>
     </section>
 </details>
-
+</div>
 </div>
     <script>
       (() => {
