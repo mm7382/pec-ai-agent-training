@@ -1,5 +1,8 @@
 # 未來實驗室 / Future Lab
 
+**[Same laptop signal. Same coverage?](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-coverage.html) · [筆電訊號一樣，全家收訊也一樣嗎？](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-coverage.html#zh)**  
+Try A and B before revealing C. Two router positions give the laptop the same reading. Which reaches more of the room? [Download the offline classroom demo](https://github.com/mm7382/pec-ai-agent-training/raw/main/teaching/wifi-coverage.html) and open it in a browser. 三張熱圖取自同一間模擬房間。先猜 A、B 哪個位置能讓更多地方收得到，再試 C。下載後可離線操作，無須上傳平面圖。
+
 **[Plan your own Wi-Fi room / 自訂 Wi-Fi 平面規劃](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en&mode=plan)** — Upload a floor-plan image locally, trace walls, compare 2.4/5 GHz direct-path estimates, test router spots and export planning data. [繁中規劃模式](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant&mode=plan)。教學估算，需以現場量測確認。
 
 **[Five free hands-on labs for curious minds](https://mm7382.github.io/pec-ai-agent-training/field-lab-en.html) · [五個未來實驗](https://mm7382.github.io/pec-ai-agent-training/field-lab.html)** — engineering challenges, AI observations and interactive fiction, with a printable discussion guide for educators and direct links for editors.
