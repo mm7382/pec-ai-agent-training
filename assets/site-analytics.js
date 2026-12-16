@@ -60,6 +60,12 @@
       campaign: params.get("utm_campaign") || "",
       content: params.get("utm_content") || "",
     };
+    // This profile campaign belongs only to the explicitly tagged calculator visit.
+    if (current.source === "github" && current.medium === "referral" && current.campaign === "profile_connector_lab") {
+      return window.location.pathname === "/pec-ai-agent-training/connector-offset-clearance-calculator.html"
+        ? { source: "github", medium: "referral", campaign: "profile_connector_lab", content: "" }
+        : { source: "", medium: "", campaign: "", content: "" };
+    }
     if (Object.values(current).some(Boolean)) {
       sessionStorage.setItem(campaignKey, JSON.stringify(current));
       return current;

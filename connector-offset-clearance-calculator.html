@@ -587,6 +587,13 @@ $('travel').oninput=e=>{
  if(anim)cancelAnimationFrame(anim);anim=0;
  const next=+e.target.value/100;if(front)showScene();progress=next;draw(measure())
 };
+// The fixed GitHub profile challenge counts only an actual successful insertion.
+const profileFitParams=new URLSearchParams(location.search);
+const profileFitEntry=window.self===window.top &&
+ profileFitParams.get('utm_source')==='github' && profileFitParams.get('utm_medium')==='referral' &&
+ profileFitParams.get('utm_campaign')==='profile_connector_lab' &&
+ location.hash==='#fit=0,16.55,14.55,15.55,13.55,0,0.6';
+let profileFitComplete=false;
 $('tryFit').onclick=()=>{
  const m=measure();if(!m||!engine)return;
  if(front)showScene();
@@ -595,7 +602,14 @@ $('tryFit').onclick=()=>{
  function move(t){
  const f=duration?Math.min(1,Math.max(0,(t-now)/duration)):1;
  progress=f===1?end:start+(end-start)*f*f*(3-2*f);
- draw(m);anim=f<1&&engine?requestAnimationFrame(move):0
+ draw(m);
+ if(profileFitEntry&&!profileFitComplete&&f===1&&end===1&&m.min>0
+  &&caseText()==='0,16.55,14.55,15.55,13.55,0,0'
+  &&typeof window.MALAnalytics?.recordAction==='function'){
+  window.MALAnalytics.recordAction('connector_profile_fit_complete');
+  profileFitComplete=true;
+ }
+ anim=f<1&&engine?requestAnimationFrame(move):0
  }anim=requestAnimationFrame(move)
 };
 // A case contains one port and six millimetre values. No batch data, names or tracking parameters.
