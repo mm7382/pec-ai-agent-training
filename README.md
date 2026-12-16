@@ -75,6 +75,8 @@ One partner saw the lights. The other heard the taps. Which window tapped twice 
 
 ## AI 教材與技術專案 / AI learning and technical projects
 
+- **重測與一次良率 / SQL first-pass yield lab** · 用七筆產測紀錄練習分辨單次測試通過率、一次良率和最終良率。Use seven test records to compare three yield metrics in SQLite or a spreadsheet. [English lab and downloadable CSV](https://mm7382.github.io/pec-ai-agent-training/journal-sql-first-pass-yield-en.html#portable-data)
+
 ### 3D Connector Lab · 接頭試裝台
 
 [Try the 0.1 mm USB clash](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=en) · [繁中試插](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=zh-Hant)
