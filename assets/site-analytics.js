@@ -68,9 +68,17 @@
   }
 
   function landingReferrer() {
-    const stored = sessionStorage.getItem(referrerKey);
-    if (stored) return stored;
-    const value = document.referrer || "";
+    // Old tabs can hold full URLs. Apply the same origin-only rule on every read.
+    const raw = sessionStorage.getItem(referrerKey) || document.referrer;
+    let value = "";
+    if (raw) {
+      try {
+        const url = new URL(raw);
+        if (url.protocol === "https:" || url.protocol === "http:") value = url.origin;
+      } catch {
+        // A malformed referrer has no usable origin.
+      }
+    }
     sessionStorage.setItem(referrerKey, value);
     return value;
   }
@@ -104,7 +112,6 @@
     outboundClicks: 0,
     outboundTargets: new Set(),
     actions: {},
-    searches: new Map(),
     sent: false,
   };
 
@@ -127,11 +134,8 @@
     state.actions[key] = Math.min((state.actions[key] || 0) + 1, 1000);
   }
 
-  function recordSearch(term, resultCount) {
-    const value = String(term || "").replace(/\s+/g, " ").trim();
-    if (!value) return;
-    state.searches.set(value.slice(0, 200), Math.max(0, Number(resultCount) || 0));
-  }
+  // Retain the public API for callers without collecting their search text.
+  function recordSearch() {}
 
   function isExcluded() {
     return localStorage.getItem(excludedKey) === "true";
@@ -173,7 +177,7 @@
         outboundClicks: state.outboundClicks,
         outboundTargets: [...state.outboundTargets],
         actions: state.actions,
-        searches: [...state.searches.entries()].map(([term, resultCount]) => ({ term, resultCount })),
+        searches: [],
       },
       userAgent: navigator.userAgent,
       language: navigator.language,
@@ -202,7 +206,6 @@
     state.outboundClicks = 0;
     state.outboundTargets.clear();
     state.actions = {};
-    state.searches.clear();
     state.sent = false;
   }
 
