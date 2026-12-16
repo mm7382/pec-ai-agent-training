@@ -81,9 +81,9 @@
 const share=document.getElementById('wifiChallengeShare'),status=document.getElementById('wifiChallengeStatus'),manual=document.getElementById('wifiChallengeManual');
 if(!share||!status||!manual)return;
 let busy=false;
-share.addEventListener('click',async()=>{
- if(busy)return;busy=true;share.disabled=true;manual.hidden=true;status.textContent='';
- const en=document.documentElement.lang==='en';
+function challenge(){
+ const lang=document.documentElement.lang;
+ const en=lang==='en';
  const t=(zh,english)=>en?english:zh;
  const url=new URL('https://mm7382.github.io/pec-ai-agent-training/wifi-lab/');
  url.searchParams.set('lang',en?'en':'zh-Hant');
@@ -92,17 +92,32 @@ share.addEventListener('click',async()=>{
  const title=t('Wi-Fi 路由器放哪裡最好？','Where should your Wi-Fi router go?');
  const text=t('把路由器移到不同位置，比較模擬收訊。你能找到更好的位置嗎？免費互動挑戰（非實測）。','Move the router and compare simulated signal strength. Can you find a better spot? Free interactive challenge (not a site survey).');
  const message=title+'\n'+text+'\n'+url.toString();
+ return {lang,title,text,url,message,t};
+}
+function showManual({message,t}){
+ manual.value=message;manual.hidden=false;
+ status.textContent=t('請複製下方挑戰文字與連結。','Copy the challenge text and link below.');
+}
+// Keep the visible fallback in the selected language. Never copy or share on language change.
+new MutationObserver(()=>{
+ if(!manual.hidden)showManual(challenge());
+ else status.textContent='';
+}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+share.addEventListener('click',async()=>{
+ if(busy)return;busy=true;share.disabled=true;manual.hidden=true;manual.value='';status.textContent='';
+ const payload=challenge(),{lang,title,text,url,message,t}=payload;
  try{
   if(typeof navigator.share==='function'){
    try{await navigator.share({title,text,url:url.toString()});return}
    catch(error){if(error&&error.name==='AbortError')return}
   }
+  if(lang!==document.documentElement.lang)return;
   if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
-   try{await navigator.clipboard.writeText(message);status.textContent=t('挑戰連結已複製，可以傳給朋友。','Challenge link copied. Send it to a friend.');return}
+   try{await navigator.clipboard.writeText(message);if(lang!==document.documentElement.lang)return;status.textContent=t('挑戰連結已複製，可以傳給朋友。','Challenge link copied. Send it to a friend.');return}
    catch(error){}
   }
-  manual.value=message;manual.hidden=false;manual.focus();manual.select();
-  status.textContent=t('請複製下方挑戰文字與連結。','Copy the challenge text and link below.');
+  if(lang!==document.documentElement.lang)return;
+  showManual(payload);manual.focus();manual.select();
  }finally{busy=false;share.disabled=false}
 });
 })();
