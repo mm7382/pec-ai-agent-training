@@ -37,6 +37,35 @@
    const list=raw?Array.from(raw[1],c=>parseInt(c,36)):[];
    return new Set(list).size===list.length && list.length?list:six(0);
  }
+ const printReview=document.createElement('input');
+ printReview.type='checkbox';
+ printReview.autocomplete='off';
+ printReview.id='review-only';
+ const reviewLabel=document.createElement('label');
+ reviewLabel.hidden=true;
+ const labelText=document.createTextNode('');
+ reviewLabel.append(printReview,labelText);
+ $('print').after(reviewLabel);
+ const other=document.createElement('a');
+ other.id='review-language';
+ other.href=$('lang').href;
+ other.lang=$('lang').lang;
+ other.textContent=tr('Practise these words in English →','用中文提示重練這些字 →');
+ $('result').append(other);
+ function worksheet(){
+   const list=printReview.checked && review.length?review:ids;
+   $('sheet').replaceChildren();
+   $('sheet-link').textContent=canonical+code(list);
+   for(const id of list){
+     const row=document.createElement('li');
+     row.textContent=clue(id)+'  ('+count(words[id][0].length)+')';
+     $('sheet').append(row);
+   }
+   $('key').textContent=list.map((id,i)=>(i+1)+'. '+words[id][0]).join('   ·   ');
+   $('answers').checked=false;
+   $('key').classList.remove('included');
+ }
+ printReview.onchange=worksheet;
  function start(list,focus=true){
    ids=list;marks=[];review=[];
    const group=groups.findIndex((_,i)=>code(six(i))===code(list));
@@ -45,14 +74,10 @@
    $('lang').hash=code(list);
    $('result').hidden=true;form.hidden=false;
    $('copy-note').textContent='';$('manual').hidden=true;
-   $('sheet').replaceChildren();
-   $('sheet-link').textContent=canonical+code(list);
-   for(const id of ids){
-     const row=document.createElement('li');
-     row.textContent=clue(id)+'  ('+count(words[id][0].length)+')';
-     $('sheet').append(row);
-   }
-   $('key').textContent=ids.map((id,i)=>(i+1)+'. '+words[id][0]).join('   ·   ');
+   $('manual').value='';
+   printReview.checked=false;
+   reviewLabel.hidden=true;
+   worksheet();
    ask(focus);
  }
  function ask(focus){
@@ -106,6 +131,9 @@
    });
    $('summary').textContent=review.length?tr('把需要提示和還沒拼對的字留到明天，再試一次。','Try the words you missed or needed help with again tomorrow.'):tr('這組都自己拼對了。明天再試，或換一組。','All correct without hints. Try a new set or come back tomorrow.');
    $('retry').textContent=review.length?tr('只重練這 '+review.length+' 題','Retry '+review.length+(review.length===1?' word':' words')):tr('打亂再練','Shuffle and replay');
+   other.hash=code(review.length?review:ids);
+   reviewLabel.hidden=!review.length || review.length===ids.length;
+   labelText.data=tr('只印複習題（'+review.length+' 題）','Print only review words ('+review.length+')');
    $('score').focus();
  }
  function navigate(list){
@@ -119,9 +147,10 @@
    navigate(list);
  };
  $('copy').onclick=async()=>{
-   const url=canonical+code(review.length?review:ids);
-   try{await navigator.clipboard.writeText(url);$('copy-note').textContent=tr('已複製，可存進備忘錄。','Link copied. Save it in your notes.')}
-   catch{$('manual').value=url;$('manual').hidden=false;$('manual').select();$('copy-note').textContent=tr('請手動複製連結。','Select and copy the link.')}
+   const selection=review;
+   const url=canonical+code(selection.length?selection:ids);
+   try{await navigator.clipboard.writeText(url);if(selection!==review)return;$('copy-note').textContent=tr('已複製，可存進備忘錄。','Link copied. Save it in your notes.')}
+   catch{if(selection!==review)return;$('manual').value=url;$('manual').hidden=false;$('manual').select();$('copy-note').textContent=tr('請手動複製連結。','Select and copy the link.')}
  };
  $('answers').onchange=()=>$('key').classList.toggle('included',$('answers').checked);
  $('print').onclick=()=>window.print();

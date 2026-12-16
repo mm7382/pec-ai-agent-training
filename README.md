@@ -91,6 +91,12 @@ One partner saw the lights. The other heard the taps. Which window tapped twice 
 
 [Card A · 亮燈時間](https://mm7382.github.io/pec-ai-agent-training/journal-skybridge-information-gap-en.html#card-a) · [Card B · 敲擊次數](https://mm7382.github.io/pec-ai-agent-training/journal-skybridge-information-gap-en.html#card-b) · [Print both cards and view teacher notes · 列印與教師解答](https://mm7382.github.io/pec-ai-agent-training/journal-skybridge-information-gap-en.html)
 
+### [Can you spell it tomorrow?](https://mm7382.github.io/pec-ai-agent-training/journal-spelling-retry-en.html#set=07g) · [明天還拼得出來嗎？](https://mm7382.github.io/pec-ai-agent-training/journal-spelling-retry.html#set=07g)
+
+Try three words without hints. Tomorrow, use the review link or print just the words you missed or needed help with.
+
+先試教室、雨天、廚房各一題。把需要提示或拼錯的字印成複習單，隔天用同一組題目再試一次。
+
 ## 近期作品與每日日記 / Recent work and daily journal
 
 - **[你是哪一種未來人？](https://mm7382.github.io/pec-ai-agent-training/journal-one-message.html) / [What kind of future human are you?](https://mm7382.github.io/pec-ai-agent-training/journal-one-message-en.html)** · 天快黑了，要告訴夏娃河在哪裡，還是讓她再試一次？做七個選擇，拆開來自 2150 年的信。Night is falling. Do you show Eve the river or let her try again? Make seven choices and open a letter from 2150.
