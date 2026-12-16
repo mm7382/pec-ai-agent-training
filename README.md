@@ -15,6 +15,24 @@ Choose one of three prompts on identity, survival or engineering. Think for one 
 Use Python to test seven rules against three saved simulations. Then change one observation and see which verdicts move. 用三份存檔測試七種條件組合，再改一筆證據，看看哪些結論會變。  
 [Compare the maps and print the worksheet](https://mm7382.github.io/pec-ai-agent-training/journal-eden-civilization-en.html) · [繁中地圖與學習單](https://mm7382.github.io/pec-ai-agent-training/journal-eden-civilization.html)
 
+**Two-minute partner test · 雙人驗算**  
+Before running Python, open one link each. Compare the names of the matching runs. If the lists are identical, does that mean a proposal to split the work always leads to a shelter?  
+兩人各開一題，按下驗證後對照符合條件的存檔名稱。若名單相同，能推論只要提出分工就一定會蓋出住處嗎？試著描述一份能讓兩份名單不同的新紀錄。
+
+| | English | 繁體中文 |
+|---|---|---|
+| A | [Work proposal alone](https://mm7382.github.io/pec-ai-agent-training/journal-eden-civilization-en.html#criteria=1) | [只看分工提案](https://mm7382.github.io/pec-ai-agent-training/journal-eden-civilization.html#criteria=1) |
+| B | [Work proposal and shelter](https://mm7382.github.io/pec-ai-agent-training/journal-eden-civilization-en.html#criteria=0,1) | [分工提案加住處](https://mm7382.github.io/pec-ai-agent-training/journal-eden-civilization.html#criteria=0,1) |
+
+<details>
+<summary>Compare after testing ／ 驗算後再看</summary>
+
+Only Origin matches both rules. Imagine an additional run with a proposal but no evidence of shelter. A would count it and B would not. The three saved runs alone cannot establish cause and effect.
+
+兩組都只有「文明起源」符合。假設多一份紀錄，裡面有分工提案，卻沒有住處的證據，A 會納入，B 會排除。單憑這三份存檔無法證明因果關係。
+
+</details>
+
 [Run the notebook in JupyterLite ／ 免安裝執行雙語筆記本](https://jupyter.org/try-jupyter/lab/?fromURL=https://raw.githubusercontent.com/mm7382/pec-ai-agent-training/9a0f6c2de952b941cdf219c8cc0b72e17a53a453/eden-evidence.ipynb) · [Read the saved results ／ 只看結果](https://nbviewer.org/github/mm7382/pec-ai-agent-training/blob/main/eden-evidence.ipynb)
 
 Choose **Python (Pyodide)** if prompted, then **Run → Run All Cells**. In the first code cell, change `choice = "SP"` to `choice = "ST"`. Predict which names will remain, then press **Shift+Enter** in that cell. Does an empty list prove nobody taught a skill?
