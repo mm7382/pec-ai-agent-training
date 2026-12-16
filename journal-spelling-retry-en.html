@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can you spell it tomorrow? Free spelling practice and printable worksheets | Future Lab</title>
+<meta name="description" content="Practise six words at a time. See which ones you spelled without help, save a link to the tricky words for tomorrow and print a worksheet with an optional key.">
+<link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/journal-spelling-retry-en.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://mm7382.github.io/pec-ai-agent-training/journal-spelling-retry.html"><link rel="alternate" hreflang="en" href="https://mm7382.github.io/pec-ai-agent-training/journal-spelling-retry-en.html">
+<link rel="alternate" type="application/rss+xml" href="journal-feed-en.xml" title="Future Lab">
+<meta property="og:title" content="Can you spell it tomorrow? Free spelling practice and printable worksheets"><meta property="og:description" content="Practise six words at a time. See which ones you spelled without help, save a link to the tricky words for tomorrow and print a worksheet with an optional key.">
+<meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/openai-dot-tutor/scene-2.webp">
+<meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/journal-spelling-retry-en.html">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="spelling-practice.css">
+<script defer src="spelling-practice.js"></script>
+<script defer src="/assets/site-analytics.js?v=lucy1214"></script>
+</head>
+<body>
+<nav><a href="journal.html?lang=en">← FUTURE LAB</a><a id="lang" href="journal-spelling-retry.html" lang="zh-Hant">繁體中文</a></nav>
+<main>
+<header>
+<div class="kicker">ENGLISH  /  SPELLING</div>
+<h1>Can you spell it tomorrow?</h1>
+<p>Fill each gap with one word. Try six at a time and see which ones you can spell without a hint.</p>
+<svg viewBox="0 0 200 76" aria-hidden="true">
+<path d="M4 65Q32 45 56 63T117 61" stroke="#075c4d" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g transform="translate(45,45) rotate(-18)" stroke="#142f4a" stroke-width="2" stroke-linejoin="round">
+<path fill="#f1cd9c" d="M0 12 28 0h119v24H28Z"/><path fill="#142f4a" d="M0 12 11 7v10Z"/>
+<path fill="#efb538" d="M28 0h89v24H28l4-7-4-5 4-6Z"/><path d="M32 6h85M32 17h85"/>
+<path fill="#f88262" d="M127 0h17q9 0 9 12t-9 12h-17Z"/><path fill="#bed1cd" d="M116 0h14v24h-14Z"/></g>
+</svg></header>
+<div id="desk" hidden>
+<div id="sets" role="group" aria-label="Choose a set to start over">
+<button data-group="0">School</button><button data-group="1">Rainy day</button><button data-group="2">Kitchen</button>
+</div>
+<section>
+<div class="top"><span id="topic"></span><strong id="number"></strong></div>
+<progress id="bar" aria-label="Questions completed"></progress>
+<form id="practice" autocomplete="off">
+<label for="word" id="clue"></label>
+<span id="size" aria-live="polite"></span>
+<input type="text" id="word" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="none" maxlength="30" aria-describedby="size" placeholder="Type one word">
+<div role="status" id="feedback"></div>
+<button id="check" class="solid" type="submit">Check</button>
+<div class="secondary"><button id="hint" type="button">First letter</button><button id="show" type="button">Show answer</button></div>
+</form>
+<div id="result" hidden>
+<h2 id="score" tabindex="-1"></h2><ul id="list"></ul><p id="summary"></p>
+<button id="retry" class="solid"></button>
+<button id="copy">Copy tomorrow’s practice link</button>
+<small>The link contains only the selected question IDs, or the whole set if you got them all right. It starts a fresh round.</small>
+<span id="copy-note" role="status"></span><input id="manual" readonly hidden aria-label="Practice link">
+</div>
+</section>
+<div class="tools"><button id="print">Print worksheet</button><label><input type="checkbox" id="answers" autocomplete="off">Include answer key</label></div>
+<div id="paper">
+<h2>Spelling practice</h2>
+<p>Try each word on your own. On the second pass, ask a partner for the first letter. Mark those questions with a star.</p>
+<ol id="sheet"></ol>
+<p>Tomorrow, cover your answers and try the starred words first.</p>
+<p id="sheet-link">https://mm7382.github.io/pec-ai-agent-training/journal-spelling-retry-en.html</p><p id="key"></p></div>
+</div>
+<noscript><p>Enable JavaScript for the practice sets, or try these three on paper.</p><ol><li>I write with a ____ and rub out mistakes with an eraser.</li><li>I held an ____ over my head to stay dry.</li><li>I stir my tea with a ____.</li></ol><details><summary>Answers</summary>pencil · umbrella · spoon</details></noscript>
+<aside><p>Practising together? Wait until the learner finishes spelling. Save the review link at the end. Changing language or set restarts the round. Answers are checked on this page only.</p>
+<a href="journal-openai-dot-tutor-en.html">How we practise spelling at home →</a></aside>
+</main></body></html>

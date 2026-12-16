@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>明天還拼得出來嗎？免費英文拼字練習與學習單 | Future Lab</title>
+<meta name="description" content="三組生活英文，每次六題。自己答對、提示後答對和還要練的字分開看，複製複習連結，明天再試。可列印無答案學習單。">
+<link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/journal-spelling-retry.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://mm7382.github.io/pec-ai-agent-training/journal-spelling-retry.html"><link rel="alternate" hreflang="en" href="https://mm7382.github.io/pec-ai-agent-training/journal-spelling-retry-en.html">
+<link rel="alternate" type="application/rss+xml" href="journal-feed-zh.xml" title="Future Lab">
+<meta property="og:title" content="明天還拼得出來嗎？免費英文拼字練習與學習單"><meta property="og:description" content="三組生活英文，每次六題。自己答對、提示後答對和還要練的字分開看，複製複習連結，明天再試。可列印無答案學習單。">
+<meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/journal/openai-dot-tutor/scene-2.webp">
+<meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/journal-spelling-retry.html">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="spelling-practice.css">
+<script defer src="spelling-practice.js"></script>
+<script defer src="/assets/site-analytics.js?v=lucy1214"></script>
+</head>
+<body>
+<nav><a href="journal.html?lang=zh-Hant">← 未來實驗室</a><a id="lang" href="journal-spelling-retry-en.html" lang="en">English</a></nav>
+<main>
+<header>
+<div class="kicker">英語練習簿　／　拼字</div>
+<h1>明天還拼得出來嗎？</h1>
+<p>讀例句，填入一個英文單字。每組六題，自己拼對和看提示才拼對會分開記。</p>
+<svg viewBox="0 0 200 76" aria-hidden="true">
+<path d="M4 65Q32 45 56 63T117 61" stroke="#075c4d" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g transform="translate(45,45) rotate(-18)" stroke="#142f4a" stroke-width="2" stroke-linejoin="round">
+<path fill="#f1cd9c" d="M0 12 28 0h119v24H28Z"/><path fill="#142f4a" d="M0 12 11 7v10Z"/>
+<path fill="#efb538" d="M28 0h89v24H28l4-7-4-5 4-6Z"/><path d="M32 6h85M32 17h85"/>
+<path fill="#f88262" d="M127 0h17q9 0 9 12t-9 12h-17Z"/><path fill="#bed1cd" d="M116 0h14v24h-14Z"/></g>
+</svg></header>
+<div id="desk" hidden>
+<div id="sets" role="group" aria-label="選題組，會重新開始">
+<button data-group="0">教室</button><button data-group="1">雨天</button><button data-group="2">廚房</button>
+</div>
+<section>
+<div class="top"><span id="topic"></span><strong id="number"></strong></div>
+<progress id="bar" aria-label="完成題數"></progress>
+<form id="practice" autocomplete="off">
+<label for="word" id="clue"></label>
+<span id="size" aria-live="polite"></span>
+<input type="text" id="word" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="none" maxlength="30" aria-describedby="size" placeholder="輸入英文單字">
+<div role="status" id="feedback"></div>
+<button id="check" class="solid" type="submit">對答案</button>
+<div class="secondary"><button id="hint" type="button">提示第一個字母</button><button id="show" type="button">看答案</button></div>
+</form>
+<div id="result" hidden>
+<h2 id="score" tabindex="-1"></h2><ul id="list"></ul><p id="summary"></p>
+<button id="retry" class="solid"></button>
+<button id="copy">複製明天的複習連結</button>
+<small>連結只含複習題號，全部答對就保留整組。打開時會重新開始。</small>
+<span id="copy-note" role="status"></span><input id="manual" readonly hidden aria-label="複習連結">
+</div>
+</section>
+<div class="tools"><button id="print">列印這組學習單</button><label><input type="checkbox" id="answers" autocomplete="off">列印時附答案</label></div>
+<div id="paper">
+<h2>英文拼字練習</h2>
+<p>第一遍自己拼。第二遍請同伴只提示第一個字母，在得到提示的題目前畫星號。</p>
+<ol id="sheet"></ol>
+<p>明天，遮住答案，先試有星號的題目。</p>
+<p id="sheet-link">https://mm7382.github.io/pec-ai-agent-training/journal-spelling-retry.html</p><p id="key"></p></div>
+</div>
+<noscript><p>請開啟 JavaScript 進行互動練習，或先在紙上填入下面三題。</p><ol><li>I write with a ____ and rub out mistakes with an eraser.</li><li>I held an ____ over my head to stay dry.</li><li>I stir my tea with a ____.</li></ol><details><summary>答案</summary>pencil · umbrella · spoon</details></noscript>
+<aside><p>和孩子一起練時，先讓他拼完再對答案。最後複製複習連結，明天只練需要幫忙的字。切換語言或題組會重新開始。輸入內容只在這一頁核對。</p>
+<a href="journal-openai-dot-tutor.html">我怎麼陪孩子練英文 →</a></aside>
+</main></body></html>
