@@ -166,7 +166,7 @@ main{width:95%}nav{gap:12px;min-height:59px;font-size:.81rem}.logo span{display:
 </div>
 </div>
 <noscript>Please enable JavaScript.</noscript>
-<div class="toolrow"><a href="#settings" data-zh="尺寸與間隙">Dimensions</a><button id="report" type="button" data-zh="下載檢查報告 ↓">Get report ↓</button><a href="#cases" data-zh="保存與分享">Save &amp; share</a><a href="#batch" data-zh="Excel 與 Python 批次">Excel &amp; Python</a><a href="services.html?lang=en&amp;utm_source=gap_tool&amp;utm_medium=internal&amp;utm_campaign=lab_project#project-contact" data-zh="一起檢查開孔 ↗">Discuss a fit issue ↗</a></div>
+<div class="toolrow"><a href="#settings" data-zh="尺寸與間隙">Dimensions</a><button id="report" type="button" data-zh="下載檢查報告 ↓">Get report ↓</button><a href="#cases" data-zh="保存與分享">Save &amp; share</a><a href="#batch" data-zh="Excel 與 Python 批次">Excel &amp; Python</a><a href="services.html?lang=en&amp;utm_source=gap_tool&amp;utm_medium=internal&amp;utm_campaign=lab_project#project-contact" data-zh="一起檢查開孔 ↗">Discuss a fit issue ↗</a><a href="#pilot" data-zh="付費試作 →">Paid pilot →</a></div>
 <div class="drawers">
 <details id="cases"><summary data-zh="保存與分享">Save &amp; share</summary><div class="pad">
 <div class="caseActions"><button id="keep" type="button" data-zh="存在此裝置">Save on device</button><button id="recall" hidden type="button"></button><button id="forget" hidden type="button" data-zh="清除存檔">Clear saved case</button></div>
@@ -213,6 +213,13 @@ python3 connector_clearance.py ports.csv -o gaps.csv</code></pre>
 </section>
 </div></details>
     
+<details id="pilot" open><summary data-zh="把一處開孔做成可分享的試裝頁">A custom fit check for one opening</summary>
+<div class="pad">
+<p data-zh="已有一款接頭和一處面板開孔要核對？可洽詢付費試作。先確認公開規格或可提供的尺寸、交付範圍與報價，再開始製作。">Have a connector and a panel opening to check? Request a paid pilot. We agree on usable dimensions, scope and a quote before work starts.</p>
+<p data-zh="試作交付一個可分享的試裝頁和一份間隙報告。驗收時用約定尺寸重跑，確認畫面和報告標示同一處干涉或最小間隙。電氣接觸、鎖固與實物裝配需另外驗證。">The pilot delivers a shareable fit check and a clearance report. Acceptance uses the agreed dimensions to confirm that the page and report identify the same interference or minimum clearance. Electrical contact, fastening and physical assembly require separate checks.</p>
+<p><a id="pilot-contact" href="mailto:mm7382@gmail.com?subject=3D%20Connector%20Lab%20%C2%B7%20Paid%20pilot%20enquiry&amp;body=Connector%20type%20or%20public%20model%20number%3A%0AOpening%20to%20check%3A%0ADesired%20outcome%20and%20timing%3A%0AWhere%20I%20found%20this%20tool%20%28optional%29%3A%0A" data-zh-href="mailto:mm7382@gmail.com?subject=3D%20%E6%8E%A5%E9%A0%AD%E8%A9%A6%E8%A3%9D%E5%8F%B0%EF%BD%9C%E4%BB%98%E8%B2%BB%E8%A9%A6%E4%BD%9C%E8%A9%A2%E5%95%8F&amp;body=%E6%8E%A5%E9%A0%AD%E9%A1%9E%E5%9E%8B%E6%88%96%E5%85%AC%E9%96%8B%E5%9E%8B%E8%99%9F%EF%BC%9A%0A%E8%A6%81%E6%A0%B8%E5%B0%8D%E7%9A%84%E9%96%8B%E5%AD%94%EF%BC%9A%0A%E5%B8%8C%E6%9C%9B%E7%A2%BA%E8%AA%8D%E7%9A%84%E5%95%8F%E9%A1%8C%E8%88%87%E6%99%82%E7%A8%8B%EF%BC%9A%0A%E5%BE%9E%E5%93%AA%E8%A3%A1%E6%89%BE%E5%88%B0%E8%A9%A6%E8%A3%9D%E5%8F%B0%EF%BC%88%E9%81%B8%E5%A1%AB%EF%BC%89%EF%BC%9A%0A" data-zh="開啟付費試作詢問草稿 ↗">Draft a paid pilot enquiry ↗</a></p>
+<p data-zh="初次聯絡請先提供公開型號或概述尺寸需求。圖面與未公開規格可等確認交付範圍和資料使用方式後再提供。">For the first email, share a public model number or summarize the dimensions you need checked. Send drawings or unpublished specifications after we agree on scope and data handling.</p>
+</div></details>
 <details id="references"><summary data-zh="實物參考">References</summary><div class="pad">
 <p data-zh="參考下列產品的外觀。畫面為 3D 示意，僅檢查直插外廓，不驗證卡扣、螺紋與電氣接觸。">Visual references only. This model checks straight-in envelope clearance, excluding latches, threads and electrical contact.</p>
 <div class="sources">
@@ -227,7 +234,7 @@ python3 connector_clearance.py ports.csv -o gaps.csv</code></pre>
     const toggle = document.getElementById('switch-lang');
     const englishTitle = document.title;
     const labels = Array.from(document.querySelectorAll('[data-zh]'), el => [el, el.textContent]);
-    const links = Array.from(document.querySelectorAll('a[href*="journal-connector-fit-en"], a[href*="lang=en"]:not(#switch-lang)'), el => [el, el.getAttribute('href')]);
+    const links = Array.from(document.querySelectorAll('a[href*="journal-connector-fit-en"], a[href*="lang=en"]:not(#switch-lang), #pilot-contact'), el => [el, el.getAttribute('href')]);
     let zh;
     function renderLanguage(lang = new URLSearchParams(location.search).get('lang')) {
       zh = lang === 'zh-Hant';
