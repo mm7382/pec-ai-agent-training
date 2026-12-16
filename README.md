@@ -121,9 +121,11 @@ Try three words without hints. Tomorrow, use the review link or print just the w
 
 [Try the 0.1 mm USB clash](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=en) · [繁中試插](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=zh-Hant)
 
-A 9 mm cutout around an 8.4 mm plug leaves 0.3 mm per side. Move the plug up 0.4 mm and it catches. Choose **Insert**, then **Centre** and try again. Test six cable types across eleven ports, save one case locally, or export a report. This is a straight-in clearance check, excluding latch and electrical engagement.
+[Compare saved cases / 比較試裝版本](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=en#cases) — Keep named revisions on your own device and export numerical comparisons. 
 
-插頭卡住時，先按「置中」再試插。可改用自己的圖面尺寸、保存設定或下載報告。只檢查直插外廓，卡扣與電氣接觸仍需實物驗證。
+A 9 mm cutout around an 8.4 mm plug leaves 0.3 mm per side. Move the plug up 0.4 mm and it catches. Choose **Insert**, then **Centre** and try again. Test six cable types across eleven ports, save up to 12 named cases in a local comparison library, or export a report. This is a straight-in clearance check, excluding latch and electrical engagement.
+
+插頭卡住時，先按「置中」再試插。可改用自己的圖面尺寸，保存最多 12 組命名案例並比較間隙、匯出 CSV 或報告。只檢查直插外廓，卡扣與電氣接觸仍需實物驗證。
 
 [![USB fit check on a 3D industrial PC](fit-studio/preview.jpg)](https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html?lang=en)
 
