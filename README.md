@@ -68,7 +68,7 @@ One partner saw the lights. The other heard the taps. Which window tapped twice 
 - **[你是哪一種未來人？](https://mm7382.github.io/pec-ai-agent-training/journal-one-message.html) / [What kind of future human are you?](https://mm7382.github.io/pec-ai-agent-training/journal-one-message-en.html)** · 天快黑了，要告訴夏娃河在哪裡，還是讓她再試一次？做七個選擇，拆開來自 2150 年的信。Night is falling. Do you show Eve the river or let her try again? Make seven choices and open a letter from 2150.
 - **伊甸園每日一題 / Eden Daily Challenge** · 從七天輪換的模擬存檔選一題，先猜居民怎麼做，再看當時的決策紀錄。Make a choice, then compare it with a saved AI resident’s decision. [繁中每日題](https://mm7382.github.io/pec-ai-agent-training/daily-eden.html) · [English daily challenge](https://mm7382.github.io/pec-ai-agent-training/daily-eden-en.html)
 - **聖誕襪裡的信 / A Letter in the Stocking** · 兩個孩子等聖誕老人，爸爸卻在半夜偷偷縫好玩具狗的耳朵。While two children wait for Santa, their father quietly mends their toy dog’s ear. [看 2 分 40 秒無對白正片](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/?utm_source=github&utm_medium=referral&utm_campaign=stocking_readme) · [Watch the complete 2:40 wordless film](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/en/?utm_source=github&utm_medium=referral&utm_campaign=stocking_readme) · [編輯資料 / Press kit](https://mm7382.github.io/pec-ai-agent-training/christmas-letter/press.html)
-- **回來以後 / Upon Returning** · 從三種視角探索未來城市 / Explore a future city through three perspectives. [進入作品 / Enter the story](https://mm7382.github.io/future-world/)
+- **回來以後 / Upon Returning** · 從三種視角探索未來城市。[繁中完整故事](https://mm7382.github.io/future-world/) · [Read the first two scenes in English](https://mm7382.github.io/future-world/en/)
 - **每日創作日記 / Daily journal** · 每天更新科技觀察、AI 實驗與影像幕後。Daily notes on technology, AI experiments, and filmmaking. [讀最新日誌](https://mm7382.github.io/pec-ai-agent-training/journal.html?lang=zh-Hant&utm_source=github&utm_medium=referral&utm_campaign=daily_journal#journal-latest) · [Read in English](https://mm7382.github.io/pec-ai-agent-training/journal.html?lang=en&utm_source=github&utm_medium=referral&utm_campaign=daily_journal#journal-latest) · [RSS](https://mm7382.github.io/pec-ai-agent-training/journal-feed.xml) · [English RSS](https://mm7382.github.io/pec-ai-agent-training/journal-feed-en.xml)
 
 - **金字塔施工回放 / Pyramid Construction Replay** · 可快轉或跳到小塔完工、外覆施工、雙塔完工，查看模擬如何逐塊放置 216 塊石頭。Replay a saved construction simulation, from the first stone to both completed pyramids. [開啟互動回放 / Play the replay](https://mm7382.github.io/pec-ai-agent-training/experiments/pyramid/visual-v2.html?utm_source=github&utm_medium=referral&utm_campaign=pyramid_replay) · [施工日誌（English）](https://mm7382.github.io/pec-ai-agent-training/journal-pyramid-building-en.html)
@@ -76,6 +76,12 @@ One partner saw the lights. The other heard the taps. Which window tapped twice 
 ## AI 教材與技術專案 / AI learning and technical projects
 
 - **重測與一次良率 / SQL first-pass yield lab** · 用七筆產測紀錄練習分辨單次測試通過率、一次良率和最終良率。Use seven test records to compare three yield metrics in SQLite or a spreadsheet. [English lab and downloadable CSV](https://mm7382.github.io/pec-ai-agent-training/journal-sql-first-pass-yield-en.html#portable-data)
+
+### [波形製造所](https://mm7382.github.io/pec-ai-agent-training/uwb-lab/) · [Pulse Studio](https://mm7382.github.io/pec-ai-agent-training/uwb-lab/?lang=en)
+
+**只改發送時間，能讓頻譜利用率到 30% 嗎？** 選第 2 道脈波，拖動延遲滑桿，記下自己的最高分。接著按「自動最佳化」，觀察遺傳演算法同時調整時間、寬度與振幅後，頻譜哪一段變化最大。分數只代表模擬發射端的頻譜利用率。
+
+**Can you hit 30% by changing timing alone?** Select pulse 2, move the delay slider and record your best score. Then run **Auto-optimize**. The genetic algorithm can also change width and amplitude. Which part of the spectrum changes most? The score measures simulated spectrum use at the transmitter, not reception quality.
 
 ### 3D Connector Lab · 接頭試裝台
 
