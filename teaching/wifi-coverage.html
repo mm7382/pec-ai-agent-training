@@ -12,7 +12,7 @@ img{height:auto;object-fit:contain;display:block}figure{margin:0;position:relati
 <div class="visual"><figure><img id="render" alt="Wi-Fi Lab heatmap"><span id="mark"></span></figure>
 <section aria-live="polite"><small data-zh="筆電模擬訊號">Laptop estimate</small><b id="signal"></b><small data-zh="達 −65 dBm 的取樣點">Samples ≥ −65 dBm</small><output id="result"></output><div id="meter" aria-hidden="true"></div></section></div>
 <p id="explain"></p>
-<nav><a class="primary" id="test" target="_blank" rel="noopener" data-zh="開啟空白規劃器試試 ↗">Try the blank planner ↗</a><a id="source" target="_blank" rel="noopener" data-zh="玩 3D 路由器挑戰 ↗">Play the 3D challenge ↗</a></nav>
+<nav aria-label="Continue the experiment"><a class="primary" id="source" href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en&amp;utm_source=wifi_coverage_lesson&amp;utm_medium=internal&amp;utm_campaign=wifi_placement" target="_blank" rel="noopener" data-zh="進 3D 客廳，自己移動路由器 ↗">Move the router in a 3D room ↗</a><a id="test" href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en&amp;utm_source=wifi_coverage_lesson&amp;utm_medium=internal&amp;utm_campaign=wifi_placement&amp;mode=plan" target="_blank" rel="noopener" data-zh="用空白平面圖重現實驗 ↗">Recreate it in the floor-plan tool ↗</a></nav>
 <small data-zh="本教材使用 Wi-Fi Lab 實際產生的模擬熱圖。顏色偏綠代表較強。80 個取樣點用於比較，沒有量測家中訊號。">Simulation frames from Wi-Fi Lab. Greener means stronger. The fraction compares 80 sample points. No home network was measured.</small>
 <details><summary data-zh="在空白規劃器重現這三次試驗">Reproduce the three trials</summary>
 <p data-zh="房間 8 × 6 公尺，選 5 GHz。沿中央垂直格線由上到下畫一面 150 mm 混凝土牆。保留預設接收點（距左側 6.4 公尺，距上方 3 公尺）。">Use an 8 × 6 m room and 5 GHz. Draw a 150 mm concrete wall down the full vertical centreline. Leave the receiver at its default position, 6.4 m from the left and 3 m from the top.</p>
@@ -32,8 +32,9 @@ function display(){
  $('result').textContent=n+' / 80'
  $('meter').innerHTML='<i class="yes"></i>'.repeat(n)+'<i></i>'.repeat(80-n)
  $('explain').textContent=(zh?['A　筆電訊號很強，但有 20 個取樣點低於門檻。換到 B 試試。','B　筆電讀數沒變，卻多了 16 個達標點。再把路由器移近隔牆呢？','C　筆電訊號變弱了 6 dB，房內 80 個取樣點卻全都達標。']:['A · The laptop has a strong signal, yet 20 points miss the threshold. Try B.','B · The laptop reading stays the same and 16 more points qualify. Try moving closer to the partition.','C · The laptop signal drops by 6 dB, but all 80 sample points now meet the threshold.'])[i]
- $('source').href=base+'?lang='+t
+ $('source').href=base+'?lang='+t+'&utm_source=wifi_coverage_lesson&utm_medium=internal&utm_campaign=wifi_placement'
  $('test').href=$('source').href+'&mode=plan'
+ document.querySelector('nav').setAttribute('aria-label',zh?'繼續試玩':'Continue the experiment')
 }
 buttons.forEach((b,k)=>b.onclick=()=>{i=k;display()});$('langBtn').onclick=()=>{zh=!zh;display()};display()
 </script></html>
