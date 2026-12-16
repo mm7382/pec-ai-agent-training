@@ -166,6 +166,45 @@ if(classic){
  'M12 11a5 5 0 1 1 2 2l-9 9-3-3zM5 16l3 3'];
  return '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.55"><path d="'+paths[i]+'"/></svg>';
  }
+
+ // Fixed QR matrices for the two public quiz URLs (zh-Hant, en).
+ // QR version 6, correction Q, 4-module margin. Packed MSB first per bit.
+ // No invite fragment, results or external image service.
+ function appendQuizLink(canvas, ink){
+  const matrix=en?'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP7QV3O/gEEmoL1QQC6sh2droBdYWWZl0AujP8fi6AQVScXZBAP6qqqq/gABKIYtAABX1MFQdoAOSIVic8Ag4K8518AXJGG6QXAG+YTt/lAEpTqaTCACa9kXorYB45OznnAAQ7GpnZWAEIl31BlAALY6CDLgHTsD8vKwAK1EBrNgB4edlQcMA5pq4ifsAWHAY+f/AK/IBVbgAHog0EWigCS9RdkqYBg0pqzWEAXullhMGAAMuM9hvALteuiYAgBBvRNqkwCDkCrg+4AAdTckxsA/upoyK0AQVIedUWALpk1dz5gF1TgkK3wC6FLdgjYBBRGf7WIA/ngcjv0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==':'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP4BBia/gEFbbWKQQC6ISzoroBdXZtmV0AuuavKy6AQTtzolBAP6qqqq/gABV/nSAABej9SFbQAwszLdjAA3t/4sgoAYGL1FvoALLMmoqwAFCklh89wDLshG9+IBgF5eQY8AxmTs2MCARHaIK+aAHbp+1WegAJz0zQ1AB+oVdeYwAexDS/jwAom/L3K4ALq7kBgCANrxvAO0gETPu7pdQBHuEox/IB+JW1Mp4AC7yoWZSAWDj3yeQAO4Tb3tVgGyUu2FbADexG6l/oAAaOr7RQA/l0b2agAQXzjq8ZALqVpsn8gF1sbb1IAC6J6Q12IBBSKgEp0A/k0B26gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==';
+  let original;
+  const label=canvas.getAttribute('aria-label');
+  const check=el('add-quiz-link');
+  function redraw(){
+   if(!original){
+    if(!check.checked)return;
+    original=document.createElement('canvas');
+    original.width=canvas.width;original.height=canvas.height;
+    original.getContext('2d').drawImage(canvas,0,0);
+   }
+   const top=original.height;
+   canvas.height=top+(check.checked?354:0);
+   const ctx=canvas.getContext('2d');
+   ctx.drawImage(original,0,0);
+   canvas.setAttribute('aria-label',label+(check.checked?tr('，含測驗首頁 QR Code',', with QR code to start the quiz'):''));
+   if(!check.checked){original=null;return}
+   const bits=atob(matrix);
+   ctx.fillStyle='#02090c';ctx.fillRect(0,top,1080,354);
+   ctx.fillStyle=ink;ctx.fillRect(60,top,960,3);
+   ctx.font='bold 43px system-ui';ctx.fillText(tr('你是哪一種未來人？','What kind of future human'),60,top+103,617);
+   ctx.fillText(tr('掃碼，收到你的 2150 來信。','are you? Scan to play.'),60,top+164,617);
+   ctx.fillStyle='#fff6e5';ctx.font='34px system-ui';
+   ctx.fillText(tr('七個選擇  ·  約 2 分鐘','Seven choices  ·  2 min'),60,top+248,617);
+   ctx.fillStyle='white';ctx.fillRect(726,top+30,294,294);
+   ctx.fillStyle='#02090c';
+   for(let i=0;i<49*49;i++){
+    if(bits.charCodeAt(i>>3)&(128>>(i%8)))ctx.fillRect(726+i%49*6,top+30+Math.floor(i/49)*6,6,6);
+   }
+  }
+  check.onchange=redraw;
+  check.disabled=false;
+  if(check.checked)redraw();
+ }
  async function poster(id,trait){
  const canvas=el('poster'),g=canvas.getContext('2d'),save=el('download'),img=new Image(),ink=accents[id];
  const [name]=profiles[id];
@@ -196,8 +235,10 @@ if(classic){
   if(lines.length<=2 && !/^[，。！？、]/.test(lines[1]||''))break;
  }
  lines.forEach((line,i)=>g.fillText(line,60,1212+60*i));
+ if(!canvas.isConnected)return;
+ appendQuizLink(canvas,ink);
  save.disabled=false;save.textContent=tr('下載我的人格海報 ↓','Save my poster ↓');
- save.onclick=()=>{const a=document.createElement('a');a.download='Future-Lab-2150-'+name+'.png';a.href=canvas.toDataURL();a.click()};
+ save.onclick=()=>{const a=document.createElement('a');a.download='Future-Lab-2150-'+name+(el('add-quiz-link').checked?'-QR':'')+'.png';a.href=canvas.toDataURL();a.click()};
  }
  // One record supplies the poster, the three paragraphs and their meaning.
  function storyFor(profile){
@@ -220,7 +261,11 @@ if(classic){
  tr('第一次分岔在第 '+(k+1)+' 題','Your first split was at choice '+(k+1))+' · '+q[0]+'<p>'+tr('你','You')+' — '+q[3+choices[k]]+'<br>'+tr('朋友','Friend')+' — '+q[3+Number(invite[k])]+'</p>'}</div>`;
  main.innerHTML=`<div class="screen outcome" style="--ink:${accents[id]}"><div>
  <canvas id="poster" tabindex="-1" width="1080" height="1350" role="img" aria-label="${name} · ${trait}"></canvas>
- ${btn('download',tr('海報製作中…','Preparing poster…'),'primary')}</div>
+ ${btn('download',tr('海報製作中…','Preparing poster…'),'primary')}
+ <label style="display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer;margin-top:9px;font-size:16px">
+ <input id="add-quiz-link" type="checkbox" disabled autocomplete="off" style="flex:none;width:21px;height:21px;accent-color:#ff9a56" aria-describedby="quiz-link-note">
+ ${tr('在海報加上測驗 QR Code','Add a quiz QR code to my poster')}</label>
+ <small id="quiz-link-note" style="display:block;color:#c7d6d9">${tr('掃碼可從第一題開始。海報會顯示你的結果，QR Code 只連到測驗首頁。','Your result stays visible on the poster. The code opens a fresh quiz without your answers.')}</small></div>
  <div>${compare}<details class="mail"><summary><span>2150.12.31　 ✦　 FUTURE LAB</span><b aria-hidden="true">✧</b><strong>${tr('拆開信，看看未來的轉折','Open your letter from the future')}</strong></summary>
  <article class="letter arrive"><small>2150.12.31　 /　 ${tr('寄給今天的你','TO YOU, TODAY')}</small>
  ${story.letter.map(paragraph=>`<p>${paragraph}</p>`).join("")}
