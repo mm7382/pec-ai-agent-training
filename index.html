@@ -834,6 +834,61 @@ html body.home-issue .atelier-tracker.christmas-radio h2 {
   .christmas-radio .radio-photo {height:100%}
 }
 </style>
+<style id="christmas-train-layout">
+html body.home-issue .christmas-train {
+  min-width:0;
+  align-self:center;
+  padding:clamp(8px,1.2vw,18px);
+  background:linear-gradient(#1c3027,#10231d);
+  border:1px solid #937240;
+  border-radius:8px;
+}
+html body.home-issue .christmas-train h2 {
+  margin:0 0 .55em;
+  color:#ffe6ad;
+  font-size:clamp(1.15rem,2.6vw,1.7rem);
+  text-align:center;
+}
+.christmas-train .train-windows {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(5px,.85vw,12px)}
+html body.home-issue .christmas-train a.train-window {
+  display:grid;
+  grid-template-rows:auto 1fr;
+  padding:0;
+  overflow:hidden;
+  border:1px solid #b0874d;
+  border-radius:7px;
+  color:#fff2d3;
+  background:#431a20;
+  text-decoration:none;
+}
+.christmas-train .train-scene {
+  display:block;
+  aspect-ratio:768 / 803;
+  background:#231a11 url("assets/campaign/christmas-train-windows.webp") 0 0 / 200% 100% no-repeat;
+}
+.christmas-train .train-worlds .train-scene {background-position:100% 0}
+.christmas-train .train-label {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:.3em;
+  text-align:center;
+  min-height:44px;
+  padding:.4em .2em;
+  border-top:1px solid #b0874d;
+  font-weight:700;
+  font-size:clamp(.8rem,1.3vw,1.07rem);
+  overflow-wrap:anywhere;
+}
+.christmas-train .train-label img {width:22px;height:22px;object-fit:contain;border-radius:3px}
+html body.home-issue .christmas-train a.train-window:is(:hover,:focus-visible) {
+  outline:2px solid #ffd98f;
+  outline-offset:2px;
+  background:#622730;
+}
+.christmas-train .train-window:hover .train-scene {filter:brightness(1.1)}
+</style>
 </head>
 <body class="cinema atelier atelier-index home-issue"><header class="lab-header christmas-box-office">
   <a class="bo-ticket-link" data-user-content href="journal.html#subscribe"><span lang="zh-Hant">訂閱日誌</span><span lang="en">Subscribe</span></a>
@@ -987,24 +1042,16 @@ html body.home-issue .atelier-tracker.christmas-radio h2 {
     <p><a href="christmas-letter/family-activity.html" hreflang="zh-Hant"><span lang="zh-Hant">五分鐘親子觀影與學習單</span><span lang="en">Family viewing activity and worksheet (Traditional Chinese)</span></a></p>
   </div>
 </section>
-<section class="atelier-explore atelier-night-signs" data-user-content aria-labelledby="atelier-explore-title">
+<section class="atelier-explore christmas-train" data-user-content aria-labelledby="atelier-explore-title">
   <h2 id="atelier-explore-title"><span lang="zh-Hant">繼續探索</span><span lang="en">Keep exploring</span></h2>
-  <div class="atelier-signs">
-    <a class="atelier-night-sign" href="https://mm7382.github.io/future-world/">
-      <img src="./assets/campaign/return-city-sign.webp" width="320" height="160" alt="" loading="lazy">
-      <div class="atelier-sign-copy">
-        <strong><span lang="zh-Hant">回來以後</span><span lang="en">Upon Returning</span></strong>
-        <small><span lang="zh-Hant">從空橋走進未來城市</span><span lang="en">Cross the skybridge into a future city</span></small>
-      </div>
-      <span class="atelier-sign-arrow" aria-hidden="true">→</span>
+  <div class="train-windows">
+    <a class="train-window train-future" href="https://mm7382.github.io/future-world/" data-returning-link>
+      <span class="train-scene" aria-hidden="true"></span>
+      <span class="train-label"><img src="assets/campaign/future-lab-m.png" width="25" height="25" alt="" loading="lazy"><span lang="zh-Hant">回來以後</span><span lang="en">Upon Returning</span><span aria-hidden="true">→</span></span>
     </a>
-    <a class="atelier-night-sign" href="worlds.html">
-      <img src="./assets/campaign/eden.webp" width="320" height="160" alt="" loading="lazy">
-      <div class="atelier-sign-copy">
-        <strong><span lang="zh-Hant">AI 自主世界</span><span lang="en">Autonomous AI Worlds</span></strong>
-        <small><span lang="zh-Hant">觀察世界與居民的紀錄</span><span lang="en">Explore the worlds and their residents’ records</span></small>
-      </div>
-      <span class="atelier-sign-arrow" aria-hidden="true">→</span>
+    <a class="train-window train-worlds" href="worlds.html">
+      <span class="train-scene" aria-hidden="true"></span>
+      <span class="train-label"><span lang="zh-Hant">AI 自主世界</span><span lang="en">Autonomous AI Worlds</span><span aria-hidden="true">→</span></span>
     </a>
   </div>
 </section>
@@ -1085,7 +1132,7 @@ html body.home-issue .atelier-tracker.christmas-radio h2 {
         const edenReplay = document.getElementById('eden-home-replay');
         const journalLinks = document.querySelectorAll('[data-journal-entry]');
         const journalSubscribe = document.querySelector('[data-journal-subscribe]');
-        const windowLinks = document.querySelectorAll('.atelier-windows a:not([data-journal-entry])');
+        const windowLinks = document.querySelectorAll('.atelier-windows a:not([data-journal-entry]), .train-worlds');
         function updateFeaturedLinks() {
           const lang = /^en/i.test(document.documentElement.lang) ? 'en' : 'zh-Hant';
           christmasFeature.href = 'christmas-letter/?lang=' + lang;
