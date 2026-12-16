@@ -832,6 +832,7 @@ floorMap.renderOrder=90;floorMap.rotation.x=-Math.PI/2;floorMap.position.y=.04;s
  finally{clearTimeout(timer)}
 }
 function run(){
+ if(location.hash==='#target-room')$('goal').selectedIndex=2
  language();wire()
  $('app').removeAttribute('data-inactive')
  resize();preset(0);draw();clearTimeout(window.bootWatch)
