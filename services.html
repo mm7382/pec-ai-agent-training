@@ -332,6 +332,14 @@ html body #christmas-workbench.trial-samples .bench-mail {
 }
 
 </style>
+<style>
+#ipc-interview{max-width:46rem;margin:2rem auto 0;padding:1rem 1.2rem;background:#fff7e9;color:#481923;border:1px solid #bf9a69;border-radius:8px;scroll-margin-top:6rem;font:1rem/1.65 system-ui}
+#ipc-interview summary{cursor:pointer;font-weight:700}
+#ipc-interview p{font:inherit;color:inherit;margin:.8rem 0}
+#ipc-interview a{color:#671c2c;text-underline-offset:4px;font-weight:700;text-decoration:underline}
+#ipc-interview :focus-visible{outline:3px solid #854d1b;outline-offset:3px}
+html[lang="en"] #ipc-interview [lang="zh-Hant"],html:not([lang="en"]) #ipc-interview [lang="en"]{display:none!important}
+</style>
 </head>
 <body class="services-page atelier atelier-services">
   <header class="lab-header"><a href="index.html" class="lab-brand">未來實驗室</a><nav aria-label="主要分頁"><a href="index.html">首頁</a><a href="worlds.html">AI 世界</a><a href="works.html">作品</a><a href="learning.html">教學分享</a><a href="journal.html">學習日誌</a><a href="about.html">關於本站</a><a aria-current="page" href="services.html">技術合作</a></nav></header>
@@ -365,11 +373,30 @@ html body #christmas-workbench.trial-samples .bench-mail {
             <input id="manualContact" type="text" readonly hidden autocomplete="off" spellcheck="false" aria-labelledby="copyContactStatus" data-user-content>
           </section>
         </details>
+        <details id="ipc-interview" data-user-content>
+          <summary><span lang="zh-Hant">你怎麼選工業電腦？參加 10 分鐘訪談</span><span lang="en">How do you select an industrial PC? Join a 10-minute interview</span></summary>
+          <div lang="zh-Hant">
+            <p>我正在研究工業電腦（IPC）提案流程。最近一次整合機台時，你負責哪一段？從確認周邊接線到選型、初估，你用了哪些工具？有哪一步需要重做，或是一次就順利完成？</p>
+            <p>歡迎簡短回信或自願聊 10 分鐘。只談一般流程，可用虛構情境說明。請省略姓名、公司、客戶、圖面、料表與實際價格。這是獨立研究，不推銷或報價。</p>
+            <p><a data-static-mail href="mailto:mm7382@gmail.com?subject=IPC%20%E9%81%B8%E5%9E%8B%E6%B5%81%E7%A8%8B%E8%A8%AA%E8%AB%87">開啟訪談郵件草稿</a>。寄出時會顯示寄件者資訊，請先移除簽名檔。</p>
+          </div>
+          <div lang="en">
+            <p>I'm researching how people prepare industrial PC proposals. On your last machine integration, what was your role? Which tools did you use to go from peripheral connections to PC selection and a first estimate? Did any step take a second pass?</p>
+            <p>Send a short reply or volunteer for a 10-minute conversation. General workflows or fictional examples are welcome. Omit names, companies, customers, drawings, parts lists and actual prices. This is independent research with no sales pitch or quote.</p>
+            <p><a data-static-mail href="mailto:mm7382@gmail.com?subject=IPC%20selection%20interview">Open an interview email draft</a>. Sending reveals your sender details. Please remove your signature first.</p>
+          </div>
+        </details>
       </div>
     </section>
   </main>
   <script>
     function openContactFromLink() {
+      if (location.hash === '#ipc-interview') {
+        const interview = document.getElementById('ipc-interview');
+        interview.open = true;
+        requestAnimationFrame(() => interview.scrollIntoView({ block: 'start' }));
+        return;
+      }
       if (!['#project-contact', '#inquiry-brief'].includes(location.hash)) return;
       const contact = document.getElementById('project-contact');
       contact.open = true;

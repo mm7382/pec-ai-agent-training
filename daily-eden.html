@@ -2,9 +2,29 @@
 <style>*{box-sizing:border-box}body{margin:0;background:#06111a;color:#fff6e5;font:18px/1.6 system-ui}main{min-height:90svh;background:linear-gradient(90deg,#05121bf7,#05121bea 32%,#06111a18 86%),linear-gradient(transparent 65%,#06111a),url(assets/letters/eden.webp) 82% center/cover;padding:1.5rem 6vw 3rem}nav,footer{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}a,small{color:#ffda9c;text-underline-offset:4px;font-weight:650}nav,footer,small{font-size:15px}nav a{color:white;text-shadow:0 1px 5px #000}article{max-width:35rem;width:55%;margin-top:clamp(3rem,10vh,9rem)}h1{font:600 clamp(2rem,3.7vw,4.2rem)/1.24 Georgia,"Songti TC",serif;text-wrap:balance;margin:.35em 0 .6em}button{color:inherit;background:#091d29da;border:1px solid #a6b4b9;border-radius:8px;display:block;width:100%;padding:14px 18px;text-align:left;margin:10px 0;font:600 1.05rem/1.4 system-ui;cursor:pointer}button:enabled:hover,button.match{color:#06111a;background:#ffda9c}button:disabled{cursor:default;opacity:1}button.chosen{border:2px solid white}button:focus-visible,a:focus-visible{outline:3px solid #82f5ed;outline-offset:4px}#note{font-size:.88rem;color:#d2e0e4}footer{padding:1.5rem 6vw 3rem}#send{width:auto;border-radius:40px;font-size:1rem}button[hidden]{display:none}
 #note a{display:block;margin-top:.4rem;min-height:44px;padding:.4rem 0}#note:has(+h1){background:#06111aed;border-left:3px solid #ffda9c;padding:.5rem .8rem}
 #manual-link{display:block;width:100%;margin-top:.5rem;padding:.65rem;border:1px solid #ffda9c;border-radius:8px;background:#091d29;color:inherit;font:1rem/1.45 system-ui;overflow-wrap:anywhere;resize:vertical}
-#manual-link:focus{outline:3px solid #82f5ed;outline-offset:3px}@media(max-width:760px){main{background:linear-gradient(#06111a77,transparent 12rem,#06111ae8 19rem,#06111a 26rem),url(assets/letters/eden.webp) 93% top/auto 23rem no-repeat;min-height:0;padding-bottom:1rem}article{width:100%;margin-top:12rem}h1{font-size:clamp(1.7rem,7vw,2.3rem)}small{background:#06111aab;padding:4px}}</style></head>
-<body><main><nav><a href="works.html?lang=zh-Hant">← 作品總覽</a><a id="lang" href="daily-eden-en.html">English</a></nav><article><small>伊甸園每日一題　/　<span id="number"></span></small><h1 id="question">伊甸園每日一題</h1><div id="choices"></div><div aria-live="polite" id="feedback"></div><p id="note">選一個答案，對照 AI 模擬存檔。台北時間每天午夜換題，七天一輪。</p><a id="source" target="_blank" rel="noopener" href="journal-ai-world-lab-civilization-test.html">核對存檔紀錄（另開分頁）↗</a><button id="send" hidden>分享題目，不透露答案</button><span role="status" id="sent"></span></article></main>
+#manual-link:focus{outline:3px solid #82f5ed;outline-offset:3px}@media(max-width:760px){main{background:linear-gradient(#06111a77,transparent 12rem,#06111ae8 19rem,#06111a 26rem),url(assets/letters/eden.webp) 93% top/auto 23rem no-repeat;min-height:0;padding-bottom:1rem}article{width:100%;margin-top:12rem}h1{font-size:clamp(1.7rem,7vw,2.3rem)}small{background:#06111aab;padding:4px}}
+#invite{width:auto;border-radius:40px;color:#ffda9c;border-color:#ffda9c;font-size:1rem}
+#invite:hover{color:#06111a}
+#group{background:#0b2029;color:#fff6e5;border:1px solid #a78a60;border-radius:18px;width:min(93vw,33rem);max-width:none;max-height:94dvh;padding:clamp(15px,4vw,32px);overscroll-behavior:contain}
+#group::backdrop{background:#06111a}
+#group h2{font:600 clamp(1.35rem,5vw,2rem)/1.26 Georgia,serif;margin:.6rem 0 1rem}
+#group p{margin:.4rem 0;font-size:1rem}
+#group .option{border-left:2px solid #d9b77f;padding:.25rem .65rem;background:#132f3b}
+#group img{display:block;width:min(100%,205px);height:auto;margin:1rem auto;image-rendering:pixelated}
+#group button{text-align:center;margin:1rem 0 0}
+</style></head>
+<body><main><nav><a href="works.html?lang=zh-Hant">← 作品總覽</a><a id="lang" href="daily-eden-en.html">English</a></nav><article><small>伊甸園每日一題　/　<span id="number"></span></small><h1 id="question">伊甸園每日一題</h1><div id="choices"></div><div aria-live="polite" id="feedback"></div><p id="note">選一個答案，對照 AI 模擬存檔。台北時間每天午夜換題，七天一輪。</p><a id="source" target="_blank" rel="noopener" href="journal-ai-world-lab-civilization-test.html">核對存檔紀錄（另開分頁）↗</a><button id="send" hidden>分享題目，不透露答案</button><span role="status" id="sent"></span><button id="invite" hidden>隱藏答案，讓朋友掃碼猜</button></article></main>
 <footer><a href="journal.html?lang=zh-Hant&amp;utm_source=eden_daily&amp;utm_medium=internal&amp;utm_campaign=lab_follow#subscribe">有新日誌時，寄信通知我</a><a href="eden-decision-replay.html">再猜三題，下載成績卡 →</a></footer>
+<dialog id="group" aria-labelledby="group-question" aria-describedby="scan-help">
+ <small>伊甸園存檔　／　一起猜</small>
+ <h2 id="group-question" tabindex="-1" autofocus></h2>
+ <p class="option" id="option-a"></p>
+ <p class="option" id="option-b"></p>
+ <img id="question-code" alt="這一題的 QR Code">
+ <p id="scan-help">掃碼後在自己的手機作答。過了午夜，這個碼仍會打開同一題。</p>
+ <form method="dialog"><button>回到我的答案</button></form>
+</dialog>
+
 <script>
 const rounds=[["夏娃第四次喝水沒成功，紀錄寫了什麼？","她離水太遠","河水乾了",0,"第二天早上 7:18，四次都沒喝到水。只有最近一次的紀錄指出她不在水邊。"],["亞當想走到夏娃身旁，但路被擋住了。他提議怎麼辦？","留在原地等","兩人分頭採集",1,"他提議先分頭找資源，後來換了條路，在 13:08 採到野果。"],["夏娃第一次搭棚失敗後，接著做了什麼？","回去補木材","等亞當來蓋",0,"她又去採木，12:38 搭好了一座兩個人都能用的棚子。"],["在「新芽世界」，誰先蓋好住處？","亞當","夏娃",1,"夏娃先蓋好，亞當後來也蓋了一間。地圖上留下了兩個可以回去休息的地方。"],["在「曙光世界」，兩人都有了住處，最後都活下來了嗎？","都活下來了","都沒能活下來",1,"最後兩人都離世了。亞當最後一次成功的動作是喝水，單靠這筆紀錄無法判斷死因。"],["亞當回棚休息後，疲勞值從 66 變成多少？","54","78",0,"疲勞值下降了 12。這次休息確實有效，能不能長久生存還要繼續觀察。"],["三次模擬中，有哪一次記錄到居民把技能教給下一代嗎？","有一次","都沒記錄到",1,"三次都有人蓋出住處。要證明技能傳承，還需要看到其他居民如何學會同樣的做法。"]],sources=["journal-ai-world-lab-civilization-test.html#eden-water","journal-ai-world-lab-civilization-test.html#eden-gather","journal-ai-world-lab-civilization-test.html#eden-shelter","journal-eden-civilization.html#eden-sprout","journal-eden-civilization.html#eden-dawn","journal-ai-world-lab-civilization-test.html#eden-rest","journal-eden-civilization.html#eden-teaching"],get=id=>document.getElementById(id);
 const taipeiDay=()=>Math.floor((Date.now()+28800000)/86400000);
@@ -43,6 +63,7 @@ function renderQuestion(day){
    buttons[key].classList.add('match');
    get('feedback').textContent=(key===i?'猜對了！':'紀錄裡的答案是'+[a,b][key]+'。')+why;
    get('send').hidden=false;
+   get('invite').hidden=typeof get('group').showModal!=='function';
    // Only a click on the current Taipei question counts, even for a fixed link.
    if(index!==dayIndex(answeredDay)){
     showDailyLink('挑戰今天這一題 →',pinned?'這是分享的固定題。':'這是先前的題目。');
@@ -87,6 +108,25 @@ function syncDay(resuming){
 window.addEventListener('pageshow',()=>syncDay(true));
 document.addEventListener('visibilitychange',()=>syncDay(true));
 syncDay(true);
+// Local QR images encode only this language's canonical URL with ?q=1 through ?q=7.
+const questionCodes=[
+ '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'
+];
+get('invite').onclick=()=>{
+ const dialog=get('group');
+ get('group-question').textContent=rounds[index][0];
+ get('option-a').textContent='A　'+rounds[index][1];
+ get('option-b').textContent='B　'+rounds[index][2];
+ get('question-code').src='data:image/png;base64,'+questionCodes[index];
+ dialog.showModal();
+ dialog.scrollTop=0;
+};
 get('send').onclick=async()=>{const q=rounds[index][0];const url='https://mm7382.github.io/pec-ai-agent-training/daily-eden.html?q='+(index+1)+'&utm_source=reader_share&utm_medium=referral&utm_campaign=eden_daily';
  const status=get('sent');
  status.replaceChildren();

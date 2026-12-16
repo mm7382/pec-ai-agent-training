@@ -2,9 +2,29 @@
 <style>*{box-sizing:border-box}body{margin:0;background:#06111a;color:#fff6e5;font:18px/1.6 system-ui}main{min-height:90svh;background:linear-gradient(90deg,#05121bf7,#05121bea 32%,#06111a18 86%),linear-gradient(transparent 65%,#06111a),url(assets/letters/eden.webp) 82% center/cover;padding:1.5rem 6vw 3rem}nav,footer{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}a,small{color:#ffda9c;text-underline-offset:4px;font-weight:650}nav,footer,small{font-size:15px}nav a{color:white;text-shadow:0 1px 5px #000}article{max-width:35rem;width:55%;margin-top:clamp(3rem,10vh,9rem)}h1{font:600 clamp(2rem,3.7vw,4.2rem)/1.24 Georgia,"Songti TC",serif;text-wrap:balance;margin:.35em 0 .6em}button{color:inherit;background:#091d29da;border:1px solid #a6b4b9;border-radius:8px;display:block;width:100%;padding:14px 18px;text-align:left;margin:10px 0;font:600 1.05rem/1.4 system-ui;cursor:pointer}button:enabled:hover,button.match{color:#06111a;background:#ffda9c}button:disabled{cursor:default;opacity:1}button.chosen{border:2px solid white}button:focus-visible,a:focus-visible{outline:3px solid #82f5ed;outline-offset:4px}#note{font-size:.88rem;color:#d2e0e4}footer{padding:1.5rem 6vw 3rem}#send{width:auto;border-radius:40px;font-size:1rem}button[hidden]{display:none}
 #note a{display:block;margin-top:.4rem;min-height:44px;padding:.4rem 0}#note:has(+h1){background:#06111aed;border-left:3px solid #ffda9c;padding:.5rem .8rem}
 #manual-link{display:block;width:100%;margin-top:.5rem;padding:.65rem;border:1px solid #ffda9c;border-radius:8px;background:#091d29;color:inherit;font:1rem/1.45 system-ui;overflow-wrap:anywhere;resize:vertical}
-#manual-link:focus{outline:3px solid #82f5ed;outline-offset:3px}@media(max-width:760px){main{background:linear-gradient(#06111a77,transparent 12rem,#06111ae8 19rem,#06111a 26rem),url(assets/letters/eden.webp) 93% top/auto 23rem no-repeat;min-height:0;padding-bottom:1rem}article{width:100%;margin-top:12rem}h1{font-size:clamp(1.7rem,7vw,2.3rem)}small{background:#06111aab;padding:4px}}</style></head>
-<body><main><nav><a href="works.html?lang=en">← Selected work</a><a id="lang" href="daily-eden.html">繁體中文</a></nav><article><small>Eden daily challenge　/　<span id="number"></span></small><h1 id="question">Eden daily challenge</h1><div id="choices"></div><div aria-live="polite" id="feedback"></div><p id="note">Pick an answer to check a saved AI run. Seven questions rotate at midnight in Taipei.</p><a id="source" target="_blank" rel="noopener" href="eden-ai-agents-shelter-water.html">Check the record (new tab) ↗</a><button id="send" hidden>Share without spoilers</button><span role="status" id="sent"></span></article></main>
+#manual-link:focus{outline:3px solid #82f5ed;outline-offset:3px}@media(max-width:760px){main{background:linear-gradient(#06111a77,transparent 12rem,#06111ae8 19rem,#06111a 26rem),url(assets/letters/eden.webp) 93% top/auto 23rem no-repeat;min-height:0;padding-bottom:1rem}article{width:100%;margin-top:12rem}h1{font-size:clamp(1.7rem,7vw,2.3rem)}small{background:#06111aab;padding:4px}}
+#invite{width:auto;border-radius:40px;color:#ffda9c;border-color:#ffda9c;font-size:1rem}
+#invite:hover{color:#06111a}
+#group{background:#0b2029;color:#fff6e5;border:1px solid #a78a60;border-radius:18px;width:min(93vw,33rem);max-width:none;max-height:94dvh;padding:clamp(15px,4vw,32px);overscroll-behavior:contain}
+#group::backdrop{background:#06111a}
+#group h2{font:600 clamp(1.35rem,5vw,2rem)/1.26 Georgia,serif;margin:.6rem 0 1rem}
+#group p{margin:.4rem 0;font-size:1rem}
+#group .option{border-left:2px solid #d9b77f;padding:.25rem .65rem;background:#132f3b}
+#group img{display:block;width:min(100%,205px);height:auto;margin:1rem auto;image-rendering:pixelated}
+#group button{text-align:center;margin:1rem 0 0}
+</style></head>
+<body><main><nav><a href="works.html?lang=en">← Selected work</a><a id="lang" href="daily-eden.html">繁體中文</a></nav><article><small>Eden daily challenge　/　<span id="number"></span></small><h1 id="question">Eden daily challenge</h1><div id="choices"></div><div aria-live="polite" id="feedback"></div><p id="note">Pick an answer to check a saved AI run. Seven questions rotate at midnight in Taipei.</p><a id="source" target="_blank" rel="noopener" href="eden-ai-agents-shelter-water.html">Check the record (new tab) ↗</a><button id="send" hidden>Share without spoilers</button><span role="status" id="sent"></span><button id="invite" hidden>Hide the answer & show QR code</button></article></main>
 <footer><a href="journal.html?lang=en&amp;utm_source=eden_daily&amp;utm_medium=internal&amp;utm_campaign=lab_follow#subscribe">Get new journal entries by email</a><a href="eden-decision-replay-en.html">Play three rounds and save a scorecard →</a></footer>
+<dialog id="group" aria-labelledby="group-question" aria-describedby="scan-help">
+ <small>Eden archive · Guess together</small>
+ <h2 id="group-question" tabindex="-1" autofocus></h2>
+ <p class="option" id="option-a"></p>
+ <p class="option" id="option-b"></p>
+ <img id="question-code" alt="QR code for this question">
+ <p id="scan-help">Scan to make your own guess. This code always opens the same question.</p>
+ <form method="dialog"><button>Back to my answer</button></form>
+</dialog>
+
 <script>
 const rounds=[["Why did Eve’s fourth attempt to drink fail?","She was too far from the water","The river had dried up",0,"By 07:18 on day two, four attempts had failed. Only the last entry gives us a reason. Eve was out of reach."],["Adam couldn’t get to Eve. What did he suggest?","Wait where they were","Split up and gather supplies",1,"They could gather separately. Adam took a different path and found wild fruit at 13:08."],["Eve’s first attempt to build a shelter failed. What did she do next?","Gather more wood","Wait for Adam",0,"She collected more wood. At 12:38 she finished a shelter they could both use."],["Who built the first shelter in the Sprout run?","Adam","Eve",1,"Eve built first. Adam followed, leaving two places on the map where they could rest."],["In the Dawn run both residents built shelters. Did they survive?","Both survived","Neither survived",1,"Neither survived. Adam’s last successful action was drinking. That alone cannot tell us why he died."],["Adam rested in the shelter. His fatigue started at 66. Where did it end?","54","78",0,"Rest reduced fatigue by 12 points. That tells us about one rest, not how long the residents will survive."],["Did any of the three runs record a resident teaching the next generation?","One did","None did",1,"All three runs produced shelters. To show skills passing between generations, we would need to see how a new resident learned."]],sources=["eden-ai-agents-shelter-water.html#eden-water","eden-ai-agents-shelter-water.html#eden-gather","eden-ai-agents-shelter-water.html#eden-shelter","journal-eden-civilization-en.html#eden-sprout","journal-eden-civilization-en.html#eden-dawn","eden-ai-agents-shelter-water.html#eden-rest","journal-eden-civilization-en.html#eden-teaching"],get=id=>document.getElementById(id);
 const taipeiDay=()=>Math.floor((Date.now()+28800000)/86400000);
@@ -43,6 +63,7 @@ function renderQuestion(day){
    buttons[key].classList.add('match');
    get('feedback').textContent=(key===i?'You got it. ':'The log shows '+[a,b][key]+'. ')+why;
    get('send').hidden=false;
+   get('invite').hidden=typeof get('group').showModal!=='function';
    // Only a click on the current Taipei question counts, even for a fixed link.
    if(index!==dayIndex(answeredDay)){
     showDailyLink('Play today’s question →',pinned?'This is a shared question.':'This question is from an earlier day.');
@@ -87,6 +108,25 @@ function syncDay(resuming){
 window.addEventListener('pageshow',()=>syncDay(true));
 document.addEventListener('visibilitychange',()=>syncDay(true));
 syncDay(true);
+// Local QR images encode only this language's canonical URL with ?q=1 through ?q=7.
+const questionCodes=[
+ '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'
+];
+get('invite').onclick=()=>{
+ const dialog=get('group');
+ get('group-question').textContent=rounds[index][0];
+ get('option-a').textContent='A　'+rounds[index][1];
+ get('option-b').textContent='B　'+rounds[index][2];
+ get('question-code').src='data:image/png;base64,'+questionCodes[index];
+ dialog.showModal();
+ dialog.scrollTop=0;
+};
 get('send').onclick=async()=>{const q=rounds[index][0];const url='https://mm7382.github.io/pec-ai-agent-training/daily-eden-en.html?q='+(index+1)+'&utm_source=reader_share&utm_medium=referral&utm_campaign=eden_daily';
  const status=get('sent');
  status.replaceChildren();
