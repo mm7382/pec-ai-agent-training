@@ -63,6 +63,7 @@ nav h1{font-size:1.06rem;margin:0 auto 0 0;color:#edf3f7;font-weight:580;border-
 .offset{grid-template-columns:1fr 5rem auto;gap:5px;color:#cad8e1;font-size:.9rem}
 .offset label{font-weight:600;white-space:nowrap}.offset label:first-letter{color:var(--a);font-family:monospace;font-size:1rem}
 input[type=number],textarea{min-width:0;width:100%;border:1px solid #34434c;color:#eef8fc;background:#091015;font:500 15px/1.5 ui-monospace,monospace;border-radius:6px;padding:6px 8px}
+.stdpick{margin:0 0 10px}.stdpick select{width:100%;border:1px solid #34434c;color:#eef8fc;background:#091015;font:500 15px/1.5 ui-monospace,monospace;border-radius:6px;padding:6px 8px}.stdnote{margin:6px 0 0;font-size:13px;line-height:1.5;opacity:.85}
 input[type=range]{margin:0;width:100%;height:26px;min-width:0;grid-column:1/-1;accent-color:var(--a);cursor:pointer;background:transparent}
 #zero{color:var(--a);white-space:nowrap}
 .motion{gap:4px;grid-template-columns:1fr}
@@ -200,6 +201,20 @@ html[data-embedded] #embed-bar{display:flex;align-items:center;justify-content:s
 </div></details>
 <details id="settings"><summary data-zh="工程設定">Engineering settings</summary><div class="pad">
 <div class="cap"><h2 data-zh="尺寸（mm）">Dimensions (mm)</h2><button type="button" id="resetFit" data-zh="重設範例">Reset example</button></div>
+<div class="stdpick">
+<label for="std-plug" data-zh="標準接頭（帶入規範公稱尺寸）">Standard plug (fill nominal spec size)</label>
+<select id="std-plug">
+<option value="" data-zh="— 自行輸入 —">— enter manually —</option>
+<option value="8.25,2.40" data-src="USB Type-C Cable and Connector Spec R1.3, Fig 3-3" data-zh="USB Type-C 插頭（金屬殼）">USB Type-C plug (metal shell)</option>
+<option value="12.0,4.5" data-src="USB 2.0 specification" data-zh="USB Type-A 插頭（金屬殼）">USB Type-A plug (metal shell)</option>
+<option value="16.0,8.0" data-src="USB 2.0 ECN, maximum overmold boot cross-section" data-zh="USB Type-A 含膠殼（規範上限）">USB Type-A with overmold (spec maximum)</option>
+<option value="13.9,4.45" data-src="HDMI Specification 4.1 (second-hand source, verify before cutting)" data-zh="HDMI Type A 插頭（金屬殼，來源待覆核）">HDMI Type A plug (metal shell, source unverified)</option>
+<option value="11.786,8.001" data-src="ANSI/TIA-1096-A maximum plug envelope (11.7856 x 8.0010 mm, rounded up to 3 decimals)" data-zh="RJ45 8P8C 含卡榫（規範最大值）">RJ45 8P8C with latch (spec maximum)</option>
+<option value="11.68,6.60" data-src="8P8C nominal body, latch excluded" data-zh="RJ45 8P8C 不含卡榫（本體公稱）">RJ45 8P8C without latch (nominal body)</option>
+<option value="5.5,5.5" data-src="Coaxial power connector Type A, 5.5 mm OD / 2.1 mm ID metal barrel" data-zh="DC 圓孔 5.5/2.1（金屬筒外徑）">DC barrel 5.5/2.1 (metal barrel OD)</option>
+</select>
+<p class="stdnote" id="std-note" data-zh="這些是插頭本體的規範尺寸，除了標明「含膠殼」那筆以外，都不含線材的模製外殼。實際開孔必須另外量線材膠殼，否則線插不進去。">These are plug-body sizes from published specifications. Except where marked, they exclude the cable overmold. Measure the actual overmold before cutting the panel, or the cable will not fit.</p>
+</div>
 <div class="dims"><span></span><span id="wide"></span><span id="tall"></span>
 <span data-zh="開孔最小值">Min opening</span><input form="calculator" id="opening-width" type="number" aria-label="opening width" step="0.001" min="0.001" max="1000000" value="16.55" required><input form="calculator" id="opening-height" type="number" aria-label="opening height" step="0.001" min="0.001" max="1000000" value="14.55" required><span data-zh="接頭最大值">Max plug</span><input form="calculator" id="plug-width" type="number" aria-label="plug width" step="0.001" min="0.001" max="1000000" value="15.55" required><input form="calculator" id="plug-height" type="number" aria-label="plug height" step="0.001" min="0.001" max="1000000" value="13.55" required></div>
 <div id="readings" class="readings"></div>
@@ -565,6 +580,15 @@ Array.from($('types').children).forEach((b,i)=>b.onclick=()=>{
 });
 $('zero').onclick=()=>{resetTravel();$('offset-width').value=$('offset-height').value=0;refresh()};
 $('resetFit').onclick=()=>showConnector(type,presets[type]);
+$('std-plug').addEventListener('change',e=>{
+  const o=e.target.selectedOptions[0];
+  if(!o||!o.value){$('std-note').dataset.src='';return}
+  const [w,h]=o.value.split(',').map(Number);
+  $('plug-width').value=w;$('plug-height').value=h;
+  $('std-note').dataset.src=o.dataset.src||'';
+  resetTravel();refresh();
+});
+
 form.addEventListener('submit',e=>e.preventDefault());
 form.addEventListener('input',e=>{resetTravel();if(e.target.type==='range')$(e.target.id.replace('range','offset')).value=e.target.value;refresh()});
 document.addEventListener('site-language-change',()=>{sourceLine(type);refresh()});
