@@ -55,21 +55,22 @@ export function score(tx,w,h,walls,band){
 }
 export function optimize(tx,w,h,walls,band){
  const candidates=grid(5,5).filter(p=>!nearWall(p,walls,w,h))
- if(!nearWall(tx,walls,w,h))candidates.push(tx)
+ if(!nearWall(tx,walls,w,h)&&!candidates.some(p=>p[0]===tx[0]&&p[1]===tx[1]))candidates.push(tx)
  return candidates.map(p=>({p,...score(p,w,h,walls,band)})).filter(r=>Number.isFinite(r.p10)).sort((a,b)=>b.p10-a.p10||b.coverage-a.coverage).slice(0,3)
 }
 function boot(){
  const $=id=>document.getElementById(id),dialog=$('planDialog'),canvas=$('planCanvas'),ctx=canvas?.getContext('2d')
  if(!dialog||!ctx)return
  const en=()=>document.documentElement.lang==='en',tr=(zh,x)=>en()?x:zh
- let walls=[],router=[.25,.5],probe=[.8,.5],mode='router',pending=null,img=null,best=[],frame=0,userEdited=false
+ let walls=[],router=[.25,.5],probe=[.8,.5],mode='router',pending=null,img=null,best=[],frame=0,imageRequest=0
  const fields=()=>[Number($('planWidth').value),Number($('planHeight').value)]
  function valid(){return fields().every(x=>Number.isFinite(x)&&x>=2&&x<=50)}
- function size(){let [w,h]=valid()?fields():[8,6],ratio=w/h;canvas.width=Math.round(ratio>1?900:900*ratio);canvas.height=Math.round(ratio>1?900/ratio:900)}
+ function size(){if(!valid())return;const [w,h]=fields(),ratio=w/h;canvas.width=Math.round(ratio>1?900:900*ratio);canvas.height=Math.round(ratio>1?900/ratio:900)}
  const pix=p=>[p[0]*canvas.width,p[1]*canvas.height]
  function setStatus(zh,x){$('planStatus').textContent=tr(zh,x)}
  function number(n){return Number.isFinite(n)?n.toFixed(1)+' dBm':tr('直達受阻','Direct blocked')}
- function invalidate(){best=[];$('planResults').replaceChildren();pending=null;userEdited=true;draw()}
+ function clearRanking(){best=[];$('planResults').replaceChildren();pending=null}
+ function invalidate(){clearRanking();draw()}
  function line(a,b,color,width){ctx.beginPath();ctx.moveTo(...pix(a));ctx.lineTo(...pix(b));ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke()}
  function dot(p,label,color){
   const [x,y]=pix(p),r=Math.max(6,canvas.width*.012);ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()
@@ -77,8 +78,19 @@ function boot(){
  }
  function color(db){if(!Number.isFinite(db)||db<-100)return 'rgba(80,89,97,.47)';const hue=clamp((db+90)/45,0,1)*125;return 'hsla('+hue+',78%,49%,.49)'}
  function draw(){
-  cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
-   const [w,h]=valid()?fields():[8,6],band=+$('planBand').value
+  cancelAnimationFrame(frame)
+  const invalid=!valid()
+  $('planOptimize').disabled=$('planExport').disabled=invalid
+  if(invalid){
+   ctx.clearRect(0,0,canvas.width,canvas.height)
+   $('planReading').textContent='—'
+   $('planMetrics').textContent=tr('請輸入有效的長寬。','Enter valid dimensions.')
+   $('planWallCount').textContent=tr('牆面 ','Walls ')+walls.length+'/40'
+   ready()
+   return
+  }
+  frame=requestAnimationFrame(()=>{
+   const [w,h]=fields(),band=+$('planBand').value
    ctx.fillStyle='#14232a';ctx.fillRect(0,0,canvas.width,canvas.height)
    if(img)ctx.drawImage(img,0,0,canvas.width,canvas.height)
    else{for(let i=0;i<=w;i++)line([i/w,0],[i/w,1],'#3d5058',1);for(let j=0;j<=h;j++)line([0,j/h],[1,j/h],'#3d5058',1)}
@@ -109,26 +121,35 @@ function boot(){
   else{const [w,h]=fields(),mm=Number($('planThickness').value),kind=$('planMaterial').value;if(!Number.isFinite(mm)||mm<1||mm>500){setStatus('厚度設為 1～500 mm。','Thickness must be 1–500 mm.');return}if(Math.hypot((p[0]-pending[0])*w,(p[1]-pending[1])*h)<.1){setStatus('牆長至少 0.1 m。','Wall length must be at least 0.1 m.');return}walls.push({a:pending,b:p,kind,mm});invalidate();setStatus('已新增牆面，可繼續標記。','Wall added. Mark the next one if needed.')}
  })
  canvas.addEventListener('keydown',e=>{
-  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)||mode==='wall')return;e.preventDefault();let p=mode==='probe'?probe:router;let [dx,dy]=({ArrowLeft:[-.02,0],ArrowRight:[.02,0],ArrowUp:[0,-.02],ArrowDown:[0,.02]})[e.key];p[0]=clamp(p[0]+dx,0,1);p[1]=clamp(p[1]+dy,0,1);invalidate()
+  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)||mode==='wall')return;e.preventDefault();if(!ready())return;let p=mode==='probe'?probe:router;let [dx,dy]=({ArrowLeft:[-.02,0],ArrowRight:[.02,0],ArrowUp:[0,-.02],ArrowDown:[0,.02]})[e.key];p[0]=clamp(p[0]+dx,0,1);p[1]=clamp(p[1]+dy,0,1);invalidate()
  })
  for(const m of ['router','probe','wall'])$('planMode'+m).onclick=()=>choose(m)
  $('planMaterial').onchange=()=>{$('planThickness').value=materials[$('planMaterial').value]}
  $('planUndo').onclick=()=>{if(pending){pending=null;draw()}else if(walls.length){walls.pop();invalidate()}}
- $('planReset').onclick=()=>{walls=[];pending=null;img=null;router=[.25,.5];probe=[.8,.5];$('planFile').value='';$('planWidth').value=8;$('planHeight').value=6;size();invalidate();choose('router')}
+ $('planReset').onclick=()=>{imageRequest++;walls=[];pending=null;img=null;router=[.25,.5];probe=[.8,.5];$('planFile').value='';$('planWidth').value=8;$('planHeight').value=6;size();invalidate();choose('router')}
  $('planFile').onchange=()=>{
-  const f=$('planFile').files[0];if(!f)return
+  const request=++imageRequest,f=$('planFile').files[0];if(!f)return
   if(f.size>8*1024*1024||!['image/png','image/jpeg','image/webp'].includes(f.type)){setStatus('請選擇不超過 8 MB 的 PNG、JPG 或 WebP。','Choose PNG, JPG or WebP up to 8 MB.');return}
   const u=URL.createObjectURL(f),picture=new Image()
-  picture.onload=()=>{URL.revokeObjectURL(u);if(picture.naturalWidth*picture.naturalHeight>25000000){setStatus('圖片解析度過大。','Image resolution is too large.');return}img=picture;walls=[];invalidate();setStatus('圖片只存於此頁。請設定整張圖的實際長寬，再描繪牆面。','Image stays on this page. Set the physical size of the whole image, then trace the walls.')}
-  picture.onerror=()=>{URL.revokeObjectURL(u);setStatus('無法讀取圖片。','Cannot read image.')}
+  picture.onload=()=>{URL.revokeObjectURL(u);if(request!==imageRequest)return;if(picture.naturalWidth*picture.naturalHeight>25000000){setStatus('圖片解析度過大。','Image resolution is too large.');return}img=picture;walls=[];invalidate();setStatus('圖片只存於此頁。請設定整張圖的實際長寬，再描繪牆面。','Image stays on this page. Set the physical size of the whole image, then trace the walls.')}
+  picture.onerror=()=>{URL.revokeObjectURL(u);if(request!==imageRequest)return;setStatus('無法讀取圖片。','Cannot read image.')}
   picture.src=u
  }
- for(const k of ['planWidth','planHeight','planBand'])$(k).addEventListener('change',()=>{if(ready()){size();invalidate()}})
+ // Drop the old ranking on the first edit, even when a field is temporarily empty.
+ function updatePlan(){
+  size()
+  clearRanking()
+  choose(mode)
+ }
+ for(const k of ['planWidth','planHeight'])$(k).addEventListener('input',updatePlan)
+ $('planBand').addEventListener('change',updatePlan)
  $('planOptimize').onclick=()=>{
   if(!ready())return;const [w,h]=fields(),band=+$('planBand').value;best=optimize(router,w,h,walls,band)
   $('planResults').replaceChildren()
-  best.forEach((r,i)=>{const p=document.createElement('button');p.type='button';p.className='plan-choice';p.textContent=(i+1)+'. '+number(r.p10)+' · '+Math.round(r.coverage*100)+'%';p.onclick=()=>{router=r.p.slice();invalidate();setStatus('已套用建議位置。','Candidate applied.')};$('planResults').append(p)})
-  setStatus('比較 25 個格點與目前位置，以第 10 百分位收訊排序。點選結果套用。','Compared 25 grid positions and the current location; ranked by 10th-percentile signal. Select a result to apply.');draw()
+  best.forEach((r,i)=>{const p=document.createElement('button');p.type='button';p.className='plan-choice';p.textContent=(i+1)+'. '+number(r.p10)+' · '+Math.round(r.coverage*100)+'%';p.onclick=()=>{if(!ready()||!best.includes(r))return;router=r.p.slice();invalidate();setStatus('已套用建議位置。','Candidate applied.')};$('planResults').append(p)})
+  if(best.length)setStatus('從 25 個格點與目前位置排除靠牆與重複點，依第 10 百分位收訊排序。點選結果套用。','Ranked by 10th-percentile signal across 25 grid points and your current spot, excluding duplicates and spots near walls. Select a result to apply.')
+  else setStatus('沒有可比較的位置或取樣點，請核對尺寸與牆面。','No usable positions or samples. Check the dimensions and walls.')
+  draw()
  }
  $('planExport').onclick=()=>{
   if(!ready())return;const [w,h]=fields(),band=+$('planBand').value
