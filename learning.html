@@ -331,6 +331,12 @@ html body.atelier-learning #reading-latest .recent-update-item:has(>a[href*="lea
   --lesson-thumbnail-fit:contain;
 }
 </style>
+  <style>
+    #browser-labs{scroll-margin-top:6rem;margin:.25rem 0 0;grid-column:1/-1;line-height:1.6;overflow-wrap:anywhere}
+    #browser-labs summary{cursor:pointer;font-weight:650}
+    #browser-labs p{margin:.6rem 0 .35rem} #browser-labs a{color:#6e3016;font-weight:600;text-decoration:underline;text-underline-offset:.18em}
+    html[data-site-language="en"] #browser-labs [lang="zh-Hant"],html[data-site-language="zh-Hant"] #browser-labs [lang="en"]{display:none}
+  </style>
 </head>
 <body class="reading-room-page atelier atelier-learning"><header class="lab-header"><a href="index.html" class="lab-brand">未來實驗室</a><nav aria-label="主要分頁"><a href="index.html">首頁</a><a href="worlds.html">AI 世界</a><a href="works.html">作品</a><a aria-current="page" href="learning.html">教學分享</a><a href="journal.html">學習日誌</a><a href="about.html">關於本站</a><a href="services.html">合作服務</a></nav></header>
   <main class="reading-room">
@@ -405,6 +411,11 @@ html body.atelier-learning #reading-latest .recent-update-item:has(>a[href*="lea
         <input id="searchInput" name="q" type="search" autocomplete="off" aria-label="搜尋教材" placeholder="搜尋教材">
         <button type="submit">搜尋 <span aria-hidden="true">→</span></button>
       </form>
+          <details id="browser-labs" data-user-content>
+            <summary>Wi-Fi 課堂實驗 · Classroom activities</summary>
+            <p lang="zh-Hant">一台筆電收訊好，整間房都好嗎？先用<a data-fixed-home href="./teaching/wifi-coverage.html#zh">離線熱圖</a>比較隔牆兩側，再用 <a data-fixed-home href="./wifi-lab/guide.html#classroom">10–15 分鐘課堂任務</a> 測試路由器位置。另有<a data-fixed-home href="./teaching/wifi-course.html#zh">課程包</a>與<a data-fixed-home href="./field-lab.html">五個免費互動實驗</a>。</p>
+            <p lang="en">Does one strong signal mean good coverage everywhere? Compare both sides of a wall on the <a data-fixed-home href="./teaching/wifi-coverage.html">offline heatmap</a>, then try the <a data-fixed-home href="./wifi-lab/guide-en.html#classroom">classroom activity (10–15 minutes)</a>. Get the <a data-fixed-home href="./teaching/wifi-course.html#en">course package</a> or explore <a data-fixed-home href="./field-lab-en.html">five free browser labs</a>.</p>
+          </details>
         </section>
 
         <section class="reading-panel" id="reading-catalog" aria-labelledby="reading-catalog-title">
@@ -414,7 +425,7 @@ html body.atelier-learning #reading-latest .recent-update-item:has(>a[href*="lea
           </div>
           <dl class="reading-counts">
             <div><dt id="totalCount">49</dt><dd>上架教材</dd></div>
-            <div><dt>9</dt><dd>任務分類</dd></div>
+            <div><dt id="lessonCategoryCount">9</dt><dd>任務分類</dd></div>
           </dl>
           <div class="filter-row" id="categoryFilters" aria-label="分類篩選"></div>
           <div class="result-meta" aria-live="polite">
@@ -498,7 +509,8 @@ html body.atelier-learning #reading-latest .recent-update-item:has(>a[href*="lea
   </script>
 
   <script src="./learning-path.js?v=20260711-resource-library"></script>
-  <script src="./app.js?v=20260724-home-analytics"></script>
+  <script src="./browser-lessons.js?v=20261217"></script>
+  <script src="./app.js?v=20261217-labs"></script>
   <script src="./tutorial-gate.js?v=20261124b"></script>
   <script src="./feedback-widget.js?v=20260711-resource-library"></script>
 </body>

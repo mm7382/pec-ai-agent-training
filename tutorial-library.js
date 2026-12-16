@@ -28,7 +28,7 @@
   }
 
   function normalize(value) {
-    return String(value || "").toLowerCase().replace(/\s+/g, " ").trim();
+    return String(value || "").toLowerCase().replace(/wi[ ‐‑–-]+fi/g, "wifi").replace(/\s+/g, " ").trim();
   }
 
   const searchAliases = new Map(Object.entries({
@@ -88,7 +88,7 @@
   }
 
   function itemSearchScore(item, groups) {
-    return fieldScore(item.title, groups, 40)
+    return fieldScore([item.title, item.alternateTitle].join(" "), groups, 40)
       + fieldScore((item.tags || []).join(" "), groups, 28)
       + fieldScore(item.summary, groups, 18)
       + fieldScore(`${item.category} ${item.level}`, groups, 10)
@@ -146,7 +146,10 @@
 
   function groupedByCategory(items) {
     const groups = new Map();
-    for (const category of state.categories) groups.set(category, []);
+    // For a search, keep the highest-scoring matching category first.
+    if (!state.query.trim()) {
+      for (const category of state.categories) groups.set(category, []);
+    }
     for (const item of items) {
       if (!groups.has(item.category)) groups.set(item.category, []);
       groups.get(item.category).push(item);
@@ -212,16 +215,16 @@
     const response = await fetch("./tutorial-index.json", { cache: "no-store" });
     if (!response.ok) throw new Error("無法載入教材索引");
     const data = await response.json();
-    state.items = data.items || [];
-    state.categories = [
-      ...(data.categories || []),
-      ...[...new Set(state.items.map((item) => item.category).filter(Boolean))]
-        .filter((category) => !(data.categories || []).includes(category)),
-    ];
-    elements.total.textContent = String(state.items.length);
-    elements.categoryTotal.textContent = String(state.categories.length);
-    renderFilters();
-    renderCatalog();
+    function showLessons() {
+      state.items = window.withBrowserLessons?.(data) || data.items || [];
+      state.categories = [...new Set([...(data.categories || []), ...state.items.map(item => item.category).filter(Boolean)])];
+      elements.total.textContent = String(state.items.length);
+      elements.categoryTotal.textContent = String(state.categories.length);
+      renderFilters();
+      renderCatalog();
+    }
+    showLessons();
+    if (window.withBrowserLessons) document.addEventListener('site-language-change', showLessons);
   }
 
   init().catch((error) => {

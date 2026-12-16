@@ -26,7 +26,7 @@ function trackEvent(type) {
 }
 
 function normalizeText(value) {
-  return String(value || "").toLowerCase().replace(/\s+/g, " ").trim();
+  return String(value || "").toLowerCase().replace(/wi[ ‐‑–-]+fi/g, "wifi").replace(/\s+/g, " ").trim();
 }
 
 const searchAliases = new Map(Object.entries({
@@ -71,7 +71,7 @@ function fieldScore(value, groups, weight) {
 }
 
 function itemSearchScore(item, groups) {
-  return fieldScore(item.title, groups, 40)
+  return fieldScore([item.title, item.alternateTitle].join(" "), groups, 40)
     + fieldScore((item.tags || []).join(" "), groups, 28)
     + fieldScore(item.summary, groups, 18)
     + fieldScore(`${item.category} ${item.level}`, groups, 10)
@@ -364,13 +364,19 @@ async function loadIndex() {
   ]);
   if (!response.ok) throw new Error("無法載入教材索引");
   const data = await response.json();
-  state.items = data.items || [];
-  state.categories = data.categories || [];
-  elements.totalCount.textContent = String(state.items.length);
-  if (elements.landingTotalCount) elements.landingTotalCount.textContent = String(state.items.length);
-  renderRecentUpdates();
-  renderCategoryFilters();
-  renderItems();
+  function showLessons() {
+    state.items = window.withBrowserLessons?.(data) || data.items || [];
+    state.categories = [...new Set([...(data.categories || []), ...state.items.map(item => item.category).filter(Boolean)])];
+    elements.totalCount.textContent = String(state.items.length);
+    const count = document.getElementById('lessonCategoryCount');
+    if (count) count.textContent = String(state.categories.length);
+    if (elements.landingTotalCount) elements.landingTotalCount.textContent = String(state.items.length);
+    renderRecentUpdates();
+    renderCategoryFilters();
+    renderItems();
+  }
+  showLessons();
+  if (window.withBrowserLessons) document.addEventListener('site-language-change', showLessons);
 }
 
 function setupEvents() {
