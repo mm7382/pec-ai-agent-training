@@ -421,38 +421,47 @@ html body.atelier .atelier-windows .atelier-window-label {
 @media(max-width:640px){html body.atelier .atelier-windows{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <style id="selected-christmas-art-3">
+/* The artwork already carries the Traditional Chinese marquee and play plaque. */
 html body.atelier #lucy-cinema > summary {
-  background: url("assets/campaign/lucy-christmas-theatre.webp") center / 100% 100% no-repeat;
-  aspect-ratio: 2.45;
+  background:#14281f url("assets/campaign/lucy-christmas-theatre.webp") center / 100% 100% no-repeat;
+  aspect-ratio:2.45;
+  position:relative;
+  display:block;
+  padding:0;
+  cursor:pointer;
 }
-html body.atelier #lucy-cinema > summary {
-  position: relative;
-  display: block;
-  padding: 0
+#lucy-cinema .lucy-marquee, #lucy-cinema .lucy-plaque, #lucy-cinema .lucy-close {display:none}
+html[lang^="en"] #lucy-cinema:not([open]) .lucy-marquee {
+  position:absolute;
+  display:grid;
+  place-items:center;
+  inset:13% 31% auto;
+  height:15%;
+  background:linear-gradient(90deg,#f3d5a3,#ffe9bf,#f3d5a3);
+  color:#281a12;
+  font:700 clamp(.78rem,3vw,1.82rem)/1 Georgia,serif;
 }
-html body.atelier #lucy-cinema > summary img {
-  display: none
+html[lang^="en"] #lucy-cinema:not([open]) .lucy-plaque {
+  position:absolute;
+  display:grid;
+  place-items:center;
+  inset:auto 38% 2.4%;
+  height:11.5%;
+  border:1px solid #b88d55;
+  border-radius:999px;
+  background:#44161b;
+  color:#fff0d2;
+  font:700 clamp(.62rem,1.7vw,1rem)/1 system-ui,sans-serif;
 }
-html body.atelier #lucy-cinema > summary strong {
-  position: absolute;
-  top: 13%;
-  left: 31%;
-  width: 38%;
-  background: #eac994;
-  color: #261c10;
-  text-align: center;
-  font-size: clamp(1rem,3vw,2.2rem)
+html body.atelier #lucy-cinema[open] > summary {
+  aspect-ratio:auto;
+  min-height:46px;
+  display:grid;
+  place-items:center;
+  background:#182c23;
+  color:#ffe6af;
 }
-html body.atelier #lucy-cinema > summary .atelier-cinema-copy > span {
-  position: absolute;
-  bottom: 6%;
-  left: 35%;
-  width: 30%;
-  padding: .15em;
-  margin: 0;
-  text-align: center;
-  box-sizing: border-box
-}
+#lucy-cinema[open] .lucy-close {display:block;padding:.55rem}
 </style>
 
 <style id="selected-christmas-art-4">
@@ -1138,13 +1147,10 @@ html body.home-issue .christmas-cabinets > a:is(:focus-visible,:hover) {
     </a>
   </nav>
 <details class="atelier-tour atelier-cinema" id="lucy-cinema">
-  <summary data-user-content>
-    <img src="./assets/campaign/lucy-tour-poster.webp" width="480" height="270" alt="" loading="lazy">
-    <span class="atelier-cinema-copy">
-      <strong><span lang="zh-Hant">Lucy 導覽</span><span lang="en">Lucy’s tour</span></strong>
-      <span class="atelier-cinema-open"><span lang="zh-Hant">▶ 播放導覽</span><span lang="en">▶ Play tour</span></span>
-      <span class="atelier-cinema-close"><span lang="zh-Hant">收起導覽</span><span lang="en">Close tour</span></span>
-    </span>
+  <summary data-user-content aria-label="播放 Lucy 導覽">
+    <span class="lucy-marquee" aria-hidden="true">Lucy’s tour</span>
+    <span class="lucy-plaque" aria-hidden="true">Play tour</span>
+    <span class="lucy-close" aria-hidden="true"><span lang="zh-Hant">收起導覽 ↑</span><span lang="en">Close tour ↑</span></span>
   </summary>
     <section id="site-tour" aria-labelledby="site-tour-title">
       <h2 id="site-tour-title"><span lang="zh-Hant">Lucy 導覽</span><span lang="en">Lucy’s tour</span></h2>
@@ -1250,7 +1256,17 @@ html body.home-issue .christmas-cabinets > a:is(:focus-visible,:hover) {
         video.querySelector('source').addEventListener('error',showError);
         if(video.error)showError();
         const cinema = section.closest("details");
-        cinema.querySelector("summary").addEventListener("click", event => {
+        const cinemaSummary = cinema.querySelector("summary");
+        const updateCinemaLabel = () => {
+          const english = document.documentElement.lang.startsWith('en');
+          cinemaSummary.setAttribute('aria-label', cinema.open
+            ? (english ? 'Close Lucy’s tour' : '收起 Lucy 導覽')
+            : (english ? 'Play Lucy’s tour' : '播放 Lucy 導覽'));
+        };
+        updateCinemaLabel();
+        document.addEventListener('site-language-change', updateCinemaLabel);
+        cinema.addEventListener('toggle', updateCinemaLabel);
+        cinemaSummary.addEventListener("click", event => {
           event.preventDefault();
           cinema.open = !cinema.open;
           if (cinema.open) start(true);
