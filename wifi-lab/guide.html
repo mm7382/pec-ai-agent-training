@@ -51,7 +51,21 @@
  #record label{grid-column:1/-1}
  #record .db{max-width:160px}
 }
-</style></head><body><header><a href="../index.html?lang=zh-Hant">未來實驗室</a><nav><a href="../field-lab.html">五個免費實驗</a><a href="guide-en.html" lang="en">English</a></nav></header><main><div class="hero"><h1>Wi-Fi 路由器放哪裡最好？</h1><p class="intro">先搬一搬，再決定是否需要添購設備。從虛擬客廳觀察距離、障礙物與頻段如何影響估算收訊，再到真實空間測試。</p><div class="actions"><a class="btn primary" href="./?lang=zh-Hant">免費開啟 Wi-Fi 互動實驗室</a><button class="btn" type="button" onclick="window.print()">列印實驗紀錄</button><a class="btn" href="#classroom">課堂使用</a></div><figure><img src="cover.webp" alt="Wi-Fi 互動客廳與訊號視覺化" width="960" height="409"><figcaption>Wi-Fi 互動實驗室：移動路由器、接收裝置和家具，比較估算訊號。</figcaption></figure></div><section><h2>先掌握三個擺位原則</h2><p>找出兩三個有電源、能連接數據機的位置。可以先試靠近常用裝置的開放式層架，而不是藏在家具後面或遠離使用處。多個房間可先比較中央位置，但也要考慮隔間及建材。<a href="https://support.google.com/googlehome/answer/7183150?hl=zh-Hant">Google 的 Wi-Fi 設備擺放指南</a>提供相關說明。</p><ol><li><strong>縮短距離：</strong>比較原位置與較靠近使用處的位置。</li><li><strong>減少障礙：</strong>試著減少路由器與裝置之間的牆面及大件物品。</li><li><strong>試試兩個頻段：</strong>2.4 GHz 通常傳得較遠，穿越牆面能力較好；5 GHz 在較短距離可能提供更高容量。實際表現仍受裝置、頻道與壅塞影響。<a href="https://www.intel.com/content/www/us/en/products/docs/wireless/2-4-vs-5ghz.html">Intel 的頻段說明</a>。</li></ol></section>
+
+#power-data summary{cursor:pointer;text-decoration:underline;text-underline-offset:4px;color:var(--accent);padding:12px 0;font-weight:650}
+#power-data code{font-size:.95em;overflow-wrap:anywhere}
+#power-data table{min-width:0;margin:12px 0 22px;font-size:16px;font-variant-numeric:tabular-nums}
+#power-data caption{font-weight:bold;color:var(--ink);font-size:16px}
+#power-data th,#power-data td{padding:7px 4px;text-align:center}
+#power-data th:first-child{text-align:left}
+@media(max-width:570px){
+ #power-data tr{display:grid;grid-template-columns:repeat(5,1fr)}
+ #power-data th:first-child{grid-column:1/-1}
+ #power-data thead th:first-child{display:none}
+ #power-data th,#power-data td{font-size:clamp(12px,3.7vw,16px);padding:5px 0}
+ #power-data tbody th{padding-left:6px}
+}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "@id": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#power-data", "name": "五個座位的 Wi-Fi 接收功率與路由器擺位", "description": "同一間客廳固定家具與材質，讓路由器輪流放在五個位置，分別計算五個座位在 2.437 和 5.18 GHz 的接收功率，共 50 筆模擬值（dBm）。這些數字來自模型，無法據此推算實際網速。", "url": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#power-data", "creator": {"@type": "Organization", "name": "Future Lab", "url": "https://mm7382.github.io/pec-ai-agent-training/"}, "measurementTechnique": "模型以 16 dBm 的發射功率計算，再將各路徑的功率相加。", "isBasedOn": "https://github.com/mm7382/pec-ai-agent-training/blob/42142f8edc8bf7e0dc4bae3eb839933257b61cca/wifi-lab/radio.mjs", "variableMeasured": "Simulated received power (dBm)", "distribution": {"@type": "DataDownload", "contentUrl": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/router-seats.csv", "encodingFormat": "text/csv"}, "sameAs": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#power-data"}</script></head><body><header><a href="../index.html?lang=zh-Hant">未來實驗室</a><nav><a href="../field-lab.html">五個免費實驗</a><a href="guide-en.html" lang="en">English</a></nav></header><main><div class="hero"><h1>Wi-Fi 路由器放哪裡最好？</h1><p class="intro">先搬一搬，再決定是否需要添購設備。從虛擬客廳觀察距離、障礙物與頻段如何影響估算收訊，再到真實空間測試。</p><div class="actions"><a class="btn primary" href="./?lang=zh-Hant">免費開啟 Wi-Fi 互動實驗室</a><button class="btn" type="button" onclick="window.print()">列印實驗紀錄</button><a class="btn" href="#classroom">課堂使用</a></div><figure><img src="cover.webp" alt="Wi-Fi 互動客廳與訊號視覺化" width="960" height="409"><figcaption>Wi-Fi 互動實驗室：移動路由器、接收裝置和家具，比較估算訊號。</figcaption></figure></div><section><h2>先掌握三個擺位原則</h2><p>找出兩三個有電源、能連接數據機的位置。可以先試靠近常用裝置的開放式層架，而不是藏在家具後面或遠離使用處。多個房間可先比較中央位置，但也要考慮隔間及建材。<a href="https://support.google.com/googlehome/answer/7183150?hl=zh-Hant">Google 的 Wi-Fi 設備擺放指南</a>提供相關說明。</p><ol><li><strong>縮短距離：</strong>比較原位置與較靠近使用處的位置。</li><li><strong>減少障礙：</strong>試著減少路由器與裝置之間的牆面及大件物品。</li><li><strong>試試兩個頻段：</strong>2.4 GHz 通常傳得較遠，穿越牆面能力較好；5 GHz 在較短距離可能提供更高容量。實際表現仍受裝置、頻道與壅塞影響。<a href="https://www.intel.com/content/www/us/en/products/docs/wireless/2-4-vs-5ghz.html">Intel 的頻段說明</a>。</li></ol></section>
 <section><h2>五分鐘虛擬實驗</h2><ol class="steps"><li><strong>從原始客廳開始。</strong>開啟實驗室，保持筆電和家具不動，選 2.4 GHz，記下估算 dBm。</li><li><strong>先預測再移動。</strong>猜測哪個位置收訊較好，把路由器移過去，再記下新數值。</li><li><strong>只改變頻段。</strong>不移動其他物件，切換到 5 GHz，比較估算數值和熱圖。</li><li><strong>只改變一種材質。</strong>選取家具或牆面材質，固定其他條件，觀察估算收訊與傳播路徑。</li><li><strong>比較候選擺位。</strong>使用「找路由器最佳位置」功能，看看建議是否符合自己的預測。</li></ol><a class="btn primary" href="./?lang=zh-Hant">立即動手實驗</a></section>
 <section id="record"><h2>四步收訊實驗</h2><p>先猜範例客廳哪裡收訊較好。另開實驗室，把頻段設為 2.4 GHz，固定筆電與家具，按順序記錄筆電收訊。</p>
 <a class="btn primary" href="./?lang=zh-Hant" target="_blank" rel="noopener">另開實驗室 ↗</a>
@@ -101,6 +115,18 @@
 <div class="actions"><a class="btn primary" href="./?lang=zh-Hant">進入 3D 客廳實驗</a>
 <a class="btn" href="https://nbviewer.org/github/mm7382/pec-ai-agent-training/blob/main/teaching/wifi-lab.ipynb">看全部十組雙人結果</a>
 <a class="btn" href="../teaching/wifi-lab.ipynb" download>下載 Python 筆記本（.ipynb）</a></div>
+<div id="power-data">
+<h3>五個座位的 Wi-Fi 接收功率與路由器擺位</h3>
+<p>路由器離開書桌，坐窗邊的人能多得到多少訊號？</p>
+<a class="btn" href="router-seats.csv" download>下載 50 筆模擬值（CSV）</a>
+<p>用試算表開啟 CSV。第 2 至 6 列是 5 GHz。在 H2 輸入 <code>=MIN(E2:F2)</code>，取書桌（P3）和窗邊單椅（P4）較弱的訊號。向下填滿至 H6，哪一列的數字最大？</p>
+<details><summary>核對答案與兩個頻段的資料表</summary>
+<p>把路由器從書桌右側移到電視櫃右側，窗邊改善了 7.13 dB，收訊較弱的位置換成書桌。兩人中較弱的讀值從 −49.68 升到 −46.07 dBm，改善 3.61 dB。再用第 7 至 11 列試算 2.4 GHz。</p><p class="note">P1、P2 是沙發左、右側，P5 是客廳右前方。CSV 中的 Original 指電視櫃左側，其餘各列依下表順序排列。表格四捨五入至小數一位，算差值請使用 CSV。</p>
+<table><caption>5 GHz · 模擬接收功率 (dBm)</caption><thead><tr><th scope="col">路由器</th><th scope="col">P1</th><th scope="col">P2</th><th scope="col">P3</th><th scope="col">P4</th><th scope="col">P5</th></tr></thead><tbody><tr><th scope="row">電視櫃左</th><td>−40.2</td><td>−40.5</td><td>−49.2</td><td>−38.1</td><td>−39.8</td></tr><tr><th scope="row">電視櫃右</th><td>−41.4</td><td>−40.1</td><td>−46.1</td><td>−42.5</td><td>−36.9</td></tr><tr><th scope="row">茶几</th><td>−33.6</td><td>−35.0</td><td>−46.6</td><td>−34.9</td><td>−41.0</td></tr><tr><th scope="row">書桌右</th><td>−46.9</td><td>−43.4</td><td>−23.7</td><td>−49.7</td><td>−42.5</td></tr><tr><th scope="row">書櫃頂</th><td>−47.7</td><td>−45.6</td><td>−37.5</td><td>−52.9</td><td>−36.7</td></tr></tbody></table>
+<table><caption>2.4 GHz · 模擬接收功率 (dBm)</caption><thead><tr><th scope="col">路由器</th><th scope="col">P1</th><th scope="col">P2</th><th scope="col">P3</th><th scope="col">P4</th><th scope="col">P5</th></tr></thead><tbody><tr><th scope="row">電視櫃左</th><td>−33.6</td><td>−33.9</td><td>−42.2</td><td>−30.9</td><td>−33.3</td></tr><tr><th scope="row">電視櫃右</th><td>−34.7</td><td>−33.5</td><td>−39.1</td><td>−35.3</td><td>−30.3</td></tr><tr><th scope="row">茶几</th><td>−27.1</td><td>−28.4</td><td>−39.5</td><td>−27.7</td><td>−34.4</td></tr><tr><th scope="row">書桌右</th><td>−39.9</td><td>−36.4</td><td>−17.2</td><td>−41.9</td><td>−35.4</td></tr><tr><th scope="row">書櫃頂</th><td>−40.7</td><td>−38.6</td><td>−30.5</td><td>−45.0</td><td>−30.1</td></tr></tbody></table>
+</details>
+<p class="note">同一間客廳固定家具與材質，讓路由器輪流放在五個位置，分別計算五個座位在 2.437 和 5.18 GHz 的接收功率，共 50 筆模擬值（dBm）。這些數字來自模型，無法據此推算實際網速。 模型以 16 dBm 的發射功率計算，再將各路徑的功率相加。 <a href="https://github.com/mm7382/pec-ai-agent-training/blob/42142f8edc8bf7e0dc4bae3eb839933257b61cca/wifi-lab/radio.mjs">本表使用的模型原始碼</a></p>
+</div>
 </section>
 <script type="module" src="seats.mjs"></script>
 <section id="classroom"><h2>給老師與自學者</h2><p>請學生先解釋兩個路由器位置為何可能不同，再只改變一個變因驗證。這是認識無線電傳播的短實驗，不是專業安裝規範。</p><p>由 Michael Chuang 的未來實驗室製作。也可以探索<a href="../field-lab.html">五個免費互動實驗</a>，延伸其他課堂活動。</p><div><h3>可直接給學生的課堂任務</h3><p>將任務複製到學習平台、班級群組或電子郵件。學生可以直接在瀏覽器開啟實驗室，不需要註冊帳號。</p><p><a class="btn" id="classroom-link" href="https://classroom.google.com/share?url=https%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fwifi-lab%2Fguide.html%3Futm_source%3Dclassroom%26utm_medium%3Dreferral%26utm_campaign%3Dwifi_placement%23record" rel="noopener noreferrer" target="_blank">分享到 Google Classroom ↗</a></p>
