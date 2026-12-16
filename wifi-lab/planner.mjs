@@ -58,6 +58,23 @@ export function optimize(tx,w,h,walls,band){
  if(!nearWall(tx,walls,w,h)&&!candidates.some(p=>p[0]===tx[0]&&p[1]===tx[1]))candidates.push(tx)
  return candidates.map(p=>({p,...score(p,w,h,walls,band)})).filter(r=>Number.isFinite(r.p10)).sort((a,b)=>b.p10-a.p10||b.coverage-a.coverage).slice(0,3)
 }
+// Reconstruct only the inputs of a v1 export. Never trust stored scores or rankings.
+export function parsePlan(text){
+ const data=JSON.parse(text)
+ const within=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b
+ const point=p=>Array.isArray(p)&&p.length===2&&p.every(x=>within(x,0,1))
+ const {version,width_m:w,height_m:h,band_GHz,router_normalized:tx,receiver_normalized:rx,walls}=data
+ const band=[freq(0),freq(1)].indexOf(band_GHz)
+ if(version!==1||!within(w,2,50)||!within(h,2,50)||band<0||!point(tx)||!point(rx)||
+    !Array.isArray(walls)||walls.length>40)throw Error('Invalid plan')
+ const traced=walls.map(({a,b,kind,mm})=>{
+  if(!point(a)||!point(b)||(a[0]===b[0]&&a[1]===b[1])||
+     typeof kind!=='string'||!Object.prototype.hasOwnProperty.call(materials,kind)||
+     !within(mm,1,500))throw Error('Invalid wall')
+  return {a,b,kind,mm}
+ })
+ return {w,h,band,tx,rx,traced}
+}
 function boot(){
  const $=id=>document.getElementById(id),dialog=$('planDialog'),canvas=$('planCanvas'),ctx=canvas?.getContext('2d')
  if(!dialog||!ctx)return
@@ -102,7 +119,7 @@ function boot(){
    if(best.length)dot(best[0].p,tr('建議','Best'),'#afadff')
    const r=estimate(router,probe,w,h,walls,band),s=score(router,w,h,walls,band)
    $('planReading').textContent=number(r.db)
-   $('planMetrics').textContent=s?tr('穿牆 ','Walls crossed ')+r.hits+' · '+tr('取樣 ≥ −65 dBm ','Samples ≥ −65 dBm ')+Math.round(s.coverage*100)+'% · '+tr('低端 10% ','10th percentile ')+number(s.p10):tr('無有效取樣點','No valid sampling points')
+   $('planMetrics').textContent=s?tr('穿牆 ','Walls crossed ')+r.hits+' · '+tr('取樣 ≥ −65 dBm ','Samples ≥ −65 dBm ')+Math.round(s.coverage*100)+'% ('+Math.round(s.coverage*s.samples)+'/'+s.samples+') · '+tr('低端 10% ','10th percentile ')+number(s.p10):tr('無有效取樣點','No valid sampling points')
    $('planWallCount').textContent=tr('牆面 ','Walls ')+walls.length+'/40'
   })
  }
@@ -126,12 +143,47 @@ function boot(){
  for(const m of ['router','probe','wall'])$('planMode'+m).onclick=()=>choose(m)
  $('planMaterial').onchange=()=>{$('planThickness').value=materials[$('planMaterial').value]}
  $('planUndo').onclick=()=>{if(pending){pending=null;draw()}else if(walls.length){walls.pop();invalidate()}}
+ // A late file read must not replace a plan edited, reset or closed since selection.
+ const input=$('planImport'),resume=$('planResume'),notice=$('planNotice')
+ let revision=0
+ function changed(){revision++;if(notice)notice.hidden=true}
+ for(const event of ['input','change','click','keydown'])dialog.addEventListener(event,changed,true)
+ dialog.addEventListener('close',changed)
+ if(input&&resume&&notice){
+  const tell=(zh,x)=>{notice.textContent=tr(zh,x);notice.hidden=false}
+  resume.hidden=false
+  resume.onclick=()=>input.click()
+  input.onchange=async()=>{
+   const f=input.files[0],start=revision
+   input.value=''
+   if(!f)return
+   if(!f.size||f.size>65536)return tell('請選擇 64 KB 以內的規劃檔。','Select a plan file up to 64 KB.')
+   let plan
+   try{plan=parsePlan(await f.text())}catch{
+    if(start===revision&&dialog.open)tell('無法開啟，原規劃已保留。請使用本工具匯出的 JSON。','Plan unchanged. Choose a valid JSON export from this planner.')
+    return
+   }
+   if(start!==revision||!dialog.open)return
+   const {w,h,band,tx,rx,traced}=plan
+   if(!window.confirm(tr('以這份規劃取代目前的設定、牆面與底圖？','Replace the current settings, walls and background image?')+'\n'+
+       w+' × '+h+' m · '+(band?'5':'2.4')+' GHz · '+tr('牆面 ','Walls ')+traced.length))return
+   imageRequest++;img=null;$('planFile').value=''
+   $('planWidth').value=w;$('planHeight').value=h;$('planBand').value=band
+   router=tx;probe=rx;walls=traced
+   size();clearRanking();choose('router')
+   tell('已重算收訊。可重新選取相同底圖，或直接比較位置。','Signal recalculated. Reattach the same background if needed, or compare spots now.')
+  }
+ }
  $('planReset').onclick=()=>{imageRequest++;walls=[];pending=null;img=null;router=[.25,.5];probe=[.8,.5];$('planFile').value='';$('planWidth').value=8;$('planHeight').value=6;size();invalidate();choose('router')}
  $('planFile').onchange=()=>{
   const request=++imageRequest,f=$('planFile').files[0];if(!f)return
   if(f.size>8*1024*1024||!['image/png','image/jpeg','image/webp'].includes(f.type)){setStatus('請選擇不超過 8 MB 的 PNG、JPG 或 WebP。','Choose PNG, JPG or WebP up to 8 MB.');return}
   const u=URL.createObjectURL(f),picture=new Image()
-  picture.onload=()=>{URL.revokeObjectURL(u);if(request!==imageRequest)return;if(picture.naturalWidth*picture.naturalHeight>25000000){setStatus('圖片解析度過大。','Image resolution is too large.');return}img=picture;walls=[];invalidate();setStatus('圖片只存於此頁。請設定整張圖的實際長寬，再描繪牆面。','Image stays on this page. Set the physical size of the whole image, then trace the walls.')}
+  picture.onload=()=>{URL.revokeObjectURL(u);if(request!==imageRequest)return;if(picture.naturalWidth*picture.naturalHeight>25000000){setStatus('圖片解析度過大。','Image resolution is too large.');return}if(walls.length){
+   if(!window.confirm(tr('保留現有牆面並套用底圖？請確認圖片範圍與方向一致。','Keep the traced walls and apply this background? Check that the image matches the same area and orientation.'))){$('planFile').value='';return}
+   img=picture;invalidate();setStatus('已套用底圖，請核對牆面位置。','Background applied. Check wall alignment.');return
+  }
+  img=picture;invalidate();setStatus('圖片只存於此頁。請設定整張圖的實際長寬，再描繪牆面。','Image stays on this page. Set the physical size of the whole image, then trace the walls.')}
   picture.onerror=()=>{URL.revokeObjectURL(u);if(request!==imageRequest)return;setStatus('無法讀取圖片。','Cannot read image.')}
   picture.src=u
  }
@@ -159,6 +211,17 @@ function boot(){
  $('planClose').onclick=()=>dialog.close()
  $('planOpen').onclick=()=>{dialog.showModal();size();choose('router')}
  new MutationObserver(()=>{if(dialog.open){choose(mode);draw()}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
- size();draw();if(new URLSearchParams(location.search).get('mode')==='plan')$('planOpen').click()
+ // Only these public classroom examples may initialize a plan from a link.
+ // File contents and any edits always stay out of the URL.
+ const startOpen=new URLSearchParams(location.search).get('mode')==='plan'
+ const sample=startOpen&&/^#coverage-([ABC])$/.exec(location.hash)
+ if(sample){
+  $('planBand').value='1'
+  $('planWidth').value=8;$('planHeight').value=6
+  router=[{A:.9,B:.7,C:.6}[sample[1]],.5]
+  walls=[{a:[.5,0],b:[.5,1],kind:'concrete',mm:150}]
+ }
+ size();draw()
+ if(startOpen)$('planOpen').click()
 }
 if(typeof document!=='undefined')boot()
