@@ -960,11 +960,131 @@ html body.home-issue .christmas-cabinets > a:is(:focus-visible,:hover) {
   .christmas-cabinets .atelier-window-label {font-size:.85rem}
 }
 </style>
+<style id="winter-street-home">
+body.home-issue {--street-paper:#f6eee0;--street-ink:#2d211d;--street-red:#682731;--street-line:#b69a70;background:var(--street-paper);color:var(--street-ink)}
+html body.home-issue header.street-header {
+  position:relative;padding:.65rem clamp(14px,4vw,56px);background:#132822!important;
+  color:#fff2d7!important;grid-template-columns:minmax(0,1fr) auto;gap:.4rem 1rem;
+}
+html body.home-issue header.street-header .lab-brand {
+  display:inline-flex;align-items:center;gap:.52rem;justify-self:start;
+  color:#fff2d7;font:700 clamp(1.1rem,2.8vw,1.5rem)/1.2 Georgia,"Songti TC",serif;
+}
+.street-header .lab-brand::before {content:"";width:38px;height:38px;flex:none;border-radius:3px;background:#060606 url("assets/campaign/future-lab-m.png") center/contain no-repeat}
+.street-menu {display:none}
+body.home-issue .street-hero {
+  position:relative;isolation:isolate;display:grid;align-items:center;overflow:hidden;
+  min-height:clamp(440px,54vw,700px);color:#fff7e8;background:#101922;margin:0;
+}
+.street-hero::after {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,#0c151bee 0%,#0c151bad 32%,transparent 67%),linear-gradient(0deg,#0a111b80,transparent 42%);
+}
+.street-hero > img {position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 57%}
+.street-hero .street-copy {width:min(1120px,89%);margin-inline:auto;padding:54px 0}
+.street-hero h1 {max-width:12em;font:700 clamp(2rem,5vw,5.25rem)/1.13 Georgia,"Songti TC",serif;text-wrap:balance;color:inherit;margin:0}
+.street-hero p {max-width:31em;margin:1.3rem 0;color:#fff0d5;font-size:clamp(1rem,1.5vw,1.24rem);line-height:1.6}
+.street-cta,.street-body #christmas-home-feature {
+  display:inline-flex;align-items:center;min-height:44px;padding:.6em 1.25em;color:#281c13;
+  background:#f1d39f;border:1px solid #f0d19c;border-radius:2px;text-decoration:none;font-weight:700;
+}
+.street-body {width:min(1120px,89%);margin-inline:auto;color:var(--street-ink)}
+.street-body a:focus-visible,.street-hero a:focus-visible {outline:3px solid #ae642e;outline-offset:3px}
+.street-body h2 {font:700 clamp(1.38rem,3vw,2.2rem)/1.2 Georgia,"Songti TC",serif;color:var(--street-red);margin:0 0 .5em}
+.street-body #home-highlights {
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(18px,5vw,70px);
+  align-items:center;padding:clamp(35px,7vw,96px) 0;border-bottom:1px solid var(--street-line);
+}
+.street-body #home-highlights > img {width:100%;height:auto;display:block;aspect-ratio:16/10;object-fit:cover}
+.street-body #christmas-home-feature {color:#fff4df;background:var(--street-red);border-color:var(--street-red);margin-top:.55rem}
+.street-body .street-explore {padding:clamp(25px,4.5vw,58px) 0 18px}
+.street-body .street-destinations {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,36px)}
+.street-destinations a {display:block;color:inherit;text-decoration:none;min-width:0}
+.street-destinations a > img {display:block;width:100%;aspect-ratio:16/8;height:auto;object-fit:cover}
+.street-destinations a > span {display:flex;align-items:center;gap:7px;padding:.55rem 0;border-bottom:1px solid var(--street-line);color:var(--street-red);font-weight:730;font-size:clamp(.98rem,2.1vw,1.28rem)}
+.street-destinations .street-m {width:23px;height:23px;object-fit:contain}
+.street-destinations .street-arrow {margin-inline-start:auto}
+.street-shortcuts {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid var(--street-line);margin:14px 0 0}
+.street-shortcuts a {display:flex;align-items:center;gap:8px;min-width:0;min-height:67px;padding:9px;color:var(--street-red);text-decoration:none;font-weight:700;border-inline-end:1px solid #baa58288}
+.street-shortcuts a:last-child {border-inline-end:none}
+.street-shortcuts img {width:45px;height:45px;object-fit:cover;flex:none}
+.street-shortcuts small {display:none}
+.street-body .street-cabinets {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 28px}
+.street-cabinets h2 {grid-column:1/-1}
+.street-cabinets > a {display:flex;align-items:center;gap:8px;min-width:0;min-height:46px;color:var(--street-red);font-weight:700;text-decoration:none}
+.street-cabinets .cabinet-art {width:36px;height:36px;flex:none;aspect-ratio:1.5;background-image:url("assets/campaign/christmas-cabinets.webp");background-size:200% 200%;border-radius:3px}
+.street-cabinets a:nth-of-type(2) .cabinet-art {background-position:100% 0}
+.street-cabinets a:nth-of-type(3) .cabinet-art {background-position:0 100%}
+.street-cabinets a:nth-of-type(4) .cabinet-art {background-position:100% 100%}
+.street-body .street-service {
+  display:grid;grid-template-columns:68px minmax(0,1fr) auto;align-items:center;gap:clamp(12px,2.5vw,27px);
+  border-top:1px solid var(--street-line);padding:clamp(14px,2vw,24px) 0;margin:0;color:var(--street-ink);
+}
+.street-service > img {width:68px;height:68px;object-fit:cover;border-radius:3px}
+.street-service h2 {margin:0;font-size:clamp(1.05rem,2vw,1.55rem)}
+.street-service p {margin:.3rem 0;color:#5e4639}
+.street-service .street-actions {display:flex;flex-wrap:wrap;gap:8px;justify-content:end}
+.street-service :is(.radio-official,.radio-play,.street-subscribe) {
+  display:inline-flex;width:auto;min-height:44px;align-items:center;justify-content:center;padding:.45em .75em;
+  color:#56232a;background:transparent;border:1px solid #ad8458;border-radius:3px;text-decoration:none;
+  font-size:.9rem;font-weight:700;margin:0;
+}
+.street-service .radio-play[hidden], .street-service .radio-status[hidden] {display:none}
+.street-service .radio-status {grid-column:2/-1}
+.street-body #lucy-cinema {display:block;width:100%;max-width:none;margin:0;padding:0;border:none;background:transparent;color:inherit}
+html body.atelier #lucy-cinema > summary.street-service,html body.atelier #lucy-cinema[open] > summary.street-service {
+  display:grid;min-height:0;aspect-ratio:auto;align-items:center;gap:clamp(12px,2.5vw,27px);padding:clamp(14px,2vw,24px) 0;
+  background:none;color:var(--street-ink);
+}
+#lucy-cinema summary.street-service img {display:block;width:68px;height:68px;aspect-ratio:1;object-fit:cover;border:0}
+#lucy-cinema summary.street-service strong {position:static;width:auto;background:none;color:var(--street-red);font-size:clamp(1.05rem,2vw,1.55rem);text-align:start}
+#lucy-cinema .street-lucy-close,#lucy-cinema[open] .street-lucy-open {display:none}
+#lucy-cinema[open] .street-lucy-close {display:inline}
+.street-body .street-subscribe-row {border-bottom:1px solid var(--street-line);margin-bottom:32px}
+html[lang^="en"] body.home-issue main [lang="zh-Hant"],html:not([lang^="en"]) body.home-issue main [lang="en"] {display:none!important}
+@media(max-width:760px){
+ .street-body #home-highlights {grid-template-columns:minmax(0,1fr);gap:18px}
+ .street-shortcuts,.street-body .street-cabinets {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .street-shortcuts a:nth-of-type(2) {border-inline-end:0}
+ .street-shortcuts a:nth-of-type(-n+2) {border-bottom:1px solid #baa58288}
+}
+@media(max-width:620px){
+ html body.home-issue .street-header {grid-template-columns:minmax(0,1fr) auto auto;gap:.35rem}
+ html body.home-issue .street-header .site-language-bar {grid-column:3}
+ html body.home-issue .street-header .lab-brand::before {width:30px;height:30px}
+ html body.home-issue .street-header .street-menu:not([hidden]) {
+  display:block;grid-column:2;grid-row:1;min-height:44px;padding:0 8px;color:#fff0d2;background:transparent;border:1px solid #ba9659;border-radius:4px
+ }
+ html body.home-issue .street-header:not(.box-office-open):has(.street-menu:not([hidden])) > nav {display:none}
+ html body.home-issue .street-header.box-office-open > nav {display:flex}
+ body.home-issue .street-hero {min-height:min(68svh,600px);align-items:end}
+ .street-hero > img {object-position:70% center}
+ .street-hero::after {background:linear-gradient(0deg,#0b141bf4 8%,#0b141baf 42%,transparent 76%)}
+ .street-hero .street-copy {padding:92px 0 27px}
+ .street-hero p {margin:.7rem 0}
+ .street-body .street-service,html body.atelier #lucy-cinema > summary.street-service {grid-template-columns:52px minmax(0,1fr);gap:9px 12px}
+ .street-service > img,#lucy-cinema summary.street-service img {width:52px;height:52px}
+ .street-service .street-actions {grid-column:2;justify-content:start}
+}
+
+html.sunlit body.home-issue.atelier header.street-header.lab-header {
+  background:#f6eddd!important;color:#54232b!important;
+}
+html.sunlit body.home-issue.atelier header.street-header .street-menu {color:#54232b;background:#fff4df}
+.street-body .street-service .radio-date {color:#6b4937}
+html body.atelier #lucy-cinema > summary.street-service {justify-items:start;text-align:start}
+@media(max-width:620px) {
+  html body.home-issue header.street-header > .site-language-bar {
+    display:flex!important;position:static!important;
+    align-items:center;grid-column:3;grid-row:1;margin:0;
+  }
+  html body.home-issue header.street-header > .site-language-bar button {min-width:40px}
+}
+</style>
 </head>
-<body class="cinema atelier atelier-index home-issue"><header class="lab-header christmas-box-office">
-  <a class="bo-ticket-link" data-user-content href="journal.html#subscribe"><span lang="zh-Hant">訂閱日誌</span><span lang="en">Subscribe</span></a>
+<body class="cinema atelier atelier-index home-issue"><header class="lab-header street-header">
   <a href="index.html" class="lab-brand">未來實驗室</a>
-  <button class="box-office-menu" type="button" aria-expanded="false" aria-controls="box-office-nav" hidden data-user-content>
+  <button class="street-menu" type="button" aria-expanded="false" aria-controls="box-office-nav" hidden data-user-content>
     <span lang="zh-Hant">選單</span><span lang="en">Menu</span>
   </button>
   <nav aria-label="主要分頁" class="lab-main-nav">
@@ -1020,16 +1140,38 @@ html body.home-issue .christmas-cabinets > a:is(:focus-visible,:hover) {
 </nav>
 </header>
 <main>
-<div class="issue-front">
-<div class="christmas-welcome">
-<section class="atelier-hero" data-user-content aria-labelledby="atelier-title">
-  <div class="atelier-copy">
-    <h1 id="atelier-title"><span lang="zh-Hant">我看見的未來，邀你一起走進來。</span><span lang="en">Come explore the future I see.</span></h1>
-    <p><span lang="zh-Hant">透過故事、影像與 AI 實驗，分享對未來生活的想像。</span><span lang="en">Stories, films and AI experiments about what life could be like in the future.</span></p>
+<section class="street-hero" aria-labelledby="atelier-title" data-user-content>
+  <img src="assets/campaign/future-lab-winter-street.webp" width="1536" height="1024" alt="" fetchpriority="high">
+  <div class="street-copy">
+    <h1 id="atelier-title"><span lang="zh-Hant">我看見的未來，<br>邀你一起走進來。</span><span lang="en">Come explore<br>the future I see.</span></h1>
+    <p><span lang="zh-Hant">故事、影像與 AI 實驗，帶你走進不同的未來。</span><span lang="en">Discover possible futures through stories, films and AI experiments.</span></p>
+    <a class="street-cta" href="#home-highlights"><span lang="zh-Hant">探索作品 →</span><span lang="en">Explore the work →</span></a>
   </div>
-  <img width="1536" height="1024" src="assets/campaign/christmas-fir.webp" alt="" fetchpriority="high">
 </section>
-  <nav class="issue-contents" aria-label="首頁精選" data-user-content>
+<div class="street-body">
+<section id="home-highlights" data-user-content aria-labelledby="atelier-short">
+  <img src="christmas-letter/cover.webp" alt="" width="1600" height="900" loading="lazy">
+  <div class="atelier-copy">
+    <h2 id="atelier-short"><span lang="zh-Hant">聖誕襪裡的信</span><span lang="en">A Letter in the Stocking</span></h2>
+    <p><span lang="zh-Hant">一封還沒送出的信，讓一家人在平安夜重新靠近。</span><span lang="en">An unsent letter brings a family closer on Christmas Eve.</span></p>
+    <a href="christmas-letter/" class="atelier-button" id="christmas-home-feature"><span lang="zh-Hant">播放完整版 →</span><span lang="en">Watch the full film →</span></a>
+    <p><a href="christmas-letter/family-activity.html" hreflang="zh-Hant"><span lang="zh-Hant">五分鐘親子觀影與學習單</span><span lang="en">Family viewing activity and worksheet (Traditional Chinese)</span></a></p>
+  </div>
+</section>
+<section class="street-explore" data-user-content aria-labelledby="atelier-explore-title">
+  <h2 id="atelier-explore-title"><span lang="zh-Hant">繼續探索</span><span lang="en">Keep exploring</span></h2>
+  <div class="street-destinations">
+    <a class="train-future" href="https://mm7382.github.io/future-world/" data-returning-link>
+      <img src="assets/letters/bridge.webp" alt="" width="960" height="540" loading="lazy">
+      <span class="street-destination-label"><img src="assets/campaign/future-lab-m.png" class="street-m" width="25" height="25" alt="" loading="lazy"><span lang="zh-Hant">回來以後</span><span lang="en">Upon Returning</span><span class="street-arrow" aria-hidden="true">→</span></span>
+    </a>
+    <a class="train-worlds" href="worlds.html">
+      <img src="assets/campaign/eden.webp" alt="" width="960" height="540" loading="lazy">
+      <span class="street-destination-label"><span lang="zh-Hant">AI 自主世界</span><span lang="en">Autonomous AI Worlds</span><span class="street-arrow" aria-hidden="true">→</span></span>
+    </a>
+  </div>
+</section>
+  <nav class="street-shortcuts" aria-label="首頁精選" data-user-content>
     <a href="journal-one-message.html" class="atelier-button fl-zh" data-user-content>
       <img src="assets/letters/lucy-2150.webp" width="80" height="80" alt="">
       <span><b>你是哪一種未來人？</b><small>七個選擇，換一張人格海報和一封信。</small></span>
@@ -1057,13 +1199,32 @@ html body.home-issue .christmas-cabinets > a:is(:focus-visible,:hover) {
       <span lang="en"><b>Read the daily journal</b><small>New notes on technology, film and AI.</small></span>
     </a>
   </nav>
-</div>
-<div class="issue-side">
-<section class="atelier-tracker christmas-radio" data-user-content aria-labelledby="atelier-tracker-title">
+  <nav class="street-cabinets" aria-labelledby="atelier-windows-title" data-user-content>
+    <h2 id="atelier-windows-title"><span lang="zh-Hant">挑一扇窗</span><span lang="en">Choose a window</span></h2>
+    <a href="yijian-app.html">
+      <span class="cabinet-art" aria-hidden="true"></span>
+      <div class="atelier-window-label"><span lang="zh-Hant">易見</span><span lang="en">YiJian</span><span aria-hidden="true">→</span></div>
+    </a>
+    <a href="ziwei-app.html">
+      <span class="cabinet-art" aria-hidden="true"></span>
+      <div class="atelier-window-label"><span lang="zh-Hant">時來・紫微</span><span lang="en">Shilai Zi Wei</span><span aria-hidden="true">→</span></div>
+    </a>
+    <a href="learning.html">
+      <span class="cabinet-art" aria-hidden="true"></span>
+      <div class="atelier-window-label"><span lang="zh-Hant">教學分享</span><span lang="en">Learning resources</span><span aria-hidden="true">→</span></div>
+    </a>
+    <a href="journal.html#journal-latest" data-journal-entry>
+      <span class="cabinet-art" aria-hidden="true"></span>
+      <div class="atelier-window-label"><span lang="zh-Hant">學習日誌</span><span lang="en">Learning journal</span><span aria-hidden="true">→</span></div>
+    </a>
+  </nav>
+<section class="street-service christmas-radio" data-user-content aria-labelledby="atelier-tracker-title">
   <img class="radio-photo" src="assets/campaign/christmas-radio.webp" width="1200" height="800" loading="lazy" alt="">
   <div class="radio-copy">
     <p class="radio-date"><span lang="zh-Hant">平安夜廣播室　｜　12 月 24 日</span><span lang="en">Christmas Eve Radio · December 24</span></p>
     <h2 id="atelier-tracker-title"><span lang="zh-Hant">聖誕老人到哪裡了？</span><span lang="en">Where is Santa?</span></h2>
+  </div>
+  <div class="street-actions">
     <a class="radio-official" href="https://www.noradsanta.org/"><span lang="zh-Hant">前往 NORAD 官方追蹤 ↗</span><span lang="en">Open the official NORAD tracker ↗</span></a>
     <button class="radio-play" type="button" aria-pressed="false" hidden><span lang="zh-Hant">▶ 播放迎賓音</span><span lang="en">▶ Play welcome chime</span></button>
     <audio preload="none" src="assets/campaign/christmas-radio.wav"></audio>
@@ -1100,57 +1261,14 @@ html body.home-issue .christmas-cabinets > a:is(:focus-visible,:hover) {
   button.hidden = false;
 })();
 </script>
-
-</div>
-</div>
-<div class="issue-spread">
-<section class="atelier-film-feature" data-user-content aria-labelledby="atelier-short">
-  <img src="christmas-letter/cover.webp" alt="" width="1600" height="900" loading="lazy">
-  <div class="atelier-copy">
-    <h2 id="atelier-short"><span lang="zh-Hant">聖誕襪裡的信</span><span lang="en">A Letter in the Stocking</span></h2>
-    <p><span lang="zh-Hant">等待出發的時候，先看一個平安夜的故事。</span><span lang="en">While you wait, spend a moment with a Christmas Eve story.</span></p>
-    <a href="christmas-letter/" class="atelier-button" id="christmas-home-feature"><span lang="zh-Hant">播放完整版 →</span><span lang="en">Watch the full film →</span></a>
-    <p><a href="christmas-letter/family-activity.html" hreflang="zh-Hant"><span lang="zh-Hant">五分鐘親子觀影與學習單</span><span lang="en">Family viewing activity and worksheet (Traditional Chinese)</span></a></p>
-  </div>
-</section>
-<section class="atelier-explore christmas-train" data-user-content aria-labelledby="atelier-explore-title">
-  <h2 id="atelier-explore-title"><span lang="zh-Hant">繼續探索</span><span lang="en">Keep exploring</span></h2>
-  <div class="train-windows">
-    <a class="train-window train-future" href="https://mm7382.github.io/future-world/" data-returning-link>
-      <span class="train-scene" aria-hidden="true"></span>
-      <span class="train-label"><img src="assets/campaign/future-lab-m.png" width="25" height="25" alt="" loading="lazy"><span lang="zh-Hant">回來以後</span><span lang="en">Upon Returning</span><span aria-hidden="true">→</span></span>
-    </a>
-    <a class="train-window train-worlds" href="worlds.html">
-      <span class="train-scene" aria-hidden="true"></span>
-      <span class="train-label"><span lang="zh-Hant">AI 自主世界</span><span lang="en">Autonomous AI Worlds</span><span aria-hidden="true">→</span></span>
-    </a>
-  </div>
-</section>
-</div>
-  <nav class="atelier-quicklinks christmas-cabinets" aria-labelledby="atelier-windows-title" data-user-content>
-    <h2 id="atelier-windows-title"><span lang="zh-Hant">挑一扇窗</span><span lang="en">Choose a window</span></h2>
-    <a href="yijian-app.html">
-      <span class="cabinet-art" aria-hidden="true"></span>
-      <div class="atelier-window-label"><span lang="zh-Hant">易見</span><span lang="en">YiJian</span><span aria-hidden="true">→</span></div>
-    </a>
-    <a href="ziwei-app.html">
-      <span class="cabinet-art" aria-hidden="true"></span>
-      <div class="atelier-window-label"><span lang="zh-Hant">時來・紫微</span><span lang="en">Shilai Zi Wei</span><span aria-hidden="true">→</span></div>
-    </a>
-    <a href="learning.html">
-      <span class="cabinet-art" aria-hidden="true"></span>
-      <div class="atelier-window-label"><span lang="zh-Hant">教學分享</span><span lang="en">Learning resources</span><span aria-hidden="true">→</span></div>
-    </a>
-    <a href="journal.html#journal-latest" data-journal-entry>
-      <span class="cabinet-art" aria-hidden="true"></span>
-      <div class="atelier-window-label"><span lang="zh-Hant">學習日誌</span><span lang="en">Learning journal</span><span aria-hidden="true">→</span></div>
-    </a>
-  </nav>
 <details class="atelier-tour atelier-cinema" id="lucy-cinema">
-  <summary data-user-content aria-label="播放 Lucy 導覽">
-    <span class="lucy-marquee" aria-hidden="true">Lucy’s tour</span>
-    <span class="lucy-plaque" aria-hidden="true">Play tour</span>
-    <span class="lucy-close" aria-hidden="true"><span lang="zh-Hant">收起導覽 ↑</span><span lang="en">Close tour ↑</span></span>
+  <summary class="street-service" data-user-content aria-label="播放 Lucy 導覽">
+    <img src="assets/campaign/lucy-tour-poster.webp" width="68" height="68" alt="" loading="lazy">
+    <strong><span lang="zh-Hant">Lucy 導覽</span><span lang="en">Lucy’s tour</span></strong>
+    <span class="street-actions">
+      <span class="street-lucy-open"><span lang="zh-Hant">播放導覽 →</span><span lang="en">Play tour →</span></span>
+      <span class="street-lucy-close"><span lang="zh-Hant">收起導覽 ↑</span><span lang="en">Close tour ↑</span></span>
+    </span>
   </summary>
     <section id="site-tour" aria-labelledby="site-tour-title">
       <h2 id="site-tour-title"><span lang="zh-Hant">Lucy 導覽</span><span lang="en">Lucy’s tour</span></h2>
@@ -1169,19 +1287,22 @@ html body.home-issue .christmas-cabinets > a:is(:focus-visible,:hover) {
       <p class="tour-note" role="status" data-video-error hidden><span lang="zh-Hant">影片暫時無法播放，請再點一次「播放導覽」。</span><span lang="en">The video could not play. Tap “Play tour” to retry.</span></p>
     </section>
 </details>
-<section class="christmas-subscribe-postcard" id="home-journal-subscribe" aria-labelledby="home-journal-subscribe-title" data-user-content>
-  <img src="./assets/campaign/christmas-journal-postcard.webp" width="600" height="330" alt="" loading="lazy" decoding="async">
-  <div class="christmas-subscribe-copy">
+<section class="street-service street-subscribe-row" aria-labelledby="home-journal-subscribe-title" data-user-content>
+  <img src="./assets/campaign/journal-winter-stamp.webp" width="68" height="68" alt="" loading="lazy" decoding="async">
+  <div >
     <h2 id="home-journal-subscribe-title"><span lang="zh-Hant">訂閱日誌</span><span lang="en">Journal updates</span></h2>
     <p><span lang="zh-Hant">有新日誌時，寄一封信通知你。</span><span lang="en">Get an email when a new entry is published.</span></p>
-    <a href="./journal.html?lang=zh-Hant#subscribe" data-journal-subscribe><span lang="zh-Hant">電子郵件訂閱</span><span lang="en">Subscribe by email</span> <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="street-actions">
+    <a class="street-subscribe" href="./journal.html?lang=zh-Hant#subscribe" data-journal-subscribe><span lang="zh-Hant">電子郵件訂閱</span><span lang="en">Subscribe by email</span> <span aria-hidden="true">→</span></a>
   </div>
 </section>
+</div>
     <script>
       (() => {
-        window.addEventListener("load", () => {
-          const header = document.querySelector(".christmas-box-office");
-          const menu = header.querySelector(".box-office-menu");
+        document.addEventListener("DOMContentLoaded", () => {
+          const header = document.querySelector(".street-header");
+          const menu = header.querySelector(".street-menu");
           const nav = header.querySelector(".lab-main-nav");
           nav.id = "box-office-nav";
           menu.hidden = false;
@@ -1200,7 +1321,7 @@ html body.home-issue .christmas-cabinets > a:is(:focus-visible,:hover) {
         const edenReplay = document.getElementById('eden-home-replay');
         const journalLinks = document.querySelectorAll('[data-journal-entry]');
         const journalSubscribe = document.querySelector('[data-journal-subscribe]');
-        const windowLinks = document.querySelectorAll('.christmas-cabinets a:not([data-journal-entry]), .train-worlds');
+        const windowLinks = document.querySelectorAll('.street-cabinets a:not([data-journal-entry]), .train-worlds');
         function updateFeaturedLinks() {
           const lang = /^en/i.test(document.documentElement.lang) ? 'en' : 'zh-Hant';
           christmasFeature.href = 'christmas-letter/?lang=' + lang;
