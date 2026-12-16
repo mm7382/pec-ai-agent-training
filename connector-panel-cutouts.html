@@ -28,6 +28,12 @@ h2{font-size:1.5rem;letter-spacing:-.02em;margin:2.4rem 0 .6rem}
 h3{font-size:1.04rem;margin:1.8rem 0 .4rem;color:#cfe0e6}
 .lede{font-size:1.12rem;color:#d7e3e9;max-width:70ch}
 .card{background:var(--surface);border:1px solid var(--edge);border-radius:14px;padding:18px 20px;margin:1.4rem 0}
+.fit-test{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;border-left:3px solid var(--a);padding-left:14px}
+.fit-test span{flex:1 1 32rem}
+.fit-test div{display:flex;flex-wrap:wrap;gap:6px}
+.fit-test a{padding:12px 8px;background:#142b30;color:var(--a);border-radius:6px;font-size:.9rem;font-weight:600}
+.fit-test a:hover,.fit-test a:focus-visible{color:white;text-decoration:underline}
+@media(max-width:410px){.fit-test a{padding:12px 5px;font-size:.8rem}.fit-test div{gap:4px}}
 .card p{margin:.45rem 0}
 .warn{border-color:#5d4320;background:#191308}
 table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.93rem}
@@ -72,6 +78,11 @@ ul{max-width:74ch}li{margin:.3rem 0}
     </nav>
 
     <p class="lede" data-zh="同樣是 USB-A，面板開孔可能是圓形，也可能是圓角矩形。先找相符的型號，再打開每列的圖面核對尺寸。">A USB-A port can sit in a round hole or a rounded rectangle. Match the part number first, then open the drawing in the source column.</p>
+
+    <div class="fit-test">
+      <span data-zh="圓孔 18 mm、插頭 17 mm，上移 0.4 mm 後再往右移，何時會碰到孔邊？選一個 X 偏移量做 3D 試算。">An 18 mm hole, a 17 mm plug, and a 0.4 mm shift up. How far right before the plug touches the edge? Try an X offset in 3D.</span>
+      <div><a href="./connector-offset-clearance-calculator.html?lang=en#fit=7,18,18,17,17,0,0.4">X = 0 mm</a><a href="./connector-offset-clearance-calculator.html?lang=en#fit=7,18,18,17,17,0.3,0.4">X = 0.3 mm</a><a href="./connector-offset-clearance-calculator.html?lang=en#fit=7,18,18,17,17,0.4,0.4">X = 0.4 mm</a></div>
+    </div>
 
     <div class="card warn">
       <p data-zh="讀圖練習：XLR 和 RJ45 圖上的 19 mm 量的是哪裡？">What does 19 mm measure on the XLR and RJ45 drawings?</p>
