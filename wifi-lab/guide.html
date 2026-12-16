@@ -21,17 +21,53 @@
  .lab-sheet th:nth-child(3){width:16%}
  .lab-sheet .source{margin-top:5mm;border-top:1.3pt solid #142c33;padding-top:2mm}
 }
+
+#seats form{padding:clamp(12px,3vw,24px);background:#17252b;border:1px solid var(--line);border-radius:12px}
+#seats fieldset{border:0;padding:0;margin:0 0 1em;min-width:0}
+#seats legend{font-weight:700;margin-bottom:8px}
+#seats label{display:inline-flex;align-items:center;gap:7px;padding:8px;min-height:44px;cursor:pointer}
+#seats input{margin:0;accent-color:var(--accent);width:19px;height:19px}
+#seats select{font:inherit;color:inherit;border:1px solid #83959b;background:#10181d;padding:6px;border-radius:6px}
+#seats :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#seats output{display:block;color:var(--accent);font-weight:700;margin-top:16px}
+#seats ol{margin:12px 0 0;padding:0}
+#seats li{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 10px;margin:0;padding:7px 0;border-top:1px solid var(--line)}
+#seats li:first-child{color:var(--accent)}
+#seats li span{font-variant-numeric:tabular-nums;white-space:nowrap}
+#seats .note{font-size:15px;color:var(--dim)}
 </style></head><body><header><a href="../index.html?lang=zh-Hant">未來實驗室</a><nav><a href="../field-lab.html">五個免費實驗</a><a href="guide-en.html" lang="en">English</a></nav></header><main><div class="hero"><h1>Wi-Fi 路由器放哪裡最好？</h1><p class="intro">先搬一搬，再決定是否需要添購設備。從虛擬客廳觀察距離、障礙物與頻段如何影響估算收訊，再到真實空間測試。</p><div class="actions"><a class="btn primary" href="./?lang=zh-Hant">免費開啟 Wi-Fi 互動實驗室</a><button class="btn" type="button" onclick="window.print()">列印實驗紀錄</button><a class="btn" href="#classroom">課堂使用</a></div><figure><img src="cover.webp" alt="Wi-Fi 互動客廳與訊號視覺化" width="960" height="409"><figcaption>Wi-Fi 互動實驗室：移動路由器、接收裝置和家具，比較估算訊號。</figcaption></figure></div><section><h2>先掌握三個擺位原則</h2><p>找出兩三個有電源、能連接數據機的位置。可以先試靠近常用裝置的開放式層架，而不是藏在家具後面或遠離使用處。多個房間可先比較中央位置，但也要考慮隔間及建材。<a href="https://support.google.com/googlehome/answer/7183150?hl=zh-Hant">Google 的 Wi-Fi 設備擺放指南</a>提供相關說明。</p><ol><li><strong>縮短距離：</strong>比較原位置與較靠近使用處的位置。</li><li><strong>減少障礙：</strong>試著減少路由器與裝置之間的牆面及大件物品。</li><li><strong>試試兩個頻段：</strong>2.4 GHz 通常傳得較遠，穿越牆面能力較好；5 GHz 在較短距離可能提供更高容量。實際表現仍受裝置、頻道與壅塞影響。<a href="https://www.intel.com/content/www/us/en/products/docs/wireless/2-4-vs-5ghz.html">Intel 的頻段說明</a>。</li></ol></section>
 <section><h2>五分鐘虛擬實驗</h2><ol class="steps"><li><strong>從原始客廳開始。</strong>開啟實驗室，保持筆電和家具不動，選 2.4 GHz，記下估算 dBm。</li><li><strong>先預測再移動。</strong>猜測哪個位置收訊較好，把路由器移過去，再記下新數值。</li><li><strong>只改變頻段。</strong>不移動其他物件，切換到 5 GHz，比較估算數值和熱圖。</li><li><strong>只改變一種材質。</strong>選取家具或牆面材質，固定其他條件，觀察估算收訊與傳播路徑。</li><li><strong>比較候選擺位。</strong>使用「找路由器最佳位置」功能，看看建議是否符合自己的預測。</li></ol><a class="btn primary" href="./?lang=zh-Hant">立即動手實驗</a></section>
 <section><h2>讓比較可以重複驗證</h2><p>每次記錄實驗結果。在此模型中，dBm 越接近零表示接收功率越強；但估算數值不能直接視為實測結果。</p><div class="tablewrap"><table><caption>實驗紀錄表｜請填入自己的結果</caption><thead><tr><th>路由器位置</th><th>頻段</th><th>估算 dBm</th><th>觀察結果</th></tr></thead><tbody><tr><td>原始位置</td><td>2.4 GHz</td><td>_____</td><td>_____</td></tr><tr><td>新位置</td><td>2.4 GHz</td><td>_____</td><td>_____</td></tr><tr><td>同一新位置</td><td>5 GHz</td><td>_____</td><td>_____</td></tr></tbody></table></div><p>較好的位置取決於目標：是改善某台筆電，還是讓整個房間收訊更平均？差異很小時，請用真實設備確認，不要只看模擬排序。</p></section>
 <section><h2>可以用自己的房間平面圖嗎？</h2><p>可以。在實驗室點選<strong>規劃我的空間</strong>，設定尺寸、標記牆面及材質、擺放路由器與接收裝置。平面圖照片不是必填。比較幾個候選位置的估算收訊。</p><p>真實居家環境仍須用同一裝置及設定，在常用房間重複測試訊號、速度與穩定性。此模型呈現距離及簡化障礙物效果，不是實際網路量測，也未模擬頻道壅塞、干擾、繞射或實際吞吐量。</p></section>
+<section id="seats">
+<h2>兩個人在家工作，路由器該放哪裡？</h2>
+<p>筆電留在書桌（P3）。第二個人從右前方（P5）移到窗邊單椅（P4），你會跟著搬路由器嗎？先猜，再勾選 P4、取消 P5 試試。</p>
+<form hidden>
+<fieldset><legend>選擇接收位置</legend>
+<label><input type="checkbox" value="1">P1 沙發左側</label>
+<label><input type="checkbox" value="2">P2 沙發右側</label>
+<label><input type="checkbox" value="3" checked>P3 書桌筆電</label>
+<label><input type="checkbox" value="4">P4 窗邊單椅</label>
+<label><input type="checkbox" value="5" checked>P5 右前方</label>
+</fieldset>
+<label>頻段 <select name="band"><option value="1">5 GHz</option><option value="0">2.4 GHz</option></select></label>
+<output aria-live="polite"></output>
+<ol aria-label="路由器依最弱訊號由強至弱排序"></ol>
+</form>
+<p>每種擺位只看所選位置中最弱的訊號，數值越高越好。5 GHz 下，P3 和 P5 的首選是書櫃頂（−37.5 dBm）。換成 P3 和 P4，電視櫃右側只領先茶几 0.53 dB，值得兩處都實測。</p>
+<p class="note">這是預設房間的接收功率模擬，差距按未四捨五入的數值計算。第六點與茶几上的路由器候選點重疊，這裡只用前五點，實驗室的全室模式仍用六點。本題未計多人分用頻寬及干擾。</p>
+<div class="actions"><a class="btn primary" href="./?lang=zh-Hant">進入 3D 客廳實驗</a>
+<a class="btn" href="https://nbviewer.org/github/mm7382/pec-ai-agent-training/blob/main/teaching/wifi-lab.ipynb">看全部十組雙人結果</a>
+<a class="btn" href="../teaching/wifi-lab.ipynb" download>下載 Python 筆記本（.ipynb）</a></div>
+</section>
+<script type="module" src="seats.mjs"></script>
 <section id="classroom"><h2>給老師與自學者</h2><p>請學生先解釋兩個路由器位置為何可能不同，再只改變一個變因驗證。這是認識無線電傳播的短實驗，不是專業安裝規範。</p><p>由 Michael Chuang 的未來實驗室製作。也可以探索<a href="../field-lab.html">五個免費互動實驗</a>，延伸其他課堂活動。</p><div><h3>可直接給學生的課堂任務</h3><p>將任務複製到學習平台、班級群組或電子郵件。學生可以直接在瀏覽器開啟實驗室，不需要註冊帳號。</p><label for="class-task">任務文字</label><textarea class="class-task" id="class-task" readonly rows="8">Wi-Fi 收訊探究（10–15 分鐘）
 免費實驗指南：https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html?utm_source=classroom&amp;utm_medium=referral&amp;utm_campaign=wifi_placement
 1. 在範例客廳預測一個更好的路由器位置。
 2. 記錄原位置與新位置在 2.4 GHz 的估算收訊（dBm）。
 3. 保持位置不變，切換 5 GHz，記錄差異。
 4. 更換一種牆面或家具材質，說明哪個變因最重要。
-繳交四個觀察結果與一項模型限制。此為模擬估算，不是實際 Wi-Fi 量測；實驗室免登入。</textarea><div class="class-controls"><button class="btn primary" id="copy-class-task" type="button">複製課堂任務</button><button class="btn" type="button" onclick="window.print()">列印實驗紀錄</button></div><p class="class-status" id="copy-class-status" role="status" aria-live="polite"></p><div id="moodle"><h3>教師用 Moodle 題庫</h3><p>實驗後用四題練習判讀訊號、控制變因與比較全室收訊。公開檔含答案和各選項的解說。請在 Moodle 題庫選「匯入」→「Moodle XML」，先預覽四題再指派給學生。</p><a class="btn" href="wifi-quiz-zh-Hant.xml" download>下載 Moodle 四題練習（XML）</a></div><p class="print-url">指南與線上實驗： <a href="guide.html">https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html</a></p></div></section></main><footer><p>教學模擬，非經校準的 RF 場勘量測。</p><p>延伸閱讀：上文的 Google Nest 擺位指南與 Intel 頻段說明。模擬假設及材質參考資料亦可在實驗室中查看。</p></footer><script defer src="../assets/site-analytics.js"></script><script>
+繳交四個觀察結果與一項模型限制。此為模擬估算，不是實際 Wi-Fi 量測；實驗室免登入。</textarea><div class="class-controls"><button class="btn primary" id="copy-class-task" type="button">複製課堂任務</button><button class="btn" type="button" onclick="window.print()">列印實驗紀錄</button></div><p class="class-status" id="copy-class-status" role="status" aria-live="polite"></p><p><a href="#seats">延伸實驗 · 比較兩個工作位置</a></p><div id="moodle"><h3>教師用 Moodle 題庫</h3><p>實驗後用四題練習判讀訊號、控制變因與比較全室收訊。公開檔含答案和各選項的解說。請在 Moodle 題庫選「匯入」→「Moodle XML」，先預覽四題再指派給學生。</p><a class="btn" href="wifi-quiz-zh-Hant.xml" download>下載 Moodle 四題練習（XML）</a></div><p class="print-url">指南與線上實驗： <a href="guide.html">https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html</a></p></div></section></main><footer><p>教學模擬，非經校準的 RF 場勘量測。</p><p>延伸閱讀：上文的 Google Nest 擺位指南與 Intel 頻段說明。模擬假設及材質參考資料亦可在實驗室中查看。</p></footer><script defer src="../assets/site-analytics.js"></script><script>
 (()=>{const copy=document.getElementById('copy-class-task'),task=document.getElementById('class-task'),status=document.getElementById('copy-class-status');if(!copy||!task||!status)return;const en=document.documentElement.lang==='en';copy.addEventListener('click',async()=>{try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(task.value);status.textContent=en?'Copied. Paste into your class or LMS.':'已複製，可貼到班級群組或教學平台。'}catch{task.focus();task.select();status.textContent=en?'Selected. Copy the text manually.':'已選取文字，請手動複製。'}})})();
 </script>
 <article class="lab-sheet">
