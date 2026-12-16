@@ -779,6 +779,60 @@ html body.home-issue .christmas-welcome .issue-contents a.atelier-button small {
   html body.home-issue .christmas-welcome .atelier-copy p {padding-top:.55rem;margin-top:.6rem;font-size:.89rem}
 }
 </style>
+<style id="christmas-radio-layout">
+html body.home-issue .atelier-tracker.christmas-radio {
+  overflow:hidden;
+  display:grid;
+  background:#10201e;
+  color:#fff1d4;
+  border:1px solid #a47c46;
+  border-radius:8px;
+}
+.christmas-radio .radio-photo {
+  width:100%;
+  height:auto;
+  aspect-ratio:1.65;
+  object-fit:cover;
+  object-position:center 52%;
+}
+.christmas-radio .radio-copy {padding:clamp(14px,2vw,28px);min-width:0}
+.christmas-radio .radio-date {
+  color:#f5cf8b;
+  font-size:.82rem;
+  border-bottom:1px solid #94743e;
+  padding-bottom:8px;
+  margin:0 0 12px;
+}
+html body.home-issue .atelier-tracker.christmas-radio h2 {
+  color:#fff1d4;
+  font-size:clamp(1.35rem,2.6vw,2.25rem);
+  margin:0 0 12px;
+}
+.christmas-radio .radio-official,.christmas-radio .radio-play {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  width:100%;
+  padding:.55em .7em;
+  font:inherit;
+  font-size:.9rem;
+  text-align:center;
+  border:1px solid #d6ae65;
+  border-radius:6px;
+  color:#fff4dd;
+  background:#681c28;
+  text-decoration:none;
+}
+.christmas-radio .radio-play {margin-top:8px;background:transparent;color:#ffda99;cursor:pointer}
+.christmas-radio .radio-play[hidden],.christmas-radio .radio-status[hidden] {display:none}
+.christmas-radio :is(a,button):focus-visible {outline:2px solid #ffdfa1;outline-offset:2px}
+.christmas-radio .radio-status {font-size:.8rem;margin:8px 0 0}
+@media (min-width:641px) and (max-width:940px) {
+  html body.home-issue .atelier-tracker.christmas-radio {grid-template-columns:1.12fr 1fr;align-items:center}
+  .christmas-radio .radio-photo {height:100%}
+}
+</style>
 </head>
 <body class="cinema atelier atelier-index home-issue"><header class="lab-header christmas-box-office">
   <a class="bo-ticket-link" data-user-content href="journal.html#subscribe"><span lang="zh-Hant">訂閱日誌</span><span lang="en">Subscribe</span></a>
@@ -878,18 +932,47 @@ html body.home-issue .christmas-welcome .issue-contents a.atelier-button small {
   </nav>
 </div>
 <div class="issue-side">
-<section class="atelier-tracker" data-user-content aria-labelledby="atelier-tracker-title">
-  <figure><img width="1536" height="1024" src="assets/campaign/christmas-globe.webp" alt="" loading="lazy"><figcaption><span lang="zh-Hant">地球儀為視覺示意</span><span lang="en">Illustrative globe</span></figcaption></figure>
-  <div class="atelier-copy">
-    <p class="atelier-eyebrow"><span lang="zh-Hant">平安夜追蹤專區</span><span lang="en">Christmas Eve tracker</span></p>
+<section class="atelier-tracker christmas-radio" data-user-content aria-labelledby="atelier-tracker-title">
+  <img class="radio-photo" src="assets/campaign/christmas-radio.webp" width="1200" height="800" loading="lazy" alt="">
+  <div class="radio-copy">
+    <p class="radio-date"><span lang="zh-Hant">平安夜廣播室　｜　12 月 24 日</span><span lang="en">Christmas Eve Radio · December 24</span></p>
     <h2 id="atelier-tracker-title"><span lang="zh-Hant">聖誕老人到哪裡了？</span><span lang="en">Where is Santa?</span></h2>
-    <div class="atelier-tracker-date"><strong><span lang="zh-Hant">官方追蹤</span><span lang="en">NORAD tracking</span></strong><span><span lang="zh-Hant">12 月 24 日</span><span lang="en">December 24</span></span></div>
-    <p><span lang="zh-Hant">平安夜，一起跟著雪橇環遊世界。</span><span lang="en">Follow the sleigh around the world on Christmas Eve.</span></p>
-    <a href="https://www.noradsanta.org/" class="atelier-button" data-user-content><span lang="zh-Hant">前往 NORAD 官方追蹤 ↗</span><span lang="en">Open the official NORAD tracker ↗</span></a>
-    <small><span lang="zh-Hant">即時位置以 NORAD 官網為準</span><span lang="en">Live location is available on the official NORAD site.</span></small>
+    <a class="radio-official" href="https://www.noradsanta.org/"><span lang="zh-Hant">前往 NORAD 官方追蹤 ↗</span><span lang="en">Open the official NORAD tracker ↗</span></a>
+    <button class="radio-play" type="button" aria-pressed="false" hidden><span lang="zh-Hant">▶ 播放迎賓音</span><span lang="en">▶ Play welcome chime</span></button>
+    <audio preload="none" src="assets/campaign/christmas-radio.wav"></audio>
+    <p class="radio-status" role="status" hidden><span lang="zh-Hant">迎賓音暫時無法播放。</span><span lang="en">The welcome chime is unavailable.</span></p>
   </div>
-
 </section>
+<script>
+(() => {
+  const radio = document.querySelector('.christmas-radio');
+  const player = radio.querySelector('audio');
+  const button = radio.querySelector('button');
+  const status = radio.querySelector('.radio-status');
+  const updateButton = playing => {
+    button.setAttribute('aria-pressed', String(playing));
+    button.querySelector('[lang="zh-Hant"]').textContent = playing ? '■ 停止迎賓音' : '▶ 播放迎賓音';
+    button.querySelector('[lang="en"]').textContent = playing ? '■ Stop welcome chime' : '▶ Play welcome chime';
+  };
+  for (const event of ['pause', 'ended']) player.addEventListener(event, () => updateButton(false));
+  player.addEventListener('playing', () => updateButton(true));
+  player.addEventListener('error', () => { status.hidden = false; updateButton(false); });
+  button.addEventListener('click', async () => {
+    status.hidden = true;
+    if (!player.paused) {
+      player.pause();
+      player.currentTime = 0;
+      return;
+    }
+    try { await player.play(); }
+    catch (error) {
+      if (error.name !== 'AbortError') status.hidden = false;
+      updateButton(false);
+    }
+  });
+  button.hidden = false;
+})();
+</script>
 
 </div>
 </div>
