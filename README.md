@@ -6,6 +6,13 @@ Try A and B before revealing C. Two router positions give the laptop the same re
 [Print the student worksheet](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#classroom) · [列印學生實驗單](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#classroom)  
 In 10–15 minutes, change the router position, band and material one at a time. Use four readings to defend a choice. 學生掃碼進入同一個範例客廳，用四筆模擬讀值判斷哪項改變影響最大，並說明一項模型限制。
 
+**[Two people, one router](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#seats) · [兩人共用 Wi-Fi，路由器放哪裡？](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#seats)**  
+Keep one person at the desk. Move the other to the window. Compare the weaker of the two readings at each router location. Which spot wins? 一人留在書桌，另一人移到窗邊。每個擺位只看兩人中較弱的讀值，哪裡最高？點選座位試試看。
+
+[Run in JupyterLite ／ 免安裝用 Python 驗算](https://jupyter.org/try-jupyter/lab/?fromURL=https://raw.githubusercontent.com/mm7382/pec-ai-agent-training/b1bd58a501541e7eadc5c049552a89e7eeb4c102/teaching/wifi-lab.ipynb)  
+If prompted, choose **Python (Pyodide)**. Click the notebook title inside the page, then **Run → Run All Cells**. In the second code cell, change `[3, 5]` to `[3, 4]` and press **Ctrl+Enter**.  
+若跳出核心選單，選 **Python (Pyodide)**。點一下內文標題，再選 **Run → Run All Cells**。把第二格程式的 `[3, 5]` 改成 `[3, 4]`，按 **Ctrl+Enter**，看看第一名換了沒。
+
 **[Plan your own Wi-Fi room / 自訂 Wi-Fi 平面規劃](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en&mode=plan)** — Upload a floor-plan image locally, trace walls, compare 2.4/5 GHz direct-path estimates, test router spots and export planning data. [繁中規劃模式](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant&mode=plan)。教學估算，需以現場量測確認。
 
 **[Five free hands-on labs for curious minds](https://mm7382.github.io/pec-ai-agent-training/field-lab-en.html) · [五個未來實驗](https://mm7382.github.io/pec-ai-agent-training/field-lab.html)** — engineering challenges, AI observations and interactive fiction, with a printable discussion guide for educators and direct links for editors.
