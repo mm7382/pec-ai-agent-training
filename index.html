@@ -1081,6 +1081,95 @@ html body.atelier #lucy-cinema > summary.street-service {justify-items:start;tex
   html body.home-issue header.street-header > .site-language-bar button {min-width:40px}
 }
 </style>
+<link rel="preload" as="image" href="assets/campaign/future-lab-christmas-letter.webp">
+<style id="christmas-letter-campaign">
+html body.home-issue {--street-paper:#f6ead8;--street-red:#671d26;--street-ink:#3d281e;--street-line:#b69a70;background:#f6ead8}
+html.sunlit body.home-issue.atelier header.street-header.lab-header {background:#f6ead8!important;border-bottom-color:#bd9d7480!important}
+body.home-issue .letter-story {
+  background:#f6ead8 url("assets/campaign/future-lab-christmas-letter.webp") center top / 100% 100% no-repeat;
+  margin-inline:auto;
+  max-width:1550px;
+  padding-bottom:clamp(25px,4vw,58px);
+}
+body.home-issue .letter-story .street-hero {
+  display:grid;min-height:clamp(340px,32vw,490px);align-items:center;background:none;color:#671d26;
+}
+.letter-story .street-hero::after {display:none}
+.letter-story .street-hero .street-copy {
+  padding:clamp(36px,5vw,74px) 0;width:min(1120px,88%);padding-inline-start:49%;margin-inline:auto
+}
+.letter-story .street-hero h1 {
+  color:#671d26;font-size:clamp(2.5rem,5.7vw,6.25rem);font-weight:700;line-height:1.08;
+  letter-spacing:.015em;text-wrap:balance;
+}
+.letter-story .street-hero p {color:#4d3228;font-size:clamp(.94rem,1.3vw,1.14rem);margin:.75rem 0 1.2rem}
+.letter-story .street-cta {
+  background:#fff6e2;color:#5c1721;border:1px solid #8e5050;border-radius:999px
+}
+.letter-story .street-body {width:min(1120px,86%)}
+.letter-story .street-body #home-highlights {
+  grid-template-columns:minmax(0,.74fr) minmax(0,1.55fr);
+  gap:clamp(20px,4vw,64px);padding:0 0 clamp(22px,4vw,50px);
+  border:0;align-items:center;
+}
+.letter-story #home-highlights > img {
+  grid-column:2;grid-row:1;aspect-ratio:1.95;object-fit:cover;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 97%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 97%,transparent);
+}
+.letter-story #home-highlights .atelier-copy {grid-column:1;grid-row:1;padding-left:clamp(5px,2.4vw,34px)}
+.letter-story #home-highlights h2 {font-size:clamp(1.4rem,3.05vw,3rem)}
+.letter-story #home-highlights p {max-width:28ch}
+.letter-story #home-highlights p a {color:#63212a;text-decoration:underline;text-underline-offset:4px}
+.letter-story .street-explore {padding:0}
+.letter-story .street-explore h2 {
+  font-size:clamp(1.05rem,1.6vw,1.5rem);margin:0 0 12px;
+}
+.letter-story .street-destinations {display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,3vw,36px)}
+.letter-story .street-destinations > a {
+  width:min(75%,780px);display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);
+  align-items:center;gap:clamp(12px,4vw,55px);justify-self:start;
+}
+.letter-story .street-destinations > a:nth-child(2) {
+  justify-self:end;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);
+}
+.letter-story .street-destinations > a:nth-child(2) > img {grid-column:2;grid-row:1}
+.letter-story .street-destinations > a > img {
+  border:5px solid #fff5df;aspect-ratio:2.25;object-fit:cover;
+  box-shadow:0 8px 16px #4b2a1933;transform:rotate(-2deg);
+}
+.letter-story .street-destinations > a:nth-child(2) > img {transform:rotate(2deg)}
+.letter-story .street-destinations a > span {
+  background:#fff0dabb;color:#661e28;border:0;padding:.4em .6em;border-radius:3px;
+  font-family:Georgia,"Songti TC",serif;font-size:clamp(1.1rem,2.3vw,2.15rem);line-height:1.16;
+}
+.letter-story .street-destinations a:hover > span {text-decoration:underline;text-underline-offset:4px}
+.letter-story .letter-signoff {display:flex;justify-content:end;margin:26px 0 0}
+.letter-story .letter-signoff a {color:#621b27;background:#fff3e1;padding:.55em .75em;font-weight:700;text-underline-offset:4px}
+.street-body.letter-index {margin-top:clamp(15px,3vw,44px)}
+.letter-index .street-shortcuts a {border-inline-end:0}
+.letter-index .street-shortcuts {gap:2px}
+.letter-index .street-cabinets > a {column-gap:5px}
+@media(max-width:760px){
+ .letter-story .street-hero .street-copy {padding-inline-start:46%}
+ .letter-story .street-destinations > a {width:86%}
+}
+@media(max-width:600px){
+ body.home-issue .letter-story {background-size:100% 100%;padding-bottom:25px}
+ body.home-issue .letter-story .street-hero {min-height:0;align-items:end}
+ .letter-story .street-hero .street-copy {width:84%;padding:clamp(235px,74vw,345px) 0 22px 9%;margin-inline:auto}
+ .letter-story .street-hero h1 {font-size:clamp(2rem,8vw,3.1rem);max-width:11em}
+ .letter-story .street-hero p {margin:.55rem 0 .8rem;max-width:23em;font-size:.88rem}
+ .letter-story .street-body {width:84%}
+ .letter-story .street-body #home-highlights {display:flex;flex-direction:column;gap:11px;align-items:stretch;padding-bottom:24px}
+ .letter-story #home-highlights > img {order:2;aspect-ratio:1.65}
+ .letter-story #home-highlights .atelier-copy {padding:0 0 0 7%}
+ .letter-story #home-highlights .atelier-copy p {margin:.3rem 0}
+ .letter-story .street-destinations > a,.letter-story .street-destinations > a:nth-child(2) {width:100%;gap:8px}
+ .letter-story .street-destinations a > span {font-size:1rem;padding:.4em .2em}
+ .letter-story .street-destinations a .street-m {width:17px;height:17px}
+}
+</style>
 </head>
 <body class="cinema atelier atelier-index home-issue"><header class="lab-header street-header">
   <a href="index.html" class="lab-brand">未來實驗室</a>
@@ -1140,12 +1229,12 @@ html body.atelier #lucy-cinema > summary.street-service {justify-items:start;tex
 </nav>
 </header>
 <main>
+<div class="letter-story">
 <section class="street-hero" aria-labelledby="atelier-title" data-user-content>
-  <img src="assets/campaign/future-lab-winter-street.webp" width="1536" height="1024" alt="" fetchpriority="high">
   <div class="street-copy">
-    <h1 id="atelier-title"><span lang="zh-Hant">我看見的未來，<br>邀你一起走進來。</span><span lang="en">Come explore<br>the future I see.</span></h1>
-    <p><span lang="zh-Hant">故事、影像與 AI 實驗，帶你走進不同的未來。</span><span lang="en">Discover possible futures through stories, films and AI experiments.</span></p>
-    <a class="street-cta" href="#home-highlights"><span lang="zh-Hant">探索作品 →</span><span lang="en">Explore the work →</span></a>
+    <h1 id="atelier-title"><span lang="zh-Hant">未來，<br>寄來一封信。</span><span lang="en">A letter<br>from the future.</span></h1>
+    <p><span lang="zh-Hant">從一個平安夜的故事出發。</span><span lang="en">It begins with a Christmas Eve story.</span></p>
+    <a class="street-cta" href="#home-highlights"><span lang="zh-Hant">拆開故事 →</span><span lang="en">Open the story →</span></a>
   </div>
 </section>
 <div class="street-body">
@@ -1153,7 +1242,7 @@ html body.atelier #lucy-cinema > summary.street-service {justify-items:start;tex
   <img src="christmas-letter/cover.webp" alt="" width="1600" height="900" loading="lazy">
   <div class="atelier-copy">
     <h2 id="atelier-short"><span lang="zh-Hant">聖誕襪裡的信</span><span lang="en">A Letter in the Stocking</span></h2>
-    <p><span lang="zh-Hant">一封還沒送出的信，讓一家人在平安夜重新靠近。</span><span lang="en">An unsent letter brings a family closer on Christmas Eve.</span></p>
+    <p><span lang="zh-Hant">一個發生在平安夜的無對白短片。</span><span lang="en">A wordless short film set on Christmas Eve.</span></p>
     <a href="christmas-letter/" class="atelier-button" id="christmas-home-feature"><span lang="zh-Hant">播放完整版 →</span><span lang="en">Watch the full film →</span></a>
     <p><a href="christmas-letter/family-activity.html" hreflang="zh-Hant"><span lang="zh-Hant">五分鐘親子觀影與學習單</span><span lang="en">Family viewing activity and worksheet (Traditional Chinese)</span></a></p>
   </div>
@@ -1171,6 +1260,10 @@ html body.atelier #lucy-cinema > summary.street-service {justify-items:start;tex
     </a>
   </div>
 </section>
+<p class="letter-signoff"><a href="journal.html#subscribe" data-journal-subscribe><span lang="zh-Hant">訂閱日誌 →</span><span lang="en">Journal updates →</span></a></p>
+</div>
+</div>
+<div class="street-body letter-index">
   <nav class="street-shortcuts" aria-label="首頁精選" data-user-content>
     <a href="journal-one-message.html" class="atelier-button fl-zh" data-user-content>
       <img src="assets/letters/lucy-2150.webp" width="80" height="80" alt="">
@@ -1287,16 +1380,7 @@ html body.atelier #lucy-cinema > summary.street-service {justify-items:start;tex
       <p class="tour-note" role="status" data-video-error hidden><span lang="zh-Hant">影片暫時無法播放，請再點一次「播放導覽」。</span><span lang="en">The video could not play. Tap “Play tour” to retry.</span></p>
     </section>
 </details>
-<section class="street-service street-subscribe-row" aria-labelledby="home-journal-subscribe-title" data-user-content>
-  <img src="./assets/campaign/journal-winter-stamp.webp" width="68" height="68" alt="" loading="lazy" decoding="async">
-  <div >
-    <h2 id="home-journal-subscribe-title"><span lang="zh-Hant">訂閱日誌</span><span lang="en">Journal updates</span></h2>
-    <p><span lang="zh-Hant">有新日誌時，寄一封信通知你。</span><span lang="en">Get an email when a new entry is published.</span></p>
-  </div>
-  <div class="street-actions">
-    <a class="street-subscribe" href="./journal.html?lang=zh-Hant#subscribe" data-journal-subscribe><span lang="zh-Hant">電子郵件訂閱</span><span lang="en">Subscribe by email</span> <span aria-hidden="true">→</span></a>
-  </div>
-</section>
+
 </div>
     <script>
       (() => {
@@ -1320,14 +1404,14 @@ html body.atelier #lucy-cinema > summary.street-service {justify-items:start;tex
         const christmasFeature = document.getElementById('christmas-home-feature');
         const edenReplay = document.getElementById('eden-home-replay');
         const journalLinks = document.querySelectorAll('[data-journal-entry]');
-        const journalSubscribe = document.querySelector('[data-journal-subscribe]');
+        const journalSubscribe = document.querySelectorAll('[data-journal-subscribe], .letter-signoff a');
         const windowLinks = document.querySelectorAll('.street-cabinets a:not([data-journal-entry]), .train-worlds');
         function updateFeaturedLinks() {
           const lang = /^en/i.test(document.documentElement.lang) ? 'en' : 'zh-Hant';
           christmasFeature.href = 'christmas-letter/?lang=' + lang;
           edenReplay.href = lang === 'en' ? 'eden-decision-replay-en.html?lang=en' : 'eden-decision-replay.html?lang=zh-Hant';
           journalLinks.forEach(link => { link.href = 'journal.html?lang=' + lang + '#journal-latest'; });
-          journalSubscribe.href = 'journal.html?lang=' + lang + '#subscribe';
+          journalSubscribe.forEach(link => { link.href = 'journal.html?lang=' + lang + '#subscribe'; });
           for (const link of windowLinks) {
             const url = new URL(link.href);
             url.searchParams.set('lang', lang);
