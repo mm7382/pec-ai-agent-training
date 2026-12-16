@@ -889,6 +889,68 @@ html body.home-issue .christmas-train a.train-window:is(:hover,:focus-visible) {
 }
 .christmas-train .train-window:hover .train-scene {filter:brightness(1.1)}
 </style>
+<style id="christmas-cabinets-layout">
+html body.home-issue nav.christmas-cabinets {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(6px,1vw,14px);
+  padding:clamp(10px,2vw,21px);
+  background:linear-gradient(#152c22,#102219);
+  color:#ffebbd;
+  border:1px solid #9b7848;
+  border-radius:8px;
+}
+html body.home-issue .christmas-cabinets h2 {
+  grid-column:1/-1;
+  margin:0 0 .35rem;
+  color:#ffebbd;
+  font-family:Georgia,"Songti TC",serif;
+  font-size:clamp(1.2rem,3vw,1.85rem);
+  text-align:center;
+}
+html body.home-issue .christmas-cabinets > a {
+  display:grid;
+  grid-template-rows:auto 1fr;
+  min-width:0;
+  gap:0;
+  padding:0;
+  overflow:hidden;
+  border:1px solid #a9844e;
+  border-radius:5px;
+  background:#542c1f;
+  color:#421e1b;
+  text-decoration:none;
+}
+.christmas-cabinets .cabinet-art {
+  display:block;
+  width:100%;
+  aspect-ratio:3 / 2;
+  background:#3d2517 url("assets/campaign/christmas-cabinets.webp") 0 0 / 200% 200% no-repeat;
+}
+.christmas-cabinets a:nth-of-type(2) .cabinet-art {background-position:100% 0}
+.christmas-cabinets a:nth-of-type(3) .cabinet-art {background-position:0 100%}
+.christmas-cabinets a:nth-of-type(4) .cabinet-art {background-position:100% 100%}
+html body.home-issue .christmas-cabinets .atelier-window-label {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:.45em;
+  padding:.4rem;
+  min-height:44px;
+  text-align:center;
+  font-weight:700;
+  line-height:1.25;
+  background:linear-gradient(#f7e5bb,#d8a964);
+}
+html body.home-issue .christmas-cabinets > a:is(:focus-visible,:hover) {
+  outline:2px solid #ffe0a2;
+  outline-offset:2px;
+}
+@media(max-width:640px) {
+  html body.home-issue nav.christmas-cabinets {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .christmas-cabinets .atelier-window-label {font-size:.85rem}
+}
+</style>
 </head>
 <body class="cinema atelier atelier-index home-issue"><header class="lab-header christmas-box-office">
   <a class="bo-ticket-link" data-user-content href="journal.html#subscribe"><span lang="zh-Hant">訂閱日誌</span><span lang="en">Subscribe</span></a>
@@ -1056,22 +1118,22 @@ html body.home-issue .christmas-train a.train-window:is(:hover,:focus-visible) {
   </div>
 </section>
 </div>
-  <nav class="atelier-quicklinks atelier-windows" aria-labelledby="atelier-windows-title" data-user-content>
+  <nav class="atelier-quicklinks christmas-cabinets" aria-labelledby="atelier-windows-title" data-user-content>
     <h2 id="atelier-windows-title"><span lang="zh-Hant">挑一扇窗</span><span lang="en">Choose a window</span></h2>
     <a href="yijian-app.html">
-      <img src="assets/campaign/yijian.webp" alt="" width="320" height="180" loading="lazy">
+      <span class="cabinet-art" aria-hidden="true"></span>
       <div class="atelier-window-label"><span lang="zh-Hant">易見</span><span lang="en">YiJian</span><span aria-hidden="true">→</span></div>
     </a>
     <a href="ziwei-app.html">
-      <img src="assets/campaign/ziwei-chart-real.webp" alt="" width="320" height="180" loading="lazy">
+      <span class="cabinet-art" aria-hidden="true"></span>
       <div class="atelier-window-label"><span lang="zh-Hant">時來・紫微</span><span lang="en">Shilai Zi Wei</span><span aria-hidden="true">→</span></div>
     </a>
     <a href="learning.html">
-      <img src="assets/learning/sculta/tray-isometric.png" alt="" width="320" height="180" loading="lazy">
+      <span class="cabinet-art" aria-hidden="true"></span>
       <div class="atelier-window-label"><span lang="zh-Hant">教學分享</span><span lang="en">Learning resources</span><span aria-hidden="true">→</span></div>
     </a>
     <a href="journal.html#journal-latest" data-journal-entry>
-      <img src="assets/journal/turing-test/night-train.webp" alt="" width="320" height="180" loading="lazy">
+      <span class="cabinet-art" aria-hidden="true"></span>
       <div class="atelier-window-label"><span lang="zh-Hant">學習日誌</span><span lang="en">Learning journal</span><span aria-hidden="true">→</span></div>
     </a>
   </nav>
@@ -1132,7 +1194,7 @@ html body.home-issue .christmas-train a.train-window:is(:hover,:focus-visible) {
         const edenReplay = document.getElementById('eden-home-replay');
         const journalLinks = document.querySelectorAll('[data-journal-entry]');
         const journalSubscribe = document.querySelector('[data-journal-subscribe]');
-        const windowLinks = document.querySelectorAll('.atelier-windows a:not([data-journal-entry]), .train-worlds');
+        const windowLinks = document.querySelectorAll('.christmas-cabinets a:not([data-journal-entry]), .train-worlds');
         function updateFeaturedLinks() {
           const lang = /^en/i.test(document.documentElement.lang) ? 'en' : 'zh-Hant';
           christmasFeature.href = 'christmas-letter/?lang=' + lang;
