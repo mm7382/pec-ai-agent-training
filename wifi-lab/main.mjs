@@ -214,7 +214,9 @@ function language(){
 
  $('lang').textContent=tr('EN','繁中');document.title=document.querySelector('h1').textContent+' | Future Lab'
 }
+let originalPending=false
 function update(){
+ originalPending=false
  if(stage.classList.contains('original'))$('clearRoom').click()
 
  report=signal(...points,band,mat,true)
@@ -380,7 +382,7 @@ function canReturn(){
 }
 function syncMode(){
  $('front').hidden=!world||!canReturn()||(!rotated&&view===0&&!flatMode)
- $('clearRoom').hidden=!$('clean').naturalWidth
+ $('clearRoom').hidden=!flatMode&&!$('clean').naturalWidth
  const mode=flatMode?3:view
  stage.dataset.kind=mode
  stage.dataset.photo=view===0&&canPhoto()&&!rotated?'yes':'no'
@@ -715,7 +717,21 @@ tags.forEach((tag,i)=>tag.onkeydown=e=>{
 })
 function wire(){
  $('front').onclick=()=>preset(0)
- $('clearRoom').onclick=()=>{
+ $('clearRoom').onclick=async()=>{
+   const img=$('clean'),button=$('clearRoom')
+   if(!img.naturalWidth){
+    originalPending=true;button.disabled=true
+    announce(tr('正在載入原圖…','Loading room image…'))
+    try{
+     if(!img.hasAttribute('src')||img.complete)img.src=img.dataset.src
+     await img.decode()
+     if(!originalPending)return
+     announce('')
+    }catch{
+     if(originalPending)announce(tr('原圖載入失敗，仍可操作平面圖。','Image unavailable. The floor plan still works.'))
+     return
+    }finally{originalPending=false;button.disabled=false}
+   }
    const showing=stage.classList.toggle('original')
    $('clearRoom').textContent=showing?tr('回到模擬','Back to simulation'):tr('看原圖','Original room')
    $('clearRoom').setAttribute('aria-pressed',String(showing))
@@ -769,15 +785,21 @@ let generation=0
 async function initGraphics(){
  const my=++generation
  reason2d='pending';status()
- let step='module'
+ let step='webgl'
  const timer=setTimeout(()=>{if(my===generation){generation++;fallback('timeout')}},5500)
  try{
+  // A flat-only browser needs neither Three.js nor the photographic overlays.
+  const c=$('scene')
+  if(!c.getContext('webgl2',{alpha:true,antialias:true}))throw Error('WebGL2')
+  step='module'
+  for(const id of ['lounge','hardware','clean','angle','overhead']){
+   const img=$(id)
+   if(img.dataset.src&&!img.hasAttribute('src'))img.src=img.dataset.src
+  }
   const lib=await loadGraphics()
   if(my!==generation)return
   ;({T,furnished,vec}=lib)
   step='webgl'
-  const c=$('scene')
-  if(!c.getContext('webgl2',{alpha:true,antialias:true}))throw Error('WebGL2')
   renderer=new T.WebGLRenderer({canvas:c,alpha:true,antialias:true,powerPreference:'high-performance'})
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28
