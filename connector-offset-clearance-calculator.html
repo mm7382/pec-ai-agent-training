@@ -18,7 +18,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"3D Connector Lab","url":"https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html","applicationCategory":"DesignApplication","operatingSystem":"Web","inLanguage":["en","zh-Hant"],"image":"https://mm7382.github.io/pec-ai-agent-training/fit-studio/preview.jpg","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}</script>
   <link rel="icon" href="./favicon.svg">
-  <script defer src="./assets/site-analytics.js"></script>
+  <script>
+if (window.self !== window.top && new URLSearchParams(location.search).get('embed') === '1') {
+  document.documentElement.dataset.embedded = 'true';
+}
+</script>
   <style>
 .dimSource{margin:6px 0 0;font:500 13px/1.5 ui-monospace,monospace;color:#9fb6c4}
 .dimSource a{color:#6ef1c4}
@@ -141,10 +145,22 @@ main{width:95%}nav{gap:12px;min-height:59px;font-size:.81rem}.logo span{display:
 #fitWarning span{flex:1 1 320px}#useCurrent{border-color:#9b7239;min-height:42px}
 .caseActions{display:flex;flex-wrap:wrap;gap:8px}#caseURL{width:100%;margin-top:10px;padding:9px}#caseNotice:not(:empty){margin-top:10px;color:var(--a)}#copyFit{color:var(--a)}#cases button{min-height:42px}#cases .pad{font-size:.92rem}.toolrow a:hover{text-decoration:underline}
 #fitLibrary{border-top:1px solid #344b59;margin-top:18px;padding-top:16px}#fitLibrary h3{margin:0 0 12px;font-size:1rem;color:#eff7fa}.library-entry{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.library-entry label{font-size:.82rem}.library-entry input{min-width:130px;flex:1;padding:9px}.library-note{color:#a9bdc7;font-size:.82rem;line-height:1.5}.library-rows{display:grid;gap:6px;margin:12px 0}.library-case{display:grid;grid-template-columns:minmax(100px,1fr) auto auto auto;align-items:center;gap:8px;background:#122029;border:1px solid #304551;padding:8px;border-radius:7px}.library-case strong{overflow-wrap:anywhere;font-size:.88rem}.library-case small{display:block;color:#a9bdc7}.library-case b{white-space:nowrap;font-size:.86rem;font-variant-numeric:tabular-nums}.library-case button{font-size:.8rem;padding:5px 8px}#libStatus{margin-top:8px;color:var(--a);font-size:.88rem}#libCsv{color:var(--a)}@media(max-width:480px){.library-case{grid-template-columns:minmax(0,1fr) auto}.library-case button{min-width:0}.library-entry label{width:100%}}
+
+#embed-bar{display:none}
+#embed-code{width:100%;min-height:7rem;margin-top:.65rem;font:13px/1.5 ui-monospace,monospace}
+#embed-status{min-height:1.5em;margin:.45rem 0 0}
+#embed-guide button{min-height:44px}
+html[data-embedded] nav,html[data-embedded] .drawers,html[data-embedded] .toolrow{display:none}
+html[data-embedded] #embed-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;line-height:1.35;margin:8px 0 12px}
+#embed-bar a{min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:.22em}
 </style>
 </head>
 <body>
   <main><nav><a class="logo" href="./index.html?lang=en"><svg viewBox="0 0 40 40" width="32" fill="currentColor" aria-hidden="true"><path d="M3 32 16 7h8L11 32zm12 0L28 7h8L23 32zm12 0 9-17v17z"/></svg><span>FUTURE LAB</span></a><h1 data-zh="3D 接頭試裝台">3D Connector Lab</h1><a href="./connector-panel-cutouts.html?lang=en" data-zh="開孔速查表">Cutout sizes</a><a href="#references" data-zh="實物參考">References</a><a id="switch-lang" lang="zh-Hant" href="?lang=zh-Hant">繁中</a></nav>
+<div id="embed-bar">
+  <strong data-zh="未來實驗室 · 3D 接頭試裝台">Future Lab · 3D Connector Lab</strong>
+  <a href="./connector-offset-clearance-calculator.html?lang=en&amp;utm_source=partner_embed&amp;utm_medium=referral&amp;utm_campaign=fit_widget" target="_blank" rel="noopener" data-zh="開啟完整工具 ↗">Open the full tool ↗</a>
+</div>
 <div id="fitWarning" hidden tabindex="-1">
 <span role="alert" data-zh="無法讀取分享連結。畫面保留原本的尺寸。請取得完整連結，或確認使用畫面上的數值後再儲存、分享或匯出。">The shared dimensions could not be loaded. The values on screen are unchanged. Get the complete link or confirm these values before saving, sharing or exporting.</span>
 <button id="useCurrent" type="button" data-zh="使用畫面上的數值">Use values on screen</button>
@@ -170,7 +186,7 @@ main{width:95%}nav{gap:12px;min-height:59px;font-size:.81rem}.logo span{display:
 </div>
 </div>
 <noscript>Please enable JavaScript.</noscript>
-<div class="toolrow"><a href="#settings" data-zh="尺寸與間隙">Dimensions</a><button id="report" type="button" data-zh="下載檢查報告 ↓">Get report ↓</button><a href="#cases" data-zh="案例庫與分享">Case library &amp; share</a><a href="#batch" data-zh="Excel 與 Python 批次">Excel &amp; Python</a><a href="services.html?lang=en&amp;utm_source=gap_tool&amp;utm_medium=internal&amp;utm_campaign=lab_project#project-contact" data-zh="一起檢查開孔 ↗">Discuss a fit issue ↗</a><a href="#pilot" data-zh="付費試作 →">Paid pilot →</a></div>
+<div class="toolrow"><a href="#settings" data-zh="尺寸與間隙">Dimensions</a><button id="report" type="button" data-zh="下載檢查報告 ↓">Get report ↓</button><a href="#cases" data-zh="案例庫與分享">Case library &amp; share</a><a href="#batch" data-zh="Excel 與 Python 批次">Excel &amp; Python</a><a href="services.html?lang=en&amp;utm_source=gap_tool&amp;utm_medium=internal&amp;utm_campaign=lab_project#project-contact" data-zh="一起檢查開孔 ↗">Discuss a fit issue ↗</a><a href="#pilot" data-zh="付費試作 →">Paid pilot →</a><a href="#embed-guide" data-zh="嵌入試裝台 →">Embed simulator →</a></div>
 <div class="drawers">
 <details id="cases"><summary data-zh="保存與分享">Save &amp; share</summary><div class="pad">
 <div class="caseActions"><button id="keep" type="button" data-zh="存在此裝置">Save on device</button><button id="recall" hidden type="button"></button><button id="forget" hidden type="button" data-zh="清除存檔">Clear saved case</button></div>
@@ -229,6 +245,14 @@ python3 connector_clearance.py ports.csv -o gaps.csv</code></pre>
 <p data-zh="試作交付一個可分享的試裝頁和一份間隙報告。驗收時用約定尺寸重跑，確認畫面和報告標示同一處干涉或最小間隙。電氣接觸、鎖固與實物裝配需另外驗證。">The pilot delivers a shareable fit check and a clearance report. Acceptance uses the agreed dimensions to confirm that the page and report identify the same interference or minimum clearance. Electrical contact, fastening and physical assembly require separate checks.</p>
 <p><a id="pilot-contact" href="mailto:mm7382@gmail.com?subject=3D%20Connector%20Lab%20%C2%B7%20Paid%20pilot%20enquiry&amp;body=Connector%20type%20or%20public%20model%20number%3A%0AOpening%20to%20check%3A%0ADesired%20outcome%20and%20timing%3A%0AWhere%20I%20found%20this%20tool%20%28optional%29%3A%0A" data-zh-href="mailto:mm7382@gmail.com?subject=3D%20%E6%8E%A5%E9%A0%AD%E8%A9%A6%E8%A3%9D%E5%8F%B0%EF%BD%9C%E4%BB%98%E8%B2%BB%E8%A9%A6%E4%BD%9C%E8%A9%A2%E5%95%8F&amp;body=%E6%8E%A5%E9%A0%AD%E9%A1%9E%E5%9E%8B%E6%88%96%E5%85%AC%E9%96%8B%E5%9E%8B%E8%99%9F%EF%BC%9A%0A%E8%A6%81%E6%A0%B8%E5%B0%8D%E7%9A%84%E9%96%8B%E5%AD%94%EF%BC%9A%0A%E5%B8%8C%E6%9C%9B%E7%A2%BA%E8%AA%8D%E7%9A%84%E5%95%8F%E9%A1%8C%E8%88%87%E6%99%82%E7%A8%8B%EF%BC%9A%0A%E5%BE%9E%E5%93%AA%E8%A3%A1%E6%89%BE%E5%88%B0%E8%A9%A6%E8%A3%9D%E5%8F%B0%EF%BC%88%E9%81%B8%E5%A1%AB%EF%BC%89%EF%BC%9A%0A" data-zh="開啟付費試作詢問草稿 ↗">Draft a paid pilot enquiry ↗</a></p>
 <p data-zh="初次聯絡請先提供公開型號或概述尺寸需求。圖面與未公開規格可等確認交付範圍和資料使用方式後再提供。">For the first email, share a public model number or summarize the dimensions you need checked. Send drawings or unpublished specifications after we agree on scope and data handling.</p>
+</div></details>
+<details id="embed-guide"><summary data-zh="在文章或教學頁嵌入試裝台">Embed the connector simulator</summary>
+<div class="pad">
+<p data-zh="複製程式碼，放進支援 HTML 的技術文章或教材。會開啟公開範例，並保留完整工具的入口。">Paste the code into a technical article or lesson that supports HTML. It opens the public sample with a link to the full tool.</p>
+<label for="embed-code" data-zh="嵌入程式碼">Embed code</label>
+<textarea id="embed-code" readonly spellcheck="false"></textarea>
+<button id="embed-copy" type="button" data-zh="複製嵌入程式碼">Copy embed code</button>
+<p id="embed-status" role="status"></p>
 </div></details>
 <details id="references"><summary data-zh="實物參考">References</summary><div class="pad">
 <p data-zh="參考下列產品的外觀。畫面為 3D 示意，僅檢查直插外廓，不驗證卡扣、螺紋與電氣接觸。">Visual references only. This model checks straight-in envelope clearance, excluding latches, threads and electrical contact.</p>
@@ -716,7 +740,7 @@ function readFit(){
 window.addEventListener('hashchange',readFit);
 window.addEventListener('storage',e=>{if(!e.key||e.key===caseKey)caseUI()});
 
-const panels=['settings','batch','references','cases'];
+const panels=['settings','batch','references','cases','embed-guide'];
 const panelFor=target=>target==='batch-python'?'batch':target;
 function openPanel(target){
  const id=panelFor(target);
@@ -909,5 +933,48 @@ picker.onchange=async()=>{
   fileError.textContent=(zh?'未載入，原資料不變。':'File not loaded. Current rows unchanged. ')+e.message;
  }finally{open.disabled=false}
 };
-})();</script></body>
+})();</script><script>
+(() => {
+  if (window.self === window.top) {
+    const analytics = document.createElement('script');
+    analytics.src = './assets/site-analytics.js';
+    document.head.append(analytics);
+  }
+  if (document.documentElement.dataset.embedded === 'true') return;
+
+  const field = document.getElementById('embed-code');
+  const status = document.getElementById('embed-status');
+  const english = () => document.documentElement.lang === 'en';
+
+  function render() {
+    const source = new URL('https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html');
+    source.searchParams.set('lang', english() ? 'en' : 'zh-Hant');
+    source.searchParams.set('embed', '1');
+    const frame = document.createElement('iframe');
+    frame.src = source.href;
+    frame.title = english() ? '3D connector simulator from Future Lab' : '未來實驗室 3D 接頭試裝台';
+    frame.width = '100%';
+    frame.height = '720';
+    frame.loading = 'lazy';
+    frame.referrerPolicy = 'no-referrer';
+    frame.style.border = '0';
+    field.value = frame.outerHTML;
+    status.textContent = '';
+  }
+
+  document.getElementById('embed-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(field.value);
+      status.textContent = english() ? 'Embed code copied.' : '已複製嵌入程式碼。';
+    } catch {
+      field.focus();
+      field.select();
+      status.textContent = english() ? 'Copy the selected code.' : '請複製已選取的程式碼。';
+    }
+  });
+  document.addEventListener('site-language-change', render);
+  render();
+})();
+</script>
+</body>
 </html>
