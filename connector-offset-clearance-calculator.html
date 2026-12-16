@@ -137,6 +137,7 @@ main{width:95%}nav{gap:12px;min-height:59px;font-size:.81rem}.logo span{display:
 #fitWarning:not([hidden]){display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;margin:0 0 14px;padding:12px 16px;border-radius:10px;border:1px solid #9b7239;background:#302617;color:#ffdc99;font-size:.93rem}
 #fitWarning span{flex:1 1 320px}#useCurrent{border-color:#9b7239;min-height:42px}
 .caseActions{display:flex;flex-wrap:wrap;gap:8px}#caseURL{width:100%;margin-top:10px;padding:9px}#caseNotice:not(:empty){margin-top:10px;color:var(--a)}#copyFit{color:var(--a)}#cases button{min-height:42px}#cases .pad{font-size:.92rem}.toolrow a:hover{text-decoration:underline}
+#fitLibrary{border-top:1px solid #344b59;margin-top:18px;padding-top:16px}#fitLibrary h3{margin:0 0 12px;font-size:1rem;color:#eff7fa}.library-entry{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.library-entry label{font-size:.82rem}.library-entry input{min-width:130px;flex:1;padding:9px}.library-note{color:#a9bdc7;font-size:.82rem;line-height:1.5}.library-rows{display:grid;gap:6px;margin:12px 0}.library-case{display:grid;grid-template-columns:minmax(100px,1fr) auto auto auto;align-items:center;gap:8px;background:#122029;border:1px solid #304551;padding:8px;border-radius:7px}.library-case strong{overflow-wrap:anywhere;font-size:.88rem}.library-case small{display:block;color:#a9bdc7}.library-case b{white-space:nowrap;font-size:.86rem;font-variant-numeric:tabular-nums}.library-case button{font-size:.8rem;padding:5px 8px}#libStatus{margin-top:8px;color:var(--a);font-size:.88rem}#libCsv{color:var(--a)}@media(max-width:480px){.library-case{grid-template-columns:minmax(0,1fr) auto}.library-case button{min-width:0}.library-entry label{width:100%}}
 </style>
 </head>
 <body>
@@ -166,13 +167,17 @@ main{width:95%}nav{gap:12px;min-height:59px;font-size:.81rem}.logo span{display:
 </div>
 </div>
 <noscript>Please enable JavaScript.</noscript>
-<div class="toolrow"><a href="#settings" data-zh="尺寸與間隙">Dimensions</a><button id="report" type="button" data-zh="下載檢查報告 ↓">Get report ↓</button><a href="#cases" data-zh="保存與分享">Save &amp; share</a><a href="#batch" data-zh="Excel 與 Python 批次">Excel &amp; Python</a><a href="services.html?lang=en&amp;utm_source=gap_tool&amp;utm_medium=internal&amp;utm_campaign=lab_project#project-contact" data-zh="一起檢查開孔 ↗">Discuss a fit issue ↗</a><a href="#pilot" data-zh="付費試作 →">Paid pilot →</a></div>
+<div class="toolrow"><a href="#settings" data-zh="尺寸與間隙">Dimensions</a><button id="report" type="button" data-zh="下載檢查報告 ↓">Get report ↓</button><a href="#cases" data-zh="案例庫與分享">Case library &amp; share</a><a href="#batch" data-zh="Excel 與 Python 批次">Excel &amp; Python</a><a href="services.html?lang=en&amp;utm_source=gap_tool&amp;utm_medium=internal&amp;utm_campaign=lab_project#project-contact" data-zh="一起檢查開孔 ↗">Discuss a fit issue ↗</a><a href="#pilot" data-zh="付費試作 →">Paid pilot →</a></div>
 <div class="drawers">
 <details id="cases"><summary data-zh="保存與分享">Save &amp; share</summary><div class="pad">
 <div class="caseActions"><button id="keep" type="button" data-zh="存在此裝置">Save on device</button><button id="recall" hidden type="button"></button><button id="forget" hidden type="button" data-zh="清除存檔">Clear saved case</button></div>
 <p data-zh="只保存目前孔位、尺寸與偏移。分享連結會包含這些數值，請勿分享機密資料。">Only the active port, dimensions and offsets are saved. The link includes these values. Keep confidential dimensions private.</p>
 <button id="copyFit" type="button" data-zh="複製這組尺寸的連結">Copy link with dimensions</button>
 <input id="caseURL" type="text" aria-label="URL" readonly hidden><div id="caseNotice" role="status"></div>
+<section id="fitLibrary" aria-labelledby="fitLibraryTitle"><h3 id="fitLibraryTitle" data-zh="我的試裝紀錄">My fit cases</h3>
+<div class="library-entry"><label for="libName" data-zh="案例名稱（選填）">Case name (optional)</label><input id="libName" maxlength="48" autocomplete="off" type="text" aria-label="Case name"><button id="libAdd" type="button" data-zh="新增目前案例">Add current case</button></div>
+<p class="library-note" data-zh="最多 12 組。只存在這個瀏覽器，不會上傳尺寸。比較最小間隙，或載入舊案重新檢查。">Up to 12 cases. Stored in this browser only; dimensions are not uploaded. Compare minimum gaps or reload an earlier case.</p>
+<div id="libRows" class="library-rows"></div><button id="libCsv" type="button" hidden data-zh="下載比較 CSV">Download comparison CSV</button><div id="libStatus" role="status"></div></section>
 </div></details>
 <details id="settings"><summary data-zh="工程設定">Engineering settings</summary><div class="pad">
 <div class="cap"><h2 data-zh="尺寸（mm）">Dimensions (mm)</h2><button type="button" id="resetFit" data-zh="重設範例">Reset example</button></div>
@@ -541,6 +546,53 @@ $('tryFit').onclick=()=>{
 };
 // A case contains one port and six millimetre values. No batch data, names or tracking parameters.
 const caseKey='futurelab.fit.v1';
+const libraryKey='futurelab.fit.library.v1';
+const maxCases=12;
+function readLibrary(){
+ try{
+  const raw=localStorage.getItem(libraryKey);
+  if(!raw)return [];
+  const list=JSON.parse(raw);
+  if(!Array.isArray(list))return [];
+  const seen=new Set();
+  return list.filter(x=>x&&typeof x.id==='string'&&/^[a-z0-9-]{1,60}$/.test(x.id)&&!seen.has(x.id)&&typeof x.label==='string'&&x.label.length<=48&&typeof x.created==='string'&&parseCase(x.data)&&seen.add(x.id)).slice(0,maxCases)
+ }catch{return []}
+}
+function writeLibrary(list){localStorage.setItem(libraryKey,JSON.stringify(list))}
+function libStatus(message){$('libStatus').textContent=message}
+function caseGap(item){return geometry(item.vals,families[item.port]===3)}
+function libraryUI(){
+ const list=readLibrary(),root=$('libRows');
+ root.replaceChildren();
+ for(const rec of list){
+  const item=parseCase(rec.data),m=caseGap(item),row=document.createElement('div');row.className='library-case';
+  const label=document.createElement('strong');label.textContent=rec.label;
+  const port=document.createElement('small');port.textContent=socketNames[item.port];label.append(port);
+  const val=document.createElement('b');val.textContent=(m.min===0?'0':(m.min<0?'−':'+')+magnitude(m.min))+' mm';val.style.color=tone(m.min);
+  const load=document.createElement('button');load.type='button';load.textContent=tr('載入','Load');load.setAttribute('aria-label',tr('載入 ','Load ')+rec.label);load.onclick=()=>{if(isFitHash())clearFitHash();loadCase(item);libStatus(tr('已載入 ','Loaded ')+rec.label)};
+  const del=document.createElement('button');del.type='button';del.textContent=tr('移除','Remove');del.setAttribute('aria-label',tr('移除 ','Remove ')+rec.label);del.onclick=()=>{if(!confirm(tr('移除此案例？','Remove this saved case?')+' '+rec.label))return;try{writeLibrary(readLibrary().filter(x=>x.id!==rec.id));libraryUI();libStatus(tr('已移除。','Removed.'))}catch{libStatus(tr('無法更新本機資料。','Storage unavailable.'))}};
+  row.append(label,val,load,del);root.append(row)
+ }
+ $('libCsv').hidden=!list.length;
+ $('libName').setAttribute('aria-label',tr('案例名稱','Case name'));
+}
+$('libAdd').onclick=()=>{
+ const data=caseText(),item=parseCase(data);
+ if(!item||!$('fitWarning').hidden)return;
+ const list=readLibrary();if(list.length>=maxCases){libStatus(tr('已達 12 組上限，請先移除一組。','12-case limit. Remove one first.'));return}
+ const label=$('libName').value.trim().slice(0,48)||socketNames[item.port]+' · '+new Date().toISOString().slice(0,10);
+ if(list.some(x=>x.data===data&&x.label===label)){libStatus(tr('這個案例已儲存。','This case is already saved.'));return}
+ try{writeLibrary([...list,{id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10),label,data,created:new Date().toISOString()}]);$('libName').value='';libraryUI();libStatus(tr('已儲存在此瀏覽器。','Saved in this browser.'))}catch{libStatus(tr('無法儲存，請檢查瀏覽器儲存設定。','Storage unavailable. Check browser settings.'))}
+};
+function csvCell(v){let x=String(v);if(typeof v==='string'&&/^[\s]*[=+@-]/.test(x))x="'"+x;return '"'+x.replaceAll('"','""')+'"'}
+$('libCsv').onclick=()=>{
+ const rows=[['case','port','opening_w_mm','opening_h_mm','plug_w_mm','plug_h_mm','offset_x_mm','offset_y_mm','minimum_gap_mm','status']];
+ for(const rec of readLibrary()){const item=parseCase(rec.data),m=caseGap(item);rows.push([rec.label,socketNames[item.port],...item.vals,Number(m.min.toPrecision(12)),m.min<0?'overlap':m.min>0?'clear':'touch'])}
+ if(rows.length>1)download(rows.map(r=>r.map(csvCell).join(',')).join('\r\n')+'\r\n','text/csv;charset=utf-8','futurelab-fit-comparison.csv')
+};
+document.addEventListener('site-language-change',()=>{libraryUI();libStatus('')});
+window.addEventListener('storage',e=>{if(!e.key||e.key===libraryKey)libraryUI()});
+
 function parseCase(s){
  if(typeof s!=='string'||s.length>100||!/^\d{1,2}(,-?\d{1,7}(\.\d{1,3})?){6}$/.test(s))return null;
  const [port,...vals]=s.split(',').map(Number);
@@ -558,7 +610,7 @@ function caseUI(){
  $('recall').hidden=$('forget').hidden=!saved;
  if(saved)$('recall').textContent=tr('載入 ','Load ')+socketNames[saved.port];
  const blocked=!$('fitWarning').hidden||!measure();
- $('keep').disabled=$('copyFit').disabled=$('report').disabled=$('export-gap').disabled=blocked;
+ $('keep').disabled=$('copyFit').disabled=$('report').disabled=$('export-gap').disabled=$('libAdd').disabled=blocked;
  // Never keep the original share URL on a different setup or write edits into the URL.
  if(sharedFit && (location.hash!==sharedFit.hash || caseText()!==sharedFit.data)){
   if(location.hash===sharedFit.hash)clearFitHash();
@@ -683,7 +735,7 @@ canvas.onpointerup=e=>{
 };
 canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null};
 new ResizeObserver(()=>draw(measure())).observe(canvas);
-refresh();readFit();
+refresh();readFit();libraryUI();
 Promise.all([import('./fit-studio/vendor/three.module.min.js'),import('./fit-studio/ports.js?v=53')]).then(([T,app])=>{
  engine=app.bench(T);engine.catalog(document.querySelectorAll(".sample"));if(front)draw(measure());else showScene()
 }).catch(e=>{console.error(e);failed=true;front=true;yaw=tilt=0;draw(measure())});
