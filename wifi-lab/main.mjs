@@ -715,6 +715,22 @@ tags.forEach((tag,i)=>tag.onkeydown=e=>{
  const offsets={ArrowLeft:[-.16,0],ArrowRight:[.16,0],ArrowUp:[0,-.16],ArrowDown:[0,.16]},d=offsets[e.key]
  if(d){e.preventDefault();move(i,points[i][0]+d[0],points[i][1]+d[1])}
 })
+// Reveal the result of an explicit placement action only. Dragging, loading
+// the scene and changing the language must never pull the page away.
+function showPlacement(){
+ const card=$('proposal')
+ card.scrollIntoView({block:card.offsetHeight>innerHeight?'start':'nearest'})
+}
+function showReading(){
+ // The action that held focus has just disappeared.
+ $('best').focus({preventScroll:true})
+ const top=stage.getBoundingClientRect().top
+ const controls=$('best').closest('.controls').getBoundingClientRect()
+ // On short landscape screens keep the reading and buttons in view first.
+ const start=Math.max(top,controls.bottom-innerHeight)
+ if(start<0)window.scrollBy(0,Math.floor(start))
+ else if(controls.bottom>innerHeight)window.scrollBy(0,Math.ceil(controls.bottom-innerHeight))
+}
 function wire(){
  $('front').onclick=()=>preset(0)
  $('clearRoom').onclick=async()=>{
@@ -770,10 +786,10 @@ function wire(){
  }
  $('goal').onchange=()=>{invalidate();update()}
  $('home').onclick=()=>{resetRoom();$('panel').classList.remove('open');$('panel').scrollTop=0;selected=wall;points=defaults();mat=band=1;$('goal').selectedIndex=0;invalidate();preset(0)}
- $('best').onclick=()=>{$('panel').classList.remove('open');proposal=optimize(...points,band,mat,$('goal').selectedIndex);update()}
- $('dismiss').onclick=()=>{proposal=null;update()}
- $('accept').onclick=()=>{backup=points;points=[proposal.tx,proposal.rx];proposal=null;heatDirty=true;update()}
- $('undo').onclick=()=>{points=backup;invalidate();update()}
+ $('best').onclick=()=>{$('panel').classList.remove('open');proposal=optimize(...points,band,mat,$('goal').selectedIndex);update();showPlacement()}
+ $('dismiss').onclick=()=>{proposal=null;update();showReading()}
+ $('accept').onclick=()=>{backup=points;points=[proposal.tx,proposal.rx];proposal=null;heatDirty=true;update();showReading()}
+ $('undo').onclick=()=>{points=backup;invalidate();update();showReading()}
  $('help').onclick=()=>$('info').showModal();$('close').onclick=()=>$('info').close()
 }
 
