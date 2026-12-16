@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>只差 10 皮秒，無線訊號會怎麼變？ | 未來實驗室</title>
+<meta name="description" content="把第二道脈波提前或延後 10 皮秒，看看五道波疊起來，能不能讓超寬頻訊號的頻譜利用率達到 30%。">
+<link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/journal-uwb-delay.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://mm7382.github.io/pec-ai-agent-training/journal-uwb-delay.html">
+<link rel="alternate" hreflang="en" href="https://mm7382.github.io/pec-ai-agent-training/journal-uwb-delay-en.html">
+<link rel="alternate" type="application/rss+xml" title="Future Lab" href="journal-feed-zh.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="只差 10 皮秒，無線訊號會怎麼變？">
+<meta property="og:description" content="把第二道脈波提前或延後 10 皮秒，看看五道波疊起來，能不能讓超寬頻訊號的頻譜利用率達到 30%。">
+<meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/journal-uwb-delay.html">
+<meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/uwb-lab/pulse-studio-social.jpg">
+<meta property="og:image:alt" content="Pulse Studio · 超寬頻訊號頻譜">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="pulse-delay.css">
+<script defer src="pulse-delay.js"></script>
+<script defer src="/assets/site-analytics.js?v=20261208-journal-referrals"></script>
+</head>
+<body>
+<main>
+<nav><a href="index.html?lang=zh-Hant">FUTURE LAB</a><a href="journal.html?lang=zh-Hant">學習日誌</a><a id="other" href="journal-uwb-delay-en.html" lang="en">English</a></nav>
+<header><small>UWB　/　PULSE STUDIO　·　2026.12.16</small>
+<h1>只差 10 皮秒，<wbr><span>無線訊號會怎麼變？</span></h1><p>五道脈波疊在一起，只有第二道能移動。先猜猜看，從 110 皮秒出發，提前或延後 10 皮秒，哪個能讓頻譜利用率突破 30%？</p></header>
+<section class="lab" aria-label="延遲實驗">
+<div class="strip" aria-live="polite" aria-atomic="true"><div><strong>延遲</strong><b id="time">110 ps</b></div><div><strong>頻譜利用率</strong><b class="gold" id="score">26.84%</b></div><div><strong>變化（百分點）</strong><b id="delta">0.00</b></div></div>
+<div class="labels"><span>原始 · 110 ps</span><span>目前功率</span></div>
+<svg id="chart" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="超寬頻訊號頻譜">
+<defs><pattern id="grid" width="30" height="25" patternUnits="userSpaceOnUse"><path d="M0 25V0H30" fill="none" stroke="#2b414a" stroke-width="1" vector-effect="non-scaling-stroke"/></pattern>
+<linearGradient id="glow" x2="0" y2="1"><stop stop-color="#ffb345" stop-opacity=".48"/><stop offset="1" stop-color="#ffb345" stop-opacity=".02"/></linearGradient></defs>
+<rect width="300" height="100" fill="url(#grid)"/>
+<path id="fill" fill="url(#glow)"/>
+<path id="current" stroke="#ffbe58" stroke-width="3.5" fill="none" vector-effect="non-scaling-stroke"/>
+<path id="baseline" stroke="#88dbdf" stroke-width="1.7" stroke-dasharray="5 5" fill="none" vector-effect="non-scaling-stroke"/>
+</svg>
+<div class="scale"><span>3.1 GHz</span><span>6.85 GHz</span><span>10.6 GHz</span></div>
+<div class="controls"><label for="delay">調整第二道脈波</label><small>0 – 360 ps</small></div>
+<input type="range" id="delay" min="0" max="360" value="110" step="1">
+<div class="actions"><button data-ps="100">100 ps</button><button data-ps="110">重設 110 ps</button><button data-ps="120">120 ps</button><button id="share">複製這組設定</button></div>
+<p id="status"></p><p id="sharemsg" role="status"></p><input readonly hidden id="shareurl" aria-label="複製這組設定">
+<noscript>開啟 JavaScript 即可拖曳。下方可展開三組結果。</noscript>
+</section>
+<div class="actions next"><a class="cta" href="uwb-lab/?lang=zh-Hant">去波形製造所挑戰自動最佳化 →</a></div>
+<article>
+<h2>時間挪了一點，為什麼整條線都變了？</h2><p>想像水面上有兩圈漣漪。波峰碰上波峰，水面就隆得更高。波峰碰上波谷，起伏就小了。把第二道脈波往後移，每個頻率的相位改變量都不同。於是有些頻率的波疊得更強，有些反而互相抵消。</p>
+<details><summary>看答案，再試一個反例</summary><p>100 ps 得到 21.11%，110 ps 是 26.84%，120 ps 則達到 34.48%。延後 10 ps 就跨過了 30% 的目標。1 皮秒（ps）是 1 秒的一兆分之一。</p><p>再把滑桿移到 156 ps，然後繼續往右。分數會從 54.70% 往下掉。你能找出兩個不同的延遲，都讓分數超過 40% 嗎？</p></details>
+<h2>這個百分比怎麼讀？</h2><p>圖的左端是 3.1 GHz，右端是 10.6 GHz，頂端是模擬的功率上限。先依整個頻譜的限制調整功率，再平均這一段內 301 個取樣點占上限的比例。右上角顯示與 110 ps 相差幾個百分點。</p><p>這是超寬頻（UWB）發射端的模擬。分數無法預測實際網速或收訊，距離、反射與雜訊也會影響結果。</p>
+<p>完整實驗室會從預設值開始。按「自動最佳化」，讓遺傳演算法連脈波的寬度和振幅一起調，再和你的分數比較。</p>
+</article>
+<footer><a href="connector-offset-clearance-calculator.html?lang=zh-Hant">下一題 · 插頭為什麼卡住？ →</a><a href="journal.html?lang=zh-Hant#subscribe">訂閱日誌</a></footer>
+</main>
+</body></html>

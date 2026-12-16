@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What can 10 picoseconds change in a wireless signal? | Future Lab</title>
+<meta name="description" content="Move one of five pulses 10 picoseconds earlier or later. Try to reach 30% spectrum utilization in a hands-on ultra-wideband (UWB) simulation.">
+<link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/journal-uwb-delay-en.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://mm7382.github.io/pec-ai-agent-training/journal-uwb-delay.html">
+<link rel="alternate" hreflang="en" href="https://mm7382.github.io/pec-ai-agent-training/journal-uwb-delay-en.html">
+<link rel="alternate" type="application/rss+xml" title="Future Lab" href="journal-feed-en.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What can 10 picoseconds change in a wireless signal?">
+<meta property="og:description" content="Move one of five pulses 10 picoseconds earlier or later. Try to reach 30% spectrum utilization in a hands-on ultra-wideband (UWB) simulation.">
+<meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/journal-uwb-delay-en.html">
+<meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/uwb-lab/pulse-studio-social.jpg">
+<meta property="og:image:alt" content="Pulse Studio · UWB signal spectrum">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="pulse-delay.css">
+<script defer src="pulse-delay.js"></script>
+<script defer src="/assets/site-analytics.js?v=20261208-journal-referrals"></script>
+</head>
+<body>
+<main>
+<nav><a href="index.html?lang=en">FUTURE LAB</a><a href="journal.html?lang=en">Journal</a><a id="other" href="journal-uwb-delay.html" lang="zh-Hant">繁體中文</a></nav>
+<header><small>UWB　/　PULSE STUDIO　·　2026.12.16</small>
+<h1>What can 10 picoseconds change in a wireless signal?</h1><p>Five pulses make one signal. Only the second can move. Starting at 110 picoseconds, would you go 10 earlier or 10 later to get past 30% spectrum utilization?</p></header>
+<section class="lab" aria-label="Delay experiment">
+<div class="strip" aria-live="polite" aria-atomic="true"><div><strong>Delay</strong><b id="time">110 ps</b></div><div><strong>Utilization</strong><b class="gold" id="score">26.84%</b></div><div><strong>Change (pp)</strong><b id="delta">0.00</b></div></div>
+<div class="labels"><span>Initial · 110 ps</span><span>Current power</span></div>
+<svg id="chart" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="UWB signal spectrum">
+<defs><pattern id="grid" width="30" height="25" patternUnits="userSpaceOnUse"><path d="M0 25V0H30" fill="none" stroke="#2b414a" stroke-width="1" vector-effect="non-scaling-stroke"/></pattern>
+<linearGradient id="glow" x2="0" y2="1"><stop stop-color="#ffb345" stop-opacity=".48"/><stop offset="1" stop-color="#ffb345" stop-opacity=".02"/></linearGradient></defs>
+<rect width="300" height="100" fill="url(#grid)"/>
+<path id="fill" fill="url(#glow)"/>
+<path id="current" stroke="#ffbe58" stroke-width="3.5" fill="none" vector-effect="non-scaling-stroke"/>
+<path id="baseline" stroke="#88dbdf" stroke-width="1.7" stroke-dasharray="5 5" fill="none" vector-effect="non-scaling-stroke"/>
+</svg>
+<div class="scale"><span>3.1 GHz</span><span>6.85 GHz</span><span>10.6 GHz</span></div>
+<div class="controls"><label for="delay">Move pulse 2</label><small>0 – 360 ps</small></div>
+<input type="range" id="delay" min="0" max="360" value="110" step="1">
+<div class="actions"><button data-ps="100">100 ps</button><button data-ps="110">Reset 110 ps</button><button data-ps="120">120 ps</button><button id="share">Copy link to this setting</button></div>
+<p id="status"></p><p id="sharemsg" role="status"></p><input readonly hidden id="shareurl" aria-label="Copy link to this setting">
+<noscript>Enable JavaScript for the slider or expand the results below.</noscript>
+</section>
+<div class="actions next"><a class="cta" href="uwb-lab/?lang=en">Try Auto-optimize in Pulse Studio →</a></div>
+<article>
+<h2>Why does the whole curve move?</h2><p>Think of two ripples on water. Two crests meeting make a taller crest. A crest meeting a trough can flatten out. Delaying one pulse changes its phase by a different amount at each frequency, so some parts of the spectrum get stronger while others fade.</p>
+<details><summary>Reveal the results and try a counterexample</summary><p>At 100 ps the score is 21.11%. At 110 ps it is 26.84%. At 120 ps it reaches 34.48%, so moving later clears the target. One picosecond (ps) is a trillionth of a second.</p><p>Move the slider to 156 ps, then keep going. The score drops from 54.70%. Try finding two different delays that both beat 40%.</p></details>
+<h2>What does the percentage measure?</h2><p>The chart runs from 3.1 to 10.6 GHz. Its top edge is the simulated power limit. After scaling the signal to respect limits across the full model, the score averages the fraction of allowed power used at 301 points in this band. The change is in percentage points (pp) relative to 110 ps.</p><p>This ultra-wideband (UWB) model covers the transmitter. The score cannot predict connection speed or reception. Distance, reflections and noise matter too.</p>
+<p>The full lab starts from its defaults. Choose Auto-optimize to let a genetic algorithm vary width and amplitude as well as delay, then compare scores.</p>
+</article>
+<footer><a href="connector-offset-clearance-calculator.html?lang=en">Next · Why won’t the plug fit? →</a><a href="journal.html?lang=en#subscribe">Subscribe</a></footer>
+</main>
+</body></html>
