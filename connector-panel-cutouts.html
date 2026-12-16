@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Panel cutout dimensions for USB, RJ45, M12, DB9 and XLR connectors | Future Lab</title>
-  <meta name="description" content="Panel cutout sizes for USB-A, USB-C, RJ45, HDMI, DB9, M12, 3.5 mm and XLR, each with the manufacturer datasheet it came from. No international standard defines these holes; every figure here is a vendor recommendation, and the gaps are marked as gaps.">
+  <meta name="description" content="Compare USB, RJ45, M12, HDMI, DB9, audio and XLR panel cutouts. Check hole diameter, mounting pitch and flats against the linked drawings for each part.">
   <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/connector-panel-cutouts.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Future Lab">
   <meta property="og:title" content="Panel cutouts for common connectors, with sources">
-  <meta property="og:description" content="Ø24 mm is the de facto hole for XLR, HDMI and RJ45 D-type. USB-C wants Ø20.8 + a 19.4 flat. Every number here links to the datasheet it came from.">
+  <meta property="og:description" content="What does 19 mm measure on a D-series drawing? Compare the mounting patterns and cutouts for ten connector examples.">
   <meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/connector-panel-cutouts.html">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Panel cutout dimensions for common connectors","url":"https://mm7382.github.io/pec-ai-agent-training/connector-panel-cutouts.html","inLanguage":["en","zh-Hant"],"datePublished":"2026-12-16","author":{"@type":"Person","name":"Michael Chuang"},"publisher":{"@type":"Organization","name":"Future Lab"}}</script>
@@ -55,11 +55,11 @@ ul{max-width:74ch}li{margin:.3rem 0}
       <a id="switch-lang" lang="zh-Hant" href="?lang=zh-Hant">繁中</a>
     </nav>
 
-    <p class="lede" data-zh="要在面板上開孔裝接頭，第一個問題永遠是「孔要開多大」。下面每一個數字都附上它出自哪一份 datasheet，查不到的就寫查不到。">If you are cutting a hole in a panel for a connector, the first question is always how big the hole should be. Every figure below links to the datasheet it came from, and anything I could not source is marked as missing.</p>
+    <p class="lede" data-zh="同樣是 USB-A，面板開孔可能是圓形，也可能是圓角矩形。先找相符的型號，再打開每列的圖面核對尺寸。">A USB-A port can sit in a round hole or a rounded rectangle. Match the part number first, then open the drawing in the source column.</p>
 
     <div class="card warn">
-      <p data-zh="先說最重要的一件事：沒有任何國際標準規定面板開孔尺寸。"><strong>The most important thing first: no international standard defines panel cutouts.</strong></p>
-      <p data-zh="USB-IF、IEC 61076-2-101、MIL-DTL-24308 規範的是接頭本身與配合界面，不是你要在鈑金上開的那個孔。下表全部是廠商建議開孔，換一家廠商就可能換一組數字。最接近「業界事實標準」的只有 XLR 的 Ø24 mm 圓孔，HDMI 與 RJ45 的 D 型面板版都沿用它。">USB-IF, IEC 61076-2-101 and MIL-DTL-24308 specify the connector and its mating interface, not the hole you cut in sheet metal. Everything below is a vendor recommendation, and a different vendor may well want a different hole. The closest thing to a de facto standard is the XLR Ø24 mm hole, which the D-type HDMI and RJ45 panel parts reuse.</p>
+      <p data-zh="讀圖練習：XLR 和 RJ45 圖上的 19 mm 量的是哪裡？">What does 19 mm measure on the XLR and RJ45 drawings?</p>
+      <p data-zh="沿尺寸線找到兩端的螺絲孔中心。19 mm 是兩孔的水平距離。主孔是圓形。對照下方 USB-C 的 19.4 mm，這次箭頭從平邊量到對側圓弧。">Follow the extension lines to the screw centres. The 19 mm dimension measures horizontal spacing. The main opening is round. Compare the USB-C drawing below, where 19.4 mm runs from a flat edge to the opposite arc.</p>
     </div>
 
     <h2 data-zh="矩形開孔">Rectangular cutouts</h2>
@@ -75,19 +75,19 @@ ul{max-width:74ch}li{margin:.3rem 0}
         <tr>
           <td data-zh="USB Type-A 母座（標準高度殼）">USB Type-A receptacle, standard-height shell</td>
           <td class="num">16.55 × 14.55 mm</td>
-          <td data-zh="一般公差 ±0.15 mm。另有 2 個螺牙孔，中心距 24.00 mm。低高度殼版本為 16.55 × 11.55 mm。<span class='tag gap'>待核對</span> 寬高的對應關係我是從圖面標註文字推出來的，沒能目視確認箭頭指向，開孔前請打開原圖核對。">General tolerance ±0.15 mm. Two threaded holes, 24.00 mm apart. The low-height shell version is 16.55 × 11.55 mm. <span class="tag gap" data-zh="待核對">unverified</span> I derived which figure is width and which is height from the drawing's text, without seeing where the arrows point. Open the original drawing before you cut.</td>
+          <td data-zh="第 2 頁面板外側視圖。寬 16.55、高 14.55，典型圓角 R1.38 mm。兩個 Ø3.25 ±0.08 mm 固定孔，中心水平相距 24 mm、垂直相距 9 mm。">Sheet 2, outside view. Width 16.55, height 14.55, typical corner radius 1.38 mm. Two Ø3.25 ±0.08 mm mounting holes have centres 24 mm apart horizontally and 9 mm vertically.</td>
           <td class="src"><a href="https://www.farnell.com/cad/1934556.pdf" rel="nofollow noopener" target="_blank">Amphenol Canada MUSBR-A111-3X, drawing P-MUSBR-A111-XX Rev C</a></td>
         </tr>
         <tr>
           <td data-zh="DB9 / D-sub 9 pin">DB9 / D-sub 9 pin</td>
           <td class="num">19.74 × 11.18 mm</td>
-          <td data-zh="D 形孔，側邊 10° 斜度，定位尺寸 G = 3.81 mm。公差 19.74 ±0.38、11.18 ±0.08、G ±0.05。2 個 Ø3.18 mm 螺絲孔，中心距 24.99 mm。前裝與後裝共用。坊間常見的「19.2 × 12.5」我查不到出處，沒有採用。">D-shaped hole with 10° flanks, locating dimension G = 3.81 mm. Tolerances 19.74 ±0.38, 11.18 ±0.08, G ±0.05. Two Ø3.18 mm screw holes, 24.99 mm between centres. Same cutout front or rear mounted. The widely quoted “19.2 × 12.5” has no source I could find, so it is not used here.</td>
+          <td data-zh="依圖中 9 (0) 列的 C、E 尺寸。固定孔中心距 A 為 24.99 mm。斜邊、圓角及公差請看完整圖。">See dimensions C and E in row 9 (0). Mounting pitch A is 24.99 mm. Use the full profile for slopes, corner radii and tolerances.</td>
           <td class="src"><a href="https://spectrumcontrol.com/asset/d-sub-board-panel-cutouts.pdf" rel="nofollow noopener" target="_blank">Spectrum Control, Board &amp; Panel Cutouts</a></td>
         </tr>
         <tr>
           <td data-zh="RJ45 keystone 卡扣">RJ45 keystone snap-in</td>
           <td class="num">14.7 × 19.2 mm</td>
-          <td data-zh="廠商建議開孔。CommScope 同類件標 14.78 × 20.07 mm，長邊多了約 0.9 mm；不同品牌的卡扣不保證能互換，請照你實際要裝的那一顆開孔。">Vendor recommendation. The comparable CommScope part calls for 14.78 × 20.07 mm, about 0.9 mm longer. Keystone jacks from different brands are not guaranteed to interchange, so cut for the part you are actually fitting.</td>
+          <td data-zh="見該型號的建議開孔圖。更換卡扣前，請核對面板厚度與卡扣位置。">See the suggested mounting cutout for this jack. Check panel thickness and latch position before changing parts.</td>
           <td class="src"><a href="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6960/9134542J0069.pdf" rel="nofollow noopener" target="_blank">Cat.8 keystone jack 9134542J0069</a></td>
         </tr>
       </tbody>
@@ -105,45 +105,45 @@ ul{max-width:74ch}li{margin:.3rem 0}
       </tr></thead>
       <tbody>
         <tr>
-          <td data-zh="XLR 3 pin（D 型）">XLR 3-pin, D-type</td>
-          <td class="num">Ø24.0 mm</td>
-          <td data-zh="±0.1 mm。2 個 Ø3.2 mm 以上螺絲孔，中心距 24.0 mm（中心兩側各 12.0 mm）。M3 沉頭螺絲，頭徑 5.3–6.0 mm，表面粗糙度 Rz ≤16。帶防轉平邊的版本為 Ø24.0 + 19.0 mm 平邊。這個孔是整張表裡最接近業界通用的一個。">±0.1 mm. Two screw holes of Ø3.2 mm or more, 24.0 mm between centres (12.0 mm either side of centre). M3 countersunk screws, head Ø5.3–6.0 mm, surface finish Rz ≤16. The anti-rotation version is Ø24.0 with a 19.0 mm flat. This is the closest thing on this page to an industry-wide hole.</td>
-          <td class="src"><a href="https://www.neutrik.com/media/20398/download/BDA%20739%20-%20V2%20-%20XLR%20TOP%20Chassis%20Connector.pdf" rel="nofollow noopener" target="_blank">Neutrik BDA 739 V2, XLR TOP chassis connector</a></td>
+          <td data-zh="XLR TOP 機座">XLR TOP chassis</td>
+          <td class="num">Ø24.0 ±0.1 mm</td>
+          <td data-zh="第 2 頁背視圖。兩個對角固定孔各 ≥ Ø3.2 mm，中心水平相距 19 mm、垂直相距 24 mm。">Page 2, rear view. Two diagonally opposed mounting holes, each ≥ Ø3.2 mm. Their centres are 19 mm apart horizontally and 24 mm vertically.</td>
+          <td class="src"><a href="https://www.neutrik.com/media/20398/download/BDA%20739%20%20V2%20-%20XLR%20TOP%20Chassis%20Connector.pdf" rel="nofollow noopener" target="_blank">Neutrik BDA 739 V2, XLR TOP chassis connector</a></td>
         </tr>
         <tr>
-          <td data-zh="RJ45（D 型面板件）">RJ45, D-type panel part</td>
-          <td class="num">Ø24.0 + 19.0 mm flat</td>
-          <td data-zh="±0.1 mm。4 個 Ø3.2 mm 以上螺絲孔，中心距 24.0 mm。面板厚度最大 4 mm。沿用 XLR 的 Ø24 孔。">±0.1 mm. Four screw holes of Ø3.2 mm or more, 24.0 mm between centres. Maximum panel thickness 4 mm. Reuses the XLR Ø24 hole.</td>
+          <td data-zh="RJ45（NE8FDX-P6-W）">RJ45 (NE8FDX-P6-W)</td>
+          <td class="num">&gt; Ø24.0 mm</td>
+          <td data-zh="背視圖。四個固定孔各 &gt; Ø3.2 mm。孔距水平 19.0 ±0.1 mm、垂直 24.0 ±0.1 mm。主孔直徑須大於 24.0 mm。">Rear view. Four mounting holes, each &gt; Ø3.2 mm. Horizontal pitch is 19.0 ±0.1 mm and vertical pitch is 24.0 ±0.1 mm. The main diameter must exceed 24.0 mm.</td>
           <td class="src"><a href="https://www.neutrik.com/media/10580/download/bda-442-2---ethercon-c6a---ip-65-chassis-connector.pdf" rel="nofollow noopener" target="_blank">Neutrik etherCON CAT6A, BDA 442-2</a></td>
         </tr>
         <tr>
           <td data-zh="HDMI Type-A（穿板件）">HDMI Type-A feedthrough</td>
           <td class="num">Ø24 mm</td>
-          <td data-zh="廠商原文只寫「符合標準 XLR Ø24mm 開孔」，沒有給公差。要抓公差請沿用上面 XLR 那一行的 ±0.1。<span class='tag gap'>無公差</span>">The datasheet only says it fits the standard XLR Ø24 mm cutout and gives no tolerance. If you need one, borrow the ±0.1 from the XLR row above. <span class="tag gap" data-zh="無公差">no tolerance</span></td>
-          <td class="src"><a href="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7157/Feedthrough-Connector-Datasheet.pdf" rel="nofollow noopener" target="_blank">Cliff CP30200 feedthrough series</a></td>
+          <td data-zh="Cliff 說明可裝入 Ø24 mm XLR 開孔。這份規格表未列開孔公差，請另查實際型號的安裝圖。">Cliff specifies compatibility with a Ø24 mm XLR cutout. This sheet gives no cutout tolerance. Check the mounting drawing for your exact variant.</td>
+          <td class="src"><a href="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7157/Feedthrough-Connector-Datasheet.pdf" rel="nofollow noopener" target="_blank">Cliff CP30200G series</a></td>
         </tr>
         <tr>
           <td data-zh="USB Type-C（面板件）">USB Type-C panel part</td>
-          <td class="num">Ø20.8 + 19.4 mm flat</td>
-          <td data-zh="±0.1 mm，圖面單位明示為 mm。平邊是防轉用的。">±0.1 mm, drawing explicitly in mm. The flat is there to stop the connector rotating.</td>
+          <td class="num">Ø20.8 ±0.1 mm</td>
+          <td data-zh="含一側防轉平邊。平邊到對側圓弧為 19.4 ±0.1 mm，見第 35 頁。">One anti-rotation flat. Measure 19.4 ±0.1 mm from the flat to the opposite arc. See page 35.</td>
           <td class="src"><a href="https://amphenol.co.jp/military/catalog/UCseries_SwiftGG.pdf" rel="nofollow noopener" target="_blank">Amphenol LTW Type-C SWIFT GG, UC-00PMFY-SC7001</a></td>
         </tr>
         <tr>
           <td data-zh="USB Type-A（D 型面板件）">USB Type-A, D-type panel part</td>
-          <td class="num">Ø24.0 + 19.0 mm flat</td>
-          <td data-zh="±0.1 mm。和 XLR 同一組 D 型孔。<span class='tag gap'>待核對</span> 這組尺寸我是在 Neutrik 的 D 型文件上確認的，沒有在每一個 USB 版型號上逐一核對。">±0.1 mm. The same D-type hole as XLR. <span class="tag gap" data-zh="待核對">unverified</span> I confirmed these figures on Neutrik's D-type documentation, not on each individual USB variant.</td>
-          <td class="src"><a href="https://www.neutrik.com/media/10580/download/bda-442-2---ethercon-c6a---ip-65-chassis-connector.pdf" rel="nofollow noopener" target="_blank">Neutrik D-series, BDA 442-2</a></td>
+          <td class="num">≥ Ø23.6 mm</td>
+          <td data-zh="NAUSB-W 背視圖。兩個對角固定孔 Ø3.1 mm，水平距離 19 ±0.1 mm、垂直距離 24 ±0.1 mm。">NAUSB-W rear view. Two Ø3.1 mm mounting holes on opposite corners. Centre spacing is 19 ±0.1 mm horizontally and 24 ±0.1 mm vertically.</td>
+          <td class="src"><a href="https://www.neutrik.com/media/8974/download/nausb-w-2.pdf?v=1" rel="nofollow noopener" target="_blank">Neutrik NAUSB-W, ST-NAUSB-W</a></td>
         </tr>
         <tr>
           <td data-zh="M12 A-code（Pg9 前裝）">M12 A-coded, Pg9 front mount</td>
           <td class="num">Ø15.3 mm</td>
-          <td data-zh="+0.1 mm。可選 13.5 mm（+0.1）平邊防轉，接頭本體 Ø16。符合 IEC 61076-2-101，但該標準只規範接口，不規範面板孔。廠商與型式差異很大：同系列 M20×1.5 前裝版的孔徑是 Ø20.4（+0.1），比 Pg9 版大 5.1 mm；binder 763 系列也分 Pg9、M16×1.5、M20×1.5。開孔前要先定下鎖固螺牙。">+0.1 mm. Optional 13.5 mm (+0.1) flat for anti-rotation; connector body is Ø16. Complies with IEC 61076-2-101, though that standard covers the interface, not the panel hole. Variants differ a lot: the M20×1.5 front-mount version of the same series wants Ø20.4 (+0.1), 5.1 mm larger, and the binder 763 series splits into Pg9, M16×1.5 and M20×1.5. Settle the thread before you cut.</td>
+          <td data-zh="Pg9 通孔版標示 Ø15.3（+0.1）mm。選用防轉平邊時，另核對圖上 13.5（+0.1）mm 的尺寸。攻牙版另有圖面。">The Pg9 through hole is Ø15.3 mm with a +0.1 mm allowance. For the optional flat, check the 13.5 mm dimension (+0.1 mm). A separate view covers the threaded panel.</td>
           <td class="src"><a href="https://media.digikey.com/pdf/Data%20Sheets/Phoenix%20Contact%20PDFs/1693157.pdf" rel="nofollow noopener" target="_blank">Phoenix Contact SACC-E-M12FS-5CON-PG9 L180 (1693157)</a></td>
         </tr>
         <tr>
           <td data-zh="3.5 mm 音源孔">3.5 mm audio jack</td>
-          <td class="num">Ø6.0 mm</td>
-          <td data-zh="孔徑由襯套螺牙決定。M6×0.5 襯套對應 Ø6.0 mm（0.236 吋），但這個數字來自經銷商的規格欄位，不是原廠圖面，建議向原廠索圖確認。<span class='tag gap'>部分查不到</span> 另一種 M9×0.8 襯套的原廠圖有標螺牙，卻沒有標面板孔徑，所以那一款的孔徑查不到。沒有任何國際標準規定這個孔。">The hole follows the bushing thread. An M6×0.5 bushing corresponds to Ø6.0 mm (0.236 in), but that figure comes from a distributor's spec field, not a manufacturer drawing, so ask the manufacturer for the drawing. <span class="tag gap" data-zh="部分查不到">partly missing</span> The M9×0.8 bushing is named on the manufacturer drawing, but that drawing gives no panel hole diameter, so the M9 cutout is unknown. No international standard covers this hole.</td>
+          <td class="num" data-zh="未標示">Unspecified</td>
+          <td data-zh="圖上 M9 × 0.8 是螺紋規格。3.5 mm 是插頭規格。這份文件未列建議面板孔徑。">The drawing gives an M9 × 0.8 thread. The 3.5 mm size describes the plug. This sheet gives no recommended panel hole diameter.</td>
           <td class="src"><a href="https://www.farnell.com/datasheets/2620559.pdf" rel="nofollow noopener" target="_blank">Amphenol 3.5 mm inline feed-thru jack (M9×0.8 thread)</a></td>
         </tr>
       </tbody>
@@ -152,30 +152,29 @@ ul{max-width:74ch}li{margin:.3rem 0}
 
     <h2 data-zh="查不到的部分">What is missing</h2>
     <div class="card">
-      <h3 data-zh="插頭外廓最大尺寸：八種全部查不到">Maximum plug body dimensions: missing for all eight</h3>
-      <p data-zh="如果你要算的是「插頭塞不塞得進這個孔」，你還需要插頭 overmold 的外廓上限。這個數字不在任何一份免費文件裡。USB-A 與 USB-C 的外廓上限定義在 USB-IF 規格（USB Type-C Spec R2.0／IEC 62680-1-3）的機構圖，RJ45 插頭外廓在 TIA-1096-A，兩份都要付費或會員才拿得到。">If what you actually need is whether a plug will pass through the hole, you also need the maximum outline of the plug's overmould. That number is in none of the free documents. The USB-A and USB-C limits live in the USB-IF specification (USB Type-C Spec R2.0 / IEC 62680-1-3) mechanical drawings, and the RJ45 plug outline is in TIA-1096-A. Both are paywalled or members-only.</p>
-      <p data-zh="網路上流傳的「USB-C 插頭 12.35 × 6.5 mm」查不到出處，所以沒有寫進表裡。缺就是缺。">The “12.35 × 6.5 mm” figure circulating for the USB-C plug has no traceable source, so it is not in the table. A gap is a gap.</p>
-      <p data-zh="實務上的替代做法：量你手上真的要用的那條線。同一種接頭，不同廠牌的外殼差 1 mm 以上很常見，而這 1 mm 往往就是插不進去的原因。">The practical alternative: measure the cable you are actually going to use. Shells from different brands of the same connector routinely differ by more than a millimetre, and that millimetre is usually the reason a plug will not go in.</p>
+      <h3 data-zh="插頭外殼能通過嗎？">Will the plug body clear the panel?</h3>
+      <p data-zh="安裝插座需要的開孔和線材插頭需要的空間要分開核對。請找線材圖面中插頭包膠的最大外廓，並確認插入時哪一段會穿過面板。">Check the receptacle cutout and plug clearance separately. Find the maximum overmould dimensions on the cable drawing and identify which section enters the panel.</p>
+      <p data-zh="手邊只有樣品時，可量最寬與最高處先試算。量產前仍要核對尺寸上下限。">For a quick check, measure the widest and tallest points of a sample. Confirm the dimensional limits before production.</p>
     </div>
 
     <h2 data-zh="量到了尺寸之後">Once you have the numbers</h2>
-    <p data-zh="這張表給你孔的大小，但孔開對了不等於插得進去。孔位只要偏個 0.4 mm，插頭就可能卡在邊緣，而這在圖面上看不出來。我做了一個 3D 試裝台，可以先把偏移量放進去跑一次。" class="lede">This table gives you the hole. A correct hole is not the same as a plug that fits: a 0.4 mm position error is enough to catch a plug on the edge, and it does not show up on a drawing. I built a 3D fit simulator so you can try the offsets before cutting metal.</p>
+    <p class="lede" data-zh="試算例：圓孔直徑 18 mm，圓形插頭直徑 17 mm，置中時單側間隙 0.5 mm。中心偏移 0.4 mm，最窄處還剩多少？">Try a circular 18 mm opening and a round 17 mm plug. The centred gap is 0.5 mm per side. What is the smallest gap after a 0.4 mm offset?</p>
     <p><a class="cta" href="./connector-offset-clearance-calculator.html?lang=en" data-zh="打開 3D 接頭試裝台">Open the 3D Connector Lab</a></p>
     <div class="card">
-      <p data-zh="老實說一件事：試裝台裡每種接頭的預設尺寸是為了示範好懂才挑的整數，不是上表的 datasheet 數字。真的要設計，請用上表的數字，或你自己量到的。">One caveat, stated plainly: the default dimensions inside the simulator are round numbers chosen to make the demonstration readable. They are not the datasheet figures in the table above. For real design work, use the table, or your own measurements.</p>
+      <p data-zh="答案是 0.1 mm。試裝台預設值是示範用數字。換成你的孔徑、插頭外徑和偏移量再試一次。若有平邊或圓角，還要另查局部干涉。">The answer is 0.1 mm. Replace the simulator examples with your opening, plug dimensions and offset. Check flats and rounded corners separately for local interference.</p>
     </div>
 
     <h2 data-zh="怎麼用這張表">How to use this page</h2>
     <ul>
-      <li data-zh="先決定廠商與型號，再決定孔。面板孔沒有標準，所以「USB-C 的孔」這個問題本身沒有唯一答案。">Pick the vendor and part number first, then the hole. There is no standard, so “the USB-C cutout” has no single answer.</li>
-      <li data-zh="鈑金的實際公差通常比接頭的公差鬆。孔要照 datasheet 開，公差要照你的鈑金廠問得到的能力抓。">Sheet metal tolerances are usually looser than connector tolerances. Cut to the datasheet, but set your tolerance by what your fabricator can actually hold.</li>
-      <li data-zh="有防轉平邊的款式不要省掉平邊。少了它，接頭會跟著插拔轉動，久了線會扭斷。">Do not skip the anti-rotation flat where the part has one. Without it the connector turns with every insertion and the cable eventually fails.</li>
-      <li data-zh="同一塊面板上有多個接頭時，先確認的是插頭之間的間距，不是孔的大小。相鄰 USB 插頭互相擋到比孔開錯更常見。">With several connectors on one panel, the spacing between plugs matters more than the hole size. Adjacent USB plugs fouling each other is more common than a wrong hole.</li>
+      <li data-zh="先查完整料號、面板厚度及安裝方向。">Confirm the exact part number, panel thickness and mounting direction.</li>
+      <li data-zh="核對加工公差能否滿足圖面要求。">Check that your fabrication process can meet the specified limits.</li>
+      <li data-zh="依圖面保留防轉平邊，核對正視圖與背視圖方向。">Keep any specified anti-rotation flats and check which side of the panel the drawing shows.</li>
+      <li data-zh="多個插頭並排時，也要檢查相鄰外殼與插拔空間。">For adjacent ports, check space for both plug bodies and for insertion and removal.</li>
     </ul>
 
     <footer>
-      <p data-zh="每個數字都連到它出自的那份文件。發現錯誤或有更好的出處，歡迎告訴我，我會更正並註明。">Every figure links to the document it came from. If you find an error or a better source, tell me and I will correct it and say so.</p>
-      <p data-zh="資料查證日期：2026 年 12 月 16 日。">Figures verified 16 December 2026.</p>
+      <p data-zh="更正紀錄：已修正 XLR 原圖連結、區分固定孔距與平邊，並移除跨型號套用的公差。">Correction log — restored the XLR drawing link, separated mounting pitch from flat dimensions and removed an assumed HDMI tolerance.</p>
+      <p data-zh="資料核對日期為 2026 年 12 月 16 日。製作前請以對應料號的最新版圖面為準。">Reviewed 16 December 2026. Use the current drawing for your part before fabrication.</p>
       <p><a href="./index.html?lang=en" data-zh="回未來實驗室">Back to Future Lab</a></p>
     </footer>
   </main>
