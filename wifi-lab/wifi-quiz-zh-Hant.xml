@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="multichoice">
+    <name><text>Wi-Fi zh-Hant 01 · 判讀訊號變化</text></name>
+    <questiontext format="html"><text><![CDATA[<p>在 2.4 GHz 下，模擬筆電的讀值為 −42.2 dBm。只移動路由器後，讀值變成 −39.8 dBm。接收功率如何變化？</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>用移動後的讀值減去原讀值。兩個 dBm 讀值相減，差值的單位是 dB。</p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>下降 2.4 dB</text>
+      <feedback format="html"><text><![CDATA[<p>留意負號。移動後的讀值比較接近零。</p>]]></text></feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>上升 2.4 dB</text>
+      <feedback format="html"><text><![CDATA[<p>答對了。−39.8 − (−42.2) = +2.4 dB。</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>上升 2.4%</text>
+      <feedback format="html"><text><![CDATA[<p>dB 採對數尺度，不能把差值直接當成百分比。</p>]]></text></feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name><text>Wi-Fi zh-Hant 02 · 只改頻段</text></name>
+    <questiontext format="html"><text><![CDATA[<p>同一台模擬筆電和相同隔間下，路由器放在 A 點時，2.4 GHz 讀值為 −42.2 dBm。放在 B 點時，2.4 GHz 為 −39.8 dBm，5 GHz 為 −46.8 dBm。哪一組能單獨比較換頻段的影響？</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>固定在 B 點比較。這次模擬從 2.4 GHz 切到 5 GHz，接收功率下降 7.0 dB。</p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>B 點的 2.4 GHz 與 B 點的 5 GHz</text>
+      <feedback format="html"><text><![CDATA[<p>答對了。位置相同，只有頻段改變。</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>A 點的 2.4 GHz 與 B 點的 5 GHz</text>
+      <feedback format="html"><text><![CDATA[<p>位置和頻段都變了，無法分辨各自的影響。</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>A 點的 2.4 GHz 與 B 點的 2.4 GHz</text>
+      <feedback format="html"><text><![CDATA[<p>這組能單獨比較位置變化。</p>]]></text></feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name><text>Wi-Fi zh-Hant 03 · 隔間材質的影響</text></name>
+    <questiontext format="html"><text><![CDATA[<p>固定所有位置，在 5 GHz 下把磚牆換成玻璃，模擬筆電原本顯示 −46.8 dBm，換完仍顯示 −46.8 dBm。這次資料能支持哪個結論？</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>下一輪可先讓隔間擋在直達路徑上，固定新的配置後，再比較兩種材質。</p><p><a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html?utm_source=classroom&amp;utm_medium=referral&amp;utm_campaign=wifi_placement" target="_blank" rel="noopener">開啟 Wi-Fi 實驗指南，試第二種配置</a></p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>兩種材質在任何位置的效果都相同。</text>
+      <feedback format="html"><text><![CDATA[<p>單一位置的結果無法推廣到所有配置。</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>兩種配置的下載速度一定相同。</text>
+      <feedback format="html"><text><![CDATA[<p>這裡估算接收功率，沒有測量下載速度。</p>]]></text></feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>在這個配置和顯示精度下，兩次讀值相同。</text>
+      <feedback format="html"><text><![CDATA[<p>答對了。仍可能有更小的差異，換位置後結果也可能改變。</p>]]></text></feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name><text>Wi-Fi zh-Hant 04 · 改善最弱點</text></name>
+    <questiontext format="html"><text><![CDATA[<p>在 5 GHz 模擬中，五個路由器候選位置以書桌右的筆電訊號最強。比較六個取樣點時，書桌右的最弱讀值是 −49.7 dBm，電視櫃右是 −46.1 dBm。這兩個位置中，哪一個能提高最弱點的讀值？</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>模擬中最弱點提高了 3.6 dB。實際安裝前仍要帶著裝置到其他房間量測。</p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>書桌右，因為筆電收訊最強。</text>
+      <feedback format="html"><text><![CDATA[<p>一台筆電只能代表一個位置。</p>]]></text></feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>電視櫃右，因為 −46.1 dBm 比 −49.7 dBm 強。</text>
+      <feedback format="html"><text><![CDATA[<p>答對了。這個目標要比較兩組的最低值。</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>沒有差別，因為兩者都是負值。</text>
+      <feedback format="html"><text><![CDATA[<p>負的 dBm 讀值仍有強弱之分。</p>]]></text></feedback>
+    </answer>
+  </question>
+</quiz>

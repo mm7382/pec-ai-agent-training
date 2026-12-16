@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="multichoice">
+    <name><text>Wi-Fi en 01 · Read the change</text></name>
+    <questiontext format="html"><text><![CDATA[<p>At 2.4 GHz the simulated laptop reads −42.2 dBm. After moving only the router it reads −39.8 dBm. How did received power change?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Subtract the first reading from the second. The difference between two dBm readings is in dB.</p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>It fell by 2.4 dB.</text>
+      <feedback format="html"><text><![CDATA[<p>Check the sign. The second value is closer to zero.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>It rose by 2.4 dB.</text>
+      <feedback format="html"><text><![CDATA[<p>Yes. −39.8 − (−42.2) = +2.4 dB.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>It rose by 2.4%.</text>
+      <feedback format="html"><text><![CDATA[<p>A logarithmic change in dB is different from a percentage.</p>]]></text></feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name><text>Wi-Fi en 02 · Isolate the band</text></name>
+    <questiontext format="html"><text><![CDATA[<p>A class measured three simulated readings with the same laptop and wall. A at 2.4 GHz gave −42.2 dBm, B at 2.4 GHz gave −39.8 dBm, and B at 5 GHz gave −46.8 dBm. Which comparison isolates the frequency change?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Keep location B fixed. The model gives a 7.0 dB drop when switching to 5 GHz in this example.</p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text>B at 2.4 GHz against B at 5 GHz</text>
+      <feedback format="html"><text><![CDATA[<p>Only the band changes.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>A at 2.4 GHz against B at 5 GHz</text>
+      <feedback format="html"><text><![CDATA[<p>Both position and band change.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>A at 2.4 GHz against B at 2.4 GHz</text>
+      <feedback format="html"><text><![CDATA[<p>That isolates the change in position.</p>]]></text></feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name><text>Wi-Fi en 03 · Test the partition</text></name>
+    <questiontext format="html"><text><![CDATA[<p>At 5 GHz a simulated laptop reads −46.8 dBm with a brick partition and −46.8 dBm with glass. All positions stay fixed. Which conclusion is justified?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>For a second trial, put the partition across the direct path. Hold the new geometry fixed while you compare the two materials again.</p><p><a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html?utm_source=classroom&amp;utm_medium=referral&amp;utm_campaign=wifi_placement" target="_blank" rel="noopener">Try the second layout in the Wi-Fi activity</a></p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>The two materials behave identically everywhere.</text>
+      <feedback format="html"><text><![CDATA[<p>One position cannot establish that.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>The two setups must have equal download speeds.</text>
+      <feedback format="html"><text><![CDATA[<p>The display estimates received power. Speed was never measured.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>The readings match at the displayed precision in this layout.</text>
+      <feedback format="html"><text><![CDATA[<p>Yes. Smaller differences or effects at other positions remain possible.</p>]]></text></feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name><text>Wi-Fi en 04 · Protect the weakest spot</text></name>
+    <questiontext format="html"><text><![CDATA[<p>At 5 GHz the right desk gives the strongest laptop signal among five router spots. Across six sample points the weakest reading is −49.7 dBm for the right desk and −46.1 dBm for the right console. Between these two, which raises the weakest reading?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>The weakest point gains 3.6 dB in the model. Check other rooms and actual devices before deciding where to install a router.</p>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>1</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="0" format="html">
+      <text>Right desk, because the laptop signal is strongest there.</text>
+      <feedback format="html"><text><![CDATA[<p>A single laptop represents only one location.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text>Right console, because −46.1 dBm is stronger than −49.7 dBm.</text>
+      <feedback format="html"><text><![CDATA[<p>Yes. Compare the two minimum values.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text>Neither, because both readings are negative.</text>
+      <feedback format="html"><text><![CDATA[<p>Negative dBm readings can differ in strength.</p>]]></text></feedback>
+    </answer>
+  </question>
+</quiz>
