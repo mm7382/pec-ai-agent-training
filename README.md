@@ -1,5 +1,7 @@
 # 未來實驗室 / Future Lab
 
+**[Five free hands-on labs for curious minds](https://mm7382.github.io/pec-ai-agent-training/field-lab-en.html) · [五個未來實驗](https://mm7382.github.io/pec-ai-agent-training/field-lab.html)** — engineering challenges, AI observations and interactive fiction, with a printable discussion guide for educators and direct links for editors.
+
 ## 五分鐘課堂討論 / Five-minute classroom activity
 
 Lucy 更新後還記得故事，卻忘了等孩子說最後一句。她還是原本的 Lucy 嗎？  
