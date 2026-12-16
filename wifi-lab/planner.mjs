@@ -3,19 +3,37 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 const materials={gypsum:100,brick:120,concrete:150,glass:8,wood:35,metal:2}
 function xy(p,w,h){return [p[0]*w,p[1]*h]}
 const cross=(a,b)=>a[0]*b[1]-a[1]*b[0]
-export function crossing(a,b,c,d){
+// At a shared endpoint pair only opposite, collinear pieces of the same wall.
+// Keep corners, overlapping pieces and changes in material or thickness separate.
+function pairedEnd(ends,wall,atStart){
+ const p=atStart?wall.a:wall.b,q=atStart?wall.b:wall.a
+ const x=q[0]-p[0],y=q[1]-p[1]
+ for(let i=0;i<ends.length;i++){
+  const e=ends[i]
+  if(e.p[0]!==p[0]||e.p[1]!==p[1]||e.kind!==wall.kind||e.mm!==wall.mm)continue
+  if(x*e.x+y*e.y<0&&Math.abs(x*e.y-y*e.x)<=1e-12*Math.hypot(x,y)*Math.hypot(e.x,e.y)){
+   ends.splice(i,1)
+   return true
+  }
+ }
+ ends.push({p,x,y,kind:wall.kind,mm:wall.mm})
+ return false
+}
+export function crossing(a,b,c,d,ends,wall){
  const r=[b[0]-a[0],b[1]-a[1]],s=[d[0]-c[0],d[1]-c[1]],q=[c[0]-a[0],c[1]-a[1]],den=cross(r,s)
  if(Math.abs(den)<1e-9)return null
  const t=cross(q,s)/den,u=cross(q,r)/den
- if(t<=1e-7||t>=1-1e-7||u<0||u>1)return null
+ if(t<=1e-7||t>=1-1e-7||u< -1e-12||u>1+1e-12)return null
+ if(ends&&(u<=1e-12||u>=1-1e-12)&&pairedEnd(ends,wall,u<=1e-12))return null
  return Math.abs(den)/(Math.hypot(...r)*Math.hypot(...s))
 }
 export function estimate(tx,rx,w,h,walls,band){
  const a=xy(tx,w,h),b=xy(rx,w,h),d=Math.max(.4,Math.hypot(b[0]-a[0],b[1]-a[1]))
  let db=16-20*Math.log10(4*Math.PI*freq(band)*d/.299792458)
+ const ends=[]
  let hits=0
  for(const wall of walls){
-  const cosine=crossing(a,b,xy(wall.a,w,h),xy(wall.b,w,h))
+  const cosine=crossing(a,b,xy(wall.a,w,h),xy(wall.b,w,h),ends,wall)
   if(cosine===null)continue
   hits++
   const t=slab(wall.kind,wall.mm,band,cosine)?.T
