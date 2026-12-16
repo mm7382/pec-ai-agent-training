@@ -7,6 +7,10 @@ An AI remembers the story but forgets to let a child finish the last line. Is it
 
 [直接回答 / Try it in English](https://mm7382.github.io/pec-ai-agent-training/same-lucy-en.html) · [繁中互動題](https://mm7382.github.io/pec-ai-agent-training/same-lucy.html)
 
+**隔天再答 / Try again tomorrow**  
+今天下載自己的三個回答，明天換英文重答，再選昨天的文字檔。第三題的「家人」換成「你愛的人」，你想到的還是同一個人嗎？  
+Save your answers today. Tomorrow, try the other language and compare with your saved file on your device. In question 3, would “family” and “a loved one” make you picture the same person?
+
 Choose one of three prompts on identity, survival or engineering. Think for one minute, discuss in pairs for two, then scan the printed QR code to compare for two more. No account required.
 
 [Print the English cards](https://mm7382.github.io/pec-ai-agent-training/discussion-cards-en.html) · [列印繁中討論卡](https://mm7382.github.io/pec-ai-agent-training/discussion-cards.html)
