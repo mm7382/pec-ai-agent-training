@@ -43,7 +43,7 @@ export function optimize(tx,w,h,walls,band){
 function boot(){
  const $=id=>document.getElementById(id),dialog=$('planDialog'),canvas=$('planCanvas'),ctx=canvas?.getContext('2d')
  if(!dialog||!ctx)return
- const en=()=>new URLSearchParams(location.search).get('lang')==='en'||document.documentElement.lang==='en',tr=(zh,x)=>en()?x:zh
+ const en=()=>document.documentElement.lang==='en',tr=(zh,x)=>en()?x:zh
  let walls=[],router=[.25,.5],probe=[.8,.5],mode='router',pending=null,img=null,best=[],frame=0,userEdited=false
  const fields=()=>[Number($('planWidth').value),Number($('planHeight').value)]
  function valid(){return fields().every(x=>Number.isFinite(x)&&x>=2&&x<=50)}
@@ -119,6 +119,7 @@ function boot(){
  }
  $('planClose').onclick=()=>dialog.close()
  $('planOpen').onclick=()=>{dialog.showModal();size();choose('router')}
+ new MutationObserver(()=>{if(dialog.open){choose(mode);draw()}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  size();draw();if(new URLSearchParams(location.search).get('mode')==='plan')$('planOpen').click()
 }
 if(typeof document!=='undefined')boot()
