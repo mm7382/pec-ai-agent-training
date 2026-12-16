@@ -38,6 +38,29 @@ const items = [
   ...[
     {
       lang: "en",
+      title: "3D Connector Fit Lab update | Compare up to 12 designs",
+      description: "Try the USB example. Name it A and select “Add current case”. Change the Y offset from 0.4 to 0.2 mm and add B. The minimum gap goes from −0.1 mm to +0.1 mm. Reopen both cases in the same browser or download the comparison as CSV. Use non-confidential examples.",
+      category: "Engineering / Tool update",
+      alt: "A USB plug facing the ports on an industrial computer",
+      action: "Compare designs in the case library",
+    },
+    {
+      lang: "zh-Hant",
+      title: "3D 接頭試裝台更新｜最多可比較 12 組設計",
+      description: "打開 USB 範例，取名 A，按「新增目前案例」。把 Y 偏移從 0.4 改成 0.2 mm，再新增案例 B。最小間隙從 −0.1 mm 變成 +0.1 mm。下次可用同一個瀏覽器重開兩案，也能下載比較 CSV。請使用非機密範例。",
+      category: "工程實作／工具更新",
+      alt: "USB 插頭對著工業電腦面板上的連接埠",
+      action: "到案例庫比較兩版設計",
+    },
+  ].map(entry => ({
+    ...entry,
+    link: SITE + "connector-offset-clearance-calculator.html?lang=" + entry.lang + "#cases",
+    thumbnail: SITE + "fit-studio/preview.jpg",
+    when: new Date("2026-12-16T05:36:11Z"),
+  })),
+  ...[
+    {
+      lang: "en",
       title: "Is 19 mm the hole size? Read a connector panel drawing",
       description: "Find the two screw centres on an XLR drawing, then compare the same dimension on an RJ45 panel. Check ten connector examples against the linked drawings and try a 0.4 mm offset in the 3D lab.",
       category: "Engineering / Drawing practice",
