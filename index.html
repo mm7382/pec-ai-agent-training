@@ -454,6 +454,47 @@ html body.atelier #lucy-cinema > summary .atelier-cinema-copy > span {
 }
 </style>
 
+<style id="selected-christmas-art-4">
+html body .christmas-box-office {
+  background: url("assets/campaign/christmas-box-office-facade.webp") center / 100% 100% no-repeat;
+}
+html body .christmas-box-office {
+  background-size: 100% auto;
+  background-position: center top;
+  background-color: #17241d;
+  padding-top: clamp(88px,13vw,185px);
+  position: relative
+}
+html body .christmas-box-office .lab-brand {
+  background: #2d1d16;
+  color: #ffe3a4
+}
+html.sunlit body.home-issue.atelier.atelier header.christmas-box-office {
+  background: #172019 url("assets/campaign/christmas-box-office-facade.webp") center top / 100% auto no-repeat !important;
+  padding-top: clamp(105px,23vw,380px);
+  position: relative
+}
+html.sunlit body.home-issue.atelier.atelier header.christmas-box-office::before {
+  content: none
+}
+html.sunlit body.home-issue.atelier.atelier header.christmas-box-office .lab-brand {
+  position: absolute;
+  top: clamp(22px,6vw,96px);
+  left: 32%;
+  width: 36%;
+  text-align: center;
+  padding: .08em;
+  background: #593112;
+  color: #ffe8a4;
+  border: 0;
+  box-shadow: none
+}
+html.sunlit body.home-issue.atelier.atelier header.christmas-box-office .lab-main-nav {
+  background: #14261e
+}
+@media(max-width:620px){html.sunlit body.home-issue.atelier.atelier header.christmas-box-office{background-image:url("assets/campaign/christmas-box-office-mobile.webp") !important;background-size:100% auto;padding-top:67vw}html.sunlit body.home-issue.atelier.atelier header.christmas-box-office .lab-brand{left:12%;width:76%;top:22vw}}
+@media(max-width:620px){html.sunlit body.home-issue.atelier.atelier header.christmas-box-office .bo-ticket-link{display:none}}
+</style>
 <style id="selected-christmas-art-10">
 html body #home-journal-subscribe {
   background: url("assets/campaign/snowy-journal-postcard.webp") center / 100% 100% no-repeat;
@@ -621,7 +662,7 @@ html[lang="zh-Hant"] body.atelier .atelier-night-signs :is(h2,.atelier-sign-copy
 .home-issue .issue-contents a.atelier-button:hover {text-decoration:none}
 .home-issue .issue-contents a.atelier-button:hover b {text-decoration:underline;text-underline-offset:.18em}
 .home-issue .issue-contents b {font-weight:inherit}
-</style><link rel="stylesheet" href="returning-cover.css?v=1">
+</style>
 <style>
 
 /* Keep a single caption on each illuminated window. */
@@ -657,6 +698,7 @@ html body.atelier nav.atelier-windows a:is(:hover,:focus-visible){filter:brightn
 }
 
 </style>
+<style id="restored-christmas-brand">html.sunlit body.home-issue.atelier header.christmas-box-office > a.lab-brand{position:absolute!important;top:0!important;left:0!important;width:1px!important;height:1px!important;padding:0!important;margin:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}</style>
 </head>
 <body class="cinema atelier atelier-index home-issue"><header class="lab-header christmas-box-office">
   <a class="bo-ticket-link" data-user-content href="journal.html#subscribe"><span lang="zh-Hant">訂閱日誌</span><span lang="en">Subscribe</span></a>
@@ -718,15 +760,12 @@ html body.atelier nav.atelier-windows a:is(:hover,:focus-visible){filter:brightn
 </header>
 <main>
 <div class="issue-front">
-<section id="returning-cover" data-user-content aria-labelledby="novel-title">
-  <img src="/future-world/assets/scene-sequences/meet-third-05.webp" width="1920" height="1080" fetchpriority="high" alt="">
-  <div class="novel-copy">
-    <div class="novel-kicker"><span lang="zh-Hant">未來實驗室　／　旗艦互動影像小說</span><span lang="en">FUTURE LAB　/　FLAGSHIP VISUAL NOVEL</span></div>
-    <h1 id="novel-title"><span lang="zh-Hant">回來以後</span><span lang="en">Upon Returning</span></h1>
-    <p><span lang="zh-Hant">「你還記得我嗎？」<br>那是我第一次見到她。</span><span lang="en">“Do you remember me?”<br>It was the first time I’d ever seen her.</span></p>
-    <a lang="zh-Hant" href="/future-world/?page=1">開始閱讀 <span aria-hidden="true">→</span></a>
-    <a lang="en" href="/future-world/en/skybridge.html">Read the opening <span aria-hidden="true">→</span></a>
+<section class="atelier-hero" data-user-content aria-labelledby="atelier-title">
+  <div class="atelier-copy">
+    <h1 id="atelier-title"><span lang="zh-Hant">我看見的未來，邀你一起走進來。</span><span lang="en">Come explore the future I see.</span></h1>
+    <p><span lang="zh-Hant">透過故事、影像與 AI 實驗，分享對未來生活的想像。</span><span lang="en">Stories, films and AI experiments about what life could be like in the future.</span></p>
   </div>
+  <img width="1536" height="1024" src="assets/campaign/christmas-fir.webp" alt="" fetchpriority="high">
 </section>
 <div class="issue-side">
   <nav class="issue-contents" aria-label="首頁精選" data-user-content>
