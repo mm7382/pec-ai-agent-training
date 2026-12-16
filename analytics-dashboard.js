@@ -27,8 +27,8 @@
     return `${Math.floor(value / 60)} 分 ${Math.round(value % 60)} 秒`;
   }
 
-  function formatTime(value, timeZone) {
-    if (!value) return "-";
+  function formatTime(value, timeZone = "Asia/Taipei") {
+    if (!value || !Number.isFinite(new Date(value).getTime())) return "時間待核";
     return new Intl.DateTimeFormat("zh-Hant-TW", {
       month: "2-digit",
       day: "2-digit",
@@ -168,9 +168,9 @@
     return '<section class="visit-row" aria-labelledby="referralSampleTitle">' +
       '<h3 id="referralSampleTitle">專案首站來源（最近樣本）</h3>' +
       '<p>' + formatNumber(items.length) + ' 筆樣本，' + formatNumber(projectVisitors.size) +
-      ' 位可辨識訪客首站為此專案。' + escapeHtml(period) + '。</p>' +
+      ' 個匿名標記的首條路徑在此專案。' + escapeHtml(period) + '。</p>' +
       (rows ? '<ul>' + rows + '</ul>' : empty("這批樣本未見可辨識來源。")) +
-      '<p>各列可能重疊。未列出的來源在完整期間的數量未知。</p></section>';
+      '<p>各列可能重疊，亦可能含自測。完整期間的來源人數待核。</p></section>';
   }
 
   function renderRecent(items) {
@@ -188,12 +188,22 @@
     `).join("");
   }
 
+  // Use the report clock, never a viewer's clock or a client's future timestamp.
+  function reportTimestamp(value) {
+    if (typeof value !== "string" || !/T.*(?:Z|[+-]\d{2}:?\d{2})$/i.test(value)) return NaN;
+    return Date.parse(value);
+  }
+
   function render(data) {
+    const cutoff = reportTimestamp(data.generatedAt);
+    const recent = Array.isArray(data.recentVisits) ? data.recentVisits : [];
+    const valid = recent.filter(item => reportTimestamp(item?.occurredAt) <= cutoff);
+    const skipped = recent.length - valid.length;
     document.querySelector("#metricVisitors").textContent = formatNumber(data.totals.uniqueVisitors);
     document.querySelector("#metricViews").textContent = formatNumber(data.totals.views);
     document.querySelector("#metricDuration").textContent = formatDuration(data.totals.averageDuration);
     document.querySelector("#metricCompletion").textContent = `${formatNumber(data.totals.completionRate)}%`;
-    document.querySelector("#updatedAt").textContent = `更新 ${formatTime(data.generatedAt)}`;
+    document.querySelector("#updatedAt").textContent = `更新 ${formatTime(data.generatedAt)}（台北）`;
     renderTrend(data.trend);
     renderPopular(data.topPages);
     const pages = data.topPages || [];
@@ -211,7 +221,20 @@
     renderCampaigns(data.linkedinCampaigns);
     renderSearchList("#searchTerms", data.searchTerms, "searches", "目前沒有搜尋資料。");
     renderSearchList("#zeroResultSearches", data.zeroResultSearches, "zeroResults", "目前沒有零結果搜尋。");
-    renderRecent(data.recentVisits);
+    let note = "全站近 " + data.rangeDays + " 天匿名統計，保留 15 天。專案當月新增待核。";
+    if (!Number.isFinite(cutoff)) {
+      document.querySelector("#updatedAt").textContent = "更新時間待核";
+      document.querySelector("#recentVisits").innerHTML = empty("缺少可信的報表時間，暫不顯示最近樣本。");
+      note += " 報表時間待核。";
+    } else {
+      if (skipped) note += " 最近樣本已略過 " + skipped + " 筆晚於報表時間或無法核對時間的紀錄。全站彙總未重算。";
+      if (recent.length && !valid.length) {
+        document.querySelector("#recentVisits").innerHTML = empty("這批樣本的時間皆待核，來源人數未知。");
+      } else {
+        renderRecent(valid);
+      }
+    }
+    status.textContent = note;
   }
 
   async function loadAnalytics(fresh = false) {
@@ -230,7 +253,6 @@
       const data = await response.json();
       if (!response.ok || data.ok === false) throw new Error(data.error || "無法讀取分析資料。");
       render(data);
-      status.textContent = `顯示最近 ${data.rangeDays} 天匿名資料；超過 15 天會自動刪除。`;
     } catch (error) {
       status.textContent = `載入失敗：${error.message}`;
     } finally {

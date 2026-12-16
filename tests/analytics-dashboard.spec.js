@@ -113,3 +113,30 @@ test("privacy page explains anonymous retention on mobile", async ({ page }) => 
   await expect(page.getByText("瀏覽事件與分析趨勢只保留最近")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+test("recent project sample respects report time without recalculating site totals", async ({ page }) => {
+  const visit = {
+    ...analyticsData.recentVisits[0],
+    source: "example.org",
+    routes: [{ path: "/pec-ai-agent-training/wifi-lab/", title: "Wi-Fi" }],
+  };
+  const sample = {
+    ...analyticsData,
+    recentVisits: [
+      { ...visit, occurredAt: "2026-08-04T17:15:00+08:00" },
+      { ...visit, visitor: "future", occurredAt: "2026-08-04T09:15:00.001Z" },
+      { ...visit, visitor: "invalid", occurredAt: "unknown" },
+    ],
+  };
+  await page.route("**/analytics-v2?**", route => route.fulfill({ json: sample }));
+  await page.goto("/insights-7f3a.html");
+  await expect(page.locator("#dashboardStatus")).toContainText("略過 2 筆");
+  await expect(page.locator("#metricVisitors")).toHaveText("21");
+  await expect(page.locator("#recentVisits article")).toHaveCount(1);
+  await expect(page.locator("#recentVisits section")).toContainText("1 筆樣本");
+  await expect(page.locator("#recentVisits article")).toContainText(visit.visitor);
+  sample.generatedAt = "unknown";
+  await page.locator("#refreshButton").click();
+  await expect(page.locator("#recentVisits")).toContainText("缺少可信的報表時間");
+  await expect(page.locator("#recentVisits article")).toHaveCount(0);
+});
