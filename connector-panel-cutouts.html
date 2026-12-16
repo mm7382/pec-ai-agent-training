@@ -44,6 +44,22 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--edge);color
 .cta:hover{border-color:#7bc5c1}
 ul{max-width:74ch}li{margin:.3rem 0}
 @media(max-width:560px){nav{gap:10px;flex-wrap:wrap}nav h1{border:0;padding:0}}
+@media screen and (max-width:720px){
+  .wrap{overflow:visible}
+  table,tbody,tr,td{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody tr{background:var(--surface);border:1px solid var(--edge);border-radius:12px;margin-bottom:14px;padding:14px}
+  td{border:0;padding:0;overflow-wrap:anywhere}
+  td:first-child{font-weight:650}
+  td.num{font-size:1.15rem;white-space:normal;color:var(--a);margin:4px 0 8px}
+  td.num::before{content:"Cutout · ";font-size:.88rem;color:var(--muted)}
+  :lang(zh-Hant) td.num::before{content:"開孔 · "}
+  td.src{border-top:1px solid var(--edge);margin-top:12px}
+  td.src a{display:block;padding:10px 0 0;min-height:44px;border:0;text-decoration:underline;text-underline-offset:3px}
+  td.src a::before{content:"Drawing ↗ ";color:var(--muted)}
+  :lang(zh-Hant) td.src a::before{content:"圖面 ↗ "}
+  tr:hover td{background:transparent}
+}
 </style>
 </head>
 <body>
@@ -64,31 +80,31 @@ ul{max-width:74ch}li{margin:.3rem 0}
 
     <h2 data-zh="矩形開孔">Rectangular cutouts</h2>
     <div class="wrap">
-    <table>
-      <thead><tr>
-        <th data-zh="接頭">Connector</th>
-        <th data-zh="開孔">Cutout</th>
-        <th data-zh="公差與備註">Tolerance and notes</th>
-        <th data-zh="出處">Source</th>
+    <table role="table">
+      <thead role="rowgroup"><tr role="row">
+        <th role="columnheader" data-zh="接頭">Connector</th>
+        <th role="columnheader" data-zh="開孔">Cutout</th>
+        <th role="columnheader" data-zh="公差與備註">Tolerance and notes</th>
+        <th role="columnheader" data-zh="出處">Source</th>
       </tr></thead>
-      <tbody>
-        <tr>
-          <td data-zh="USB Type-A 母座（標準高度殼）">USB Type-A receptacle, standard-height shell</td>
-          <td class="num">16.55 × 14.55 mm</td>
-          <td data-zh="第 2 頁面板外側視圖。寬 16.55、高 14.55，典型圓角 R1.38 mm。兩個 Ø3.25 ±0.08 mm 固定孔，中心水平相距 24 mm、垂直相距 9 mm。">Sheet 2, outside view. Width 16.55, height 14.55, typical corner radius 1.38 mm. Two Ø3.25 ±0.08 mm mounting holes have centres 24 mm apart horizontally and 9 mm vertically.</td>
-          <td class="src"><a href="https://www.farnell.com/cad/1934556.pdf" rel="nofollow noopener" target="_blank">Amphenol Canada MUSBR-A111-3X, drawing P-MUSBR-A111-XX Rev C</a></td>
+      <tbody role="rowgroup">
+        <tr role="row">
+          <td role="cell" data-zh="USB Type-A 母座（標準高度殼）">USB Type-A receptacle, standard-height shell</td>
+          <td role="cell" class="num">16.55 × 14.55 mm</td>
+          <td role="cell" data-zh="第 2 頁面板外側視圖。寬 16.55、高 14.55，典型圓角 R1.38 mm。兩個 Ø3.25 ±0.08 mm 固定孔，中心水平相距 24 mm、垂直相距 9 mm。">Sheet 2, outside view. Width 16.55, height 14.55, typical corner radius 1.38 mm. Two Ø3.25 ±0.08 mm mounting holes have centres 24 mm apart horizontally and 9 mm vertically.</td>
+          <td role="cell" class="src"><a href="https://www.farnell.com/cad/1934556.pdf" rel="nofollow noopener" target="_blank">Amphenol Canada MUSBR-A111-3X, drawing P-MUSBR-A111-XX Rev C</a></td>
         </tr>
-        <tr>
-          <td data-zh="DB9 / D-sub 9 pin">DB9 / D-sub 9 pin</td>
-          <td class="num">19.74 × 11.18 mm</td>
-          <td data-zh="依圖中 9 (0) 列的 C、E 尺寸。固定孔中心距 A 為 24.99 mm。斜邊、圓角及公差請看完整圖。">See dimensions C and E in row 9 (0). Mounting pitch A is 24.99 mm. Use the full profile for slopes, corner radii and tolerances.</td>
-          <td class="src"><a href="https://spectrumcontrol.com/asset/d-sub-board-panel-cutouts.pdf" rel="nofollow noopener" target="_blank">Spectrum Control, Board &amp; Panel Cutouts</a></td>
+        <tr role="row">
+          <td role="cell" data-zh="DB9 / D-sub 9 pin">DB9 / D-sub 9 pin</td>
+          <td role="cell" class="num">19.74 × 11.18 mm</td>
+          <td role="cell" data-zh="依圖中 9 (0) 列的 C、E 尺寸。固定孔中心距 A 為 24.99 mm。斜邊、圓角及公差請看完整圖。">See dimensions C and E in row 9 (0). Mounting pitch A is 24.99 mm. Use the full profile for slopes, corner radii and tolerances.</td>
+          <td role="cell" class="src"><a href="https://spectrumcontrol.com/asset/d-sub-board-panel-cutouts.pdf" rel="nofollow noopener" target="_blank">Spectrum Control, Board &amp; Panel Cutouts</a></td>
         </tr>
-        <tr>
-          <td data-zh="RJ45 keystone 卡扣">RJ45 keystone snap-in</td>
-          <td class="num">14.7 × 19.2 mm</td>
-          <td data-zh="見該型號的建議開孔圖。更換卡扣前，請核對面板厚度與卡扣位置。">See the suggested mounting cutout for this jack. Check panel thickness and latch position before changing parts.</td>
-          <td class="src"><a href="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6960/9134542J0069.pdf" rel="nofollow noopener" target="_blank">Cat.8 keystone jack 9134542J0069</a></td>
+        <tr role="row">
+          <td role="cell" data-zh="RJ45 keystone 卡扣">RJ45 keystone snap-in</td>
+          <td role="cell" class="num">14.7 × 19.2 mm</td>
+          <td role="cell" data-zh="見該型號的建議開孔圖。更換卡扣前，請核對面板厚度與卡扣位置。">See the suggested mounting cutout for this jack. Check panel thickness and latch position before changing parts.</td>
+          <td role="cell" class="src"><a href="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6960/9134542J0069.pdf" rel="nofollow noopener" target="_blank">Cat.8 keystone jack 9134542J0069</a></td>
         </tr>
       </tbody>
     </table>
@@ -96,55 +112,55 @@ ul{max-width:74ch}li{margin:.3rem 0}
 
     <h2 data-zh="圓孔與 D 型孔">Round and D-shaped cutouts</h2>
     <div class="wrap">
-    <table>
-      <thead><tr>
-        <th data-zh="接頭">Connector</th>
-        <th data-zh="開孔">Cutout</th>
-        <th data-zh="公差與備註">Tolerance and notes</th>
-        <th data-zh="出處">Source</th>
+    <table role="table">
+      <thead role="rowgroup"><tr role="row">
+        <th role="columnheader" data-zh="接頭">Connector</th>
+        <th role="columnheader" data-zh="開孔">Cutout</th>
+        <th role="columnheader" data-zh="公差與備註">Tolerance and notes</th>
+        <th role="columnheader" data-zh="出處">Source</th>
       </tr></thead>
-      <tbody>
-        <tr>
-          <td data-zh="XLR TOP 機座">XLR TOP chassis</td>
-          <td class="num">Ø24.0 ±0.1 mm</td>
-          <td data-zh="第 2 頁背視圖。兩個對角固定孔各 ≥ Ø3.2 mm，中心水平相距 19 mm、垂直相距 24 mm。">Page 2, rear view. Two diagonally opposed mounting holes, each ≥ Ø3.2 mm. Their centres are 19 mm apart horizontally and 24 mm vertically.</td>
-          <td class="src"><a href="https://www.neutrik.com/media/20398/download/BDA%20739%20%20V2%20-%20XLR%20TOP%20Chassis%20Connector.pdf" rel="nofollow noopener" target="_blank">Neutrik BDA 739 V2, XLR TOP chassis connector</a></td>
+      <tbody role="rowgroup">
+        <tr role="row">
+          <td role="cell" data-zh="XLR TOP 機座">XLR TOP chassis</td>
+          <td role="cell" class="num">Ø24.0 ±0.1 mm</td>
+          <td role="cell" data-zh="第 2 頁背視圖。兩個對角固定孔各 ≥ Ø3.2 mm，中心水平相距 19 mm、垂直相距 24 mm。">Page 2, rear view. Two diagonally opposed mounting holes, each ≥ Ø3.2 mm. Their centres are 19 mm apart horizontally and 24 mm vertically.</td>
+          <td role="cell" class="src"><a href="https://www.neutrik.com/media/20398/download/BDA%20739%20%20V2%20-%20XLR%20TOP%20Chassis%20Connector.pdf" rel="nofollow noopener" target="_blank">Neutrik BDA 739 V2, XLR TOP chassis connector</a></td>
         </tr>
-        <tr>
-          <td data-zh="RJ45（NE8FDX-P6-W）">RJ45 (NE8FDX-P6-W)</td>
-          <td class="num">&gt; Ø24.0 mm</td>
-          <td data-zh="背視圖。四個固定孔各 &gt; Ø3.2 mm。孔距水平 19.0 ±0.1 mm、垂直 24.0 ±0.1 mm。主孔直徑須大於 24.0 mm。">Rear view. Four mounting holes, each &gt; Ø3.2 mm. Horizontal pitch is 19.0 ±0.1 mm and vertical pitch is 24.0 ±0.1 mm. The main diameter must exceed 24.0 mm.</td>
-          <td class="src"><a href="https://www.neutrik.com/media/10580/download/bda-442-2---ethercon-c6a---ip-65-chassis-connector.pdf" rel="nofollow noopener" target="_blank">Neutrik etherCON CAT6A, BDA 442-2</a></td>
+        <tr role="row">
+          <td role="cell" data-zh="RJ45（NE8FDX-P6-W）">RJ45 (NE8FDX-P6-W)</td>
+          <td role="cell" class="num">&gt; Ø24.0 mm</td>
+          <td role="cell" data-zh="背視圖。四個固定孔各 &gt; Ø3.2 mm。孔距水平 19.0 ±0.1 mm、垂直 24.0 ±0.1 mm。主孔直徑須大於 24.0 mm。">Rear view. Four mounting holes, each &gt; Ø3.2 mm. Horizontal pitch is 19.0 ±0.1 mm and vertical pitch is 24.0 ±0.1 mm. The main diameter must exceed 24.0 mm.</td>
+          <td role="cell" class="src"><a href="https://www.neutrik.com/media/10580/download/bda-442-2---ethercon-c6a---ip-65-chassis-connector.pdf" rel="nofollow noopener" target="_blank">Neutrik etherCON CAT6A, BDA 442-2</a></td>
         </tr>
-        <tr>
-          <td data-zh="HDMI Type-A（穿板件）">HDMI Type-A feedthrough</td>
-          <td class="num">Ø24 mm</td>
-          <td data-zh="Cliff 說明可裝入 Ø24 mm XLR 開孔。這份規格表未列開孔公差，請另查實際型號的安裝圖。">Cliff specifies compatibility with a Ø24 mm XLR cutout. This sheet gives no cutout tolerance. Check the mounting drawing for your exact variant.</td>
-          <td class="src"><a href="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7157/Feedthrough-Connector-Datasheet.pdf" rel="nofollow noopener" target="_blank">Cliff CP30200G series</a></td>
+        <tr role="row">
+          <td role="cell" data-zh="HDMI Type-A（穿板件）">HDMI Type-A feedthrough</td>
+          <td role="cell" class="num">Ø24 mm</td>
+          <td role="cell" data-zh="Cliff 說明可裝入 Ø24 mm XLR 開孔。這份規格表未列開孔公差，請另查實際型號的安裝圖。">Cliff specifies compatibility with a Ø24 mm XLR cutout. This sheet gives no cutout tolerance. Check the mounting drawing for your exact variant.</td>
+          <td role="cell" class="src"><a href="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7157/Feedthrough-Connector-Datasheet.pdf" rel="nofollow noopener" target="_blank">Cliff CP30200G series</a></td>
         </tr>
-        <tr>
-          <td data-zh="USB Type-C（面板件）">USB Type-C panel part</td>
-          <td class="num">Ø20.8 ±0.1 mm</td>
-          <td data-zh="含一側防轉平邊。平邊到對側圓弧為 19.4 ±0.1 mm，見第 35 頁。">One anti-rotation flat. Measure 19.4 ±0.1 mm from the flat to the opposite arc. See page 35.</td>
-          <td class="src"><a href="https://amphenol.co.jp/military/catalog/UCseries_SwiftGG.pdf" rel="nofollow noopener" target="_blank">Amphenol LTW Type-C SWIFT GG, UC-00PMFY-SC7001</a></td>
+        <tr role="row">
+          <td role="cell" data-zh="USB Type-C（面板件）">USB Type-C panel part</td>
+          <td role="cell" class="num">Ø20.8 ±0.1 mm</td>
+          <td role="cell" data-zh="含一側防轉平邊。平邊到對側圓弧為 19.4 ±0.1 mm，見第 35 頁。">One anti-rotation flat. Measure 19.4 ±0.1 mm from the flat to the opposite arc. See page 35.</td>
+          <td role="cell" class="src"><a href="https://amphenol.co.jp/military/catalog/UCseries_SwiftGG.pdf" rel="nofollow noopener" target="_blank">Amphenol LTW Type-C SWIFT GG, UC-00PMFY-SC7001</a></td>
         </tr>
-        <tr>
-          <td data-zh="USB Type-A（D 型面板件）">USB Type-A, D-type panel part</td>
-          <td class="num">≥ Ø23.6 mm</td>
-          <td data-zh="NAUSB-W 背視圖。兩個對角固定孔 Ø3.1 mm，水平距離 19 ±0.1 mm、垂直距離 24 ±0.1 mm。">NAUSB-W rear view. Two Ø3.1 mm mounting holes on opposite corners. Centre spacing is 19 ±0.1 mm horizontally and 24 ±0.1 mm vertically.</td>
-          <td class="src"><a href="https://www.neutrik.com/media/8974/download/nausb-w-2.pdf?v=1" rel="nofollow noopener" target="_blank">Neutrik NAUSB-W, ST-NAUSB-W</a></td>
+        <tr role="row">
+          <td role="cell" data-zh="USB Type-A（D 型面板件）">USB Type-A, D-type panel part</td>
+          <td role="cell" class="num">≥ Ø23.6 mm</td>
+          <td role="cell" data-zh="NAUSB-W 背視圖。兩個對角固定孔 Ø3.1 mm，水平距離 19 ±0.1 mm、垂直距離 24 ±0.1 mm。">NAUSB-W rear view. Two Ø3.1 mm mounting holes on opposite corners. Centre spacing is 19 ±0.1 mm horizontally and 24 ±0.1 mm vertically.</td>
+          <td role="cell" class="src"><a href="https://www.neutrik.com/media/8974/download/nausb-w-2.pdf?v=1" rel="nofollow noopener" target="_blank">Neutrik NAUSB-W, ST-NAUSB-W</a></td>
         </tr>
-        <tr>
-          <td data-zh="M12 A-code（Pg9 前裝）">M12 A-coded, Pg9 front mount</td>
-          <td class="num">Ø15.3 mm</td>
-          <td data-zh="Pg9 通孔版標示 Ø15.3（+0.1）mm。選用防轉平邊時，另核對圖上 13.5（+0.1）mm 的尺寸。攻牙版另有圖面。">The Pg9 through hole is Ø15.3 mm with a +0.1 mm allowance. For the optional flat, check the 13.5 mm dimension (+0.1 mm). A separate view covers the threaded panel.</td>
-          <td class="src"><a href="https://media.digikey.com/pdf/Data%20Sheets/Phoenix%20Contact%20PDFs/1693157.pdf" rel="nofollow noopener" target="_blank">Phoenix Contact SACC-E-M12FS-5CON-PG9 L180 (1693157)</a></td>
+        <tr role="row">
+          <td role="cell" data-zh="M12 A-code（Pg9 前裝）">M12 A-coded, Pg9 front mount</td>
+          <td role="cell" class="num">Ø15.3 mm</td>
+          <td role="cell" data-zh="Pg9 通孔版標示 Ø15.3（+0.1）mm。選用防轉平邊時，另核對圖上 13.5（+0.1）mm 的尺寸。攻牙版另有圖面。">The Pg9 through hole is Ø15.3 mm with a +0.1 mm allowance. For the optional flat, check the 13.5 mm dimension (+0.1 mm). A separate view covers the threaded panel.</td>
+          <td role="cell" class="src"><a href="https://media.digikey.com/pdf/Data%20Sheets/Phoenix%20Contact%20PDFs/1693157.pdf" rel="nofollow noopener" target="_blank">Phoenix Contact SACC-E-M12FS-5CON-PG9 L180 (1693157)</a></td>
         </tr>
-        <tr>
-          <td data-zh="3.5 mm 音源孔">3.5 mm audio jack</td>
-          <td class="num" data-zh="未標示">Unspecified</td>
-          <td data-zh="圖上 M9 × 0.8 是螺紋規格。3.5 mm 是插頭規格。這份文件未列建議面板孔徑。">The drawing gives an M9 × 0.8 thread. The 3.5 mm size describes the plug. This sheet gives no recommended panel hole diameter.</td>
-          <td class="src"><a href="https://www.farnell.com/datasheets/2620559.pdf" rel="nofollow noopener" target="_blank">Amphenol 3.5 mm inline feed-thru jack (M9×0.8 thread)</a></td>
+        <tr role="row">
+          <td role="cell" data-zh="3.5 mm 音源孔">3.5 mm audio jack</td>
+          <td role="cell" class="num" data-zh="未標示">Unspecified</td>
+          <td role="cell" data-zh="圖上 M9 × 0.8 是螺紋規格。3.5 mm 是插頭規格。這份文件未列建議面板孔徑。">The drawing gives an M9 × 0.8 thread. The 3.5 mm size describes the plug. This sheet gives no recommended panel hole diameter.</td>
+          <td role="cell" class="src"><a href="https://www.farnell.com/datasheets/2620559.pdf" rel="nofollow noopener" target="_blank">Amphenol 3.5 mm inline feed-thru jack (M9×0.8 thread)</a></td>
         </tr>
       </tbody>
     </table>
@@ -157,11 +173,12 @@ ul{max-width:74ch}li{margin:.3rem 0}
       <p data-zh="手邊只有樣品時，可量最寬與最高處先試算。量產前仍要核對尺寸上下限。">For a quick check, measure the widest and tallest points of a sample. Confirm the dimensional limits before production.</p>
     </div>
 
-    <h2 data-zh="量到了尺寸之後">Once you have the numbers</h2>
-    <p class="lede" data-zh="試算例：圓孔直徑 18 mm，圓形插頭直徑 17 mm，置中時單側間隙 0.5 mm。中心偏移 0.4 mm，最窄處還剩多少？">Try a circular 18 mm opening and a round 17 mm plug. The centred gap is 0.5 mm per side. What is the smallest gap after a 0.4 mm offset?</p>
-    <p><a class="cta" href="./connector-offset-clearance-calculator.html?lang=en" data-zh="打開 3D 接頭試裝台">Open the 3D Connector Lab</a></p>
+    <h2 id="offset" data-zh="量到了尺寸之後">Once you have the numbers</h2>
+    <p class="lede" data-zh="試算例：圓孔直徑 18 mm，圓形插頭直徑 17 mm，置中時單側間隙 0.5 mm。中心向上偏移 0.4 mm，最窄處還剩多少？">Try a circular 18 mm opening and a round 17 mm plug. The centred gap is 0.5 mm per side. What is the smallest gap after a 0.4 mm upward shift?</p>
+    <p data-zh="用試裝台的 M12 圓形模型驗算。這組假設尺寸只用來練習，實際開孔請查上方對應料號。">The lab uses the M12 shape to illustrate this example. For actual cutout dimensions, use the drawing for your part above.</p>
+    <p><a class="cta" href="./connector-offset-clearance-calculator.html?lang=en#fit=7,18,18,17,17,0,0.4" data-zh="帶入圓孔例題驗算">Check this round opening in 3D</a></p>
     <div class="card">
-      <p data-zh="答案是 0.1 mm。試裝台預設值是示範用數字。換成你的孔徑、插頭外徑和偏移量再試一次。若有平邊或圓角，還要另查局部干涉。">The answer is 0.1 mm. Replace the simulator examples with your opening, plug dimensions and offset. Check flats and rounded corners separately for local interference.</p>
+      <p data-zh="上方間隙為 (18 − 17) ÷ 2 − 0.4 = 0.1 mm。保留 Y = 0.4 mm，再把 X 改成 0.3 mm。此時中心距為 0.5 mm，兩圓剛好接觸。若有平邊或圓角，還要另查局部干涉。">The top gap is (18 − 17) ÷ 2 − 0.4 = 0.1 mm. Keep Y at 0.4 mm and change X to 0.3 mm. The centres are now 0.5 mm apart and the circles just touch. Check flats and rounded corners separately for local interference.</p>
     </div>
 
     <h2 data-zh="怎麼用這張表">How to use this page</h2>
@@ -193,7 +210,7 @@ ul{max-width:74ch}li{margin:.3rem 0}
       document.querySelector('nav').setAttribute('aria-label', zh ? '站內導覽' : 'Site navigation');
       toggle.textContent = zh ? 'English' : '繁中';
       toggle.lang = zh ? 'en' : 'zh-Hant';
-      toggle.href = '?lang=' + toggle.lang;
+      toggle.href = '?lang=' + toggle.lang + location.hash;
     }
     renderLanguage();
     toggle.addEventListener('click', event => {

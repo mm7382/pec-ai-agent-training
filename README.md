@@ -75,6 +75,10 @@ The centred gap is (18 − 17) ÷ 2 = 0.50 mm. Draw a right triangle with legs 0
 
 </details>
 
+**Read the drawing · 讀圖練習**  
+[Check the example in the panel cutout reference](https://mm7382.github.io/pec-ai-agent-training/connector-panel-cutouts.html?lang=en#offset). Why does the same 0.40 mm upward shift leave a gap there but cause contact in B?  
+[打開面板開孔速查表的圓孔例題](https://mm7382.github.io/pec-ai-agent-training/connector-panel-cutouts.html?lang=zh-Hant#offset)。同樣向上移 0.40 mm，為什麼速查表的例題還有間隙，B 卻剛好接觸？
+
 **For teachers · 教師延伸** — Switch to rectangular cutouts with the [ten-minute lesson](teaching/connector-clearance/) or [six Moodle questions with feedback](https://raw.githubusercontent.com/mm7382/pec-ai-agent-training/main/teaching/connector-clearance/clearance.xml). 矩形開孔分別檢查兩軸，試著說明原因。
 
 ### Which window answered? · 哪扇窗回應了？
