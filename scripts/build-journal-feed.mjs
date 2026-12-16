@@ -35,6 +35,29 @@ function gitDate(file) {
 }
 
 const items = [
+  ...[
+    {
+      lang: "en",
+      title: "Is 19 mm the hole size? Read a connector panel drawing",
+      description: "Find the two screw centres on an XLR drawing, then compare the same dimension on an RJ45 panel. Check ten connector examples against the linked drawings and try a 0.4 mm offset in the 3D lab.",
+      category: "Engineering / Drawing practice",
+      alt: "Checking the opening around a USB connector",
+      action: "Open the cutout reference",
+    },
+    {
+      lang: "zh-Hant",
+      title: "圖上的 19 mm 是孔徑嗎？看懂接頭面板開孔圖",
+      description: "先在 XLR 圖上找兩個螺絲孔的中心，再對照 RJ45 的同一組尺寸。速查表整理十個接頭範例與圖面，最後到 3D 試裝台驗算偏移 0.4 mm 還剩多少間隙。",
+      category: "工程實作／圖面判讀",
+      alt: "檢查 USB 接頭周圍的開孔",
+      action: "打開接頭面板開孔速查表",
+    },
+  ].map(entry => ({
+    ...entry,
+    link: SITE + "connector-panel-cutouts.html?lang=" + entry.lang,
+    thumbnail: SITE + "assets/acceptance-workflow/fit-check.webp",
+    when: new Date("2026-12-16T01:14:30Z"),
+  })),
   {
     title: "Why did 007 become 7? A Python CSV lab for code review",
     link: "https://github.com/mm7382/pec-ai-agent-training/blob/main/teaching/csv-leading-zeros.md",
@@ -256,29 +279,67 @@ function subscriptionLink(item) {
   return url.href;
 }
 
+// Some illustrated releases were published directly in each XML feed.
+// Keep their original blocks and dates until they age out of that feed.
+// Entries produced by this script always take precedence for the same GUID.
+function existingReleases(file, list) {
+  let xml;
+  try {
+    xml = readFileSync(new URL(file, root), "utf8");
+  } catch (error) {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  }
+  const seen = new Set(list.map(i => i.link));
+  const releases = [];
+  for (const [block] of xml.matchAll(/<item>[\s\S]*?<\/item>/g)) {
+    if (!block.includes("<media:thumbnail ") || !block.includes("<content:encoded>")) continue;
+    const link = decode(pick(block, /<guid[^>]*>([^<]+)<\/guid>/) || "");
+    const when = new Date(pick(block, /<pubDate>([^<]+)<\/pubDate>/));
+    if (!link.startsWith(SITE) || seen.has(link) || isNaN(when)) continue;
+    seen.add(link);
+    releases.push({link, when, block});
+  }
+  return releases;
+}
+
+function illustratedFields(i) {
+  if (!i.thumbnail) return "";
+  const attr = value => esc(value).replace(/"/g, "&quot;");
+  const href = attr(subscriptionLink(i));
+  const image = attr(i.thumbnail);
+  return `
+      <category>${esc(i.category)}</category>
+      <media:thumbnail url="${image}"/>
+      <content:encoded><![CDATA[<p><a href="${href}"><img src="${image}" width="600" alt="${attr(i.alt)}" style="max-width:100%;height:auto"></a></p><p>${esc(i.description)}</p><p><a href="${href}">${esc(i.action)}</a></p>]]></content:encoded>`;
+}
+
 function feed(list, { file, title, description, language }) {
-  const body = list.slice(0, LIMIT).map((i) => `    <item>
+  const entries = [...existingReleases(file, list), ...list]
+    .sort((a, b) => b.when - a.when)
+    .slice(0, LIMIT);
+  const body = entries.map(i => i.block ? "    " + i.block : `    <item>
       <title>${esc(i.title)}</title>
       <link>${esc(subscriptionLink(i))}</link>
       <guid isPermaLink="true">${esc(i.link)}</guid>
       <pubDate>${i.when.toUTCString()}</pubDate>
-      <description>${esc(i.description)}</description>
+      <description>${esc(i.description)}</description>${illustratedFields(i)}
     </item>`).join("\n");
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>${esc(title)}</title>
     <link>${SITE}journal.html</link>
     <atom:link href="${SITE}${file}" rel="self" type="application/rss+xml"/>
     <description>${esc(description)}</description>
     <language>${language}</language>
-    <lastBuildDate>${(list[0]?.when ?? new Date(0)).toUTCString()}</lastBuildDate>
+    <lastBuildDate>${(entries[0]?.when ?? new Date(0)).toUTCString()}</lastBuildDate>
 ${body}
   </channel>
 </rss>
 `;
   writeFileSync(new URL(file, root), xml);
-  console.log(`${file}: ${Math.min(list.length, LIMIT)} items`);
+  console.log(`${file}: ${entries.length} items`);
 }
 
 feed(items, {
