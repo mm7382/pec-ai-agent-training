@@ -19,7 +19,10 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"3D Connector Lab","url":"https://mm7382.github.io/pec-ai-agent-training/connector-offset-clearance-calculator.html","applicationCategory":"DesignApplication","operatingSystem":"Web","inLanguage":["en","zh-Hant"],"image":"https://mm7382.github.io/pec-ai-agent-training/fit-studio/preview.jpg","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}</script>
   <link rel="icon" href="./favicon.svg">
   <script defer src="/assets/site-analytics.js"></script>
-  <style>*{box-sizing:border-box}
+  <style>
+.dimSource{margin:6px 0 0;font:500 13px/1.5 ui-monospace,monospace;color:#9fb6c4}
+.dimSource a{color:#6ef1c4}
+*{box-sizing:border-box}
 :root{color-scheme:dark;--a:#66f3dc;--edge:#2c3740;--muted:#a7b6bf;--surface:#11191f}
 body{margin:0;background:radial-gradient(ellipse 78% 57% at 50% 31%,#17232b,transparent),#080c10;color:#f2f6f8;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
 main{width:min(94%,1390px);margin:auto;padding-bottom:20px}
@@ -182,10 +185,12 @@ main{width:95%}nav{gap:12px;min-height:59px;font-size:.81rem}.logo span{display:
 <details id="settings"><summary data-zh="工程設定">Engineering settings</summary><div class="pad">
 <div class="cap"><h2 data-zh="尺寸（mm）">Dimensions (mm)</h2><button type="button" id="resetFit" data-zh="重設範例">Reset example</button></div>
 <div class="dims"><span></span><span id="wide"></span><span id="tall"></span>
-<span data-zh="開孔最小值">Min opening</span><input form="calculator" id="opening-width" type="number" aria-label="opening width" step="0.001" min="0.001" max="1000000" value="16" required><input form="calculator" id="opening-height" type="number" aria-label="opening height" step="0.001" min="0.001" max="1000000" value="9" required><span data-zh="接頭最大值">Max plug</span><input form="calculator" id="plug-width" type="number" aria-label="plug width" step="0.001" min="0.001" max="1000000" value="14.6" required><input form="calculator" id="plug-height" type="number" aria-label="plug height" step="0.001" min="0.001" max="1000000" value="8.4" required></div>
+<span data-zh="開孔最小值">Min opening</span><input form="calculator" id="opening-width" type="number" aria-label="opening width" step="0.001" min="0.001" max="1000000" value="16.55" required><input form="calculator" id="opening-height" type="number" aria-label="opening height" step="0.001" min="0.001" max="1000000" value="14.55" required><span data-zh="接頭最大值">Max plug</span><input form="calculator" id="plug-width" type="number" aria-label="plug width" step="0.001" min="0.001" max="1000000" value="15.55" required><input form="calculator" id="plug-height" type="number" aria-label="plug height" step="0.001" min="0.001" max="1000000" value="13.55" required></div>
 <div id="readings" class="readings"></div>
 <p id="radial-note" hidden></p>
-<p data-zh="示例尺寸，請換成圖面數值。負數代表干涉。超出面板範圍時，3D 會縮放示意，請以截面與數值為準。">Use dimensions from your drawings. Negative values mean interference. Oversize 3D parts are scaled to fit. Check the section and numeric results.</p>
+<p id="dimSource" class="dimSource"></p>
+<p data-zh="開孔預設值取自上列圖面，插頭預設值是開孔每軸減 1.0 mm 的起算值，不是公布的最大外廓，請換成你自己的零件尺寸。負數代表干涉。超出面板範圍時，3D 會縮放示意，請以截面與數值為準。">Opening presets come from the cited drawings. Plug presets are the opening minus 1.0 mm per axis, a starting point rather than a published maximum envelope, so replace them with your own part. Negative values mean interference. Oversize 3D parts are scaled to fit. Check the section and numeric results.</p>
+<p class="dimSource"><a href="connector-panel-cutouts.html" data-zh="全部開孔尺寸與出處 →">All cutout dimensions and sources &rarr;</a></p>
 <button type="button" id="export-gap" data-zh="下載 CSV">Download CSV</button></div></details>
 <details id="batch"><summary data-zh="批次試算 · Excel 與 Python">Batch checks · Excel &amp; Python</summary><div class="pad">
 <h2 id="batch-title" data-zh="矩形開孔批次試算（不適用 M12 圓孔）">Excel batch · Rectangular openings only</h2>
@@ -375,7 +380,18 @@ function drawLegacy(m){
  lines(u-6,v,u+6,v,'#8afef1',1.5);lines(u,v-6,u,v+6,'#8afef1',1.5);
 }
 const $=id=>document.getElementById(id),tr=(z,e)=>zh?z:e;
-const names=['USB-A','HDMI','RJ45','M12','DB9','DC-3P'],presets=[[16,9,14.6,8.4,0,.4],[18,8.5,16.6,7.5,.85,0],[17,16,15.6,14.6,0,-.9],[18,18,17,17,.4,.4],[34,15,33,13.7,-.75,0],[16.6,12.4,15.24,11,0,.86]];
+const names=['USB-A','HDMI','RJ45','M12','DB9','DC-3P'],presets=[[16.55,14.55,15.55,13.55,0,.4],[18,8.5,16.6,7.5,.85,0],[14.7,19.2,13.7,18.2,0,-.9],[15.3,15.3,14.3,14.3,.4,.4],[19.74,11.18,18.74,10.18,-.75,0],[16.6,12.4,15.24,11,0,.86]];
+// Opening values for USB-A, RJ45, M12 and DB9 come from the cited panel-cutout
+// drawings. Plug values are opening minus 1.0 mm per axis: a starting point to
+// replace with your own part, not a published maximum envelope.
+const sources=[
+ ['Amphenol Canada MUSBR-A111-3X · 16.55 × 14.55 mm','https://www.farnell.com/cad/1934556.pdf'],
+ ['',''],
+ ['Bel keystone 9134542J0069 · 14.7 × 19.2 mm','https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6960/9134542J0069.pdf'],
+ ['Phoenix Contact 1693157, Pg9 · \u00d815.3 (+0.1) mm','https://media.digikey.com/pdf/Data%20Sheets/Phoenix%20Contact%20PDFs/1693157.pdf'],
+ ['Spectrum Control, D-sub 9 (0) · 19.74 × 11.18 mm','https://spectrumcontrol.com/asset/d-sub-board-panel-cutouts.pdf'],
+ ['','']
+];
 const keys=['opening-width','opening-height','plug-width','plug-height','offset-width','offset-height'];
 let type=0,yaw=.649,tilt=.31;
 const fmt=n=>Number(n.toFixed(4)).toString();
@@ -467,7 +483,20 @@ const drafts=[];
 function showConnector(i,values){
  resetTravel();type=i;
  keys.forEach((k,j)=>$(k).value=values[j]);
+ sourceLine(i);
  Array.from($('types').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));refresh()
+}
+function sourceLine(i){
+ const src=$('dimSource');
+ if(src){
+  const [text,href]=sources[i]||['',''];
+  src.textContent='';
+  if(text){
+   const lead=document.createTextNode(tr('開孔出處：','Opening source: '));
+   if(href){const a=document.createElement('a');a.href=href;a.rel='nofollow noopener';a.target='_blank';a.textContent=text;src.append(lead,a)}
+   else src.append(lead,document.createTextNode(text))
+  }else src.textContent=tr('這個接頭還沒有查到可引用的開孔圖，預設值僅供示範。','No citable cutout drawing found for this connector yet; the preset is illustrative only.')
+ }
 }
 function download(data,mime,filename){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:mime}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
@@ -514,7 +543,8 @@ $('zero').onclick=()=>{resetTravel();$('offset-width').value=$('offset-height').
 $('resetFit').onclick=()=>showConnector(type,presets[type]);
 form.addEventListener('submit',e=>e.preventDefault());
 form.addEventListener('input',e=>{resetTravel();if(e.target.type==='range')$(e.target.id.replace('range','offset')).value=e.target.value;refresh()});
-document.addEventListener('site-language-change',refresh);
+document.addEventListener('site-language-change',()=>{sourceLine(type);refresh()});
+sourceLine(type);
 $('export-gap').onclick=()=>{const m=measure();if(m)download(exportCsv(m),'text/csv;charset=utf-8','connector-clearance-mm.csv')};
 $('report').onclick=()=>{const m=measure();if(m)download(report(m),'text/html;charset=utf-8','Fit-'+socketNames[slot].replace(' ','-')+'-'+new Date().toISOString().slice(0,10)+'.html')};
 function showScene(){front=false;yaw=.649;tilt=.31;zoom=1;draw(measure())}
