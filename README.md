@@ -9,6 +9,10 @@ In 10–15 minutes, change the router position, band and material one at a time.
 **[Two people, one router](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#seats) · [兩人共用 Wi-Fi，路由器放哪裡？](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#seats)**  
 Keep one person at the desk. Move the other to the window. Compare the weaker of the two readings at each router location. Which spot wins? 一人留在書桌，另一人移到窗邊。每個擺位只看兩人中較弱的讀值，哪裡最高？點選座位試試看。
 
+[Open the simulated data in CODAP ／ 免寫程式開啟模擬資料](https://codap.concord.org/app/?url=https%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fwifi-lab%2Frouter-seats.csv) · [CSV](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/router-seats.csv)  
+If the welcome screen appears, choose **Get started**. Compare P3 and P4 in rows 1–5 at 5 GHz. Does the same router location win in rows 6–10 at 2.4 GHz?  
+若看到歡迎畫面，選 **Get started**。先比較前五筆資料的 P3 與 P4，再看後五筆。把 5 GHz 換成 2.4 GHz，最佳擺位會變嗎？
+
 [Run in JupyterLite ／ 免安裝用 Python 驗算](https://jupyter.org/try-jupyter/lab/?fromURL=https://raw.githubusercontent.com/mm7382/pec-ai-agent-training/b1bd58a501541e7eadc5c049552a89e7eeb4c102/teaching/wifi-lab.ipynb)  
 If prompted, choose **Python (Pyodide)**. Click the notebook title inside the page, then **Run → Run All Cells**. In the second code cell, change `[3, 5]` to `[3, 4]` and press **Ctrl+Enter**.  
 若跳出核心選單，選 **Python (Pyodide)**。點一下內文標題，再選 **Run → Run All Cells**。把第二格程式的 `[3, 5]` 改成 `[3, 4]`，按 **Ctrl+Enter**，看看第一名換了沒。
