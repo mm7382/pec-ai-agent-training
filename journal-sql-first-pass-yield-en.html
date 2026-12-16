@@ -63,7 +63,7 @@ SELECT
   ROUND(100.0 * AVG(verdict='PASS')
     FILTER (WHERE latest_row=1),1) AS latest_pct
 FROM ranked;
-</code></pre></div>
+</code></pre><p id="portable-data"><a href="data:text/csv;charset=utf-8,board%2Cattempt%2Cverdict%0D%0AA%2C1%2CPASS%0D%0AB%2C2%2CPASS%0D%0AC%2C1%2CPASS%0D%0AD%2C1%2CFAIL%0D%0AB%2C1%2CFAIL%0D%0AE%2C1%2CPASS%0D%0AD%2C2%2CFAIL%0D%0A" download="first-pass-yield-sample.csv">Download the seven test records (CSV)</a>. Import the records in a spreadsheet or another SQL tool. Keep one row per attempt, including failures, before comparing the first and latest attempt for each board.</p></div>
 <p>Trace B by hand. Which attempt gets rank 1 in ascending order? What happens if you remove failed tests before ranking?</p>
 <details><summary>Check the ordering and the filter</summary><p>B’s first test failed. Sorting by attempt ascending gives that failure rank 1. Descending puts its later pass first. In SQLite, the comparison inside <code>AVG</code> gives 1 for a pass and 0 for a fail.</p><p>Filtering to passes too early drops D and hides B’s failure. All four surviving boards now appear to pass on their first try. Rank all results before filtering.</p></details></section>
 <section id="second-shift"><h2>03 &nbsp; Return for the next shift</h2>
