@@ -380,6 +380,17 @@ ul{max-width:74ch}li{margin:.3rem 0}
     }
     reachM.addEventListener('input', updateReach);
     reachPair.addEventListener('change', updateReach);
+    // History traversal can restore form values after pageshow without firing input.
+    const reachPanel = document.getElementById('rj45-reach');
+    reachPanel.addEventListener('toggle', () => {
+      if (reachPanel.open) updateReach();
+    });
+    function openReachTarget() {
+      if (location.hash === '#rj45-reach') reachPanel.open = true;
+    }
+    openReachTarget();
+    window.addEventListener('hashchange', openReachTarget);
+    window.addEventListener('pageshow', () => setTimeout(updateReach, 0));
     document.querySelector('.reach-controls').hidden = false;
     function renderLanguage(lang = new URLSearchParams(location.search).get('lang')) {
       zh = lang === 'zh-Hant';
