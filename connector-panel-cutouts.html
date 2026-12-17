@@ -13,6 +13,7 @@
   <meta property="og:url" content="https://mm7382.github.io/pec-ai-agent-training/connector-panel-cutouts.html">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Panel cutout dimensions for common connectors","url":"https://mm7382.github.io/pec-ai-agent-training/connector-panel-cutouts.html","inLanguage":["en","zh-Hant"],"datePublished":"2026-12-16","author":{"@type":"Person","name":"Michael Chuang"},"publisher":{"@type":"Organization","name":"Future Lab"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","url":"https://mm7382.github.io/pec-ai-agent-training/connector-panel-cutouts.html#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What size hole do I drill for a Neutrik XLR chassis connector?","acceptedAnswer":{"@type":"Answer","text":"The XLR TOP chassis series needs a Ø24.0 ±0.1 mm round hole plus two diagonally opposed mounting holes of at least Ø3.2 mm, with their centres 19 mm apart horizontally and 24 mm vertically. Those figures come from page 2 of Neutrik BDA 739 V2; check your own part number before cutting."}},{"@type":"Question","name":"What is the panel cutout for an M12 A-coded connector?","acceptedAnswer":{"@type":"Answer","text":"For the Pg9 front-mount version the through hole is Ø15.3 mm with a +0.1 mm allowance. If you use the optional anti-rotation flat, check the 13.5 mm (+0.1 mm) dimension on the same drawing. Threaded panels use a separate view. Source: Phoenix Contact SACC-E-M12FS-5CON-PG9 L180, part 1693157."}},{"@type":"Question","name":"What are the DB9 panel cutout dimensions?","acceptedAnswer":{"@type":"Answer","text":"The D-sub 9-pin opening measures 19.74 × 11.18 mm, taken from dimensions C and E in the 9 (0) row, and the two mounting holes sit on a 24.99 mm pitch. The opening is trapezoidal, so use the full profile drawing for the slopes, corner radii and tolerances. Source: Spectrum Control, Board &amp; Panel Cutouts."}},{"@type":"Question","name":"What cutout does a USB Type-A receptacle need?","acceptedAnswer":{"@type":"Answer","text":"The standard-height shell needs a 16.55 × 14.55 mm rectangular opening with a typical 1.38 mm corner radius, plus two Ø3.25 ±0.08 mm mounting holes whose centres are 24 mm apart horizontally and 9 mm vertically. Source: Amphenol Canada MUSBR-A111-3X, drawing P-MUSBR-A111-XX Rev C, sheet 2."}},{"@type":"Question","name":"Can an RJ45 jack use the same hole as an XLR connector?","acceptedAnswer":{"@type":"Answer","text":"A D-series RJ45 such as the Neutrik etherCON CAT6A does fit the D-shaped family, but it is not identical to the XLR pattern: the main diameter must exceed Ø24.0 mm and it uses four mounting holes larger than Ø3.2 mm at a 19.0 ±0.1 mm horizontal and 24.0 ±0.1 mm vertical pitch, against the XLR's two diagonal holes. Source: Neutrik BDA 442-2."}},{"@type":"Question","name":"What panel hole does a 3.5 mm audio jack need?","acceptedAnswer":{"@type":"Answer","text":"The Amphenol inline feed-thru drawing does not give one. The M9 × 0.8 figure on that drawing is the bushing thread, and 3.5 mm describes the plug, not the panel. If you need a bore for this part you have to ask the maker or measure a sample."}},{"@type":"Question","name":"Will the plug body fit through the cutout?","acceptedAnswer":{"@type":"Answer","text":"The cutout dimensions above are for mounting the receptacle, not for passing a plug through. The maximum outline of a plug's overmould is published in paywalled standards: USB-IF (USB Type-C Spec R2.0 / IEC 62680-1-3) for USB-A and USB-C, and TIA-1096-A for RJ45. With no free source, measure the widest and tallest points of a sample cable, then confirm the limits on the cable drawing before production."}}]}</script>
   <link rel="icon" href="./favicon.svg">
   <script defer src="./assets/site-analytics.js"></script>
   <style>*{box-sizing:border-box}
@@ -209,6 +210,37 @@ ul{max-width:74ch}li{margin:.3rem 0}
       </tbody>
     </table>
     </div>
+
+    <h2 id="faq" data-zh="常見問題">Common questions</h2>
+    <p class="lede" data-zh="以下答案全部取自上面兩張表已核對過的圖面，沒有新增未經查證的數字。">Every answer below is taken from the sourced drawings in the two tables above. No unverified figures were added.</p>
+      <div class="card">
+        <h3 data-zh="Neutrik XLR 機座要開多大的孔？">What size hole do I drill for a Neutrik XLR chassis connector?</h3>
+        <p data-zh="XLR TOP 機座系列要 Ø24.0 ±0.1 mm 圓孔，另加兩個對角固定孔，各至少 Ø3.2 mm，中心水平相距 19 mm、垂直相距 24 mm。數字出自 Neutrik BDA 739 V2 第 2 頁，開孔前請先核對你手上的料號。">The XLR TOP chassis series needs a Ø24.0 ±0.1 mm round hole plus two diagonally opposed mounting holes of at least Ø3.2 mm, with their centres 19 mm apart horizontally and 24 mm vertically. Those figures come from page 2 of Neutrik BDA 739 V2; check your own part number before cutting.</p>
+      </div>
+      <div class="card">
+        <h3 data-zh="M12 A-code 接頭的面板開孔多大？">What is the panel cutout for an M12 A-coded connector?</h3>
+        <p data-zh="Pg9 前裝版的通孔是 Ø15.3 mm，公差 +0.1 mm。若採用選配的防轉平邊，另核對同一張圖上 13.5 mm（+0.1 mm）的尺寸。攻牙面板另有圖面。出處：Phoenix Contact SACC-E-M12FS-5CON-PG9 L180，料號 1693157。">For the Pg9 front-mount version the through hole is Ø15.3 mm with a +0.1 mm allowance. If you use the optional anti-rotation flat, check the 13.5 mm (+0.1 mm) dimension on the same drawing. Threaded panels use a separate view. Source: Phoenix Contact SACC-E-M12FS-5CON-PG9 L180, part 1693157.</p>
+      </div>
+      <div class="card">
+        <h3 data-zh="DB9 的面板開孔尺寸是多少？">What are the DB9 panel cutout dimensions?</h3>
+        <p data-zh="D-sub 9 pin 的開孔是 19.74 × 11.18 mm，取自圖中 9 (0) 列的 C 與 E 尺寸，兩個固定孔中心距為 24.99 mm。開孔是梯形，斜邊、圓角與公差請看完整圖面。出處：Spectrum Control, Board &amp; Panel Cutouts。">The D-sub 9-pin opening measures 19.74 × 11.18 mm, taken from dimensions C and E in the 9 (0) row, and the two mounting holes sit on a 24.99 mm pitch. The opening is trapezoidal, so use the full profile drawing for the slopes, corner radii and tolerances. Source: Spectrum Control, Board &amp; Panel Cutouts.</p>
+      </div>
+      <div class="card">
+        <h3 data-zh="USB Type-A 母座要開什麼孔？">What cutout does a USB Type-A receptacle need?</h3>
+        <p data-zh="標準高度殼需要 16.55 × 14.55 mm 的矩形開孔，典型圓角 R1.38 mm，另加兩個 Ø3.25 ±0.08 mm 固定孔，中心水平相距 24 mm、垂直相距 9 mm。出處：Amphenol Canada MUSBR-A111-3X，圖號 P-MUSBR-A111-XX Rev C 第 2 頁。">The standard-height shell needs a 16.55 × 14.55 mm rectangular opening with a typical 1.38 mm corner radius, plus two Ø3.25 ±0.08 mm mounting holes whose centres are 24 mm apart horizontally and 9 mm vertically. Source: Amphenol Canada MUSBR-A111-3X, drawing P-MUSBR-A111-XX Rev C, sheet 2.</p>
+      </div>
+      <div class="card">
+        <h3 data-zh="RJ45 可以用 XLR 的同一個孔嗎？">Can an RJ45 jack use the same hole as an XLR connector?</h3>
+        <p data-zh="D 系列的 RJ45，例如 Neutrik etherCON CAT6A，屬於同一個 D 型家族，但與 XLR 的孔型不完全相同：主孔直徑必須大於 Ø24.0 mm，而且用四個大於 Ø3.2 mm 的固定孔，孔距水平 19.0 ±0.1 mm、垂直 24.0 ±0.1 mm，XLR 則只有兩個對角孔。出處：Neutrik BDA 442-2。">A D-series RJ45 such as the Neutrik etherCON CAT6A does fit the D-shaped family, but it is not identical to the XLR pattern: the main diameter must exceed Ø24.0 mm and it uses four mounting holes larger than Ø3.2 mm at a 19.0 ±0.1 mm horizontal and 24.0 ±0.1 mm vertical pitch, against the XLR's two diagonal holes. Source: Neutrik BDA 442-2.</p>
+      </div>
+      <div class="card">
+        <h3 data-zh="3.5 mm 音源孔的面板孔徑是多少？">What panel hole does a 3.5 mm audio jack need?</h3>
+        <p data-zh="Amphenol 穿板款的圖面沒有給。圖上的 M9 × 0.8 是襯套螺紋規格，3.5 mm 講的是插頭，不是面板。這一款若要孔徑，只能問原廠或量實品。">The Amphenol inline feed-thru drawing does not give one. The M9 × 0.8 figure on that drawing is the bushing thread, and 3.5 mm describes the plug, not the panel. If you need a bore for this part you have to ask the maker or measure a sample.</p>
+      </div>
+      <div class="card">
+        <h3 data-zh="插頭外殼穿得過這個孔嗎？">Will the plug body fit through the cutout?</h3>
+        <p data-zh="上面的開孔尺寸是用來裝插座，不是讓插頭穿過去。插頭包膠的最大外廓寫在付費標準裡：USB-A 與 USB-C 在 USB-IF（USB Type-C Spec R2.0／IEC 62680-1-3），RJ45 在 TIA-1096-A。沒有免費出處時，先量樣品線最寬與最高處，量產前再核對線材圖面上的上下限。">The cutout dimensions above are for mounting the receptacle, not for passing a plug through. The maximum outline of a plug's overmould is published in paywalled standards: USB-IF (USB Type-C Spec R2.0 / IEC 62680-1-3) for USB-A and USB-C, and TIA-1096-A for RJ45. With no free source, measure the widest and tallest points of a sample cable, then confirm the limits on the cable drawing before production.</p>
+      </div>
 
     <h2 data-zh="查不到的部分">What is missing</h2>
     <div class="card warn">
