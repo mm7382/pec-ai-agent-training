@@ -112,6 +112,19 @@ window.bootWatch=setTimeout(window.bootFail,6500)
 <script type="module" src="planner.mjs?v=20261217-resume" onload="plannerReady()" onerror="plannerReady()"></script>
 <script defer src="../assets/site-analytics.js"></script><script>
 (()=>{
+// Pass only the selected language to the two site pages, even on a first visit.
+function syncSiteLinks(){
+ const en=document.documentElement.lang==='en';
+ const query=en?'?lang=en':'?lang=zh-Hant';
+ const works=document.querySelector('header .brand a');
+ if(works)works.setAttribute('href','../works.html'+query);
+ const privacy=document.querySelector('.mal-privacy-notice a');
+ if(privacy){
+  privacy.setAttribute('href','../privacy.html'+query);
+  privacy.textContent=en?'Privacy':'隱私說明';
+ }
+}
+document.addEventListener('DOMContentLoaded',syncSiteLinks,{once:true});
 const share=document.getElementById('wifiChallengeShare'),status=document.getElementById('wifiChallengeStatus'),manual=document.getElementById('wifiChallengeManual');
 if(!share||!status||!manual)return;
 let busy=false;
@@ -134,6 +147,7 @@ function showManual({message,t}){
 }
 // Keep the visible fallback in the selected language. Never copy or share on language change.
 new MutationObserver(()=>{
+ syncSiteLinks();
  if(!manual.hidden)showManual(challenge());
  else status.textContent='';
 }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
