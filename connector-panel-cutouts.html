@@ -86,6 +86,11 @@ ul{max-width:74ch}li{margin:.3rem 0}
 
     <p class="lede" data-zh="用完整料號找面板開孔。先看主孔形狀和固定孔的位置，動工前再核對原廠圖。">Find the panel cutout for your exact connector part number. Check the shape of the opening and the mounting holes, then confirm against the manufacturer’s drawing before cutting.</p>
 
+    <div class="card warn">
+      <p data-zh="先說最重要的一件事：沒有任何國際標準規定面板開孔尺寸。"><strong>The most important thing first: no international standard defines panel cutouts.</strong></p>
+      <p data-zh="USB-IF、IEC 61076-2-101、MIL-DTL-24308 規範的是接頭本身與配合界面，不是你要在鈑金上開的那個孔。下表全部是廠商建議開孔，換一家廠商就可能換一組數字。最接近「業界事實標準」的只有 XLR 的 Ø24 mm 圓孔，HDMI 與 RJ45 的 D 型面板版都沿用它。">USB-IF, IEC 61076-2-101 and MIL-DTL-24308 specify the connector and its mating interface, not the hole you cut in sheet metal. Everything below is a vendor recommendation, and a different vendor may well want a different hole. The closest thing to a de facto standard is the XLR Ø24 mm hole, which the D-type HDMI and RJ45 panel parts reuse.</p>
+    </div>
+
     <section class="cutout-preview" aria-labelledby="cutout-example-heading">
       <figure aria-hidden="true">
         <svg viewBox="0 0 300 172" width="300" height="172" aria-hidden="true">
@@ -206,6 +211,12 @@ ul{max-width:74ch}li{margin:.3rem 0}
     </div>
 
     <h2 data-zh="查不到的部分">What is missing</h2>
+    <div class="card warn">
+      <h3 data-zh="插頭外廓最大尺寸：八種全部查不到">Maximum plug body dimensions: missing for all eight</h3>
+      <p data-zh="如果你要算的是「插頭塞不塞得進這個孔」，你還需要插頭 overmold 的外廓上限。這個數字不在任何一份免費文件裡。USB-A 與 USB-C 的外廓上限定義在 USB-IF 規格（USB Type-C Spec R2.0／IEC 62680-1-3）的機構圖，RJ45 插頭外廓在 TIA-1096-A，兩份都要付費或會員才拿得到。">If what you need is whether a plug will pass through the hole, you also need the maximum outline of the plug's overmould. That number is in none of the free documents. The USB-A and USB-C limits live in the USB-IF specification (USB Type-C Spec R2.0 / IEC 62680-1-3) mechanical drawings, and the RJ45 plug outline is in TIA-1096-A. Both are paywalled or members-only.</p>
+      <p data-zh="網路上流傳的「USB-C 插頭 12.35 × 6.5 mm」查不到出處，所以沒有寫進表裡。缺就是缺。">The “12.35 × 6.5 mm” figure circulating for the USB-C plug has no traceable source, so it is not in the table. A gap is a gap.</p>
+      <p data-zh="<span class='tag gap'>待核對</span> 另外兩處我沒有完全驗證：USB-A 開孔的寬高對應是我從圖面標註文字推出來的，沒能目視確認箭頭指向；3.5 mm 的 M9×0.8 襯套原廠圖沒有標面板孔徑，所以那一款查不到。"><span class="tag gap" data-zh="待核對">unverified</span> Two things I could not fully confirm: the USB-A width/height pairing is derived from the drawing's text, not from seeing where the arrows point, and the 3.5 mm M9×0.8 bushing drawing gives no panel bore at all.</p>
+    </div>
     <div class="card">
       <h3 data-zh="插頭外殼能通過嗎？">Will the plug body clear the panel?</h3>
       <p data-zh="安裝插座需要的開孔和線材插頭需要的空間要分開核對。請找線材圖面中插頭包膠的最大外廓，並確認插入時哪一段會穿過面板。">Check the receptacle cutout and plug clearance separately. Find the maximum overmould dimensions on the cable drawing and identify which section enters the panel.</p>
