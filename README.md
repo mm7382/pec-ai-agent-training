@@ -12,6 +12,9 @@ In 10–15 minutes, change the router position, band and material one at a time.
 **[Two people, one router](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#seats) · [兩人共用 Wi-Fi，路由器放哪裡？](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#seats)**  
 Keep one person at the desk. Move the other to the window. Compare the weaker of the two readings at each router location. Which spot wins? 一人留在書桌，另一人移到窗邊。每個擺位只看兩人中較弱的讀值，哪裡最高？點選座位試試看。
 
+[Four classroom votes, one router](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#vote) · [路由器該搬幾次？全班投票](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#vote)  
+Project the questions, then check the weakest seat as two more people join. Teachers can copy the questions into the official Kahoot! template. 從兩人加到四人，先投票再勾選座位驗算。可直接投影或複製四題到 Kahoot! 官方範本。
+
 [Open the simulated data in CODAP ／ 免寫程式開啟模擬資料](https://codap.concord.org/app/?url=https%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fwifi-lab%2Frouter-seats.csv) · [CSV](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/router-seats.csv)  
 If the welcome screen appears, choose **Get started**. Compare P3 and P4 in rows 1–5 at 5 GHz. Does the same router location win in rows 6–10 at 2.4 GHz?  
 若看到歡迎畫面，選 **Get started**。先比較前五筆資料的 P3 與 P4，再看後五筆。把 5 GHz 換成 2.4 GHz，最佳擺位會變嗎？
