@@ -213,6 +213,7 @@ function language(){
  for(const n of document.querySelectorAll('[data-en]')){n.dataset.zh??=n.textContent;n.textContent=tr(n.dataset.zh,n.dataset.en)}
  for(const n of document.querySelectorAll('[data-label]')){n.dataset.zhLabel??=n.getAttribute('aria-label');n.title=tr(n.dataset.zhLabel,n.dataset.label);n.setAttribute('aria-label',n.title)}
 
+ translatePick?.()
  $('lang').textContent=tr('EN','繁中');document.title=document.querySelector('h1').textContent+' | Future Lab'
 }
 let originalPending=false
@@ -860,9 +861,67 @@ function loadSofaExample(){
  band=Number(frequency)
  points=[spot==='A'?place(1.78,-1.84):place(.17,2.02),samples[0].slice()]
 }
+// The shared URL carries no sender state. Score a fixed example once,
+// before the visitor can move anything. The live room remains editable.
+let translatePick
+function offerPick(){
+ const query=new URLSearchParams(location.search)
+ if(location.hash||query.get('utm_source')!=='wifi_challenge'||query.get('utm_medium')!=='share')return
+ const room=optimize(...defaults(),1,1,2).candidates
+ const laptop=optimize(...defaults(),1,1,0).candidates
+ const sites=['Right desk','Right console']
+ const scores=list=>sites.map(name=>list.find(item=>item.site?.[4]===name)?.value)
+ const weak=scores(room),desk=scores(laptop)
+ if(![...weak,...desk].every(Number.isFinite)||weak[1]<=weak[0]||desk[0]<=desk[1])return
+ const heading=document.querySelector('#intro h1')
+ const hint=heading.nextElementSibling
+ const tag=document.createElement('p')
+ tag.className='spot-label'
+ heading.before(tag)
+ const box=document.createElement('div')
+ box.id='pickSpot'
+ box.innerHTML='<div class="options"><button type="button"></button><button type="button"></button></div><p role="status"></p><button id="checkRoom" type="button" hidden></button>'
+ hint.after(box)
+ const buttons=[...box.querySelectorAll('.options button')]
+ const feedback=box.querySelector('[role=status]')
+ let picked=null
+ const db=n=>number(n)+' dBm'
+ heading.textContent='路由器放哪裡，能改善收訊最差的地方？'
+ heading.dataset.en='Where would you put the router to improve the weakest signal?'
+ hint.textContent='先選一個位置，再比較預設客廳六個測點中最弱的訊號。'
+ hint.dataset.en='Pick a spot. We’ll compare the lowest of six readings in the default living room.'
+ translatePick=()=>{
+  tag.textContent=tr('路由器挑戰　／　5 GHz 模擬','ROUTER CHALLENGE   /   5 GHz SIMULATION')
+  const names=[tr('書桌右側','Desk · right end'),tr('電視櫃右側','TV unit · right end')]
+  buttons.forEach((button,i)=>{
+   button.setAttribute('aria-pressed',String(picked===i))
+   button.textContent=names[i]
+   if(picked===null)return
+   const reading=document.createElement('strong')
+   reading.textContent=db(weak[i])
+   button.append(reading)
+  })
+  if(picked===null)return
+  const result=tr(picked===1?'猜對了！':'再看六個點。',picked===1?'You got it! ':'Look at all six points. ')
+  const gain=(weak[1]-weak[0]).toFixed(1)
+  feedback.textContent=result+tr(
+   '電視櫃右側讓最弱點比書桌右側強 '+gain+' dB。只看筆電，書桌右側反而更強（'+db(desk[0])+' 對 '+db(desk[1])+'）。',
+   'The TV console improves the weakest reading by '+gain+' dB over the desk. For the laptop alone, the desk wins ('+db(desk[0])+' vs '+db(desk[1])+').')
+  $('checkRoom').textContent=tr('用目前的房間比較全室收訊 →','Test the current room →')
+  $('checkRoom').hidden=false
+ }
+ buttons.forEach((button,i)=>button.onclick=()=>{picked=i;translatePick()})
+ $('checkRoom').onclick=()=>{
+  if($('goal').selectedIndex!==2)$('whole').click()
+  $('best').click()
+  const next=$('accept').hidden?$('dismiss'):$('accept')
+  next.focus({preventScroll:true})
+ }
+}
 function run(){
  loadSofaExample()
  if(location.hash==='#target-room')$('goal').selectedIndex=2
+ offerPick()
  language();wire()
  $('app').removeAttribute('data-inactive')
  resize();preset(0);draw();clearTimeout(window.bootWatch)
