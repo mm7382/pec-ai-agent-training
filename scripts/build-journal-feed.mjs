@@ -285,6 +285,14 @@ for (const file of new Set([...journalFiles, ...STANDALONE_RESOURCES])) {
     lang: pick(html, /<html[^>]*\slang="([^"]+)"/) || "zh-Hant",
     when,
   };
+  if (file === "journal-wifi-closer-en.html") {
+    Object.assign(item, {
+      thumbnail: SITE + "assets/journal-wifi-closer-paths.svg",
+      category: "Engineering / Wi-Fi simulation",
+      alt: "The closer router at A reaches the sofa through brick. The path from B clears the wall.",
+      action: "Compare the two router positions",
+    });
+  }
   if (file === CHALLENGE) {
     const englishLink = new URL(link);
     englishLink.searchParams.set("lang", "en");

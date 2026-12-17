@@ -77,6 +77,7 @@ function bars(v){
  return '<div class="power">'+[[tr('穿透','Through'),v.T,'#70f4d5'],[tr('反射','Reflection'),v.R,'#ffbd70'],[tr('散射¹','Scatter¹'),v.S,'#85c2ff'],[tr('其餘','Other'),v.A,'#c7ced0']].map(([l,a,c])=>'<div class="row" style="--tint:'+c+'"><span>'+l+'</span><i><b style="width:'+a*100+'%"></b></i><strong>'+pct(a)+'</strong></div>').join('')+'</div>'
 }
 function locationOf(p){
+ if(dist(p,samples[0])<1e-6)return tr('沙發 P1（高 0.75 m）','Sofa P1 (0.75 m)')
  const found=objects.find(o=>o.id!==4&&contains(p[0],p[1],o)&&p[2]>.04)
  return found?name(found):tr('地板','Floor')
 }
@@ -831,7 +832,19 @@ floorMap.renderOrder=90;floorMap.rotation.x=-Math.PI/2;floorMap.position.y=.04;s
  }catch(e){if(my===generation){console.warn(step,e);fallback(step)}}
  finally{clearTimeout(timer)}
 }
+// Only the twelve public comparisons from the sofa experiment are valid.
+// Copy P1 so that dragging a device never changes the six room samples.
+function loadSofaExample(){
+ const match=/^#sofa-([AB])-(brick|none|concrete)-([01])$/.exec(location.hash)
+ if(!match)return
+ const [,spot,kind,frequency]=match
+ wall.kind=kind
+ mat=wallTypes.indexOf(kind)
+ band=Number(frequency)
+ points=[spot==='A'?place(1.78,-1.84):place(.17,2.02),samples[0].slice()]
+}
 function run(){
+ loadSofaExample()
  if(location.hash==='#target-room')$('goal').selectedIndex=2
  language();wire()
  $('app').removeAttribute('data-inactive')
