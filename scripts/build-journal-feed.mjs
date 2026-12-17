@@ -35,6 +35,18 @@ function gitDate(file) {
 }
 
 const items = [
+  {
+    title: "路由器離你更近，Wi-Fi 訊號反而更弱？",
+    link: SITE + "journal-wifi-closer-en.html#zh",
+    description: "路由器離沙發近了 31 公分，模擬訊號卻更弱。拿掉磚牆後，結果就反過來。可切換頻段、下載六組對照資料。",
+    lang: "zh-Hant",
+    localizedFeedOnly: true, // The mixed feed already carries the same bilingual page.
+    when: new Date("2026-12-17T00:04:00Z"),
+    thumbnail: SITE + "assets/journal-wifi-closer-paths.svg",
+    category: "工程實作／Wi-Fi 模擬",
+    alt: "客廳平面圖：較近的 A 點隔著磚牆，較遠的 B 點到沙發沒有隔間。",
+    action: "比較有牆與沒有牆",
+  },
   ...[
     {
       lang: "en",
@@ -365,7 +377,7 @@ ${body}
   console.log(`${file}: ${entries.length} items`);
 }
 
-feed(items, {
+feed(items.filter((i) => !i.localizedFeedOnly), {
   file: "journal-feed.xml",
   title: "Future Lab Journal (Michael Chuang)",
   description: "Daily notes on building with AI agents, the AI Worlds experiment and stories about the future. English and Traditional Chinese. Drafted, translated and edited with heavy help from AI assistants (Claude and Codex); topics and publishing decisions are Michael's own.",

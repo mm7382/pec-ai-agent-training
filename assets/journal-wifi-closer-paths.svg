@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" role="img" aria-labelledby="desc">
+<title id="desc">A to P1 crosses the partition. B to P1 goes around its end.</title>
+<defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#416261" stroke-width=".8"/></pattern></defs>
+<style>text{fill:#f8f4e7;font:bold 15px system-ui,sans-serif}</style><rect width="480" height="330" fill="#173037"/>
+<rect x="24" y="21" width="432" height="288" fill="url(#grid)" stroke="#98b1ac" stroke-width="2"/>
+<g fill="#2c5356" stroke="#6d9291" stroke-width="1.6">
+<rect x="85" y="46" width="186" height="60" rx="10"/><path d="M147 47v57m62-57v57M85 58h186"/>
+<rect x="326" y="29" width="101" height="47" rx="5"/><rect x="83" y="272" width="187" height="31" rx="5"/>
+<rect x="359" y="77" width="33" height="33" rx="7"/><rect x="49" y="133" width="57" height="58" rx="12"/>
+<ellipse cx="163" cy="174" rx="37" ry="37"/><rect x="428" y="83" width="24" height="114" rx="4"/>
+</g>
+<path d="M346.8 54.6L138 85.8" stroke="#ffc16e" stroke-width="4" stroke-dasharray="8 6" fill="none"/>
+<path d="M250.2 286.2L138 85.8" stroke="#80e4d0" stroke-width="4"/>
+<rect id="wall" x="301.8" y="21" width="8.4" height="163.2" fill="#fc9670"/>
+<g text-anchor="middle"><circle cx="346.8" cy="54.6" r="16" fill="#ffc16e"/><circle cx="250.2" cy="286.2" r="16" fill="#80e4d0"/>
+<circle cx="138" cy="85.8" r="8" fill="white"/><text x="138" y="132">P1</text>
+<text x="346.8" y="61" style="fill:#173037">A</text><text x="250.2" y="292" style="fill:#173037">B</text>
+<text x="227" y="58">3.52 m</text><text x="260" y="224">3.83 m</text></g>
+</svg>
