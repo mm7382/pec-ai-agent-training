@@ -603,7 +603,11 @@ function preset(i){
  stage.classList.remove('expanded');flatMode=!world;planAngle=0;view=i;az=[-.055,.235,0][i];el=[.14,.70,Math.PI/2-.0001][i];zoom=1;rotated=false
  heat=i===2;rays=i!==2;heatDirty=true;announce('');update()
 }
-function changeZoom(f){if(photo&&f>1){stage.classList.add('expanded');return}if(photo){stage.classList.remove('expanded');return}zoom=clamp(zoom*f,.7,view===0?1.52:2.65);schedule()}
+function changeZoom(f){
+ if(photo){stage.classList.toggle('expanded',f>1);return}
+ if(!flatMode&&view===0)rotated=true
+ zoom=clamp(zoom*f,.7,view===0?1.52:2.65);schedule()
+}
 const fingers=new Map()
 let drag=null,pinch=0
 function local(e,el){const r=el.getBoundingClientRect();return [e.clientX-r.x,e.clientY-r.y]}
@@ -661,6 +665,8 @@ function wireSurface(surface){
   const tag=e.target.closest('.tag')
   if(!tag&&main&&e.target.closest('button,select,.viewTools'))return
   const v=views.get(surface);if(!v)return
+  // Keep the camera used to start the gesture if the photo finishes mid-drag.
+  if(main&&v.cam&&v.mode===0&&!rotated){rotated=true;syncMode()}
   let [x,y]=local(e,surface);fingers.set(e.pointerId,[x,y]);surface.setPointerCapture(e.pointerId)
   if(fingers.size>=2){pinch=span();drag=null;return}
   const distances=v.anchors.map(a=>Math.hypot(a[0]-x,a[1]-y))
@@ -827,10 +833,6 @@ async function initGraphics(){
   const c=$('scene')
   if(!c.getContext('webgl2',{alpha:true,antialias:true}))throw Error('WebGL2')
   step='module'
-  for(const id of ['lounge','hardware','clean','angle','overhead']){
-   const img=$(id)
-   if(img.dataset.src&&!img.hasAttribute('src'))img.src=img.dataset.src
-  }
   const lib=await loadGraphics()
   if(my!==generation)return
   ;({T,furnished,vec}=lib)
@@ -847,6 +849,11 @@ floorMap.renderOrder=90;floorMap.rotation.x=-Math.PI/2;floorMap.position.y=.04;s
   const loaded=await furnished(scene,schedule)
   if(my!==generation)return
   world=loaded;flatMode=false;reason2d='';resize();update()
+  // Keep optional photo overlays off the critical path of the timed 3D load.
+  for(const id of ['lounge','hardware','clean','angle','overhead']){
+   const img=$(id)
+   if(img.dataset.src&&!img.hasAttribute('src'))img.src=img.dataset.src
+  }
  }catch(e){if(my===generation){console.warn(step,e);fallback(step)}}
  finally{clearTimeout(timer)}
 }

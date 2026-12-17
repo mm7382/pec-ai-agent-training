@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wi-Fi 放哪裡最好？｜未來實驗室</title>
-<meta name="description" content="互動式室內 Wi-Fi 模擬，移動路由器、筆電和家具，探索收訊熱圖與材質比較。"><link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/"><meta property="og:title" content="Wi-Fi 放哪裡最好？ | Future Lab"><meta property="og:description" content="Explore simulated indoor Wi-Fi signal strength with interactive furniture and router placement."><meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/cover.webp"><link rel="stylesheet" href="atelier.css"><link rel="modulepreload" href="main.mjs?v=20261217-guess"><link rel="modulepreload" href="radio.mjs"><style>
+<meta name="description" content="互動式室內 Wi-Fi 模擬，移動路由器、筆電和家具，探索收訊熱圖與材質比較。"><link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/"><meta property="og:title" content="Wi-Fi 放哪裡最好？ | Future Lab"><meta property="og:description" content="Explore simulated indoor Wi-Fi signal strength with interactive furniture and router placement."><meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/cover.webp"><link rel="stylesheet" href="atelier.css"><link rel="modulepreload" href="main.mjs?v=20261217-scene-first"><link rel="modulepreload" href="radio.mjs"><style>
 #pickSpot{max-width:650px;margin:12px 0}
 #pickSpot .options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 #pickSpot button{padding:10px 8px;border-radius:8px;font-size:15px;min-height:46px}
@@ -108,7 +108,7 @@ window.bootFail=function(){
 }
 window.bootWatch=setTimeout(window.bootFail,6500)
 </script>
-<script type="module" src="main.mjs?v=20261217-guess" onerror="bootFail()"></script>
+<script type="module" src="main.mjs?v=20261217-scene-first" onerror="bootFail()"></script>
 <script type="module" src="planner.mjs?v=20261217-resume" onload="plannerReady()" onerror="plannerReady()"></script>
 <script defer src="../assets/site-analytics.js"></script><script>
 (()=>{
