@@ -26,6 +26,13 @@
  .lab-sheet .source{margin-top:5mm;border-top:1.3pt solid #142c33;padding-top:2mm}
 }
 
+#seat-pairs{margin:12px 0 16px}
+#seat-pairs summary{cursor:pointer;color:var(--accent);font-weight:650;padding:12px 0;text-decoration:underline;text-underline-offset:4px}
+#seat-pairs table{width:100%;min-width:0;font-size:clamp(14px,3.8vw,16px);font-variant-numeric:tabular-nums}
+#seat-pairs caption{color:var(--ink);text-align:left;padding-bottom:8px}
+#seat-pairs th,#seat-pairs td{padding:8px clamp(3px,1vw,10px);line-height:1.4}
+#seat-pairs th:nth-child(n+3),#seat-pairs td:nth-child(n+3){text-align:right}
+#seat-pairs tbody th{white-space:nowrap}
 #seats form{padding:clamp(12px,3vw,24px);background:#17252b;border:1px solid var(--line);border-radius:12px}
 #seats fieldset{border:0;padding:0;margin:0 0 1em;min-width:0}
 #seats legend{font-weight:700;margin-bottom:8px}
@@ -121,8 +128,23 @@
 </form>
 <p>每種擺位只看所選位置中最弱的訊號，數值越高越好。5 GHz 下，P3 和 P5 的首選是書櫃頂（−37.5 dBm）。換成 P3 和 P4，電視櫃右側只領先茶几 0.53 dB，值得兩處都實測。</p>
 <p class="note">這是預設房間的接收功率模擬，差距按未四捨五入的數值計算。第六點與茶几上的路由器候選點重疊，這裡只用前五點，實驗室的全室模式仍用六點。本題未計多人分用頻寬及干擾。</p>
+<details id="seat-pairs"><summary>看全部十組雙人結果</summary>
+<p>在這間模擬客廳裡，十組座位換頻段後，首選擺位都沒變。用 5 GHz 時，哪一組的前兩名最接近？</p>
+<p class="note">P1、P2 是沙發左座和右座，P3 是書桌，P4 是窗邊單椅，P5 在房間右前方。</p>
+<table><caption>以兩人中較弱的訊號比較，列出首選領先第二名的差距（dB）</caption><thead><tr><th scope="col">座位</th><th scope="col">首選擺位</th><th scope="col">2.4 GHz</th><th scope="col">5 GHz</th></tr></thead><tbody>
+<tr><th scope="row">P1 + P2</th><td>茶几</td><td>5.45</td><td>5.51</td></tr>
+<tr><th scope="row">P1 + P3</th><td>電視櫃右</td><td>0.40</td><td>0.53</td></tr>
+<tr><th scope="row">P1 + P4</th><td>茶几</td><td>5.89</td><td>5.32</td></tr>
+<tr><th scope="row">P1 + P5</th><td>電視櫃左（原位）</td><td>0.83</td><td>0.81</td></tr>
+<tr><th scope="row">P2 + P3</th><td>書桌右</td><td>2.23</td><td>2.20</td></tr>
+<tr><th scope="row">P2 + P4</th><td>茶几</td><td>5.45</td><td>5.51</td></tr>
+<tr><th scope="row">P2 + P5</th><td>電視櫃右</td><td>0.34</td><td>0.40</td></tr>
+<tr><th scope="row">P3 + P4</th><td>電視櫃右</td><td>0.40</td><td>0.53</td></tr>
+<tr><th scope="row">P3 + P5</th><td>書櫃頂</td><td>4.94</td><td>5.05</td></tr>
+<tr><th scope="row">P4 + P5</th><td>電視櫃左（原位）</td><td>1.13</td><td>1.18</td></tr>
+</tbody></table>
+<p><a href="https://nbviewer.org/github/mm7382/pec-ai-agent-training/blob/main/teaching/wifi-lab.ipynb">在 nbviewer 預覽 Python 筆記本</a>。若預覽無法開啟，可直接下載下方筆記本。</p></details>
 <div class="actions"><a class="btn primary" href="./?lang=zh-Hant">進入 3D 客廳實驗</a>
-<a class="btn" href="https://nbviewer.org/github/mm7382/pec-ai-agent-training/blob/main/teaching/wifi-lab.ipynb">看全部十組雙人結果</a>
 <a class="btn" href="../teaching/wifi-lab.ipynb" download>下載 Python 筆記本（.ipynb）</a></div>
 <div id="power-data">
 <h3>五個座位的 Wi-Fi 接收功率與路由器擺位</h3>

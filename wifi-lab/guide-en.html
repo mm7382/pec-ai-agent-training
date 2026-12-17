@@ -26,6 +26,13 @@
  .lab-sheet .source{margin-top:5mm;border-top:1.3pt solid #142c33;padding-top:2mm}
 }
 
+#seat-pairs{margin:12px 0 16px}
+#seat-pairs summary{cursor:pointer;color:var(--accent);font-weight:650;padding:12px 0;text-decoration:underline;text-underline-offset:4px}
+#seat-pairs table{width:100%;min-width:0;font-size:clamp(14px,3.8vw,16px);font-variant-numeric:tabular-nums}
+#seat-pairs caption{color:var(--ink);text-align:left;padding-bottom:8px}
+#seat-pairs th,#seat-pairs td{padding:8px clamp(3px,1vw,10px);line-height:1.4}
+#seat-pairs th:nth-child(n+3),#seat-pairs td:nth-child(n+3){text-align:right}
+#seat-pairs tbody th{white-space:nowrap}
 #seats form{padding:clamp(12px,3vw,24px);background:#17252b;border:1px solid var(--line);border-radius:12px}
 #seats fieldset{border:0;padding:0;margin:0 0 1em;min-width:0}
 #seats legend{font-weight:700;margin-bottom:8px}
@@ -121,8 +128,23 @@
 </form>
 <p>For each router location, keep the weakest selected signal. The highest of those values wins. At 5 GHz the bookcase wins for P3 and P5 (−37.5 dBm). For P3 and P4, the right end of the TV console beats the coffee table by only 0.53 dB. Test both spots in the real room.</p>
 <p class="note">These are simulated power estimates for the default room. Differences use unrounded values. The sixth probe overlaps a router candidate on the coffee table, so this exercise uses five probes. Room mode in the lab uses six. Shared bandwidth and interference are outside this comparison.</p>
+<details id="seat-pairs"><summary>View all 10 pairs</summary>
+<p>All ten pairs keep the same winner when you switch bands in this room. Which pair has the smallest lead at 5 GHz?</p>
+<p class="note">P1 and P2 are the left and right sofa seats, P3 is the desk, P4 the window chair and P5 the front right of the room.</p>
+<table><caption>Lead over the second choice in dB, based on the weaker seat</caption><thead><tr><th scope="col">Pair</th><th scope="col">Best spot</th><th scope="col">2.4 GHz</th><th scope="col">5 GHz</th></tr></thead><tbody>
+<tr><th scope="row">P1 + P2</th><td>Coffee table</td><td>5.45</td><td>5.51</td></tr>
+<tr><th scope="row">P1 + P3</th><td>Right console</td><td>0.40</td><td>0.53</td></tr>
+<tr><th scope="row">P1 + P4</th><td>Coffee table</td><td>5.89</td><td>5.32</td></tr>
+<tr><th scope="row">P1 + P5</th><td>Left console (start)</td><td>0.83</td><td>0.81</td></tr>
+<tr><th scope="row">P2 + P3</th><td>Right desk</td><td>2.23</td><td>2.20</td></tr>
+<tr><th scope="row">P2 + P4</th><td>Coffee table</td><td>5.45</td><td>5.51</td></tr>
+<tr><th scope="row">P2 + P5</th><td>Right console</td><td>0.34</td><td>0.40</td></tr>
+<tr><th scope="row">P3 + P4</th><td>Right console</td><td>0.40</td><td>0.53</td></tr>
+<tr><th scope="row">P3 + P5</th><td>Bookcase</td><td>4.94</td><td>5.05</td></tr>
+<tr><th scope="row">P4 + P5</th><td>Left console (start)</td><td>1.13</td><td>1.18</td></tr>
+</tbody></table>
+<p><a href="https://nbviewer.org/github/mm7382/pec-ai-agent-training/blob/main/teaching/wifi-lab.ipynb">Preview Python on nbviewer</a>. If the preview is unavailable, download the notebook below.</p></details>
 <div class="actions"><a class="btn primary" href="./?lang=en">Try the room in 3D</a>
-<a class="btn" href="https://nbviewer.org/github/mm7382/pec-ai-agent-training/blob/main/teaching/wifi-lab.ipynb">View all 10 pairs</a>
 <a class="btn" href="../teaching/wifi-lab.ipynb" download>Download Python notebook (.ipynb)</a></div>
 <div id="power-data">
 <h3>Wi-Fi router placement and received power at five seats</h3>
