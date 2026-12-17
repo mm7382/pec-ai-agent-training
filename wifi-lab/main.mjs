@@ -925,8 +925,28 @@ function offerPick(){
   next.focus({preventScroll:true})
  }
 }
+// Read only the band and two public CSV indices. Never accept room coordinates.
+// Match by site name because optimize returns candidates in score order.
+function loadSeatExample(){
+ const match=/^#seat-(5|2\.4)-([0-4])-([1-5])$/.exec(location.hash)
+ if(!match)return
+ const [,ghz,router,seat]=match
+ const frequency=Number(ghz==='5')
+ const sites=[null,'Right console','Coffee table','Right desk','Bookcase']
+ const choice=optimize(...defaults(),frequency,1,2).candidates.find(c=>(c.site?.[4]??null)===sites[router])
+ if(!choice)return
+ points=[choice.tx.slice(),samples[seat-1].slice()]
+ band=frequency
+ const heading=document.querySelector('#intro h1'),hint=heading.nextElementSibling
+ const label=ghz+' GHz · P'+seat+' · '+number(signal(...points,band,mat))+' dBm'
+ heading.textContent='起始擺位：'+(choice.site?.[3]??'電視櫃左')+' · '+label
+ heading.dataset.en='Starting position: '+(choice.site?.[4]??'Left console')+' · '+label
+ hint.textContent='這是單一座位的模擬讀數。試著只移動路由器，看看這一席的收訊怎麼變。'
+ hint.dataset.en='This simulation starts with one seat. Move just the router and see how the signal changes there.'
+}
 function run(){
  loadSofaExample()
+ loadSeatExample()
  if(location.hash==='#target-room')$('goal').selectedIndex=2
  offerPick()
  language();wire()

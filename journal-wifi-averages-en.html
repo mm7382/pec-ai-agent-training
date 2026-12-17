@@ -41,6 +41,10 @@ input{accent-color:#106661;width:20px;height:20px;vertical-align:middle}
 .win .fill{background:#e89738}
 .win{font-weight:750;color:#864009}
 #answer{background:#153e41;color:#fff;border-radius:10px;margin:16px 0 0;padding:15px}
+#verify{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:9px;margin-top:8px}
+#verify a{font-size:.92rem;background:#f6f8f2;color:#14524d;border:1px solid #8aa39b;padding:10px 12px;border-radius:8px;text-underline-offset:3px}
+#verify a:hover,#verify a:focus-visible{background:#ffebcc}
+#verify a b{display:block}
 #answer strong{color:#ffcc82}
 details{margin:20px 0;padding:14px 0;border-block:1px solid #bfcac0}
 summary{font-weight:bold;cursor:pointer}
@@ -50,7 +54,7 @@ table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:
 td,th{text-align:right;border-bottom:1px solid #cfd6cb;padding:.45em .14em}
 th:first-child{text-align:left}
 @media(max-width:520px){.r{grid-template-columns:7.45em 1fr 3.9em;gap:5px}#chart,.choices button{font-size:.82rem}.scale span:nth-child(even){display:none}table{font-size:.79rem}.line{gap:5px}.line label{padding:9px 0}}
-@media print{nav,footer,.action{display:none}.board{box-shadow:none;break-inside:avoid}body{font-size:13px}.r{min-height:24px}h1{font-size:25px}*{print-color-adjust:exact}}
+@media print{nav,footer,.action,#verify,#replay{display:none}.board{box-shadow:none;break-inside:avoid}body{font-size:13px}.r{min-height:24px}h1{font-size:25px}*{print-color-adjust:exact}}
 </style>
 <script defer src="./assets/site-analytics.js"></script>
 </head>
@@ -67,6 +71,8 @@ th:first-child{text-align:left}
 <p id="why"></p>
 <div id="chart"></div>
 <p id="answer" role="status" aria-live="polite"></p>
+<p id="replay"></p>
+<div id="verify"><a class="seat"></a><a class="seat"></a></div>
 </section>
 <div lang="en">
 <h2>One laptop accounts for 97% of the power sum</h2>
@@ -126,6 +132,18 @@ function draw(){
  $('chart').innerHTML='<div class="r axis"><span>'+(zh?'擺位':'Router')+'</span><div class="scale"><span>−60</span><span>−50</span><span>−40</span><span>−30</span><span>−20</span></div><b>dBm</b></div>'+rows.map(o=>'<div class="r'+(o===w?' win':'')+'"><span>'+o.name+'</span><div class="track" aria-hidden="true"><div class="fill" style="width:'+((o.x+60)*2.5)+'%"></div></div><b>'+fmt(o.x)+'</b></div>').join('');
  const gap=fmt(w.x-r.x);
  $('answer').innerHTML=zh?'<strong>'+w.name+'</strong> 勝出，領先'+r.name+' '+gap+' dB。':'<strong>'+w.name+'</strong> wins by '+gap+' dB over '+r.name+'.';
+ const seats=zh?['沙發左','沙發右','書桌','窗邊單椅','前方右側']:['Left sofa','Right sofa','Desk','Window chair','Front right'];
+ const picked=data[band][w.i].map((db,i)=>({db,i})).filter(s=>desk||s.i!==2).sort((a,b)=>a.db-b.db);
+ $('replay').textContent=zh?'路由器放在'+w.name+'，固定 '+band+' GHz。選一個座位，進入模擬客廳核對該點的收訊。':'Keep the router at '+w.name+' on '+band+' GHz. Pick a seat to check its reading in the simulator.';
+ const tags=zh?['最弱','最強']:['Weakest','Strongest'];
+ [...$('verify').children].forEach((a,i)=>{
+  const s=i?picked[picked.length-1]:picked[0];
+  a.href='wifi-lab/?lang='+lang+'#seat-'+band+'-'+w.i+'-'+(s.i+1);
+  const title=document.createElement('b');
+  title.textContent=tags[i]+' · P'+(s.i+1)+' '+seats[s.i];
+  a.replaceChildren(title,s.db.toFixed(1).replace('-','−')+' dBm →');
+ });
+ document.querySelectorAll('.action').forEach(a=>a.hidden=true);
  $('board').hidden=false;
 }
 btn.forEach((b,i)=>b.onclick=()=>{mode=i;draw()});
