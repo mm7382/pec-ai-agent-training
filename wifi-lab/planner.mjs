@@ -43,11 +43,19 @@ export function estimate(tx,rx,w,h,walls,band){
  return {db,hits,blocked:false}
 }
 const grid=(nx,ny)=>Array.from({length:nx*ny},(_,i)=>[(i%nx+.5)/nx,(Math.floor(i/nx)+.5)/ny])
-function nearWall(p,walls,w,h){
- const a=xy(p,w,h)
- return walls.some(o=>{const b=xy(o.a,w,h),c=xy(o.b,w,h),v=[c[0]-b[0],c[1]-b[1]],l=v[0]**2+v[1]**2,t=l?clamp(((a[0]-b[0])*v[0]+(a[1]-b[1])*v[1])/l,0,1):0;return Math.hypot(a[0]-b[0]-t*v[0],a[1]-b[1]-t*v[1])<.25})
+// Distances are metres in the scaled room. The traced segment is the wall
+// centreline. Exclude devices within half the thickness, including at the ends.
+function nearWall(p,walls,w,h,device=false){
+ const [x,y]=xy(p,w,h)
+ return walls.some(o=>{
+  const [u,v]=xy(o.a,w,h),[r,s]=xy(o.b,w,h),dx=r-u,dy=s-v
+  const l=dx*dx+dy*dy,t=l?clamp(((x-u)*dx+(y-v)*dy)/l,0,1):0
+  const d=Math.hypot(x-u-t*dx,y-v-t*dy)
+  return device?d<=o.mm/2000+1e-10:d<.25
+ })
 }
 export function score(tx,w,h,walls,band){
+ if(nearWall(tx,walls,w,h,true))return null
  const points=grid(10,8).filter(p=>!nearWall(p,walls,w,h))
  const values=points.map(p=>Math.max(-130,estimate(tx,p,w,h,walls,band).db)).sort((a,b)=>a-b)
  if(!values.length)return null
@@ -111,18 +119,27 @@ function boot(){
    ctx.fillStyle='#14232a';ctx.fillRect(0,0,canvas.width,canvas.height)
    if(img)ctx.drawImage(img,0,0,canvas.width,canvas.height)
    else{for(let i=0;i<=w;i++)line([i/w,0],[i/w,1],'#3d5058',1);for(let j=0;j<=h;j++)line([0,j/h],[1,j/h],'#3d5058',1)}
+   const txInWall=nearWall(router,walls,w,h,true),rxInWall=nearWall(probe,walls,w,h,true)
    const nx=40,ny=Math.max(8,Math.min(40,Math.round(nx*h/w)))
-   for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const p=[(x+.5)/nx,(y+.5)/ny];ctx.fillStyle=color(estimate(router,p,w,h,walls,band).db);ctx.fillRect(x*canvas.width/nx,y*canvas.height/ny,canvas.width/nx+1,canvas.height/ny+1)}
+   if(!txInWall)for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const p=[(x+.5)/nx,(y+.5)/ny];ctx.fillStyle=color(estimate(router,p,w,h,walls,band).db);ctx.fillRect(x*canvas.width/nx,y*canvas.height/ny,canvas.width/nx+1,canvas.height/ny+1)}
    walls.forEach(o=>line(o.a,o.b,'#f3d6a1',Math.max(3,canvas.width*.006)))
    if(pending)dot(pending,'1','#ffa521')
-   line(router,probe,'#ffffffb0',2);dot(router,'Tx','#79f3d6');dot(probe,'Rx','#ffa521')
+   if(!txInWall&&!rxInWall)line(router,probe,'#ffffffb0',2)
+   dot(router,'Tx','#79f3d6');dot(probe,'Rx','#ffa521')
    if(best.length)dot(best[0].p,tr('建議','Best'),'#afadff')
+   $('planWallCount').textContent=tr('牆面 ','Walls ')+walls.length+'/40'
+   if(txInWall||rxInWall){
+    const which=txInWall&&rxInWall?'Tx + Rx':txInWall?'Tx':'Rx'
+    $('planReading').textContent='—'
+    $('planMetrics').textContent=tr(which+' 與牆面重疊。請將重疊的設備移到牆外再比較。','Wall overlap ('+which+'). Move the marked equipment clear of the wall to compare.')
+    return
+   }
    const r=estimate(router,probe,w,h,walls,band),s=score(router,w,h,walls,band)
    $('planReading').textContent=number(r.db)
    $('planMetrics').textContent=s?tr('穿牆 ','Walls crossed ')+r.hits+' · '+tr('取樣 ≥ −65 dBm ','Samples ≥ −65 dBm ')+Math.round(s.coverage*100)+'% ('+Math.round(s.coverage*s.samples)+'/'+s.samples+') · '+tr('低端 10% ','10th percentile ')+number(s.p10):tr('無有效取樣點','No valid sampling points')
-   $('planWallCount').textContent=tr('牆面 ','Walls ')+walls.length+'/40'
   })
  }
+ $('planMetrics').setAttribute('role','status')
  function choose(m){
   mode=m;pending=null
   for(const v of ['router','probe','wall'])$('planMode'+v).setAttribute('aria-pressed',String(v===mode))
@@ -171,6 +188,7 @@ function boot(){
    $('planWidth').value=w;$('planHeight').value=h;$('planBand').value=band
    router=tx;probe=rx;walls=traced
    size();clearRanking();choose('router')
+   if(nearWall(router,walls,w,h,true)||nearWall(probe,walls,w,h,true))return
    tell('已重算收訊。可重新選取相同底圖，或直接比較位置。','Signal recalculated. Reattach the same background if needed, or compare spots now.')
   }
  }
@@ -206,6 +224,10 @@ function boot(){
  $('planExport').onclick=()=>{
   if(!ready())return;const [w,h]=fields(),band=+$('planBand').value
   const r={version:1,width_m:w,height_m:h,band_GHz:freq(band),router_normalized:router,receiver_normalized:probe,walls,current:score(router,w,h,walls,band),candidates:best,model:'Direct path only, illustrative 16 dBm transmitter; no reflections, interference or site survey.'}
+  if(nearWall(router,walls,w,h,true)||nearWall(probe,walls,w,h,true)){
+   r.current=null
+   r.model+=' Move devices clear of walls before comparing this layout.'
+  }
   const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));a.href=u;a.download='futurelab-wifi-plan.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)
  }
  $('planClose').onclick=()=>dialog.close()
