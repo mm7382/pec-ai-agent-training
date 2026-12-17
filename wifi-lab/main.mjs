@@ -614,7 +614,9 @@ function ground(x,y,h,v){
  return ray.ray.intersectPlane(new T.Plane(vec(0,1,0),-h),new T.Vector3())
 }
 function move(i,x,z){
- let a=place(x,z,mat)
+ moveTo(i,place(x,z,mat))
+}
+function moveTo(i,a){
  if(dist(a,points[1-i])<.46){announce(tr('設備請相隔至少 46 公分','Keep devices 46 cm apart'),1100);return}
  points[i]=a;invalidate();update()
 }
@@ -712,9 +714,24 @@ function wireSurface(surface){
  surface.onpointerup=end;surface.onpointercancel=end;surface.onlostpointercapture=e=>{if(fingers.has(e.pointerId))end(e)}
  surface.addEventListener('wheel',e=>{if(!main||!e.ctrlKey&&!e.metaKey)return;e.preventDefault();changeZoom(Math.exp(-.00145*e.deltaY))},{passive:false})
 }
+// Furniture snaps a device to its usable surface. If the next step
+// snaps back to the edge, look just beyond it in the same direction.
+function arrowTarget(p,axis,sign){
+ for(let step=1;step<=6;step++){
+  const next=p.slice()
+  next[axis]+=sign*.16*step
+  const target=place(next[0],next[1])
+  if((target[axis]-p[axis])*sign>=.01)return target
+ }
+}
 tags.forEach((tag,i)=>tag.onkeydown=e=>{
- const offsets={ArrowLeft:[-.16,0],ArrowRight:[.16,0],ArrowUp:[0,-.16],ArrowDown:[0,.16]},d=offsets[e.key]
- if(d){e.preventDefault();move(i,points[i][0]+d[0],points[i][1]+d[1])}
+ if(e.altKey||e.ctrlKey||e.metaKey)return
+ const direction={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[1,-1],ArrowDown:[1,1]}[e.key]
+ if(!direction)return
+ e.preventDefault()
+ const target=arrowTarget(points[i],...direction)
+ if(!target)return
+ moveTo(i,target)
 })
 // Reveal the result of an explicit placement action only. Dragging, loading
 // the scene and changing the language must never pull the page away.
