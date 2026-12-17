@@ -3,6 +3,9 @@
 **[Same laptop signal. Same coverage?](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-coverage.html) · [筆電訊號一樣，全家收訊也一樣嗎？](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-coverage.html#zh)**  
 Try A and B before revealing C. Two router positions give the laptop the same reading. Which reaches more of the room? [Download the offline classroom demo](https://github.com/mm7382/pec-ai-agent-training/raw/main/teaching/wifi-coverage.html) and open it in a browser. 三張熱圖取自同一間模擬房間。先猜 A、B 哪個位置能讓更多地方收得到，再試 C。下載後可離線操作，無須上傳平面圖。
 
+[Try a fourth spot offline](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#offline) · [離線挑戰第四個位置](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#offline)  
+Download the bilingual 2D planner before class. Keep the laptop above the target while reaching at least 77 of 80 points. Move the router in fine steps, then check what rounding hides. 上課前下載雙語單檔，只移動路由器，同時檢查筆電和全室收訊。練習用範例房間即可，無須提交住家格局。
+
 [Print the student worksheet](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#classroom) · [列印學生實驗單](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#classroom)  
 In 10–15 minutes, change the router position, band and material one at a time. Use four readings to defend a choice. 學生掃碼進入同一個範例客廳，用四筆模擬讀值判斷哪項改變影響最大，並說明一項模型限制。
 
