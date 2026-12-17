@@ -43,6 +43,40 @@
     return `<p class="empty-state">${escapeHtml(text)}</p>`;
   }
 
+  function trendSummary(items) {
+    const unknown = "報表日期待核。區間合計不能當作今天的數字。";
+    if (!Array.isArray(items) || !items.length) return unknown;
+    const dates = items.map(item => item?.date);
+    if (!dates.every((date, i) => typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date)
+      && Number.isFinite(Date.parse(date)) && new Date(date).toISOString().startsWith(date)
+      && (!i || date > dates[i - 1]))) return unknown;
+    const last = items[items.length - 1];
+    const span = dates.length > 1 ? dates[0] + " 至 " + last.date : last.date;
+    const line = "報表日期 " + span + "，首尾日可能不完整。";
+    if (![last.visitors, last.views].every(isCount) || last.visitors > last.views) return line;
+    return line + " 最後一列 " + last.date + " 有 " + formatNumber(last.visitors) +
+      " 個全站匿名標記、" + formatNumber(last.views) + " 次瀏覽。";
+  }
+
+  function isCount(value) {
+    return Number.isSafeInteger(value) && value >= 0;
+  }
+
+  function renderWifi(pages) {
+    for (const [id, suffix] of [
+      ["#wifiLabStats", ""], ["#wifiZhStats", "guide.html"], ["#wifiEnStats", "guide-en.html"],
+    ]) {
+      const target = document.querySelector(id);
+      if (!target) continue;
+      const rows = pages.filter(page => page?.path === "/pec-ai-agent-training/wifi-lab/" + suffix);
+      const row = rows[0];
+      target.textContent = rows.length === 1 && isCount(row.uniqueVisitors) && isCount(row.views)
+        && row.uniqueVisitors <= row.views
+        ? formatNumber(row.uniqueVisitors) + " 個匿名標記 · " + formatNumber(row.views) + " 次瀏覽"
+        : "未知";
+    }
+  }
+
   function renderTrend(items) {
     const target = document.querySelector("#trendChart");
     if (!items?.length) {
@@ -93,7 +127,7 @@
             <span>${formatNumber(item.uniqueVisitors)} 人</span>
             <span>${formatNumber(item.views)} 次</span>
             <span>${formatDuration(item.averageDuration)}</span>
-            <span>完成 ${Math.round(item.completionRate * 100)}%</span>
+            <span>捲動達標 ${Math.round(item.completionRate * 100)}%</span>
           </div>
         </div>
         <div class="score-block"><strong>${item.score}</strong><span>熱門分數</span></div>
@@ -204,7 +238,10 @@
     document.querySelector("#metricDuration").textContent = formatDuration(data.totals.averageDuration);
     document.querySelector("#metricCompletion").textContent = `${formatNumber(data.totals.completionRate)}%`;
     document.querySelector("#updatedAt").textContent = `更新 ${formatTime(data.generatedAt)}（台北）`;
+    const summary = document.querySelector("#trendSummary");
+    if (summary) summary.textContent = trendSummary(data.trend);
     renderTrend(data.trend);
+    renderWifi(data.topPages || []);
     renderPopular(data.topPages);
     const pages = data.topPages || [];
     for (const [id, path] of [
@@ -237,33 +274,48 @@
     status.textContent = note;
   }
 
+  let requestId = 0;
+  let displayedDays = null;
+
   async function loadAnalytics(fresh = false) {
     if (!endpoint) {
       status.textContent = "尚未設定分析端點。";
       return;
     }
+    const current = ++requestId;
+    const days = activeDays;
     status.textContent = `正在讀取最近 ${activeDays} 天資料...`;
     refreshButton.disabled = true;
+    document.querySelector(".dashboard-shell").setAttribute("aria-busy", "true");
     try {
       const url = new URL(endpoint);
       url.pathname = `${url.pathname.replace(/\/$/, "")}/analytics-v2`;
-      url.searchParams.set("days", String(activeDays));
+      url.searchParams.set("days", String(days));
       if (fresh) url.searchParams.set("fresh", "1");
       const response = await fetch(url, { cache: "no-store" });
       const data = await response.json();
+      if (current !== requestId) return;
       if (!response.ok || data.ok === false) throw new Error(data.error || "無法讀取分析資料。");
+      if (Number(data.rangeDays) !== days) throw new Error("回傳的天數與選擇不符");
       render(data);
+      displayedDays = days;
+      controls.forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.days) === days)));
     } catch (error) {
-      status.textContent = `載入失敗：${error.message}`;
+      if (current !== requestId) return;
+      if (displayedDays !== null) activeDays = displayedDays;
+      status.textContent = `載入失敗：${error.message}` +
+        (displayedDays === null ? "" : `。保留上次近 ${displayedDays} 天的報表。`);
     } finally {
-      refreshButton.disabled = false;
+      if (current === requestId) {
+        refreshButton.disabled = false;
+        document.querySelector(".dashboard-shell").removeAttribute("aria-busy");
+      }
     }
   }
 
   controls.forEach((button) => {
     button.addEventListener("click", () => {
       activeDays = Number(button.dataset.days || 7);
-      controls.forEach((control) => control.setAttribute("aria-pressed", String(control === button)));
       loadAnalytics();
     });
   });
