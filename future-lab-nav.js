@@ -13,7 +13,79 @@
   const activePage=activeLink ? new URL(activeLink.href).pathname.slice(base.length) : page;
   const style=document.createElement('style');
   style.textContent=".lab-header.future-lab-header {\n  position:relative; z-index:3; isolation:isolate; display:grid;\n  grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.75rem 1rem;\n  padding:1rem 4vw; background:#0c141f !important; color:#f6e9d5 !important;\n  border-bottom:1px solid #755b38 !important; overflow:visible;\n}\n.future-lab-header > .lab-brand {grid-column:1;grid-row:1;color:inherit;text-decoration:none;}\n.future-lab-header > .site-language-bar {\n  grid-column:2;grid-row:1;justify-self:end;color:inherit;background:transparent;\n}\nheader.lab-header.future-lab-header > .site-language-bar button[aria-pressed=true] {background:#ead5ac;color:#0c141f;}\nheader.lab-header.future-lab-header > .lab-main-nav {\n  grid-column:1/-1;grid-row:2;position:relative;display:flex;align-items:center;\n  flex-wrap:wrap;min-width:0;gap:.25rem 1.35rem;\n}\n.future-lab-header .lab-main-nav :is(a,summary) {\n  color:inherit;font-size:.86rem;font-weight:550;line-height:1.5;text-decoration:none;\n}\n.future-lab-header .lab-main-nav :is(a,summary):is(:hover,[aria-current]) {\n  color:#ecc989;text-decoration:underline;text-underline-offset:.25em;\n}\n.future-lab-header .lab-main-nav .lab-nav-search {\n  display:inline-flex;align-items:center;min-height:36px;gap:.36rem;\n}\n.future-lab-header .lab-main-nav .lab-nav-subscribe { display:inline-flex;align-items:center;min-height:36px;padding-inline:.65rem;border:1px solid #a58b5d;border-radius:.2rem;color:#f3d9a9; }\n.future-lab-header .lab-main-nav .lab-nav-subscribe:hover {background:#233044;}\n.future-lab-header .lab-nav-search::before {content:\"\";width:.58em;height:.58em;border:1px solid currentColor;border-radius:50%;box-shadow:.2em .25em 0 -.16em currentColor;margin-inline-end:.15em;}\n.future-lab-header .lab-nav-dropdown {position:relative;}\n.future-lab-header .lab-nav-dropdown summary {\n  display:flex;align-items:center;gap:.35rem;min-height:36px;cursor:pointer;list-style:none;\n}\n.future-lab-header .lab-nav-dropdown summary::-webkit-details-marker {display:none;}\n.future-lab-header .lab-nav-dropdown[open] summary {color:#ecc989;}\n.future-lab-header .lab-nav-options {\n  position:absolute;inset-block-start:100%;inset-inline-start:0;z-index:1;\n  width:max-content;min-width:12rem;max-width:min(19rem, 90vw);max-height:65vh;overflow-y:auto;margin:0;padding:.35rem;\n  list-style:none;background:#0c141f;border:1px solid #a58b5d;border-radius:.45rem;\n  box-shadow:0 .5rem 1.25rem #0007;\n}\n.future-lab-header .lab-nav-dropdown:nth-last-child(3) .lab-nav-options {inset-inline:auto 0;}\n.future-lab-header .lab-main-nav .lab-nav-options a {\n  font-size:.81rem;\n  display:flex;align-items:center;gap:.4rem;min-height:40px;padding:.2rem .65rem;border-radius:.25rem;\n}\n.future-lab-header .lab-nav-options a:is(:hover,:focus-visible) {background:#1d2a39;}\n.future-lab-header :is(a,summary,button):focus-visible {outline:2px solid #ecc989;outline-offset:2px;}\n.future-lab-header .lab-work-update {color:#ff8f91;font-size:.55rem;font-weight:700;white-space:nowrap;}\n.future-lab-header summary .lab-work-update {align-self:flex-start;}\nbody.journal-page:has(.future-lab-header) :is(.journal-press-index,.journal-contents > details:not([open])) {display:none;}\n@media(max-width:900px){\n  .future-lab-header .lab-nav-dropdown {position:static;}\n  .future-lab-header .lab-nav-dropdown .lab-nav-options {inset-inline-start:0;inset-inline-end:auto;}\n}\n@media(max-width:620px){\n  .lab-header.future-lab-header {padding:.65rem .85rem;gap:.45rem .65rem;}\n  header.lab-header.future-lab-header > .lab-main-nav {gap:.15rem .75rem;}\n  .future-lab-header .lab-main-nav :is(a,summary) {font-size:.82rem;}\n  .future-lab-header .lab-main-nav .lab-nav-options a {font-size:.78rem;}\n  .future-lab-header .lab-nav-dropdown .lab-nav-options {width:auto;max-width:none;inset-inline:0;}\n  .future-lab-header .lab-nav-dropdown summary,.future-lab-header .lab-main-nav .lab-nav-options a,.future-lab-header .lab-main-nav :is(.lab-nav-search,.lab-nav-subscribe) {min-height:44px;}\n}";
-  style.textContent += "\n.future-lab-header .lab-portfolio-dropdown .lab-portfolio-options {\n  width:min(35rem, calc(100vw - 2rem));\n  max-width:calc(100vw - 2rem);\n  max-height:min(65dvh,31rem);\n  overflow:auto;\n  padding:12px;\n  color:#fff1d4;\n  background:linear-gradient(#6c2329,#391419);\n  border:1px solid #c89955;\n  box-shadow:0 13px 33px #0b0608b3;\n}\n.future-lab-header .lab-portfolio-dropdown[open] .lab-portfolio-options {\n  display:grid;\n  grid-template-columns:repeat(2,minmax(0,1fr));\n  gap:10px;\n}\n.future-lab-header .lab-portfolio-options .lab-portfolio-category {\n  padding:6px;\n  border:1px solid #b7774966;\n  border-radius:5px;\n  background:#38121780;\n}\n.future-lab-header .lab-portfolio-category p {\n  color:#ffe3a8;\n  display:flex;\n  align-items:center;\n  gap:9px;\n  font-weight:750;\n  margin:0 0 4px;\n}\n.future-lab-header .lab-portfolio-category img {width:42px;height:42px;object-fit:cover;border:1px solid #dbb578;border-radius:4px}\n.future-lab-header .lab-portfolio-category ul {list-style:none;padding:0;margin:0}\n.future-lab-header .lab-portfolio-options a {white-space:normal;line-height:1.3}\n.future-lab-header .lab-portfolio-overview {grid-column:1/-1;border-top:1px solid #c89955;padding-top:5px}\n.future-lab-header .lab-portfolio-overview a {justify-content:center;color:#ffe3a8}\nbody.home-issue:has(.lab-portfolio-dropdown[open]) main {filter:brightness(.56);pointer-events:none}\n@media(max-width:620px){\n  .future-lab-header .lab-portfolio-dropdown .lab-portfolio-options {width:auto;max-width:100%;padding:8px;gap:6px}\n  .future-lab-header .lab-portfolio-category p {font-size:.83rem;gap:5px;overflow-wrap:anywhere}\n  .future-lab-header .lab-portfolio-category img {width:30px;height:30px}\n}\n";
+  style.textContent += `/* One portfolio, with a category rail and a shared film marquee. */
+html body header.lab-header.future-lab-header .lab-portfolio-dropdown #fl-gallery {
+  width:min(720px,calc(100vw - 36px)) !important;min-width:0!important;max-width:calc(100vw - 26px)!important;
+  max-height:min(80vh,calc(100dvh - 125px));overflow:auto;overscroll-behavior:contain;
+  grid-template-columns:30% minmax(0,1fr);grid-template-rows:auto auto 1fr auto;
+  transform:translateX(var(--gallery-x,0px));inset-block-start:var(--gallery-y,100%)!important;
+  gap:0;margin:0;padding:0;background:#fff9ed!important;color:#402122!important;
+  border:1px solid #bb925d;border-radius:8px;box-shadow:0 18px 45px #19090466;
+  text-align:left;white-space:normal;box-sizing:border-box;
+}
+.lab-portfolio-dropdown[open] #fl-gallery {display:grid!important}
+#fl-gallery *,#fl-gallery *::before,#fl-gallery *::after {box-sizing:border-box}
+#fl-gallery [hidden]{display:none!important}
+#fl-gallery button {cursor:pointer;margin:0;border:none;box-shadow:none;font:inherit;text-align:start;text-transform:none;letter-spacing:normal;min-width:0}
+#fl-gallery .fl-rail {
+  grid-area:1/1/5/2;padding:26px 13px 100px;
+  background:linear-gradient(#071e1efa 25%,#071e1dbf 64%,#071e1d12),url("/pec-ai-agent-training/assets/campaign/future-lab-winter-street.webp") 72% bottom/cover #092421;
+}
+#fl-gallery .fl-rail strong {display:block;font:700 30px/1.22 Georgia,"Songti TC",serif;color:#fff5dd;letter-spacing:.06em;margin:0 0 22px 12px}
+#fl-gallery [role=tab] {width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:50px;background:none;padding:10px 12px;color:#fff7e6;font:650 16px/1.3 -apple-system,"PingFang TC",sans-serif;white-space:normal;border-radius:3px}
+#fl-gallery [role=tab]:hover {background:#345749;color:#fff7dc}
+#fl-gallery [role=tab][aria-selected=true] {background:#f3d397;color:#391b12}
+#fl-gallery [role=tab][aria-selected=true]::after {content:"›";font:24px/1 Georgia,serif}
+#fl-gallery button:focus-visible {outline:3px solid #ffce69!important;outline-offset:-4px}
+#fl-gallery [role=tab][aria-selected=true]:focus-visible {outline-color:#632431!important}
+#fl-gallery .fl-feature {
+  grid-area:1/2;isolation:isolate;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  width:100%;min-height:206px;gap:9px;padding:20px 5%;background:#231312;overflow:hidden;
+  color:#fff7de;border-radius:0;white-space:normal;
+}
+#fl-gallery .fl-feature img {position:absolute;inset:0 0 0 auto;z-index:-2;width:78%;height:100%;object-fit:cover;object-position:var(--crop,50% 48%);border:none;border-radius:0}
+#fl-gallery .fl-feature::before {position:absolute;inset:0;content:"";background:linear-gradient(90deg,#200f0fff 15%,#200e0fcd 34%,#1c0c0e40 69%,transparent 86%);z-index:-1}
+#fl-gallery .fl-feature strong {max-width:69%;text-wrap:balance;font:700 28px/1.23 Georgia,"Songti TC",serif;color:inherit;text-shadow:0 1px 5px #12090b}
+#fl-gallery .fl-feature small {font-size:13px;font-weight:650;color:#ffda9b;letter-spacing:.08em}
+#fl-gallery .fl-feature span {font-size:15px;color:#fff1ce;font-weight:700;border-bottom:1px solid #ddb370;padding-bottom:4px}
+#fl-gallery .lab-portfolio-category {grid-area:2/2;background:transparent!important;margin:0;padding:10px 12px 6px;list-style:none;border:0}
+#fl-gallery .lab-portfolio-category li {list-style:none;margin:0;padding:0}
+#fl-gallery .lab-portfolio-category li+li {margin-top:3px}
+html body header.lab-header.future-lab-header .lab-main-nav #fl-gallery a {
+  display:flex;align-items:center;justify-content:flex-start;min-height:54px;gap:12px;line-height:1.3;padding:5px 12px;
+  font:650 16px/1.3 -apple-system,"PingFang TC",sans-serif;white-space:normal;text-decoration:none;border:0;
+}
+#fl-gallery a img {flex:none;width:74px;height:44px;border-radius:3px;object-fit:cover;background:#eadcc7;object-position:var(--crop,center);border:none}
+#fl-gallery a::after {content:"→";position:static;display:inline-block;flex:none;margin-inline-start:auto;font:normal 20px/1 Georgia;color:inherit}
+#fl-gallery .lab-portfolio-overview {grid-area:4/2;border-top:1px solid #d8bd93;margin:0 12px;padding:0}
+html body header.lab-header.future-lab-header .lab-main-nav #fl-gallery .lab-portfolio-overview a {justify-content:center;min-height:46px;font-size:15px}
+#fl-gallery .lab-portfolio-overview a::after {margin:0}
+body.home-issue:has(.lab-portfolio-dropdown[open]) main {filter:brightness(.56);pointer-events:none}
+@media(max-width:900px){
+ html body.home-issue header.lab-header.future-lab-header.street-header > nav.lab-main-nav {grid-column:1/-1!important;width:100%}
+ html body header.lab-header.future-lab-header .lab-portfolio-dropdown #fl-gallery {inset-inline:0;margin-inline:auto}
+}
+@media(max-width:700px){
+ html body header.lab-header.future-lab-header .lab-portfolio-dropdown #fl-gallery {
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;
+  width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important;max-height:min(78dvh,580px);
+ }
+ #fl-gallery .fl-rail {grid-area:1/1;padding:6px;background-position:50% 70%;background-image:linear-gradient(#071e1ef2,#071e1ed6),url("/pec-ai-agent-training/assets/campaign/future-lab-winter-street.webp")}
+ #fl-gallery .fl-rail strong {display:none}
+ #fl-gallery [role=tablist] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+ #fl-gallery [role=tab] {justify-content:center;line-height:1.2;font-size:14px;min-height:44px;padding:4px;text-align:center;text-wrap:balance}
+ #fl-gallery [role=tab][aria-selected=true]::after {display:none}
+ #fl-gallery .fl-feature {grid-area:2/1;min-height:clamp(142px,42vw,190px);gap:6px;padding:12px 5%}
+ #fl-gallery .fl-feature strong {font-size:clamp(20px,5.4vw,26px);max-width:74%}
+ #fl-gallery .fl-feature span {font-size:14px}
+ #fl-gallery .fl-feature img {width:86%}
+ #fl-gallery .lab-portfolio-category {grid-area:3/1;padding:7px}
+ html body header.lab-header.future-lab-header .lab-main-nav #fl-gallery a {gap:7px;font-size:15px;padding:5px 8px;min-height:48px}
+ #fl-gallery a img {width:52px;height:36px}
+ #fl-gallery .lab-portfolio-overview {grid-area:4/1}
+}
+@media(max-height:620px){#fl-gallery .fl-feature {min-height:126px}#fl-gallery .fl-rail {padding-bottom:8px}}
+`;
   style.textContent += "\n/* Keep foreground and background paired across light and dark page headers. */\nhtml body header.lab-header.future-lab-header .lab-main-nav .lab-portfolio-dropdown .lab-portfolio-options {\n  background:#fcf4e5 !important;color:#402122 !important;\n}\nhtml body .future-lab-header .lab-portfolio-options .lab-portfolio-category {\n  background:#fffaf1 !important;border-color:#d7c29f;\n}\nhtml body .future-lab-header .lab-portfolio-category p,\nhtml body .future-lab-header .lab-portfolio-category p span {color:#5a1826 !important}\nhtml body header.lab-header.future-lab-header .lab-main-nav .lab-portfolio-options a {\n  color:#402122 !important;background:transparent !important;\n}\nhtml body header.lab-header.future-lab-header .lab-main-nav .lab-nav-options a:is(:hover,:focus-visible,:active,[aria-current=\"page\"]) {\n  background:#103f36 !important;color:#fff9e9 !important;\n  text-decoration:none !important;box-shadow:inset 4px 0 #e3b352;\n}\nhtml body header.lab-header.future-lab-header .lab-main-nav .lab-nav-options a:focus-visible {\n  outline:2px solid #ffcf6d !important;outline-offset:-3px;\n}\nhtml body header.lab-header.future-lab-header .lab-main-nav .lab-nav-options a:is(:hover,:focus-visible,:active,[aria-current=\"page\"]) > span {\n  color:#fff9e9 !important;text-decoration:none !important;\n}\nhtml body header.lab-header.future-lab-header .lab-main-nav .lab-nav-options a .lab-work-update:not([hidden]) {\n  color:#651321 !important;background:#ffe29d !important;font-size:.68rem;line-height:1.35;padding:.12em .38em;border-radius:3px;\n}\nhtml body .future-lab-header .lab-nav-options a ::selection {background:#ffdb82;color:#251814}\n";
   document.head.append(style);
   const nav=document.createElement('nav');
@@ -49,6 +121,125 @@
    const age=now-Date.parse(date.length===10?date+'T00:00:00+08:00':date);
    return age>=0&&age<newBadgeDays*86400000;
   };
+  // Artwork is keyed by destination so a reordered list cannot show the wrong cover.
+  const galleryArt = {
+   'https://mm7382.github.io/future-world/':['assets/letters/bridge.webp','互動小說','Interactive novel','開始閱讀','Read the story','68% 50%'],
+   'christmas-letter/':['christmas-letter/cover.webp','平安夜短片','Christmas Eve short','播放完整版','Watch the film'],
+   'costume.html':['assets/campaign/costume.webp','影像作品','Portraits','欣賞造型','View portraits'],
+   'journal-one-message.html':['assets/letters/lucy-2150.webp','七題人格測驗','Personality quiz','開始測驗','Take the quiz','50% 43%'],
+   'worlds.html':['assets/campaign/eden.webp','模擬世界','Simulation','探索世界','Explore worlds'],
+   'connector-offset-clearance-calculator.html':['fit-studio/cover.svg','互動實驗','Interactive lab','立即試裝','Try a fit'],
+   'wifi-lab/':['wifi-lab/cover.webp','無線網路實驗','Wireless lab','測試訊號','Test the signal'],
+   'uwb-lab/':['uwb-lab/pulse-scope.svg','互動實驗','Interactive lab','調整波形','Shape a pulse'],
+   'cable-drawing/':['cable-drawing/cover.webp','工程繪圖','Engineering','查看作品','View project','75% 32%'],
+   'https://apps.apple.com/tw/app/id6816324095':['assets/campaign/yijian-v107-monthly.webp','易經入門','I Ching','前往 App Store','Open App Store','50% 24%'],
+   'https://apps.apple.com/tw/app/id6821574290':['assets/campaign/ziwei-v105-annual.webp','紫微斗數','Zi Wei','前往 App Store','Open App Store','50% 36%']
+  };
+  let syncGallery;
+  function buildGallery(list,group,batches,details) {
+   const el=(tag,cls,parent)=>{
+    const node=document.createElement(tag);
+    node.className=cls;parent.append(node);return node;
+   };
+   details.classList.add('lab-portfolio-dropdown');
+   list.classList.add('lab-portfolio-options');
+   list.id='fl-gallery';
+   const rail=el('div','fl-rail',list);
+   texts.push([el('strong','',rail),...group.title]);
+   const tabs=el('div','',rail);
+   tabs.setAttribute('role','tablist');listLabels.push([tabs,...group.title]);
+   const feature=el('button','fl-feature',list);
+   feature.type='button';
+   const cover=el('img','',feature);cover.alt='';
+   const genre=el('small','',feature);
+   const title=el('strong','',feature);
+   const action=el('span','',feature);
+   const sections=[],records=new Map();
+   let current,selected,english=false;
+   function show(record){
+    if(!record)return;
+    current=record;
+    const {link,art}=record;
+    const [src,zh,en,go,goEn,crop]=art;
+    if(cover.getAttribute('src')!==base+src)cover.src=base+src;
+    cover.style.setProperty('--crop',crop||'center');
+    title.textContent=link.querySelector("span").textContent;
+    genre.textContent=english?en:zh;
+    action.textContent=(english?goEn:go)+'  →';
+   }
+   feature.addEventListener('click',()=>current?.link.click());
+   function activate(index,focus=false){
+    const section=sections[index];
+    sections.forEach(({tab,panel},i)=>{
+     tab.setAttribute('aria-selected',String(i===index));
+     tab.tabIndex=i===index?0:-1;
+     panel.hidden=i!==index;
+    });
+    if(selected!==section){
+     selected=section;
+     for(const image of section.panel.querySelectorAll('img:not([src])'))image.src=image.dataset.src;
+     const first=section.panel.querySelector('[aria-current="page"]')||
+      section.panel.querySelector('[data-film]')||section.panel.querySelector('a');
+     show(records.get(first));
+    }
+    if(focus)section.tab.focus();
+   }
+   batches.length=0;
+   group.sections.forEach((category,index)=>{
+    const tab=el('button','',tabs);
+    tab.type='button';tab.id='fl-tab-'+index;
+    tab.setAttribute('role','tab');texts.push([tab,...category.label]);
+    const panel=el('ul','lab-portfolio-category',list);
+    panel.id='fl-group-'+index;panel.hidden=true;
+    panel.setAttribute('role','tabpanel');
+    panel.setAttribute('aria-labelledby',tab.id);
+    tab.setAttribute('aria-controls',panel.id);
+    sections.push({tab,panel});
+    batches.push([panel,category.items,category.image]);
+    tab.addEventListener('click',()=>activate(index));
+    tab.addEventListener('keydown',event=>{
+     const next={ArrowUp:index-1,ArrowLeft:index-1,ArrowDown:index+1,ArrowRight:index+1,Home:0,End:sections.length-1}[event.key];
+     if(next===undefined)return;
+     event.preventDefault();activate((next+sections.length)%sections.length,true);
+    });
+   });
+   batches.push([el('div','lab-portfolio-overview',list),group.items]);
+   const compact=matchMedia('(max-width:700px)');
+   const orientation=()=>tabs.setAttribute('aria-orientation',compact.matches?'horizontal':'vertical');
+   orientation();compact.addEventListener('change',orientation);
+   syncGallery=isEnglish=>{english=isEnglish;if(current)show(current);if(details.open)requestAnimationFrame(placeGallery)};
+   function placeGallery(){
+    if(!details.open||!list.offsetParent)return;
+    list.style.removeProperty('--gallery-x');
+    list.style.removeProperty('--gallery-y');
+    const rect=list.getBoundingClientRect();
+    const vw=document.documentElement.clientWidth;
+    const x=vw<=900?(vw-rect.width)/2:Math.max(10,Math.min(rect.left,vw-rect.width-10));
+    list.style.setProperty('--gallery-x',(x-rect.left)+'px');
+    if(vw<=900){
+     const bottom=details.querySelector('summary').getBoundingClientRect().bottom;
+     list.style.setProperty('--gallery-y',(bottom-list.offsetParent.getBoundingClientRect().top+3)+'px');
+    }
+   }
+   window.addEventListener('resize',placeGallery);
+   details.addEventListener('toggle',()=>{
+    if(!details.open)return;
+    if(!selected)activate(Math.max(0,sections.findIndex(s=>s.panel.querySelector('[aria-current="page"]'))));
+    list.scrollTop=0;
+    placeGallery();
+   });
+   return (link,path,fallback)=>{
+    const art=galleryArt[path]||[fallback,'作品','Project','查看作品','View project'];
+    const image=document.createElement('img');
+    image.alt='';image.dataset.src=base+art[0];
+    image.style.setProperty('--crop',art[5]||'center');
+    link.firstElementChild.before(image);
+    if(path==='christmas-letter/')link.dataset.film='';
+    const record={link,art};records.set(link,record);
+    link.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')show(record)});
+    link.addEventListener('focus',()=>show(record));
+   };
+  }
   for(const group of groups){
    const details=document.createElement('details');
    details.className='lab-nav-dropdown';
@@ -60,46 +251,19 @@
    if(group.pages.includes(activePage)||group.pages.includes(page)||group.pages[0]==='journal.html'&&page.startsWith('journal-')&&!/^journal-one-message(-en)?\.html$/.test(page)){
     summary.setAttribute('aria-current','location');
    }
-   const list=document.createElement('ul');
+   const list=document.createElement(group.sections?'div':'ul');
    list.className='lab-nav-options';
    details.append(summary,list);
    nav.append(details);
    const batches = [[list, group.items]];
-   if (group.sections) {
-    details.classList.add('lab-portfolio-dropdown');
-    list.classList.add('lab-portfolio-options');
-    const overview = document.createElement('li');
-    overview.className = 'lab-portfolio-overview';
-    list.append(overview);
-    batches.length = 0;
-    for (const category of group.sections) {
-     const entry = document.createElement('li');
-     entry.className = 'lab-portfolio-category';
-     const heading = document.createElement('p');
-     const picture = document.createElement('img');
-     const title = document.createElement('span');
-     picture.src = base + category.image;
-     picture.alt = '';
-     picture.width = 42;
-     picture.height = 42;
-     picture.loading = 'lazy';
-     texts.push([title, ...category.label]);
-     heading.append(picture, title);
-     const sublist = document.createElement('ul');
-     sublist.setAttribute('aria-label', category.label[0]);
-     listLabels.push([sublist, ...category.label]);
-     entry.append(heading, sublist);
-     list.insertBefore(entry, overview);
-     batches.push([sublist, category.items]);
-    }
-    batches.push([overview, group.items]);
-   }
-   for (const [destination, items] of batches) for(const [zh,en,path,englishPath,date,feed] of items){
+   const addPreview=group.sections?buildGallery(list,group,batches,details):null;
+   for (const [destination, items, fallback] of batches) for(const [zh,en,path,englishPath,date,feed] of items){
     const option=destination.classList.contains('lab-portfolio-overview') ? destination : document.createElement('li');
     const link=document.createElement('a');
     registerLink(link,zh,en,path,englishPath);
     if(zh==='回來以後')link.dataset.returningLink='';
-    if(path===page||(path.endsWith('/')&&path+'index.html'===page))link.setAttribute('aria-current','page');
+    if(englishPath===page||path===page||(path.endsWith('/')&&path+'index.html'===page))link.setAttribute('aria-current','page');
+    if(fallback)addPreview(link,path,fallback);
     option.append(link);
     if(option!==destination)destination.append(option);
     if(!date)continue;
@@ -134,6 +298,7 @@
    nav.setAttribute('aria-label',english?'Main navigation':'主要分頁');
    for(const [element,zh,en] of texts)element.textContent=english?en:zh;
    for(const [element,zh,en] of listLabels)element.setAttribute('aria-label',english?en:zh);
+   syncGallery?.(english);
    for(const badge of badges){
     badge.textContent=english?'New':'新';
     badge.title=english?`Updated in the past ${newBadgeDays} days`:`近 ${newBadgeDays} 天有更新`;
