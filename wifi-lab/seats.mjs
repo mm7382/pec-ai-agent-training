@@ -7,10 +7,14 @@ const form = panel.querySelector('form')
 const english = document.documentElement.lang === 'en'
 const output = panel.querySelector('output')
 const rows = panel.querySelector('ol')
+let lastSelection
 
 function display() {
   const band = Number(form.elements.band.value)
   const chosen = Array.from(form.querySelectorAll('input:checked'), item => Number(item.value))
+  const selection = [band, ...chosen].join(',')
+  if (selection === lastSelection) return
+  lastSelection = selection
   rows.replaceChildren()
   if (!chosen.length) {
     output.textContent = english ? 'Select at least one receiver.' : '請至少選一個接收點。'
@@ -39,3 +43,10 @@ function display() {
 display()
 form.addEventListener('change', display)
 form.hidden = false
+
+// History navigation can restore controls after pageshow without a change event.
+function refreshAfterRestore() {
+  setTimeout(display, 0)
+}
+window.addEventListener('pageshow', refreshAfterRestore)
+window.addEventListener('popstate', refreshAfterRestore)
