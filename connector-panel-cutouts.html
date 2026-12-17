@@ -74,6 +74,22 @@ ul{max-width:74ch}li{margin:.3rem 0}
 .cutout-preview p{margin:0 0 8px}
 .cutout-preview-label,.cutout-preview-note{color:var(--muted,#566762);font-size:.92rem}
 @media(max-width:630px){.cutout-preview{grid-template-columns:minmax(0,1fr)}.cutout-preview svg{max-width:360px}}
+#rj45-reach{max-width:100%;border-left:3px solid var(--a);font-variant-numeric:tabular-nums}
+#rj45-reach summary{cursor:pointer;font-weight:600;color:var(--a);padding:4px 0}
+#rj45-reach p{max-width:78ch;margin:.8em 0}
+#rj45-reach details{font-size:.91rem;color:#c0cdd4;margin-top:1rem}
+#rj45-reach details a{text-decoration:underline}
+.reach-controls:not([hidden]){display:flex;flex-wrap:wrap;gap:12px;margin:1rem 0}
+.reach-controls label{display:grid;gap:5px;min-width:0;font-size:.92rem}
+.reach-controls :is(input,select){font:inherit;font-size:1rem;min-height:44px;min-width:0;width:100%;color:#fff;background:#081015;border:1px solid #5d7784;border-radius:6px;padding:6px}
+#reach-m{max-width:10rem}
+#reach-list div{display:grid;grid-template-columns:1.4fr 5em 1fr;gap:.5rem;align-items:baseline;padding:.42em 0;border-bottom:1px solid var(--edge);font-size:.91rem}
+#reach-list span+span{text-align:right}
+#reach-list .short{color:#acbbc4}
+#reach-list .best{color:var(--a);font-weight:650}
+#reach-out{display:block;margin-top:1rem}
+#reach-test[hidden]{display:none}
+@media(max-width:520px){#rj45-reach{padding:12px}#reach-list div{grid-template-columns:1fr 4em 6em;font-size:.84rem}}
 </style>
 </head>
 <body>
@@ -211,6 +227,33 @@ ul{max-width:74ch}li{margin:.3rem 0}
     </table>
     </div>
 
+    <details class="card" id="rj45-reach">
+      <summary data-zh="RJ45 實例 · 把 2 m 網路線換成 5 m，路由器能移到哪裡？">RJ45 example · Where could you move the router with a 5 m cable instead of 2 m?</summary>
+      <p data-zh="在這間模擬客廳，網路插座固定在電視櫃後方。先看線能拉到哪裡，再看哪些擺位能改善兩人中較弱的訊號。">The Ethernet jack is behind the TV console in this model room. First check which spots the cable reaches. Then compare the weaker of two Wi-Fi signals at each reachable spot.</p>
+      <div class="reach-controls" hidden>
+        <label><span data-zh="網路線長度（m）">Cable length (m)</span>
+          <input id="reach-m" type="number" min="0" max="20" step="0.01" inputmode="decimal" value="5">
+        </label>
+        <label><span data-zh="接收位置 · 5 GHz">Receiver pair · 5 GHz</span>
+          <select id="reach-pair">
+            <option value="5" data-zh="P3 書桌 ＋ P5 右前方">P3 desk + P5 front right</option>
+            <option value="2" data-zh="P3 書桌 ＋ P2 沙發右">P3 desk + P2 right sofa seat</option>
+            <option value="4" data-zh="P3 書桌 ＋ P4 窗邊">P3 desk + P4 window chair</option>
+          </select>
+        </label>
+      </div>
+      <div id="reach-list"></div>
+      <output id="reach-out" for="reach-m reach-pair" aria-live="polite"></output>
+      <a id="reach-test" class="cta" href="./wifi-lab/?lang=en#seat-5-1-3" data-zh="在模擬客廳驗算較弱的座位 →">Check the weaker seat in Wi-Fi Signal Lab →</a>
+      <noscript><p data-zh="5 m 可接到三處。P3 和 P5 這組以電視櫃右側最佳，較弱的 P3 為 −46.1 dBm。">5 m reaches three spots. For P3 and P5, the right console wins with −46.1 dBm at P3.</p></noscript>
+      <details>
+        <summary data-zh="線長怎麼算？">How are the lengths calculated?</summary>
+        <p data-zh="假設插座離地 0.30 m，線路沿地板下的直角線槽走，再上升到路由器，另留 0.50 m。電視櫃右側需要 0.30 ＋ 2.44 ＋ 0.38 ＋ 0.56 ＋ 0.50 ＝ 4.18 m。實際路徑和彎曲空間請現場量測。">Assume a jack 0.30 m above a right-angle underfloor route. Add the two horizontal runs, the rise to the router and 0.50 m slack. For the right console, 0.30 + 2.44 + 0.38 + 0.56 + 0.50 = 4.18 m. Measure the actual path and bend clearance on site.</p>
+        <p data-zh="換線只改變可選擺位。訊號值來自固定房間模型，實際網速需另測。">A longer cable changes which positions you can reach. The signal values are estimates for a fixed room. Measure actual throughput separately.</p>
+        <a href="./wifi-lab/router-seats.csv" data-zh="下載座位模擬值 CSV">Download simulated readings (CSV)</a>
+      </details>
+    </details>
+
     <h2 id="faq" data-zh="常見問題">Common questions</h2>
     <p class="lede" data-zh="以下答案全部取自上面兩張表已核對過的圖面，沒有新增未經查證的數字。">Every answer below is taken from the sourced drawings in the two tables above. No unverified figures were added.</p>
       <div class="card">
@@ -285,6 +328,59 @@ ul{max-width:74ch}li{margin:.3rem 0}
     const labels = Array.from(document.querySelectorAll('[data-zh]'), el => [el, el.innerHTML]);
     const links = Array.from(document.querySelectorAll('a[href*="lang=en"]:not(#switch-lang)'), el => [el, el.getAttribute('href')]);
     let zh;
+    // Fixed room, 5 GHz. Source order matches router-seats.csv and #seat links.
+    // Coordinates in cm from radio.mjs. Jack (x,z,h) = (-227,240,30).
+    const reachM = document.getElementById('reach-m');
+    const reachPair = document.getElementById('reach-pair');
+    const reachRows = [
+      ['Left console','電視櫃左',-227,202,56,[-40.202638,-40.508992,-49.172362,-38.106955,-39.835184]],
+      ['Right console','電視櫃右',17,202,56,[-41.368616,-40.113929,-46.067502,-42.547686,-36.853921]],
+      ['Coffee table','茶几',-129,15,44,[-33.645810,-35.003518,-46.600801,-34.883005,-41.015961]],
+      ['Right desk','書桌右',268,-183,78,[-46.904383,-43.383472,-23.745087,-49.675160,-42.547355]],
+      ['Bookcase','書櫃',332,-40,183,[-47.658134,-45.587538,-37.501903,-52.854712,-36.700868]]
+    ];
+    function updateReach() {
+      const list = document.getElementById('reach-list');
+      const output = document.getElementById('reach-out');
+      const test = document.getElementById('reach-test');
+      const pair = Number(reachPair.value);
+      list.replaceChildren();
+      test.hidden = true;
+      if (!Number.isFinite(reachM.valueAsNumber) || !reachM.validity.valid) {
+        output.textContent = zh ? '請輸入 0 到 20 m，最多兩位小數。' : 'Enter 0 to 20 m with up to two decimal places.';
+        return;
+      }
+      const length = Math.round(reachM.valueAsNumber * 100);
+      let best, count = 0;
+      reachRows.forEach(([en,tw,x,z,h,db],id) => {
+        const need = 30 + Math.abs(x + 227) + Math.abs(z - 240) + h + 50;
+        const seat = db[2] <= db[pair-1] ? 3 : pair;
+        const value = db[seat-1], name = zh ? tw : en;
+        const row = document.createElement('div');
+        const score = length >= need ? value.toFixed(1) + ' dBm' : (zh ? '線不夠長' : 'Too short');
+        for (const item of [name, (need/100).toFixed(2)+' m', score]) {
+          const cell = document.createElement('span');
+          cell.textContent = item;
+          row.append(cell);
+        }
+        list.append(row);
+        if (length < need) { row.className = 'short'; return; }
+        count++;
+        if (!best || value > best.value) best = {row,id,name,seat,value};
+      });
+      if (!best) {
+        output.textContent = zh ? '最近的位置也需要 1.74 m。' : 'The nearest spot needs 1.74 m.';
+        return;
+      }
+      best.row.className = 'best';
+      output.textContent = zh ? '可接到 '+count+' 處，最佳擺位為'+best.name+'。較弱的是 P'+best.seat+'。'
+        : count+' of 5 within reach. '+best.name+' ranks first. P'+best.seat+' has the weaker signal.';
+      test.href = './wifi-lab/?lang='+(zh?'zh-Hant':'en')+'#seat-5-'+best.id+'-'+best.seat;
+      test.hidden = false;
+    }
+    reachM.addEventListener('input', updateReach);
+    reachPair.addEventListener('change', updateReach);
+    document.querySelector('.reach-controls').hidden = false;
     function renderLanguage(lang = new URLSearchParams(location.search).get('lang')) {
       zh = lang === 'zh-Hant';
       document.documentElement.lang = zh ? 'zh-Hant' : 'en';
@@ -295,6 +391,7 @@ ul{max-width:74ch}li{margin:.3rem 0}
       toggle.textContent = zh ? 'English' : '繁中';
       toggle.lang = zh ? 'en' : 'zh-Hant';
       toggle.href = '?lang=' + toggle.lang + location.hash;
+      updateReach();
     }
     renderLanguage();
     toggle.addEventListener('click', event => {
