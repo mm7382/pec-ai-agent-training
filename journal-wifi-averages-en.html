@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can you average Wi-Fi readings in dBm? | Future Lab</title>
+<meta name="description" content="Five seats, one Wi-Fi router and three different winners. Switch between average dBm, mean power and the weakest seat. Take away the desk to see why the answer changes.">
+<meta property="article:published_time" content="2026-12-17T22:04:00+08:00">
+<link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/journal-wifi-averages-en.html">
+<link rel="alternate" type="application/rss+xml" href="journal-feed-en.xml" title="Future Lab Journal">
+<link rel="icon" href="favicon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f6ee;color:#132f32;font:17px/1.55 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:0 clamp(14px,4vw,38px) 38px}
+nav,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav,footer{font-size:.9rem;padding:16px 0;border-bottom:1px solid #c9cfbf}
+a{color:#075d59;text-underline-offset:.21em}
+h1{font:600 clamp(2rem,5.4vw,3.6rem)/1.08 Georgia,serif;max-width:23ch;margin:24px 0 12px;letter-spacing:-.03em}
+h2{font-size:1.35rem;line-height:1.3;margin:1.3em 0 .35em}
+p{margin:.55em 0 1em;max-width:73ch}
+html:lang(zh-Hant) h1{line-height:1.3;letter-spacing:0}
+html:lang(en) [lang=zh-Hant],html:lang(zh-Hant) [lang=en],[hidden]{display:none!important}
+button,select{font:inherit;cursor:pointer;color:inherit;border:1px solid #8b9e99;background:#fffef9;padding:9px 12px;border-radius:9px;min-height:44px}
+:focus-visible{outline:3px solid #b54c07;outline-offset:3px}
+.board{background:#fffefa;border:1px solid #cfd6cb;padding:clamp(12px,3vw,25px);border-radius:18px;box-shadow:0 14px 38px #122f3010}
+.line,label,select{font-size:.92rem;font-weight:600}
+input{accent-color:#106661;width:20px;height:20px;vertical-align:middle}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 10px}
+.choices button{font-size:.94rem;font-weight:650;padding:9px 4px;line-height:1.25}
+[aria-pressed=true]{background:#103f41;color:#fff;border-color:#103f41}
+#why,.caption{font-size:.91rem;color:#405c59}
+#why{margin:.6rem 0}
+#chart{margin-top:20px;font-size:.93rem;font-variant-numeric:tabular-nums}
+.r{display:grid;align-items:center;grid-template-columns:8.2em 1fr 4.8em;gap:10px;min-height:42px;border-bottom:1px solid #e2e7de}
+.r b{text-align:right}
+.axis{min-height:24px;font-size:inherit;color:#4d6662}
+.scale{display:flex;justify-content:space-between;font-size:.83em}
+.track{height:12px;background:#e9ece4;border-radius:3px;position:relative}
+.fill{height:100%;background:#6f9f9c;border-radius:3px}
+.win .fill{background:#e89738}
+.win{font-weight:750;color:#864009}
+#answer{background:#153e41;color:#fff;border-radius:10px;margin:16px 0 0;padding:15px}
+#answer strong{color:#ffcc82}
+details{margin:20px 0;padding:14px 0;border-block:1px solid #bfcac0}
+summary{font-weight:bold;cursor:pointer}
+code{overflow-wrap:anywhere;font-size:.91em}
+.action{display:inline-block;background:#0d5955;color:white;padding:13px 18px;text-decoration:none;border-radius:9px;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid #cfd6cb;padding:.45em .14em}
+th:first-child{text-align:left}
+@media(max-width:520px){.r{grid-template-columns:7.45em 1fr 3.9em;gap:5px}#chart,.choices button{font-size:.82rem}.scale span:nth-child(even){display:none}table{font-size:.79rem}.line{gap:5px}.line label{padding:9px 0}}
+@media print{nav,footer,.action{display:none}.board{box-shadow:none;break-inside:avoid}body{font-size:13px}.r{min-height:24px}h1{font-size:25px}*{print-color-adjust:exact}}
+</style>
+<script defer src="./assets/site-analytics.js"></script>
+</head>
+<body><main>
+<nav><a id="home" href="journal.html?lang=en">Future Lab / Journal</a><a id="lang" href="#zh">繁體中文</a></nav>
+<header lang="en"><h1>Can you average Wi-Fi readings in dBm?</h1>
+<p>Five seats. Three ways to pick the best router spot. At 5 GHz the coffee table wins on average dBm. Switch to <b>mean power</b>, then leave out the desk. Where does the router go?</p></header>
+<header lang="zh-Hant"><h1>Wi-Fi 的 dBm 可以直接平均嗎？</h1>
+<p>五個座位，用三種算法挑路由器位置。5 GHz 下，直接平均 dBm，茶几勝出。試試「<b>平均功率</b>」，再取消勾選書桌。這次路由器該放哪裡？</p></header>
+<section class="board" id="board" hidden>
+<div class="line"><select id="band" aria-label="Frequency / 頻段"><option value="5">5 GHz</option><option value="2.4">2.4 GHz</option></select>
+<label><input type="checkbox" id="desk" checked> <span lang="en">Include desk seat P3</span><span lang="zh-Hant">計入書桌座位 P3</span></label></div>
+<div id="modes" class="choices" role="group" aria-label="Score / 比較方式"><button type="button"></button><button type="button"></button><button type="button"></button></div>
+<p id="why"></p>
+<div id="chart"></div>
+<p id="answer" role="status" aria-live="polite"></p>
+</section>
+<div lang="en">
+<h2>One laptop accounts for 97% of the power sum</h2>
+<p>Put the router on the right side of the desk at 5 GHz. The desk laptop gets −23.75 dBm. The window chair gets −49.68 dBm. Convert the five readings to milliwatts and the laptop accounts for about <b>97%</b> of their sum. A large mean can hide a weak seat.</p>
+<p>If everyone needs a decent signal, compare the weakest seats. The right end of the TV console beats the coffee table by just <b>0.53 dB</b>. Try both at home before deciding.</p>
+<a class="action" href="wifi-lab/?lang=en">Move the router in the 3D room →</a>
+</div>
+<div lang="zh-Hant">
+<h2>一台筆電就占了約 97%</h2>
+<p>路由器放在書桌右側，使用 5 GHz。桌上筆電是 −23.75 dBm，窗邊單椅是 −49.68 dBm。把五個座位的讀數都換成毫瓦，光是筆電就占總和約 <b>97%</b>。平均功率很高，窗邊的訊號仍可能很弱。</p>
+<p>如果每個人都需要穩定收訊，就比各擺位最弱的那一席。電視櫃右側只贏茶几 <b>0.53 dB</b>。回到家裡，值得在兩處都實測一次。</p>
+<a class="action" href="wifi-lab/?lang=zh-Hant">到 3D 客廳移動路由器 →</a>
+</div>
+<h2><span lang="en">Check all five seats at 5 GHz</span><span lang="zh-Hant">核對五個座位的 5 GHz 結果</span></h2>
+<table>
+<caption class="caption"><span lang="en">Simulated scores in dBm · Higher wins</span><span lang="zh-Hant">模擬分數以 dBm 表示，越高越好</span></caption>
+<thead><tr><th scope="col"><span lang="en">Router</span><span lang="zh-Hant">擺位</span></th><th scope="col"><span lang="en">Mean<br>dBm</span><span lang="zh-Hant">平均<br>dBm</span></th><th scope="col"><span lang="en">Mean<br>power</span><span lang="zh-Hant">平均<br>功率</span></th><th scope="col"><span lang="en">Weakest<br>seat</span><span lang="zh-Hant">最弱<br>座位</span></th></tr></thead>
+<tbody><tr><th scope="row"><span lang="en">TV left</span><span lang="zh-Hant">電視櫃左</span></th><td>−41.57</td><td>−40.41</td><td>−49.17</td></tr>
+<tr><th scope="row"><span lang="en">TV right</span><span lang="zh-Hant">電視櫃右</span></th><td>−41.39</td><td>−40.39</td><td><b>−46.07</b></td></tr>
+<tr><th scope="row"><span lang="en">Coffee table</span><span lang="zh-Hant">茶几</span></th><td><b>−38.23</b></td><td>−36.29</td><td>−46.60</td></tr>
+<tr><th scope="row"><span lang="en">Desk right</span><span lang="zh-Hant">書桌右</span></th><td>−41.25</td><td><b>−30.60</b></td><td>−49.68</td></tr>
+<tr><th scope="row"><span lang="en">Bookcase</span><span lang="zh-Hant">書櫃頂</span></th><td>−44.06</td><td>−40.54</td><td>−52.85</td></tr>
+</tbody></table>
+<details><summary><span lang="en">Reproduce it in a spreadsheet</span><span lang="zh-Hant">用試算表驗算</span></summary>
+<p><a href="wifi-lab/router-seats.csv" download><span lang="en">Get the 50 model readings</span><span lang="zh-Hant">下載 50 筆模擬讀數</span> (.csv)</a></p>
+<p lang="en">In row 2, C through G are the five seats. Enter these formulas in H2, I2 and J2. Fill down to row 6 for 5 GHz. Compare rows 7–11 separately for 2.4 GHz.</p>
+<p lang="zh-Hant">第 2 列的 C 到 G 欄是五個座位。把下面的公式依序輸入 H2、I2、J2，往下填到第 6 列驗算 5 GHz。第 7 到 11 列的 2.4 GHz 請另外比較。</p>
+<p><code>=AVERAGE(C2:G2)</code></p>
+<p><code>=10*LOG10((10^(C2/10)+10^(D2/10)+10^(E2/10)+10^(F2/10)+10^(G2/10))/5)</code></p>
+<p><code>=MIN(C2:G2)</code></p>
+<p lang="en">A reading of x dBm represents 10<sup>x/10</sup> milliwatts. Averaging dBm gives the geometric mean of the powers expressed in dBm. For arithmetic mean power, average milliwatts first, then convert back. For a class check, omit E2 from each formula and divide the power sum by four.</p>
+<p lang="zh-Hant">讀數 x dBm 代表 10<sup>x/10</sup> 毫瓦。直接平均 dBm，等於把功率的幾何平均換回 dBm。求功率的算術平均時，要先平均毫瓦，再換回 dBm。課堂挑戰是把 E2 從三式中拿掉，功率總和改除以四。</p>
+</details>
+<p class="caption" lang="en">Each selected seat has equal weight. These are model estimates from the <a href="wifi-lab/guide-en.html#power-data">same room</a>. They cannot predict throughput, interference or the share of network capacity each person gets. Scores use the full CSV precision.</p>
+<p class="caption" lang="zh-Hant">每個選定座位權重相同。資料來自<a href="wifi-lab/guide.html#power-data">同一間模擬客廳</a>，無法預測實際網速、干擾或每人的頻寬分配。計算保留 CSV 原始精度。</p>
+<footer>Future Lab · 2026.12.17 <a href="#top" onclick="event.preventDefault();window.scrollTo(0,0);document.getElementById('home').focus()"><span lang="en">Back to top ↑</span><span lang="zh-Hant">回到頁首 ↑</span></a></footer>
+</main>
+<script>
+(()=>{
+const data={"5": [[-40.202638, -40.508992, -49.172362, -38.106955, -39.835184], [-41.368616, -40.113929, -46.067502, -42.547686, -36.853921], [-33.64581, -35.003518, -46.600801, -34.883005, -41.015961], [-46.904383, -43.383472, -23.745087, -49.67516, -42.547355], [-47.658134, -45.587538, -37.501903, -52.854712, -36.700868]], "2.4": [[-33.565899, -33.884006, -42.162452, -30.910028, -33.269051], [-34.723848, -33.548061, -39.124112, -35.268489, -30.295277], [-27.074779, -28.430239, -39.524926, -27.677059, -34.397369], [-39.864355, -36.392699, -17.193972, -41.866158, -35.418667], [-40.726456, -38.619142, -30.475479, -45.045153, -30.119661]]}, names=[["TV left", "電視櫃左"], ["TV right", "電視櫃右"], ["Coffee table", "茶几"], ["Desk right", "書桌右"], ["Bookcase", "書櫃頂"]];
+const $=id=>document.getElementById(id), btn=[...$('modes').children];
+let mode=0;
+const fmt=v=>v.toFixed(2).replace('-','−');
+function draw(){
+ const zh=location.hash==='#zh', lang=zh?'zh-Hant':'en', band=$('band').value, desk=$('desk').checked;
+ document.documentElement.lang=lang;
+ $('lang').href=zh?'#en':'#zh'; $('lang').textContent=zh?'English':'繁體中文';
+ $('home').href='journal.html?lang='+lang; $('home').textContent=zh?'未來實驗室 / 日誌':'Future Lab / Journal';
+ const labels=zh?['平均 dBm','平均功率','最弱座位']:['Average dBm','Mean power','Weakest seat'];
+ btn.forEach((b,i)=>{b.textContent=labels[i];b.setAttribute('aria-pressed',String(i===mode))});
+ $('why').textContent=(zh?['每個座位的 dBm 相加，除以座位數。','先換成毫瓦再平均，最後換回 dBm。','每種擺位只看訊號最弱的座位。']:['Add the seat readings in dBm and divide by the seat count.','Convert to milliwatts, take the arithmetic mean, then convert back to dBm.','Keep only the lowest reading for each router position.'])[mode];
+ const rows=data[band].map((a,i)=>{
+  const v=a.filter((x,k)=>desk||k!==2), avg=t=>t.reduce((a,b)=>a+b,0)/t.length;
+  return {i,x:[avg(v),10*Math.log10(avg(v.map(s=>10**(s/10)))),Math.min(...v)][mode],name:names[i][+zh]};
+ });
+ const [w,r]=[...rows].sort((a,b)=>b.x-a.x);
+ $('chart').innerHTML='<div class="r axis"><span>'+(zh?'擺位':'Router')+'</span><div class="scale"><span>−60</span><span>−50</span><span>−40</span><span>−30</span><span>−20</span></div><b>dBm</b></div>'+rows.map(o=>'<div class="r'+(o===w?' win':'')+'"><span>'+o.name+'</span><div class="track" aria-hidden="true"><div class="fill" style="width:'+((o.x+60)*2.5)+'%"></div></div><b>'+fmt(o.x)+'</b></div>').join('');
+ const gap=fmt(w.x-r.x);
+ $('answer').innerHTML=zh?'<strong>'+w.name+'</strong> 勝出，領先'+r.name+' '+gap+' dB。':'<strong>'+w.name+'</strong> wins by '+gap+' dB over '+r.name+'.';
+ $('board').hidden=false;
+}
+btn.forEach((b,i)=>b.onclick=()=>{mode=i;draw()});
+$('band').onchange=$('desk').onchange=draw;
+window.addEventListener('hashchange',draw);draw();
+})();
+</script></body></html>
