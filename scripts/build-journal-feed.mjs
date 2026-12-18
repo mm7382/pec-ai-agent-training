@@ -263,6 +263,28 @@ const items = [
     campaign: "first_lesson_quiz",
   },
 ];
+// These lessons use #zh on the same document. Keep one entry in the mixed feed.
+const wifiLessons = new Map([
+  ["journal-wifi-band-swap-en.html", {
+    image: "wifi-band-swap",
+    title: "對調 Wi-Fi 頻段，路由器要搬嗎？",
+    description: "書桌和窗邊各有一台裝置。先挑出讓較弱那台收訊最好的位置，再對調 2.4 與 5 GHz。用五組模擬數據檢查，原來的位置還合適嗎？",
+    alt: "書桌用 5 GHz，窗邊用 2.4 GHz。五個位置中，書桌右側讓較弱的座位收到 −41.87 dBm。",
+    action: "對調兩台裝置的頻段",
+    enAlt: "With the desk on 5 GHz and the window on 2.4 GHz, the right desk position gives the weaker seat −41.87 dBm.",
+    enAction: "Swap the two bands",
+  }],
+  ["journal-wifi-averages-en.html", {
+    image: "wifi-averages",
+    title: "Wi-Fi 的 dBm 可以直接平均嗎？",
+    description: "同一間客廳、同樣五個座位，直接平均 dBm 和先換成毫瓦再平均，會選出不同的位置。切換算法，再拿掉書桌那一點，看看哪個座位影響最大。",
+    alt: "五個座位都用 5 GHz，直接平均 dBm 時，茶几領先書桌右側 3.02 dB。",
+    action: "比較三種選位方法",
+    enAlt: "For five seats at 5 GHz, averaging dBm puts the coffee table 3.02 dB ahead of the right desk position.",
+    enAction: "Compare the three scoring methods",
+  }],
+]);
+
 const journalFiles = readdirSync(root).filter((file) => /^journal-.+\.html$/.test(file));
 for (const file of new Set([...journalFiles, ...STANDALONE_RESOURCES])) {
   const html = readFileSync(new URL(file, root), "utf8");
@@ -285,6 +307,28 @@ for (const file of new Set([...journalFiles, ...STANDALONE_RESOURCES])) {
     lang: pick(html, /<html[^>]*\slang="([^"]+)"/) || "zh-Hant",
     when,
   };
+  const lesson = wifiLessons.get(file);
+  if (lesson) {
+    const preview = SITE + "assets/" + lesson.image;
+    Object.assign(item, {
+      thumbnail: preview + "-en.jpg",
+      category: "Engineering / Wi-Fi simulation",
+      alt: lesson.enAlt,
+      action: lesson.enAction,
+    });
+    items.push({
+      link: link + "#zh",
+      lang: "zh-Hant",
+      localizedFeedOnly: true,
+      when,
+      title: lesson.title,
+      description: lesson.description,
+      thumbnail: preview + "-zh.jpg",
+      category: "工程實作／Wi-Fi 模擬",
+      alt: lesson.alt,
+      action: lesson.action,
+    });
+  }
   if (file === "journal-wifi-closer-en.html") {
     Object.assign(item, {
       thumbnail: SITE + "assets/journal-wifi-closer-paths.svg",

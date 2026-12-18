@@ -6,7 +6,27 @@
     <atom:link href="https://mm7382.github.io/pec-ai-agent-training/journal-feed-zh.xml" rel="self" type="application/rss+xml"/>
     <description>未來實驗室的 AI 實驗、工程筆記與電影幕後。</description>
     <language>zh-Hant</language>
-    <lastBuildDate>Thu, 17 Dec 2026 00:04:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:17:19 GMT</lastBuildDate>
+    <item>
+      <title>對調 Wi-Fi 頻段，路由器要搬嗎？</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-wifi-band-swap-en.html#zh</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-wifi-band-swap-en.html#zh</guid>
+      <pubDate>Fri, 18 Dec 2026 00:17:19 GMT</pubDate>
+      <description>書桌和窗邊各有一台裝置。先挑出讓較弱那台收訊最好的位置，再對調 2.4 與 5 GHz。用五組模擬數據檢查，原來的位置還合適嗎？</description>
+      <category>工程實作／Wi-Fi 模擬</category>
+      <media:thumbnail url="https://mm7382.github.io/pec-ai-agent-training/assets/wifi-band-swap-zh.jpg"/>
+      <content:encoded><![CDATA[<p><a href="https://mm7382.github.io/pec-ai-agent-training/journal-wifi-band-swap-en.html#zh"><img src="https://mm7382.github.io/pec-ai-agent-training/assets/wifi-band-swap-zh.jpg" width="600" alt="書桌用 5 GHz，窗邊用 2.4 GHz。五個位置中，書桌右側讓較弱的座位收到 −41.87 dBm。" style="max-width:100%;height:auto"></a></p><p>書桌和窗邊各有一台裝置。先挑出讓較弱那台收訊最好的位置，再對調 2.4 與 5 GHz。用五組模擬數據檢查，原來的位置還合適嗎？</p><p><a href="https://mm7382.github.io/pec-ai-agent-training/journal-wifi-band-swap-en.html#zh">對調兩台裝置的頻段</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Wi-Fi 的 dBm 可以直接平均嗎？</title>
+      <link>https://mm7382.github.io/pec-ai-agent-training/journal-wifi-averages-en.html#zh</link>
+      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-wifi-averages-en.html#zh</guid>
+      <pubDate>Thu, 17 Dec 2026 14:04:00 GMT</pubDate>
+      <description>同一間客廳、同樣五個座位，直接平均 dBm 和先換成毫瓦再平均，會選出不同的位置。切換算法，再拿掉書桌那一點，看看哪個座位影響最大。</description>
+      <category>工程實作／Wi-Fi 模擬</category>
+      <media:thumbnail url="https://mm7382.github.io/pec-ai-agent-training/assets/wifi-averages-zh.jpg"/>
+      <content:encoded><![CDATA[<p><a href="https://mm7382.github.io/pec-ai-agent-training/journal-wifi-averages-en.html#zh"><img src="https://mm7382.github.io/pec-ai-agent-training/assets/wifi-averages-zh.jpg" width="600" alt="五個座位都用 5 GHz，直接平均 dBm 時，茶几領先書桌右側 3.02 dB。" style="max-width:100%;height:auto"></a></p><p>同一間客廳、同樣五個座位，直接平均 dBm 和先換成毫瓦再平均，會選出不同的位置。切換算法，再拿掉書桌那一點，看看哪個座位影響最大。</p><p><a href="https://mm7382.github.io/pec-ai-agent-training/journal-wifi-averages-en.html#zh">比較三種選位方法</a></p>]]></content:encoded>
+    </item>
     <item>
       <title>路由器離你更近，Wi-Fi 訊號反而更弱？</title>
       <link>https://mm7382.github.io/pec-ai-agent-training/journal-wifi-closer-en.html#zh</link>
@@ -357,20 +377,6 @@
       <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-xpeng-iron-review.html</guid>
       <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
       <description>從語音、觸覺到重心，我把小鵬展示的進展，和還沒看到的驗收數據分開看。</description>
-    </item>
-    <item>
-      <title>我等的那座金字塔</title>
-      <link>https://mm7382.github.io/pec-ai-agent-training/journal-pyramid-building.html</link>
-      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-pyramid-building.html</guid>
-      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
-      <description>石頭還在程式裡，金字塔還在回覆裡。我已經問了好幾次：現在可以看了嗎？</description>
-    </item>
-    <item>
-      <title>AI 自主世界日記：下雨之後，亞當和夏娃怎麼活下去？ - Journal</title>
-      <link>https://mm7382.github.io/pec-ai-agent-training/journal-ai-world-lab-adam-eve-day15.html</link>
-      <guid isPermaLink="true">https://mm7382.github.io/pec-ai-agent-training/journal-ai-world-lab-adam-eve-day15.html</guid>
-      <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
-      <description>從一次人工降雨，到亞當找不到水、夏娃獨自生活到第 15 天。我想知道：AI 說了要合作，接下來真的會做什麼？</description>
     </item>
   </channel>
 </rss>
