@@ -1,5 +1,8 @@
 # 未來實驗室 / Future Lab
 
+**[Do we need to move the router?](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-move.html) · [收訊變強，就一定要搬路由器嗎？](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-move.html#zh)**  
+Try this 10-minute activity in pairs. Print two slips per sheet, check the first decision in the simulator, then try a different pair of seats on paper. 一張紙給兩組，先看兩席是否達標，再決定要不要搬。教師可用紙筆比對兩次作答，無須上傳。
+
 **[Same laptop signal. Same coverage?](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-coverage.html) · [筆電訊號一樣，全家收訊也一樣嗎？](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-coverage.html#zh)**  
 Try A and B before revealing C. Two router positions give the laptop the same reading. Which reaches more of the room? [Download the offline classroom demo](https://github.com/mm7382/pec-ai-agent-training/raw/main/teaching/wifi-coverage.html) and open it in a browser. 三張熱圖取自同一間模擬房間。先猜 A、B 哪個位置能讓更多地方收得到，再試 C。下載後可離線操作，無須上傳平面圖。
 
