@@ -59,6 +59,15 @@ td,th{text-align:right;border-bottom:1px solid #cfd6cb;padding:.45em .14em}
 th:first-child{text-align:left}
 @media(max-width:520px){.r{grid-template-columns:7.45em 1fr 3.9em;gap:5px}#chart,.choices button{font-size:.82rem}.scale span:nth-child(even){display:none}table{font-size:.79rem}.line{gap:5px}.line label{padding:9px 0}}
 @media print{nav,footer,.action,#verify,#share,#replay{display:none}.board{box-shadow:none;break-inside:avoid}body{font-size:13px}.r{min-height:24px}h1{font-size:25px}*{print-color-adjust:exact}}
+.pair{margin:0 0 1.2rem}
+.pair h2{font-size:1.12rem;line-height:1.3;margin:1rem 0 .25rem}
+.pair p{font-size:.94rem;margin:.35rem 0}
+.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;max-width:32rem;margin:.65rem 0}
+.twins a{display:block;border-radius:10px;padding:.65rem .85rem;background:#123e40;color:#fff;line-height:1.45;text-decoration-thickness:1px;text-underline-offset:3px;font-size:1rem}
+.twins b{display:block;font-variant-numeric:tabular-nums;color:#ffda95;font-size:1.08rem}
+.twins a:hover,.twins a:focus-visible{background:#075d59}
+@media(max-width:390px){.twins a{padding:.55rem .45rem;font-size:.9rem}.twins b{font-size:.95rem}}
+@media print{.pair{display:none}}
 </style>
 <script defer src="./assets/site-analytics.js"></script>
 </head>
@@ -66,10 +75,17 @@ th:first-child{text-align:left}
 <nav id="en" lang="en"><a id="home" href="journal.html?lang=en">Future Lab / Journal</a><a id="lang" href="#zh" hreflang="zh-Hant">繁體中文</a></nav>
 <nav lang="zh-Hant"><a href="journal.html?lang=zh-Hant">未來實驗室 / 日誌</a><a href="#en" hreflang="en">English</a></nav>
 <header lang="en"><h1>Can you average Wi-Fi readings in dBm?</h1>
-<p>Five seats. Three ways to pick the best router spot. At 5 GHz the coffee table wins on average dBm. Compare <b>mean power</b> with and without the desk. Use the controls or the spreadsheet formulas below. Where does the router go?</p></header>
+<p>With all five seats at 5 GHz the coffee table wins on average dBm. Average the power in milliwatts and the desk wins. How much does one laptop change the result?</p></header>
 <header lang="zh-Hant"><h1>Wi-Fi 的 dBm 可以直接平均嗎？</h1>
-<p>五個座位，用三種算法挑路由器位置。5 GHz 下，直接平均 dBm，茶几勝出。用下方的選項或試算表公式，比較計入和拿掉書桌後的<b>平均功率</b>。這次路由器該放哪裡？</p></header>
-<noscript><p lang="en">Shared comparisons need JavaScript. The table below covers all five seats at 5 GHz.</p><p lang="zh-Hant">開啟 JavaScript 才能還原分享的比較。下表固定為 5 GHz、五個座位。</p></noscript>
+<p>同樣五個座位、同樣 5 GHz，直接平均 dBm，茶几勝出。先換成毫瓦再平均，書桌右側反而領先。一台筆電能影響多少？</p></header>
+<section class="pair" aria-labelledby="trial">
+<h2 id="trial"><span lang="en">Move the router. Leave the laptop at the desk.</span><span lang="zh-Hant">固定書桌上的筆電，試兩個路由器位置</span></h2>
+<p><span lang="en">Open each simulation to check P3 at 5 GHz.</span><span lang="zh-Hant">點選下方位置開啟模擬。筆電固定在 P3，頻段為 5 GHz。</span></p>
+<div class="twins" lang="en"><a href="wifi-lab/?lang=en#seat-5-2-3">A · Coffee table<b>−46.6 dBm →</b></a><a href="wifi-lab/?lang=en#seat-5-3-3">B · Desk right<b>−23.7 dBm →</b></a></div>
+<div class="twins" lang="zh-Hant"><a href="wifi-lab/?lang=zh-Hant#seat-5-2-3">A · 茶几<b>−46.6 dBm →</b></a><a href="wifi-lab/?lang=zh-Hant#seat-5-3-3">B · 書桌右側<b>−23.7 dBm →</b></a></div>
+<p class="challenge"><span lang="en">Back here, select <b>Mean power</b> at 5 GHz and uncheck P3. Which position wins now?</span><span lang="zh-Hant">回來後選 5 GHz 和<b>平均功率</b>，取消勾選 P3。哪個位置勝出？</span></p>
+</section>
+<noscript><style>.challenge{display:none}</style><p lang="en">Shared comparisons need JavaScript. The table below covers all five seats at 5 GHz.</p><p lang="zh-Hant">開啟 JavaScript 才能還原分享的比較。下表固定為 5 GHz、五個座位。</p></noscript>
 <p id="invalidComparison" hidden><span lang="en">Unrecognized comparison link. Select your own settings below.</span><span lang="zh-Hant">無法辨識這組比較連結，請在下方選擇條件。</span></p>
 <section class="board" id="board" hidden>
 <div class="line"><select id="band" aria-label="Frequency / 頻段"><option value="5">5 GHz</option><option value="2.4">2.4 GHz</option></select>
@@ -133,6 +149,7 @@ const given=new URLSearchParams(location.search).getAll('compare');
 const preset=given.length===1 && /^(5|2[.]4)-(all|noDesk)-(dbm|power|min)$/.exec(given[0]);
 if(given.length && !preset)$('invalidComparison').hidden=false;
 if(preset){
+ document.querySelector('.pair').hidden=true;
  $('band').value=preset[1];
  $('desk').checked=preset[2]==='all';
  mode=methods.indexOf(preset[3]);
