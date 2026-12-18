@@ -28,11 +28,12 @@
       <div>
         <p class="dashboard-kicker">PRIVATE ANALYTICS</p>
         <h1 id="dashboardTitle">網站觀察後臺</h1>
-        <p>快速看懂最近哪些內容真正有人讀、哪些 LinkedIn 貼文帶來有效閱讀，以及大家搜尋卻找不到什麼。</p>
+        <p>查看匿名瀏覽、來源樣本和站內搜尋。區間隨報表更新，與各管道上線後的觀察時間可能不同。</p>
       </div>
       <div class="dashboard-actions">
         <div class="range-control" role="group" aria-label="分析時間範圍">
           <button type="button" data-days="1">近 1 天</button>
+          <button type="button" data-days="3">近 3 天</button>
           <button type="button" data-days="7" aria-pressed="true">近 7 天</button>
           <button type="button" data-days="15">近 15 天</button>
         </div>
@@ -43,7 +44,7 @@
 
     <section class="metric-strip" aria-label="流量摘要">
       <article><span>全站匿名標記</span><strong id="metricVisitors">—</strong><small>可能含自測</small></article>
-      <article><span>全站瀏覽</span><strong id="metricViews">—</strong><small>每頁只記一筆</small></article>
+      <article><span>全站瀏覽</span><strong id="metricViews">—</strong><small>重載可能再計一次</small></article>
       <article><span>平均閱讀</span><strong id="metricDuration">—</strong><small>只計可見時間</small></article>
       <article><span>捲動達標率</span><strong id="metricCompletion">—</strong><small>深度達 80% 即計入</small></article>
     </section>
@@ -68,7 +69,10 @@
           <p>實驗室　<strong id="wifiLabStats">—</strong></p>
           <p>繁中指南　<strong id="wifiZhStats">—</strong></p>
           <p>英文指南　<strong id="wifiEnStats">—</strong></p>
-          <small>各頁涵蓋整段期間、所有來源，同一瀏覽器可出現在多頁。未列入彙總時人數未知。捲動深度無法確認實驗完成或跨日回訪。</small>
+          <p>平均值教材（英）　<strong id="wifiArticleStats">—</strong></p>
+          <p id="wifiRepeat" aria-live="polite">主頁重複瀏覽待核</p>
+          <p id="wifiOverlap">兩頁重疊待核</p>
+          <small>各頁含所有來源，可能有自測或預載。主頁只看 /wifi-lab/，不含另寫 index.html 的路徑。缺列即未知。重複瀏覽可能在同一天，兩頁都有紀錄也無法確定先後、來源或實驗是否完成。</small>
         </div>
         <div class="rank-list" style="margin-bottom:1rem">
           <h3>從日記進入空橋</h3>
@@ -126,6 +130,6 @@
       <a href="./privacy.html">查看完整隱私說明</a>
     </footer>
   </main>
-  <script src="./analytics-dashboard.js?v=20261217-window"></script>
+  <script src="./analytics-dashboard.js?v=20261219-wifi"></script>
 </body>
 </html>

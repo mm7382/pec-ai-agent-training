@@ -62,18 +62,49 @@
     return Number.isSafeInteger(value) && value >= 0;
   }
 
-  function renderWifi(pages) {
-    for (const [id, suffix] of [
-      ["#wifiLabStats", ""], ["#wifiZhStats", "guide.html"], ["#wifiEnStats", "guide-en.html"],
-    ]) {
-      const target = document.querySelector(id);
-      if (!target) continue;
-      const rows = pages.filter(page => page?.path === "/pec-ai-agent-training/wifi-lab/" + suffix);
-      const row = rows[0];
-      target.textContent = rows.length === 1 && isCount(row.uniqueVisitors) && isCount(row.views)
-        && row.uniqueVisitors <= row.views
+  // A page can fall out of topPages. Never substitute zero or use a different report.
+  function renderWifi(data) {
+    const base = "/pec-ai-agent-training/";
+    const pages = Array.isArray(data.topPages) ? data.topPages : [];
+    const totals = data.totals;
+    function pageStats(selector, path) {
+      const target = document.querySelector(selector);
+      const matches = pages.filter(page => page?.path === base + path);
+      const row = matches[0];
+      const valid = matches.length === 1 && isCount(row.uniqueVisitors) && isCount(row.views)
+        && row.uniqueVisitors <= row.views && (row.views === 0 || row.uniqueVisitors > 0)
+        && isCount(totals.uniqueVisitors) && isCount(totals.views) && totals.uniqueVisitors <= totals.views
+        && row.uniqueVisitors <= totals.uniqueVisitors && row.views <= totals.views;
+      if (target) target.textContent = valid
         ? formatNumber(row.uniqueVisitors) + " 個匿名標記 · " + formatNumber(row.views) + " 次瀏覽"
         : "未知";
+      return valid ? row : null;
+    }
+    const lab = pageStats("#wifiLabStats", "wifi-lab/");
+    pageStats("#wifiZhStats", "wifi-lab/guide.html");
+    pageStats("#wifiEnStats", "wifi-lab/guide-en.html");
+    const article = pageStats("#wifiArticleStats", "journal-wifi-averages-en.html");
+    const repeat = document.querySelector("#wifiRepeat");
+    const overlap = document.querySelector("#wifiOverlap");
+    const dated = Number.isFinite(reportTimestamp(data.generatedAt));
+    if (repeat) {
+      repeat.textContent = "主頁重複瀏覽待核。";
+      if (dated && lab && lab.views) {
+        const extra = lab.views - lab.uniqueVisitors;
+        repeat.textContent = extra
+          ? "主頁每個標記扣除首次後，共多 " + formatNumber(extra) + " 次瀏覽。跨日回訪待核。"
+          : "區間內，每個標記都只瀏覽主頁一次。跨日回訪仍待核。";
+      }
+    }
+    if (overlap) {
+      overlap.textContent = "兩頁重疊待核。";
+      // At most min(A,B) distinct markers can occur in both sets. Never infer a click.
+      if (dated && lab && article && article.uniqueVisitors && lab.views + article.views <= totals.views) {
+        const maxShared = Math.min(article.uniqueVisitors, lab.uniqueVisitors);
+        const onlyArticle = article.uniqueVisitors - maxShared;
+        overlap.textContent = "同一區間內，英文平均值教材和主頁最多共用 " + formatNumber(maxShared) + " 個標記。"
+          + (onlyArticle ? "至少 " + formatNumber(onlyArticle) + " 個教材標記未出現在主頁紀錄。" : "");
+      }
     }
   }
 
@@ -124,7 +155,7 @@
           <a href="${escapeHtml(item.path)}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a>
           <div class="rank-meta">
             <span class="content-label" data-type="${escapeHtml(item.contentType)}">${escapeHtml(item.contentType)}</span>
-            <span>${formatNumber(item.uniqueVisitors)} 人</span>
+            <span>${formatNumber(item.uniqueVisitors)} 個標記</span>
             <span>${formatNumber(item.views)} 次</span>
             <span>${formatDuration(item.averageDuration)}</span>
             <span>捲動達標 ${Math.round(item.completionRate * 100)}%</span>
@@ -197,10 +228,10 @@
       ? formatTime(new Date(Math.min(...sampleTimes)), "Asia/Taipei") + " 至 " + formatTime(new Date(Math.max(...sampleTimes)), "Asia/Taipei") + "（台北）"
       : "樣本時間未知";
     const rows = entries.map(({ source, path, count }) =>
-      '<li><strong>' + formatNumber(count) + ' 位</strong>　' + escapeHtml(source) + ' → ' + escapeHtml(path) + '</li>'
+      '<li><strong>' + formatNumber(count) + ' 個標記</strong>　' + escapeHtml(source) + ' → ' + escapeHtml(path) + '</li>'
     ).join("");
     return '<section class="visit-row" aria-labelledby="referralSampleTitle">' +
-      '<h3 id="referralSampleTitle">專案首站來源（最近樣本）</h3>' +
+      '<h3 id="referralSampleTitle">專案來源與首列路徑（最近樣本）</h3>' +
       '<p>' + formatNumber(items.length) + ' 筆樣本，' + formatNumber(projectVisitors.size) +
       ' 個匿名標記的首條路徑在此專案。' + escapeHtml(period) + '。</p>' +
       (rows ? '<ul>' + rows + '</ul>' : empty("這批樣本未見可辨識來源。")) +
@@ -241,7 +272,7 @@
     const summary = document.querySelector("#trendSummary");
     if (summary) summary.textContent = trendSummary(data.trend);
     renderTrend(data.trend);
-    renderWifi(data.topPages || []);
+    renderWifi(data);
     renderPopular(data.topPages);
     const pages = data.topPages || [];
     for (const [id, path] of [
