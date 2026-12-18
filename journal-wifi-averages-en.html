@@ -45,6 +45,10 @@ input{accent-color:#106661;width:20px;height:20px;vertical-align:middle}
 #verify a{font-size:.92rem;background:#f6f8f2;color:#14524d;border:1px solid #8aa39b;padding:10px 12px;border-radius:8px;text-underline-offset:3px}
 #verify a:hover,#verify a:focus-visible{background:#ffebcc}
 #verify a b{display:block}
+#share{margin-top:16px;font-size:.92rem}
+#share button{font-weight:650;color:#075d59;border-color:#56827c}
+#share small{display:block;margin-top:5px;color:#405c59;font-size:.92em}
+#manual{width:100%;font:inherit;padding:8px;margin-top:6px}
 #answer strong{color:#ffcc82}
 details{margin:20px 0;padding:14px 0;border-block:1px solid #bfcac0}
 summary{font-weight:bold;cursor:pointer}
@@ -54,7 +58,7 @@ table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:
 td,th{text-align:right;border-bottom:1px solid #cfd6cb;padding:.45em .14em}
 th:first-child{text-align:left}
 @media(max-width:520px){.r{grid-template-columns:7.45em 1fr 3.9em;gap:5px}#chart,.choices button{font-size:.82rem}.scale span:nth-child(even){display:none}table{font-size:.79rem}.line{gap:5px}.line label{padding:9px 0}}
-@media print{nav,footer,.action,#verify,#replay{display:none}.board{box-shadow:none;break-inside:avoid}body{font-size:13px}.r{min-height:24px}h1{font-size:25px}*{print-color-adjust:exact}}
+@media print{nav,footer,.action,#verify,#share,#replay{display:none}.board{box-shadow:none;break-inside:avoid}body{font-size:13px}.r{min-height:24px}h1{font-size:25px}*{print-color-adjust:exact}}
 </style>
 <script defer src="./assets/site-analytics.js"></script>
 </head>
@@ -65,6 +69,8 @@ th:first-child{text-align:left}
 <p>Five seats. Three ways to pick the best router spot. At 5 GHz the coffee table wins on average dBm. Compare <b>mean power</b> with and without the desk. Use the controls or the spreadsheet formulas below. Where does the router go?</p></header>
 <header lang="zh-Hant"><h1>Wi-Fi 的 dBm 可以直接平均嗎？</h1>
 <p>五個座位，用三種算法挑路由器位置。5 GHz 下，直接平均 dBm，茶几勝出。用下方的選項或試算表公式，比較計入和拿掉書桌後的<b>平均功率</b>。這次路由器該放哪裡？</p></header>
+<noscript><p lang="en">Shared comparisons need JavaScript. The table below covers all five seats at 5 GHz.</p><p lang="zh-Hant">開啟 JavaScript 才能還原分享的比較。下表固定為 5 GHz、五個座位。</p></noscript>
+<p id="invalidComparison" hidden><span lang="en">Unrecognized comparison link. Select your own settings below.</span><span lang="zh-Hant">無法辨識這組比較連結，請在下方選擇條件。</span></p>
 <section class="board" id="board" hidden>
 <div class="line"><select id="band" aria-label="Frequency / 頻段"><option value="5">5 GHz</option><option value="2.4">2.4 GHz</option></select>
 <label><input type="checkbox" id="desk" checked> <span lang="en">Include desk seat P3</span><span lang="zh-Hant">計入書桌座位 P3</span></label></div>
@@ -74,6 +80,12 @@ th:first-child{text-align:left}
 <p id="answer" role="status" aria-live="polite"></p>
 <p id="replay"></p>
 <div id="verify"><a class="seat"></a><a class="seat"></a></div>
+<div id="share">
+<button type="button" id="copyComparison" aria-describedby="linkNote"><span lang="en">Copy this comparison</span><span lang="zh-Hant">複製這組比較的連結</span></button>
+<small id="linkNote"><span lang="en">The link keeps the band, seats, scoring method and language.</span><span lang="zh-Hant">連結只保留頻段、座位組合、比較方式和語言。</span></small>
+<div role="status" id="copyResult"></div>
+<input id="manual" type="text" readonly hidden aria-label="Comparison link / 比較連結">
+</div>
 </section>
 <div lang="en">
 <h2>One laptop accounts for 97% of the power sum</h2>
@@ -115,9 +127,45 @@ th:first-child{text-align:left}
 (()=>{
 const data={"5": [[-40.202638, -40.508992, -49.172362, -38.106955, -39.835184], [-41.368616, -40.113929, -46.067502, -42.547686, -36.853921], [-33.64581, -35.003518, -46.600801, -34.883005, -41.015961], [-46.904383, -43.383472, -23.745087, -49.67516, -42.547355], [-47.658134, -45.587538, -37.501903, -52.854712, -36.700868]], "2.4": [[-33.565899, -33.884006, -42.162452, -30.910028, -33.269051], [-34.723848, -33.548061, -39.124112, -35.268489, -30.295277], [-27.074779, -28.430239, -39.524926, -27.677059, -34.397369], [-39.864355, -36.392699, -17.193972, -41.866158, -35.418667], [-40.726456, -38.619142, -30.475479, -45.045153, -30.119661]]}, names=[["TV left", "電視櫃左"], ["TV right", "電視櫃右"], ["Coffee table", "茶几"], ["Desk right", "書桌右"], ["Bookcase", "書櫃頂"]];
 const $=id=>document.getElementById(id), btn=[...$('modes').children];
-let mode=0;
+let mode=0, copyRun=0;
+const methods=['dbm','power','min'];
+const given=new URLSearchParams(location.search).getAll('compare');
+const preset=given.length===1 && /^(5|2[.]4)-(all|noDesk)-(dbm|power|min)$/.exec(given[0]);
+if(given.length && !preset)$('invalidComparison').hidden=false;
+if(preset){
+ $('band').value=preset[1];
+ $('desk').checked=preset[2]==='all';
+ mode=methods.indexOf(preset[3]);
+}
+function comparisonLink(){
+ const link=new URL(document.querySelector('link[rel="canonical"]').href);
+ link.searchParams.set('compare',[$('band').value,$('desk').checked?'all':'noDesk',methods[mode]].join('-'));
+ if(location.hash==='#zh')link.hash='zh';
+ return link.href;
+}
+$('copyComparison').onclick=async()=>{
+ const n=++copyRun, url=comparisonLink(), zh=location.hash==='#zh';
+ $('manual').hidden=true;
+ $('copyResult').textContent='';
+ try{
+  await navigator.clipboard.writeText(url);
+  if(n===copyRun)$('copyResult').textContent=zh?'已複製比較連結。':'Comparison link copied.';
+ }catch{
+  if(n!==copyRun)return;
+  $('copyResult').textContent=zh?'請手動複製下方連結。':'Copy the link below manually.';
+  $('manual').value=url;
+  $('manual').hidden=false;
+  $('manual').focus();
+  $('manual').select();
+ }
+};
+$('manual').onclick=()=>$('manual').select();
 const fmt=v=>v.toFixed(2).replace('-','−');
 function draw(){
+ ++copyRun;
+ $('manual').hidden=true;
+ $('manual').value='';
+ $('copyResult').textContent='';
  const zh=location.hash==='#zh', lang=zh?'zh-Hant':'en', band=$('band').value, desk=$('desk').checked;
  document.documentElement.lang=lang;
  const labels=zh?['平均 dBm','平均功率','最弱座位']:['Average dBm','Mean power','Weakest seat'];
@@ -145,7 +193,7 @@ function draw(){
  document.querySelectorAll('.action').forEach(a=>a.hidden=true);
  $('board').hidden=false;
 }
-// Keep the comparison with this history entry, without changing shared URLs.
+// Keep edits in this history entry. Only the copy button builds a link for the current controls.
 function update(){
  draw();
  try{
