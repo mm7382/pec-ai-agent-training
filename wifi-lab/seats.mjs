@@ -14,12 +14,63 @@ const roomURL = openRoom.getAttribute('href')
 const defaultLabel = openRoom.textContent
 let lastSelection
 
+// Only the band and sorted public sample numbers belong in a classroom link.
+const other = panel.querySelector('a[hreflang]')
+const otherPage = other.getAttribute('href').split('#')[0]
+const header = document.querySelector('header nav a[lang]')
+const preset = /^#seats-(5|2[.]4)-(?=[1-5])(1?2?3?4?5?)$/
+const copy = document.createElement('button')
+copy.type = 'button'
+copy.className = 'btn'
+copy.textContent = english ? 'Copy band and seat link' : '複製這組頻段與座位連結'
+const note = document.createElement('div')
+note.className = 'class-status'
+note.setAttribute('role', 'status')
+const manual = document.createElement('textarea')
+manual.readOnly = true
+manual.className = 'class-task'
+manual.style.minHeight = '0'
+manual.rows = 3
+manual.dir = 'ltr'
+manual.setAttribute('aria-label', english ? 'Seat link' : '座位連結')
+let revision = 0
+let fragment = '#seats'
+function syncLinks() {
+  other.setAttribute('href', otherPage + fragment)
+  if (location.hash === '#seats' || preset.test(location.hash)) {
+    header.setAttribute('href', otherPage + fragment)
+  }
+}
+copy.onclick = async () => {
+  const request = ++revision
+  const url = location.origin + location.pathname + fragment
+  try {
+    await navigator.clipboard.writeText(url)
+    if (request !== revision) return
+    manual.remove()
+    note.textContent = english ? 'Link copied. It opens the same seats and band.' : '已複製。開啟連結就會看到相同的座位與頻段。'
+  } catch {
+    if (request !== revision) return
+    note.textContent = english ? 'Select and copy the link below.' : '請手動複製下方連結。'
+    manual.value = url
+    note.after(manual)
+    manual.focus()
+    manual.select()
+  }
+}
+
 function display() {
   const band = Number(form.elements.band.value)
   const chosen = Array.from(form.querySelectorAll('input:checked'), item => Number(item.value))
   const selection = [band, ...chosen].join(',')
   if (selection === lastSelection) return
   lastSelection = selection
+  revision++
+  note.textContent = ''
+  manual.remove()
+  copy.style.display = chosen.length ? '' : 'none'
+  fragment = chosen.length ? '#seats-' + (band ? '5' : '2.4') + '-' + chosen.join('') : '#seats'
+  syncLinks()
   rows.replaceChildren()
   openRoom.setAttribute('href', roomURL)
   openRoom.textContent = defaultLabel
@@ -54,15 +105,33 @@ function display() {
     rows.append(li)
   }
 }
-display()
-form.addEventListener('change', display)
 form.hidden = false
-// Keep the live link beside the ranking. Without JS the original link stays in place.
-form.after(openRoom)
+const actions = document.createElement('div')
+actions.className = 'class-controls'
+actions.append(openRoom, copy)
+form.after(actions, note)
 
-// History navigation can restore controls after pageshow without a change event.
-function refreshAfterRestore() {
-  setTimeout(display, 0)
+function restore() {
+  const match = preset.exec(location.hash)
+  if (match) {
+    form.elements.band.value = match[1] === '5' ? '1' : '0'
+    for (const box of form.querySelectorAll('input')) box.checked = match[2].includes(box.value)
+    panel.scrollIntoView()
+  }
+  display()
+  syncLinks()
 }
-window.addEventListener('pageshow', refreshAfterRestore)
-window.addEventListener('popstate', refreshAfterRestore)
+restore()
+form.addEventListener('change', () => {
+  display()
+  // Keep a bookmarked example current without adding steps to Back.
+  if (preset.test(location.hash)) {
+    try { history.replaceState(history.state, '', fragment) } catch {}
+  }
+})
+window.addEventListener('hashchange', restore)
+// The browser may restore form values after navigation.
+window.addEventListener('pageshow', () => setTimeout(() => {
+  display()
+  syncLinks()
+}, 0))
