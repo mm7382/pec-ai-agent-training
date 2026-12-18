@@ -33,16 +33,65 @@ summary{cursor:pointer;font-weight:650;text-decoration:underline;text-underline-
 details{margin:1em 0}li{margin:.6em 0}.print{display:none}code{white-space:nowrap}footer{border-bottom:0;border-top:1px solid #becac4;margin-top:25px}
 @media(max-width:540px){.pair{grid-template-columns:1fr 1fr;gap:8px}#swap{grid-row:2;grid-column:1/3}td,th{padding:9px 3px;font-size:clamp(12px,3.45vw,15px)}.pair select{padding:10px 3px}label{font-size:.92rem}.result{padding:14px}.links{align-items:stretch;flex-direction:column}}
 @media print{body{background:white;color:black;font:11pt/1.4 system-ui}main{max-width:none;padding:0}.screen,nav,footer,.kicker,details,button{display:none!important}.print{display:block}h1{font-size:21pt}h2{font-size:14pt;margin:.8em 0}td,th{font-size:10pt;padding:6px 2px}caption{margin-top:6px}a{color:black}.blank{height:2em;border-bottom:1px solid #999}}
+#zh:not(:target),#zh:target + #en,#interactive[hidden]{display:none}
+#zh h1{line-height:1.25;letter-spacing:0}
+article td{white-space:nowrap}
+@media(max-width:380px){article td,article th{font-size:11px;padding:8px 2px}}
 </style>
 <script defer src="assets/site-analytics.js"></script>
 </head>
 <body>
 <main>
+<article id="zh" lang="zh-Hant">
+<nav><a href="journal.html?lang=zh-Hant">未來實驗室 / 日誌</a><a lang="en" href="#en">English</a></nav>
+<h1>對調 Wi-Fi 頻段，路由器要搬嗎？</h1>
+<p>兩人共用一台路由器。書桌（P3）用 5 GHz，窗邊（P4）用 2.4 GHz。五個位置中，哪裡能讓收訊較弱的裝置也收到最強的訊號？</p>
+<p>每列比較第 1 和第 4 個讀值，圈出較負的數字。五個圈裡最大的值就是答案。對調頻段，改比第 3 和第 2 個讀值，再試兩台都用 5 GHz。</p>
+<table><caption>模擬接收功率（dBm）· 頻段（GHz）</caption>
+<thead><tr><th scope="col">路由器</th><th scope="col">P3 · 5</th><th scope="col">P4 · 5</th><th scope="col">P3 · 2.4</th><th scope="col">P4 · 2.4</th></tr></thead>
+<tbody><tr><th scope="row">電視櫃左（原位）</th><td>−49.17</td><td>−38.11</td><td>−42.16</td><td>−30.91</td></tr>
+<tr><th scope="row">電視櫃右</th><td>−46.07</td><td>−42.55</td><td>−39.12</td><td>−35.27</td></tr>
+<tr><th scope="row">茶几</th><td>−46.60</td><td>−34.88</td><td>−39.52</td><td>−27.68</td></tr>
+<tr><th scope="row">書桌右</th><td>−23.75</td><td>−49.68</td><td>−17.19</td><td>−41.87</td></tr>
+<tr><th scope="row">書櫃頂</th><td>−37.50</td><td>−52.85</td><td>−30.48</td><td>−45.05</td></tr>
+</tbody></table>
+<div class="print"><div class="blank">P3 5 GHz / P4 2.4 GHz</div><div class="blank">P3 2.4 GHz / P4 5 GHz</div><div class="blank">P3 5 GHz / P4 5 GHz</div></div>
+<details class="screen"><summary>核對三次選擇</summary>
+<p>先選書桌右，較弱的是窗邊，為 −41.87 dBm。對調頻段後，路由器留在原處會讓窗邊降到 −49.68 dBm。搬到茶几，較弱的變成書桌，仍有 −39.52 dBm。兩台都用 5 GHz 時，電視櫃右以 −46.07 dBm 勝出。</p>
+<p>請用支援 JavaScript 的瀏覽器，逐一開啟模擬座位。</p>
+<ul><li><a href="wifi-lab/?lang=zh-Hant#seat-2.4-3-4">對調前 · 查看窗邊</a></li>
+<li><a href="wifi-lab/?lang=zh-Hant#seat-2.4-2-3">對調後 · 查看書桌</a></li></ul></details>
+<p class="small">各座位分開模擬，發射功率 16 dBm，頻率為 2.437 或 5.18 GHz。未納入干擾、自動選頻、接收靈敏度或網速。搬設備前請實測兩個座位。</p>
+<footer><a href="wifi-lab/guide.html#power-data">模型與完整資料表</a><a href="wifi-lab/router-seats.csv" download>下載 50 筆模擬值（CSV）</a></footer>
+</article>
+<article id="en" lang="en">
+<nav><a href="journal.html?lang=en">Future Lab / Journal</a><a lang="zh-Hant" href="#zh">繁體中文</a></nav>
+<h1>Swap the Wi-Fi bands. Would you move the router?</h1>
+<p>Two people share a router. The desk (P3) uses 5 GHz and the window seat (P4) uses 2.4 GHz. Which of five locations gives the weaker device the best signal?</p>
+<p>Circle the more negative number in columns 1 and 4 of each row. Choose the highest circled value. Swap bands and repeat with columns 3 and 2. Then try both on 5 GHz.</p>
+<table><caption>Simulated power in dBm · bands in GHz</caption>
+<thead><tr><th scope="col">Router</th><th scope="col">P3 · 5</th><th scope="col">P4 · 5</th><th scope="col">P3 · 2.4</th><th scope="col">P4 · 2.4</th></tr></thead>
+<tbody><tr><th scope="row">Left console (start)</th><td>−49.17</td><td>−38.11</td><td>−42.16</td><td>−30.91</td></tr>
+<tr><th scope="row">Right console</th><td>−46.07</td><td>−42.55</td><td>−39.12</td><td>−35.27</td></tr>
+<tr><th scope="row">Coffee table</th><td>−46.60</td><td>−34.88</td><td>−39.52</td><td>−27.68</td></tr>
+<tr><th scope="row">Right desk</th><td>−23.75</td><td>−49.68</td><td>−17.19</td><td>−41.87</td></tr>
+<tr><th scope="row">Bookcase</th><td>−37.50</td><td>−52.85</td><td>−30.48</td><td>−45.05</td></tr>
+</tbody></table>
+<div class="print"><div class="blank">P3 5 GHz / P4 2.4 GHz</div><div class="blank">P3 2.4 GHz / P4 5 GHz</div><div class="blank">P3 5 GHz / P4 5 GHz</div></div>
+<details class="screen"><summary>Check your choices</summary>
+<p>Start at the right desk. The window seat limits the pair at −41.87 dBm. After the swap, that seat falls to −49.68 dBm there. Moving the router to the coffee table brings the weaker seat, now the desk, to −39.52 dBm. With both on 5 GHz, the right console wins at −46.07 dBm.</p>
+<p>Open one seat at a time in a browser with JavaScript enabled.</p>
+<ul><li><a href="wifi-lab/?lang=en#seat-2.4-3-4">Before the swap · window seat</a></li>
+<li><a href="wifi-lab/?lang=en#seat-2.4-2-3">After the swap · desk</a></li></ul></details>
+<p class="small">Each seat is simulated separately at 16 dBm transmit power and 2.437 or 5.18 GHz. Interference, band steering, receiver sensitivity and speed are outside the model. Measure both seats before moving equipment.</p>
+<footer><a href="wifi-lab/guide-en.html#power-data">Model and full tables</a><a href="wifi-lab/router-seats.csv" download>Download 50 estimates (CSV)</a></footer>
+</article>
+<div id="interactive" hidden>
 <nav><a id="journal" href="journal.html?lang=en">Future Lab</a><a href="#zh" id="language" lang="zh-Hant">繁體中文</a></nav>
 <div class="kicker" id="chapter">WI-FI SIGNAL LAB　 /　 02 CLIENTS</div>
 <h1 id="title">Swap the Wi-Fi bands. Would you move the router?</h1>
 <p id="lead">The desk and the window chair stay put. Give one device 5 GHz and the other 2.4 GHz. Where would you put one dual-band router to give the weaker device the strongest possible signal?</p>
-<noscript><p><a href="wifi-lab/guide-en.html#power-data">Read both tables</a> · <a href="wifi-lab/guide.html#power-data">查看兩個頻段的資料表</a></p></noscript>
+
 <section class="screen">
 <div class="pair">
 <label><span id="p3">P3 · Desk</span><select id="desk"><option value="0">5 GHz</option><option value="5">2.4 GHz</option></select></label>
@@ -62,6 +111,7 @@ details{margin:1em 0}li{margin:.6em 0}.print{display:none}code{white-space:nowra
 <details><summary id="answer"></summary><p id="key"></p><p id="formula"></p></details></div>
 <p class="small" id="limit"></p>
 <footer><a id="guide"></a><a href="wifi-lab/router-seats.csv" download id="csv"></a></footer>
+</div>
 </main>
 <script>
 const data=[[-49.172362, -38.106955], [-46.067502, -42.547686], [-46.600801, -34.883005], [-23.745087, -49.67516], [-37.501903, -52.854712], [-42.162452, -30.910028], [-39.124112, -35.268489], [-39.524926, -27.677059], [-17.193972, -41.866158], [-30.475479, -45.045153]];
@@ -108,5 +158,6 @@ for(const id of ['desk','chair'])el(id).onchange=draw;
 el('swap').onclick=()=>{const v=el('desk').value;el('desk').value=el('chair').value;el('chair').value=v;draw()};
 el('paper').onclick=()=>window.print();
 addEventListener('hashchange',draw);addEventListener('pageshow',()=>setTimeout(draw,0));addEventListener('popstate',()=>setTimeout(draw,0));draw()
+el('zh').remove();el('en').remove();el('interactive').hidden=false;
 </script>
 </body></html>
