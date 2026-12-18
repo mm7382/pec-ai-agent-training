@@ -19,8 +19,8 @@ a{color:#075d59;text-underline-offset:.21em}
 h1{font:600 clamp(2rem,5.4vw,3.6rem)/1.08 Georgia,serif;max-width:23ch;margin:24px 0 12px;letter-spacing:-.03em}
 h2{font-size:1.35rem;line-height:1.3;margin:1.3em 0 .35em}
 p{margin:.55em 0 1em;max-width:73ch}
-html:lang(zh-Hant) h1{line-height:1.3;letter-spacing:0}
-html:lang(en) [lang=zh-Hant],html:lang(zh-Hant) [lang=en],[hidden]{display:none!important}
+h1:lang(zh-Hant){line-height:1.3;letter-spacing:0}
+#zh:not(:target) [lang=zh-Hant],#zh:target [lang=en],[hidden]{display:none!important}
 button,select{font:inherit;cursor:pointer;color:inherit;border:1px solid #8b9e99;background:#fffef9;padding:9px 12px;border-radius:9px;min-height:44px}
 :focus-visible{outline:3px solid #b54c07;outline-offset:3px}
 .board{background:#fffefa;border:1px solid #cfd6cb;padding:clamp(12px,3vw,25px);border-radius:18px;box-shadow:0 14px 38px #122f3010}
@@ -58,12 +58,13 @@ th:first-child{text-align:left}
 </style>
 <script defer src="./assets/site-analytics.js"></script>
 </head>
-<body><main>
-<nav><a id="home" href="journal.html?lang=en">Future Lab / Journal</a><a id="lang" href="#zh">繁體中文</a></nav>
+<body><main id="zh">
+<nav id="en" lang="en"><a id="home" href="journal.html?lang=en">Future Lab / Journal</a><a id="lang" href="#zh" hreflang="zh-Hant">繁體中文</a></nav>
+<nav lang="zh-Hant"><a href="journal.html?lang=zh-Hant">未來實驗室 / 日誌</a><a href="#en" hreflang="en">English</a></nav>
 <header lang="en"><h1>Can you average Wi-Fi readings in dBm?</h1>
-<p>Five seats. Three ways to pick the best router spot. At 5 GHz the coffee table wins on average dBm. Switch to <b>mean power</b>, then leave out the desk. Where does the router go?</p></header>
+<p>Five seats. Three ways to pick the best router spot. At 5 GHz the coffee table wins on average dBm. Compare <b>mean power</b> with and without the desk. Use the controls or the spreadsheet formulas below. Where does the router go?</p></header>
 <header lang="zh-Hant"><h1>Wi-Fi 的 dBm 可以直接平均嗎？</h1>
-<p>五個座位，用三種算法挑路由器位置。5 GHz 下，直接平均 dBm，茶几勝出。試試「<b>平均功率</b>」，再取消勾選書桌。這次路由器該放哪裡？</p></header>
+<p>五個座位，用三種算法挑路由器位置。5 GHz 下，直接平均 dBm，茶几勝出。用下方的選項或試算表公式，比較計入和拿掉書桌後的<b>平均功率</b>。這次路由器該放哪裡？</p></header>
 <section class="board" id="board" hidden>
 <div class="line"><select id="band" aria-label="Frequency / 頻段"><option value="5">5 GHz</option><option value="2.4">2.4 GHz</option></select>
 <label><input type="checkbox" id="desk" checked> <span lang="en">Include desk seat P3</span><span lang="zh-Hant">計入書桌座位 P3</span></label></div>
@@ -108,7 +109,7 @@ th:first-child{text-align:left}
 </details>
 <p class="caption" lang="en">Each selected seat has equal weight. These are model estimates from the <a href="wifi-lab/guide-en.html#power-data">same room</a>. They cannot predict throughput, interference or the share of network capacity each person gets. Scores use the full CSV precision.</p>
 <p class="caption" lang="zh-Hant">每個選定座位權重相同。資料來自<a href="wifi-lab/guide.html#power-data">同一間模擬客廳</a>，無法預測實際網速、干擾或每人的頻寬分配。計算保留 CSV 原始精度。</p>
-<footer>Future Lab · 2026.12.17 <a href="#top" onclick="event.preventDefault();window.scrollTo(0,0);document.getElementById('home').focus()"><span lang="en">Back to top ↑</span><span lang="zh-Hant">回到頁首 ↑</span></a></footer>
+<footer>Future Lab · 2026.12.17 <a lang="en" href="#en">Back to top ↑</a><a lang="zh-Hant" href="#zh">回到頁首 ↑</a></footer>
 </main>
 <script>
 (()=>{
@@ -119,8 +120,6 @@ const fmt=v=>v.toFixed(2).replace('-','−');
 function draw(){
  const zh=location.hash==='#zh', lang=zh?'zh-Hant':'en', band=$('band').value, desk=$('desk').checked;
  document.documentElement.lang=lang;
- $('lang').href=zh?'#en':'#zh'; $('lang').textContent=zh?'English':'繁體中文';
- $('home').href='journal.html?lang='+lang; $('home').textContent=zh?'未來實驗室 / 日誌':'Future Lab / Journal';
  const labels=zh?['平均 dBm','平均功率','最弱座位']:['Average dBm','Mean power','Weakest seat'];
  btn.forEach((b,i)=>{b.textContent=labels[i];b.setAttribute('aria-pressed',String(i===mode))});
  $('why').textContent=(zh?['每個座位的 dBm 相加，除以座位數。','先換成毫瓦再平均，最後換回 dBm。','每種擺位只看訊號最弱的座位。']:['Add the seat readings in dBm and divide by the seat count.','Convert to milliwatts, take the arithmetic mean, then convert back to dBm.','Keep only the lowest reading for each router position.'])[mode];
