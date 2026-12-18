@@ -19,7 +19,7 @@ Project the questions, then check the weakest seat as two more people join. Teac
 If the welcome screen appears, choose **Get started**. Compare P3 and P4 in rows 1–5 at 5 GHz. Does the same router location win in rows 6–10 at 2.4 GHz?  
 若看到歡迎畫面，選 **Get started**。先比較前五筆資料的 P3 與 P4，再看後五筆。把 5 GHz 換成 2.4 GHz，最佳擺位會變嗎？
 
-**[Two shifts, one fixed router ／ 早晚兩班共用一台路由器](https://colab.research.google.com/github/mm7382/pec-ai-agent-training/blob/main/teaching/wifi-lab.ipynb#scrollTo=shifts)** · Google Colab §5  
+**[Two shifts, one fixed router ／ 早晚兩班共用一台路由器](https://colab.research.google.com/github/mm7382/pec-ai-agent-training/blob/bbfa9c67df05d6910cee2fc9b0da0f4f47c6199e/teaching/wifi-lab.ipynb#scrollTo=shifts)** · Google Colab §5  
 Project the saved results without running code. One team protects the weakest seat. The other limits how much either class gives up. Can they agree on a spot?  
 投影第 5 題，免執行程式。一組顧收訊最弱的座位，另一組希望兩班各自少犧牲一點。兩組會把路由器放在同一處嗎？
 
