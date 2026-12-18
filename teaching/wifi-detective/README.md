@@ -109,6 +109,18 @@ Check the band, the seat and the candidate list before choosing. / 先核對頻�
 
 ## Anki
 
+[Download the bilingual deck / 下載雙語牌組（.apkg）](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-detective/WiFi-Detective.apkg)
+
+**AnkiDroid or Anki desktop** — Open the downloaded file in Anki and confirm the import. Look for **Wi-Fi Detective • 收訊推理**. Try a card offline, then tap A or B on the answer side to open that seat in the simulator when online.
+
+**AnkiDroid 或 Anki 電腦版**　下載後用 Anki 開檔，確認匯入，再選「Wi-Fi Detective • 收訊推理」。六題都能離線練習。連網時，點答案面的 A 或 B 就能到該座位驗算。
+
+Use only one format. If you already imported the text file, keep it and skip the deck to avoid duplicate cards.
+
+兩種格式擇一。已匯入文字檔就沿用原本的卡片，不必再匯入牌組，以免重複。
+
+### Desktop text option / 電腦版文字檔
+
 [Save the six bilingual cards as UTF-8 text / 另存六張雙語題卡](https://raw.githubusercontent.com/mm7382/pec-ai-agent-training/main/teaching/wifi-detective/cards.txt)
 
 In Anki desktop, use **File → Import** with a new deck, Basic note type, tab separator and HTML enabled. Preview two fields, Front and Back. Skip existing notes if importing again. Cards work offline. Only the optional room links need a connection.
