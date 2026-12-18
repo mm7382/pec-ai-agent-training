@@ -89,9 +89,67 @@
  #power-data th,#power-data td{font-size:clamp(12px,3.7vw,16px);padding:5px 0}
  #power-data tbody th{padding-left:6px}
 }
-</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "@id": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#power-data", "name": "五個座位的 Wi-Fi 接收功率與路由器擺位", "description": "同一間客廳固定家具與材質，讓路由器輪流放在五個位置，分別計算五個座位在 2.437 和 5.18 GHz 的接收功率，共 50 筆模擬值（dBm）。這些數字來自模型，無法據此推算實際網速。", "url": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#power-data", "creator": {"@type": "Organization", "name": "Future Lab", "url": "https://mm7382.github.io/pec-ai-agent-training/"}, "measurementTechnique": "模型以 16 dBm 的發射功率計算，再將各路徑的功率相加。", "isBasedOn": "https://github.com/mm7382/pec-ai-agent-training/blob/42142f8edc8bf7e0dc4bae3eb839933257b61cca/wifi-lab/radio.mjs", "variableMeasured": "Simulated received power (dBm)", "distribution": {"@type": "DataDownload", "contentUrl": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/router-seats.csv", "encodingFormat": "text/csv"}, "sameAs": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#power-data"}</script></head><body><header><a href="../index.html?lang=zh-Hant">未來實驗室</a><nav><a href="../field-lab.html">五個免費實驗</a><a href="guide-en.html" lang="en">English</a></nav></header><main><div class="hero"><h1>Wi-Fi 路由器放哪裡最好？</h1><p class="intro">先搬一搬，再決定是否需要添購設備。從虛擬客廳觀察距離、障礙物與頻段如何影響估算收訊，再到真實空間測試。</p><div class="actions"><a class="btn primary" href="./?lang=zh-Hant">免費開啟 Wi-Fi 互動實驗室</a><button class="btn" type="button" onclick="window.print()">列印實驗紀錄</button><a class="btn" href="#classroom">課堂使用</a></div><figure><img src="cover.webp" alt="Wi-Fi 互動客廳與訊號視覺化" width="960" height="409"><figcaption>Wi-Fi 互動實驗室：移動路由器、接收裝置和家具，比較估算訊號。</figcaption></figure></div><section><h2>先掌握三個擺位原則</h2><p>找出兩三個有電源、能連接數據機的位置。可以先試靠近常用裝置的開放式層架，而不是藏在家具後面或遠離使用處。多個房間可先比較中央位置，但也要考慮隔間及建材。<a href="https://support.google.com/googlehome/answer/7183150?hl=zh-Hant">Google 的 Wi-Fi 設備擺放指南</a>提供相關說明。</p><ol><li><strong>縮短距離：</strong>比較原位置與較靠近使用處的位置。</li><li><strong>減少障礙：</strong>試著減少路由器與裝置之間的牆面及大件物品。</li><li><strong>試試兩個頻段：</strong>2.4 GHz 通常傳得較遠，穿越牆面能力較好；5 GHz 在較短距離可能提供更高容量。實際表現仍受裝置、頻道與壅塞影響。<a href="https://www.intel.com/content/www/us/en/products/docs/wireless/2-4-vs-5ghz.html">Intel 的頻段說明</a>。</li></ol></section>
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "@id": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#power-data", "name": "五個座位的 Wi-Fi 接收功率與路由器擺位", "description": "同一間客廳固定家具與材質，讓路由器輪流放在五個位置，分別計算五個座位在 2.437 和 5.18 GHz 的接收功率，共 50 筆模擬值（dBm）。這些數字來自模型，無法據此推算實際網速。", "url": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#power-data", "creator": {"@type": "Organization", "name": "Future Lab", "url": "https://mm7382.github.io/pec-ai-agent-training/"}, "measurementTechnique": "模型以 16 dBm 的發射功率計算，再將各路徑的功率相加。", "isBasedOn": "https://github.com/mm7382/pec-ai-agent-training/blob/42142f8edc8bf7e0dc4bae3eb839933257b61cca/wifi-lab/radio.mjs", "variableMeasured": "Simulated received power (dBm)", "distribution": {"@type": "DataDownload", "contentUrl": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/router-seats.csv", "encodingFormat": "text/csv"}, "sameAs": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#power-data"}</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": [
+    "WebPage",
+    "LearningResource"
+  ],
+  "@id": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html",
+  "url": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html",
+  "name": "Wi-Fi 路由器放哪裡最好？",
+  "inLanguage": "zh-Hant",
+  "isAccessibleForFree": true,
+  "learningResourceType": "互動實驗學習單",
+  "teaches": "一次改變路由器擺位、頻段或一種材質，比較模擬的 Wi-Fi 接收功率。",
+  "hasPart": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#record",
+      "url": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#record",
+      "name": "四步收訊實驗",
+      "inLanguage": "zh-Hant"
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#vote",
+      "url": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#vote",
+      "name": "多兩個人，路由器要搬兩次嗎？",
+      "inLanguage": "zh-Hant"
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#offline",
+      "url": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#offline",
+      "name": "沒有網路，也能找到比 B 更好的位置嗎？",
+      "inLanguage": "zh-Hant"
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#seats",
+      "url": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#seats",
+      "name": "兩個人在家工作，路由器該放哪裡？",
+      "inLanguage": "zh-Hant"
+    },
+    {
+      "@id": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#power-data"
+    }
+  ]
+}</script></head><body><header><a href="../index.html?lang=zh-Hant">未來實驗室</a><nav><a href="../field-lab.html">五個免費實驗</a><a href="guide-en.html" lang="en">English</a></nav></header><script>
+(() => {
+  const link = document.querySelector('header nav a[lang]');
+  const guide = link.getAttribute('href');
+  const sections = new Set(['#record', '#seats', '#power-data', '#vote', '#offline', '#classroom', '#embed', '#moodle']);
+  function syncLanguageLink() {
+    link.setAttribute('href', guide + (sections.has(location.hash) ? location.hash : ''));
+  }
+  syncLanguageLink();
+  window.addEventListener('hashchange', syncLanguageLink);
+  window.addEventListener('pageshow', syncLanguageLink);
+})();
+</script><main><div class="hero"><h1>Wi-Fi 路由器放哪裡最好？</h1><p class="intro">先搬一搬，再決定是否需要添購設備。從虛擬客廳觀察距離、障礙物與頻段如何影響估算收訊，再到真實空間測試。</p><div class="actions"><a class="btn primary" href="./?lang=zh-Hant">免費開啟 Wi-Fi 互動實驗室</a><button class="btn" type="button" onclick="window.print()">列印實驗紀錄</button><a class="btn" href="#classroom">課堂使用</a></div><figure><img src="cover.webp" alt="Wi-Fi 互動客廳與訊號視覺化" width="960" height="409"><figcaption>Wi-Fi 互動實驗室：移動路由器、接收裝置和家具，比較估算訊號。</figcaption></figure></div><section><h2>先掌握三個擺位原則</h2><p>找出兩三個有電源、能連接數據機的位置。可以先試靠近常用裝置的開放式層架，而不是藏在家具後面或遠離使用處。多個房間可先比較中央位置，但也要考慮隔間及建材。<a href="https://support.google.com/googlehome/answer/7183150?hl=zh-Hant">Google 的 Wi-Fi 設備擺放指南</a>提供相關說明。</p><ol><li><strong>縮短距離：</strong>比較原位置與較靠近使用處的位置。</li><li><strong>減少障礙：</strong>試著減少路由器與裝置之間的牆面及大件物品。</li><li><strong>試試兩個頻段：</strong>2.4 GHz 通常傳得較遠，穿越牆面能力較好；5 GHz 在較短距離可能提供更高容量。實際表現仍受裝置、頻道與壅塞影響。<a href="https://www.intel.com/content/www/us/en/products/docs/wireless/2-4-vs-5ghz.html">Intel 的頻段說明</a>。</li></ol></section>
 <section><h2>五分鐘虛擬實驗</h2><ol class="steps"><li><strong>從原始客廳開始。</strong>開啟實驗室，保持筆電和家具不動，選 2.4 GHz，記下估算 dBm。</li><li><strong>先預測再移動。</strong>猜測哪個位置收訊較好，把路由器移過去，再記下新數值。</li><li><strong>只改變頻段。</strong>不移動其他物件，切換到 5 GHz，比較估算數值和熱圖。</li><li><strong>只改變一種材質。</strong>選取家具或牆面材質，固定其他條件，觀察估算收訊與傳播路徑。</li><li><strong>比較候選擺位。</strong>使用「找路由器最佳位置」功能，看看建議是否符合自己的預測。</li></ol><a class="btn primary" href="./?lang=zh-Hant">立即動手實驗</a></section>
-<section id="record"><h2>四步收訊實驗</h2><p>先猜範例客廳哪裡收訊較好。另開實驗室，把頻段設為 2.4 GHz，固定筆電與家具，按順序記錄筆電收訊。</p>
+<section id="record"><h2>四步收訊實驗</h2><p class="note"><a lang="en" hreflang="en" href="guide-en.html#record" target="_blank" rel="noopener noreferrer">English worksheet (new tab)</a></p><p>先猜範例客廳哪裡收訊較好。另開實驗室，把頻段設為 2.4 GHz，固定筆電與家具，按順序記錄筆電收訊。</p>
 <a class="btn primary" href="./?lang=zh-Hant" target="_blank" rel="noopener">另開實驗室 ↗</a>
 <div id="paper-log"><div class="tablewrap"><table><caption>實驗紀錄表｜請填入自己的結果</caption><thead><tr><th>路由器位置</th><th>頻段</th><th>估算 dBm</th><th>觀察結果</th></tr></thead><tbody><tr><td>原始位置</td><td>2.4 GHz</td><td>_____</td><td>_____</td></tr><tr><td>新位置</td><td>2.4 GHz</td><td>_____</td><td>_____</td></tr><tr><td>同一新位置</td><td>5 GHz</td><td>_____</td><td>_____</td></tr><tr><td>同一新位置，換材質</td><td>5 GHz</td><td>_____</td><td>_____</td></tr></tbody></table></div></div>
 <div id="digital-log" hidden>
@@ -125,7 +183,7 @@
 <details><summary>看一種解法</summary><p>從 B 向左按一次，移動 16 公分。達標點從 76 增至 78 個，筆電卻從 −28.8 降至 −30.4 dBm。重新選 B，按住 Shift 向左按 13 次，移動 10.4 公分。模擬結果是 78 點、−29.9 dBm。再微調兩步，畫面雖顯示 −30.0 dBm，未四捨五入的值已略低於門檻。實際安裝仍要現場量測。</p></details></section>
 <section><h2>可以用自己的房間平面圖嗎？</h2><p>可以。在實驗室點選<strong>規劃我的空間</strong>，設定尺寸、標記牆面及材質、擺放路由器與接收裝置。平面圖照片不是必填。比較幾個候選位置的估算收訊。</p><p>真實居家環境仍須用同一裝置及設定，在常用房間重複測試訊號、速度與穩定性。此模型呈現距離及簡化障礙物效果，不是實際網路量測，也未模擬頻道壅塞、干擾、繞射或實際吞吐量。</p></section>
 <section id="seats">
-<h2>兩個人在家工作，路由器該放哪裡？</h2>
+<h2>兩個人在家工作，路由器該放哪裡？</h2><p class="note"><a lang="en" hreflang="en" href="guide-en.html#seats" target="_blank" rel="noopener noreferrer">Compare seats in English (new tab)</a></p>
 <p>筆電留在書桌（P3）。第二個人從右前方（P5）移到窗邊單椅（P4），你會跟著搬路由器嗎？先猜，再勾選 P4、取消 P5 試試。</p>
 <form hidden>
 <fieldset><legend>選擇接收位置</legend>
@@ -211,7 +269,15 @@
   })
 })()
 </script>
-<section id="classroom"><h2>給老師與自學者</h2><p>請學生先解釋兩個路由器位置為何可能不同，再只改變一個變因驗證。這是認識無線電傳播的短實驗，不是專業安裝規範。</p><p>由 Michael Chuang 的未來實驗室製作。也可以探索<a href="../field-lab.html">五個免費互動實驗</a>，延伸其他課堂活動。</p><p><a href="#embed">嵌入互動熱圖 ↓</a></p><div><h3>可直接給學生的課堂任務</h3><p>將任務複製到學習平台、班級群組或電子郵件。學生可以直接在瀏覽器開啟實驗室，不需要註冊帳號。</p><div class="actions"><a class="btn" id="classroom-link" href="https://classroom.google.com/share?url=https%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fwifi-lab%2Fguide.html%3Futm_source%3Dclassroom%26utm_medium%3Dreferral%26utm_campaign%3Dwifi_placement%23record" rel="noopener noreferrer" target="_blank">分享到 Google Classroom ↗</a><a class="btn" id="teams-link" href="https://teams.microsoft.com/share?assignInstr=%E9%A0%90%E6%B8%AC%E5%93%AA%E5%80%8B%E4%BD%8D%E7%BD%AE%E6%94%B6%E8%A8%8A%E8%BC%83%E5%A5%BD%E3%80%82%E4%BE%9D%E5%BA%8F%E8%A8%98%E9%8C%84%E5%9B%9B%E5%80%8B%E6%A8%A1%E6%93%AC%E8%AE%80%E5%80%BC%EF%BC%88dBm%EF%BC%89%EF%BC%9A%E5%8E%9F%E4%BD%8D%202.4%20GHz%E3%80%81%E5%8F%AA%E7%A7%BB%E5%8B%95%E8%B7%AF%E7%94%B1%E5%99%A8%E3%80%81%E5%8F%AA%E5%88%87%E6%8F%9B%E5%88%B0%205%20GHz%E3%80%81%E5%8F%AA%E6%9B%B4%E6%8F%9B%E4%B8%80%E7%A8%AE%E6%9D%90%E8%B3%AA%E3%80%82%E4%BA%A4%E5%87%BA%E5%9B%9B%E5%80%8B%E8%AE%80%E5%80%BC%EF%BC%8C%E4%B8%A6%E8%AA%AA%E6%98%8E%E6%A8%A1%E5%9E%8B%E7%9A%84%E4%B8%80%E9%A0%85%E9%99%90%E5%88%B6%E3%80%82&amp;assignTitle=Wi-Fi%20%E8%B7%AF%E7%94%B1%E5%99%A8%E6%94%BE%E5%93%AA%E8%A3%A1%E6%AF%94%E8%BC%83%E5%A5%BD%EF%BC%9F&amp;href=https%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fwifi-lab%2Fguide.html%3Futm_source%3Dclassroom%26utm_medium%3Dreferral%26utm_campaign%3Dwifi_placement%23record&amp;msgText=%E9%A0%90%E6%B8%AC%E5%93%AA%E5%80%8B%E4%BD%8D%E7%BD%AE%E6%94%B6%E8%A8%8A%E8%BC%83%E5%A5%BD%E3%80%82%E4%BE%9D%E5%BA%8F%E8%A8%98%E9%8C%84%E5%9B%9B%E5%80%8B%E6%A8%A1%E6%93%AC%E8%AE%80%E5%80%BC%EF%BC%88dBm%EF%BC%89%EF%BC%9A%E5%8E%9F%E4%BD%8D%202.4%20GHz%E3%80%81%E5%8F%AA%E7%A7%BB%E5%8B%95%E8%B7%AF%E7%94%B1%E5%99%A8%E3%80%81%E5%8F%AA%E5%88%87%E6%8F%9B%E5%88%B0%205%20GHz%E3%80%81%E5%8F%AA%E6%9B%B4%E6%8F%9B%E4%B8%80%E7%A8%AE%E6%9D%90%E8%B3%AA%E3%80%82%E4%BA%A4%E5%87%BA%E5%9B%9B%E5%80%8B%E8%AE%80%E5%80%BC%EF%BC%8C%E4%B8%A6%E8%AA%AA%E6%98%8E%E6%A8%A1%E5%9E%8B%E7%9A%84%E4%B8%80%E9%A0%85%E9%99%90%E5%88%B6%E3%80%82&amp;preview=false&amp;referrer=mm7382.github.io" rel="noopener noreferrer" target="_blank">分享到 Microsoft Teams ↗</a></div>
+<section id="classroom"><h2>給老師與自學者</h2><p class="note"><a lang="en" hreflang="en" href="guide-en.html#classroom" target="_blank" rel="noopener noreferrer">Teaching activities in English (new tab)</a></p><p>請學生先解釋兩個路由器位置為何可能不同，再只改變一個變因驗證。這是認識無線電傳播的短實驗，不是專業安裝規範。</p><p>由 Michael Chuang 的未來實驗室製作。也可以探索<a href="../field-lab.html">五個免費互動實驗</a>，延伸其他課堂活動。</p><h3>依課堂設備選活動</h3>
+<ul>
+<li><a href="#record">每人一台裝置</a>　一次只改一個條件。哪項變動對筆電的收訊影響最大？</li>
+<li><a href="#vote">全班共用一個螢幕</a>　每題先投票再揭曉。為什麼多算一個座位，最佳擺位就可能改變？</li>
+<li><a href="#power-data">兩人共用試算表</a>　一人依各擺位收訊最弱的座位排名，另一人用模擬讀值核對。</li>
+<li><a href="#offline">教室沒有網路</a>　課前先下載規劃工具。試著增加覆蓋範圍，同時讓筆電收訊達標。</li>
+</ul>
+<p>進階題可以<a href="#seats">比較兩個座位</a>，讓每個擺位的估計值各自浮動 ±1 dB。第二名有機會反超嗎？<a href="../teaching/wifi-course.html#zh">下載 12 分鐘教案（Common Cartridge 或 Open edX）</a>。下載頁含教師解答，請只匯入空白測試課程。</p>
+<p><a href="#embed">嵌入互動熱圖</a>　<a href="#moodle">Moodle 測驗</a></p><div><h3>可直接給學生的課堂任務</h3><p>將任務複製到學習平台、班級群組或電子郵件。學生可以直接在瀏覽器開啟實驗室，不需要註冊帳號。</p><div class="actions"><a class="btn" id="classroom-link" href="https://classroom.google.com/share?url=https%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fwifi-lab%2Fguide.html%3Futm_source%3Dclassroom%26utm_medium%3Dreferral%26utm_campaign%3Dwifi_placement%23record" rel="noopener noreferrer" target="_blank">分享到 Google Classroom ↗</a><a class="btn" id="teams-link" href="https://teams.microsoft.com/share?assignInstr=%E9%A0%90%E6%B8%AC%E5%93%AA%E5%80%8B%E4%BD%8D%E7%BD%AE%E6%94%B6%E8%A8%8A%E8%BC%83%E5%A5%BD%E3%80%82%E4%BE%9D%E5%BA%8F%E8%A8%98%E9%8C%84%E5%9B%9B%E5%80%8B%E6%A8%A1%E6%93%AC%E8%AE%80%E5%80%BC%EF%BC%88dBm%EF%BC%89%EF%BC%9A%E5%8E%9F%E4%BD%8D%202.4%20GHz%E3%80%81%E5%8F%AA%E7%A7%BB%E5%8B%95%E8%B7%AF%E7%94%B1%E5%99%A8%E3%80%81%E5%8F%AA%E5%88%87%E6%8F%9B%E5%88%B0%205%20GHz%E3%80%81%E5%8F%AA%E6%9B%B4%E6%8F%9B%E4%B8%80%E7%A8%AE%E6%9D%90%E8%B3%AA%E3%80%82%E4%BA%A4%E5%87%BA%E5%9B%9B%E5%80%8B%E8%AE%80%E5%80%BC%EF%BC%8C%E4%B8%A6%E8%AA%AA%E6%98%8E%E6%A8%A1%E5%9E%8B%E7%9A%84%E4%B8%80%E9%A0%85%E9%99%90%E5%88%B6%E3%80%82&amp;assignTitle=Wi-Fi%20%E8%B7%AF%E7%94%B1%E5%99%A8%E6%94%BE%E5%93%AA%E8%A3%A1%E6%AF%94%E8%BC%83%E5%A5%BD%EF%BC%9F&amp;href=https%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fwifi-lab%2Fguide.html%3Futm_source%3Dclassroom%26utm_medium%3Dreferral%26utm_campaign%3Dwifi_placement%23record&amp;msgText=%E9%A0%90%E6%B8%AC%E5%93%AA%E5%80%8B%E4%BD%8D%E7%BD%AE%E6%94%B6%E8%A8%8A%E8%BC%83%E5%A5%BD%E3%80%82%E4%BE%9D%E5%BA%8F%E8%A8%98%E9%8C%84%E5%9B%9B%E5%80%8B%E6%A8%A1%E6%93%AC%E8%AE%80%E5%80%BC%EF%BC%88dBm%EF%BC%89%EF%BC%9A%E5%8E%9F%E4%BD%8D%202.4%20GHz%E3%80%81%E5%8F%AA%E7%A7%BB%E5%8B%95%E8%B7%AF%E7%94%B1%E5%99%A8%E3%80%81%E5%8F%AA%E5%88%87%E6%8F%9B%E5%88%B0%205%20GHz%E3%80%81%E5%8F%AA%E6%9B%B4%E6%8F%9B%E4%B8%80%E7%A8%AE%E6%9D%90%E8%B3%AA%E3%80%82%E4%BA%A4%E5%87%BA%E5%9B%9B%E5%80%8B%E8%AE%80%E5%80%BC%EF%BC%8C%E4%B8%A6%E8%AA%AA%E6%98%8E%E6%A8%A1%E5%9E%8B%E7%9A%84%E4%B8%80%E9%A0%85%E9%99%90%E5%88%B6%E3%80%82&amp;preview=false&amp;referrer=mm7382.github.io" rel="noopener noreferrer" target="_blank">分享到 Microsoft Teams ↗</a></div>
 <p class="note">請登入所選平台。連結只分享公開實驗，不含你填寫的讀值。若 Teams 顯示「建立作業」，可選用並在發布前核對班級與指示。也可直接複製下方任務。</p>
 <label for="class-task">任務文字</label><textarea class="class-task" id="class-task" readonly rows="8">Wi-Fi 收訊探究（10–15 分鐘）
 免費實驗指南：https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html?utm_source=classroom&amp;utm_medium=referral&amp;utm_campaign=wifi_placement
