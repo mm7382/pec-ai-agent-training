@@ -85,18 +85,33 @@
 
   // A tab can leave the site and enter again with its previous storage intact.
   // Keep navigation attribution separate from the anonymous visitor/session IDs.
+  // A cached document can outlive an unrelated visit in the same tab.
+  // Keep its own attribution in memory only, never in history or a new key.
   let restored = false;
+  let priorLanding;
   function landingContext() {
     const incoming = httpOrigin(document.referrer);
     const stored = sessionStorage.getItem(referrerKey);
+    if (restored && priorLanding && stored !== null) {
+      sessionStorage.setItem(referrerKey, priorLanding.referrer);
+      if (priorLanding.campaign === null) sessionStorage.removeItem(campaignKey);
+      else sessionStorage.setItem(campaignKey, priorLanding.campaign);
+      return { referrer: priorLanding.referrer, utm: campaignContext() };
+    }
     const navigation = window.performance?.getEntriesByType?.("navigation")?.[0];
-    const newEntry = !restored && navigation?.type === "navigate"
-      && incoming !== window.location.origin;
-    // Keep an explicitly empty source on internal links. Sanitize old tabs, too.
-    const referrer = newEntry || stored === null ? incoming : httpOrigin(stored);
+    // A rebuilt history entry has no reliable inherited campaign. Use only
+    // its own external referrer and explicit URL tags, even on Forward.
+    const historyVisit = restored || navigation?.type === "back_forward";
+    const external = incoming !== window.location.origin;
+    const newEntry = historyVisit || (navigation?.type === "navigate" && external);
+    const referrer = newEntry || stored === null
+      ? (external ? incoming : "") : httpOrigin(stored);
     if (newEntry) sessionStorage.removeItem(campaignKey);
     sessionStorage.setItem(referrerKey, referrer);
-    return { referrer, utm: campaignContext() };
+    const utm = campaignContext();
+    // The profile-only campaign is intentionally absent from tab storage.
+    priorLanding = { referrer, campaign: sessionStorage.getItem(campaignKey) };
+    return { referrer, utm };
   }
 
   function deviceType() {
