@@ -36,6 +36,13 @@ function gitDate(file) {
 
 const items = [
   {
+    title: "Can one Wi-Fi reading locate the router? Six bilingual Anki cards",
+    link: "https://github.com/mm7382/pec-ai-agent-training/tree/main/teaching/wifi-detective",
+    description: "The laptop reads −46.5 dBm. Two router positions predict −46.1 and −46.6. With a 1 dB allowance, can you rule either one out? Reveal six answers on GitHub, check the simulated seats, or import the cards into Anki for tomorrow.",
+    lang: "en",
+    when: new Date("2026-12-18T11:00:50Z"),
+  },
+  {
     title: "路由器離你更近，Wi-Fi 訊號反而更弱？",
     link: SITE + "journal-wifi-closer-en.html#zh",
     description: "路由器離沙發近了 31 公分，模擬訊號卻更弱。拿掉磚牆後，結果就反過來。可切換頻段、下載六組對照資料。",
