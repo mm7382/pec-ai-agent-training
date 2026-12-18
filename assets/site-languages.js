@@ -120,7 +120,15 @@ const sectionLabels = {
   }
 };
 const pageData=window.SitePageTranslations||{}, dictionary={...DICTIONARY,...sectionLabels,...window.FutureLabSectionStrings,...pageData.dictionary}, routes={...window.FutureLabSectionRoutes,...pageData.nativeRoutes};
-let current='zh-Hant';try{const q=new URL(location.href).searchParams.get('lang');current=(q||localStorage.getItem(key))==='en'?'en':'zh-Hant'}catch{}
+// Keep English articles readable on first entry from an English browser.
+// Explicit links, saved choices and paired native pages retain precedence.
+const englishArticle=document.documentElement.lang==='en' &&
+ document.body?.classList.contains('journal-article-page') && /^en(?:-|$)/i.test(navigator.language||'');
+let current=englishArticle?'en':'zh-Hant';
+try{
+ const choice=new URL(location.href).searchParams.get('lang')||localStorage.getItem(key);
+ if(choice)current=choice==='en'?'en':'zh-Hant';
+}catch{}
 const nativePage=window.FutureLabSectionRoutes?.[location.pathname];
 if(nativePage){
  const url=new URL(location.href);

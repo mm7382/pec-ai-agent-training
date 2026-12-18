@@ -57,12 +57,44 @@
     return readJson(sessionStorage, campaignKey) || current;
   }
 
-  function landingReferrer() {
+  function httpOrigin(raw) {
+    if (!raw) return "";
+    try {
+      const url = new URL(raw);
+      return url.protocol === "https:" || url.protocol === "http:" ? url.origin : "";
+    } catch {
+      return "";
+    }
+  }
+
+  // A tab can leave the site and enter again with its previous storage intact.
+  // Keep navigation attribution separate from the anonymous visitor/session IDs.
+  // A cached document can outlive an unrelated visit in the same tab.
+  // Keep its own attribution in memory only, never in history or a new key.
+  let restored = false;
+  let priorLanding;
+  function landingContext() {
+    const incoming = httpOrigin(document.referrer);
     const stored = sessionStorage.getItem(referrerKey);
-    if (stored) return stored;
-    const value = document.referrer || "";
-    sessionStorage.setItem(referrerKey, value);
-    return value;
+    if (restored && priorLanding && stored !== null) {
+      sessionStorage.setItem(referrerKey, priorLanding.referrer);
+      if (priorLanding.campaign === null) sessionStorage.removeItem(campaignKey);
+      else sessionStorage.setItem(campaignKey, priorLanding.campaign);
+      return { referrer: priorLanding.referrer, utm: campaignContext() };
+    }
+    const navigation = window.performance?.getEntriesByType?.("navigation")?.[0];
+    // A rebuilt history entry has no reliable inherited campaign. Use only
+    // its own external referrer and explicit URL tags, even on Forward.
+    const historyVisit = restored || navigation?.type === "back_forward";
+    const external = incoming !== window.location.origin;
+    const newEntry = historyVisit || (navigation?.type === "navigate" && external);
+    const referrer = newEntry || stored === null
+      ? (external ? incoming : "") : httpOrigin(stored);
+    if (newEntry) sessionStorage.removeItem(campaignKey);
+    sessionStorage.setItem(referrerKey, referrer);
+    const utm = campaignContext();
+    priorLanding = { referrer, campaign: sessionStorage.getItem(campaignKey) };
+    return { referrer, utm };
   }
 
   function deviceType() {
@@ -94,7 +126,6 @@
     outboundClicks: 0,
     outboundTargets: new Set(),
     actions: {},
-    searches: new Map(),
     sent: false,
   };
 
@@ -117,11 +148,8 @@
     state.actions[key] = Math.min((state.actions[key] || 0) + 1, 1000);
   }
 
-  function recordSearch(term, resultCount) {
-    const value = String(term || "").replace(/\s+/g, " ").trim();
-    if (!value) return;
-    state.searches.set(value.slice(0, 200), Math.max(0, Number(resultCount) || 0));
-  }
+  // Keep the existing reader API, but never store or send search text.
+  function recordSearch() {}
 
   function isExcluded() {
     return localStorage.getItem(excludedKey) === "true";
@@ -153,8 +181,7 @@
         visitorId: visitor.id,
         sessionId: sessionIdentity(),
         contentType: contentType(window.location.pathname),
-        referrer: landingReferrer(),
-        utm: campaignContext(),
+        ...landingContext(),
         deviceType: deviceType(),
         durationSeconds: Math.round(state.activeMilliseconds / 1000),
         maxScrollDepth: state.maxScrollDepth,
@@ -163,7 +190,7 @@
         outboundClicks: state.outboundClicks,
         outboundTargets: [...state.outboundTargets],
         actions: state.actions,
-        searches: [...state.searches.entries()].map(([term, resultCount]) => ({ term, resultCount })),
+        searches: [],
       },
       userAgent: navigator.userAgent,
       language: navigator.language,
@@ -171,9 +198,10 @@
   }
 
   function flush() {
-    if (state.sent || !canTrack()) return;
-    state.sent = true;
+    if (state.sent) return;
     try {
+      if (!canTrack()) return;
+      state.sent = true;
       fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=UTF-8" },
@@ -186,13 +214,13 @@
   }
 
   function resetForRestoredPage() {
+    restored = true;
     state.activeStartedAt = Date.now();
     state.activeMilliseconds = 0;
     state.maxScrollDepth = 0;
     state.outboundClicks = 0;
     state.outboundTargets.clear();
     state.actions = {};
-    state.searches.clear();
     state.sent = false;
   }
 
