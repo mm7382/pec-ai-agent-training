@@ -810,7 +810,7 @@ function wire(){
   if(d&&!relocate(selected,selected.dx+d[0],selected.dz+d[1])){$('nudge').querySelector('p').textContent=tr('位置受阻，換個方向試試。','Blocked. Try another direction.')}
  }
  $('goal').onchange=()=>{invalidate();update()}
- $('home').onclick=()=>{resetRoom();$('panel').classList.remove('open');$('panel').scrollTop=0;selected=wall;points=defaults();mat=band=1;$('goal').selectedIndex=0;invalidate();preset(0)}
+ $('home').onclick=()=>{resetDemo();preset(0)}
  $('best').onclick=()=>{$('panel').classList.remove('open');proposal=optimize(...points,band,mat,$('goal').selectedIndex);update();showPlacement()}
  $('dismiss').onclick=()=>{proposal=null;update();showReading()}
  $('accept').onclick=()=>{backup=points;points=[proposal.tx,proposal.rx];proposal=null;heatDirty=true;update();showReading()}
@@ -859,9 +859,8 @@ floorMap.renderOrder=90;floorMap.rotation.x=-Math.PI/2;floorMap.position.y=.04;s
 }
 // Only the twelve public comparisons from the sofa experiment are valid.
 // Copy P1 so that dragging a device never changes the six room samples.
-function loadSofaExample(){
- const match=/^#sofa-([AB])-(brick|none|concrete)-([01])$/.exec(location.hash)
- if(!match)return
+const sofaExample=/^#sofa-([AB])-(brick|none|concrete)-([01])$/
+function loadSofaExample(match){
  const [,spot,kind,frequency]=match
  wall.kind=kind
  mat=wallTypes.indexOf(kind)
@@ -927,9 +926,8 @@ function offerPick(){
 }
 // Read only the band and two public CSV indices. Never accept room coordinates.
 // Match by site name because optimize returns candidates in score order.
-function loadSeatExample(){
- const match=/^#seat-(5|2\.4)-([0-4])-([1-5])$/.exec(location.hash)
- if(!match)return
+const seatExample=/^#seat-(5|2\.4)-([0-4])-([1-5])$/
+function loadSeatExample(match){
  const [,ghz,router,seat]=match
  const frequency=Number(ghz==='5')
  const sites=[null,'Right console','Coffee table','Right desk','Bookcase']
@@ -944,10 +942,42 @@ function loadSeatExample(){
  hint.textContent='這是單一座位的模擬讀數。試著只移動路由器，看看這一席的收訊怎麼變。'
  hint.dataset.en='This simulation starts with one seat. Move just the router and see how the signal changes there.'
 }
+function resetDemo(){
+ resetRoom()
+ $('panel').classList.remove('open')
+ $('panel').scrollTop=0
+ selected=wall;points=defaults();mat=band=1;$('goal').selectedIndex=0
+ invalidate()
+}
+function watchExamples(){
+ const title=document.querySelector('#intro h1')
+ const intro=[title,title.nextElementSibling].map(node=>({node,zh:node.textContent,en:node.dataset.en}))
+ let active=false
+ function openExample(hash,initial){
+  if(!hash&&!active)return
+  const seat=seatExample.exec(hash),sofa=sofaExample.exec(hash)
+  if(!seat&&!sofa&&hash!=='#target-room'&&hash!=='')return
+  active=Boolean(hash)
+  if(!initial){
+   resetDemo()
+   for(const {node,zh,en} of intro){node.textContent=zh;node.dataset.en=en;delete node.dataset.zh}
+  }
+  if(seat)loadSeatExample(seat)
+  if(sofa)loadSofaExample(sofa)
+  if(hash==='#target-room')$('goal').selectedIndex=2
+  if(!initial){language();preset(0)}
+ }
+ // Two lesson URLs can differ only by fragment. The browser then reuses this
+ // document, including the translated copy and the previous room settings.
+ openExample(location.hash,true)
+ const params=new URLSearchParams(location.search)
+ if(params.get('mode')==='plan'||params.get('utm_source')==='wifi_challenge')return
+ window.addEventListener('hashchange',event=>{
+  if(event.newURL===location.href)openExample(location.hash,false)
+ })
+}
 function run(){
- loadSofaExample()
- loadSeatExample()
- if(location.hash==='#target-room')$('goal').selectedIndex=2
+ watchExamples()
  offerPick()
  language();wire()
  $('app').removeAttribute('data-inactive')
