@@ -18,13 +18,28 @@
  #stage:not(.expanded){margin-inline:auto;max-width:180vh;max-width:180svh}
  #stage[data-photo="no"]:not(.expanded):not(.original){max-height:80vh;max-height:80svh}
 }
+/* Leave the live lesson heading untouched until the room builds its examples. */
+#bootPreview{display:none}
+#app[data-inactive][data-preview] #bootPreview{display:block}
+#app[data-inactive][data-preview] .opening>h1,
+#app[data-inactive][data-preview] .opening>h1+p{display:none}
+#bootPreview [role=heading]{font-size:clamp(19px,2.25vw,32px);font-weight:700;line-height:1.24}
+#bootPreview summary{color:var(--ice);cursor:pointer;padding:12px 0 4px}
 </style></head>
 <body>
 <div id="app" data-inactive>
 <header><div class="brand"><a href="../works.html" style="color:inherit;text-decoration:none"><span data-en="Future Lab">未來實驗室</span></a><small data-en="Wi-Fi Lab">WI-FI LAB</small></div>
 <div class="freq"><button id="low">2.4 GHz</button><button id="high">5 GHz</button></div>
 <b class="stamp" data-en="Simulation">模擬估算</b><button id="lang">EN</button><button id="help" aria-label="模擬說明" data-label="Model guide">?</button></header>
-<div id="intro"><section class="opening"><h1 data-en="Where should you put your Wi‑Fi router for a better signal? Try moving it around this living room.">Wi‑Fi 路由器放哪裡，收訊會比較好？先在這個客廳搬搬看。</h1><p data-en="This is a simulation. On a real project, designers could enter the floor plan and specify wall and furniture materials, compare a few router locations, then check the signal on site.">這裡是模擬示範。用在真的案場時，設計師可以輸入房間格局、牆面和家具材質，先比較幾個擺放位置，再到現場確認收訊。</p><span id="planPending" role="status" data-en="Loading the custom room planner…">正在載入自訂空間規劃…</span><button hidden id="planOpen" type="button" data-en="Plan my own room →">規劃我的空間 →</button><p style="font-size:14px;margin:10px 0 0"><span data-en="Five-minute guide:">五分鐘實驗指南：</span> <a href="guide.html" lang="zh-Hant" style="color:var(--amber,#f6b970);text-decoration:underline">中文</a> · <a href="guide-en.html" lang="en" style="color:var(--amber,#f6b970);text-decoration:underline">English</a></p>
+<div id="intro"><section class="opening">
+<div id="bootPreview">
+<div role="heading" aria-level="1" data-en="Where should you put your Wi-Fi router?">Wi-Fi 路由器放哪裡，收訊會比較好？</div>
+<details id="bootExample" hidden>
+<summary data-en="Desk or TV console? Check the weakest of six signals at 5 GHz">書桌或電視櫃？看 5 GHz 六個測點中最弱的收訊</summary>
+<p data-en="In the simulation, placing the router at the right end of the TV console gives a weakest signal of −46.1 dBm. At the right end of the desk it gives −49.7 dBm. The console wins by 3.6 dB. For the laptop alone, the desk wins at −23.7 dBm.">模擬客廳中，路由器放電視櫃右側時，最弱點為 −46.1 dBm，放書桌右側則為 −49.7 dBm。電視櫃右側強 3.6 dB。只比筆電收訊，書桌右側以 −23.7 dBm 勝出。</p>
+</details>
+</div>
+<h1 data-en="Where should you put your Wi‑Fi router for a better signal? Try moving it around this living room.">Wi‑Fi 路由器放哪裡，收訊會比較好？先在這個客廳搬搬看。</h1><p data-en="This is a simulation. On a real project, designers could enter the floor plan and specify wall and furniture materials, compare a few router locations, then check the signal on site.">這裡是模擬示範。用在真的案場時，設計師可以輸入房間格局、牆面和家具材質，先比較幾個擺放位置，再到現場確認收訊。</p><span id="planPending" role="status" data-en="Loading the custom room planner…">正在載入自訂空間規劃…</span><button hidden id="planOpen" type="button" data-en="Plan my own room →">規劃我的空間 →</button><p style="font-size:14px;margin:10px 0 0"><span data-en="Five-minute guide:">五分鐘實驗指南：</span> <a href="guide.html" lang="zh-Hant" style="color:var(--amber,#f6b970);text-decoration:underline">中文</a> · <a href="guide-en.html" lang="en" style="color:var(--amber,#f6b970);text-decoration:underline">English</a></p>
 <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:12px 0 0"><button id="wifiChallengeShare" type="button" style="border:1px solid #79f3d6;border-radius:6px;padding:9px 15px;color:#79f3d6;background:#102428;font-size:14px;max-width:100%;text-align:left" data-en="Share the router challenge ↗">分享路由器挑戰 ↗</button><p id="wifiChallengeStatus" role="status" aria-live="polite" style="font-size:13px;margin:0"></p><textarea id="wifiChallengeManual" hidden readonly rows="4" style="box-sizing:border-box;width:min(100%,480px);max-width:100%;padding:8px;font-size:14px;color:#f6f7f6;background:#0b171b;border:1px solid #566a70;border-radius:5px" aria-label="挑戰連結" data-label="Challenge link"></textarea></div></section>
 </div>
 <div id="poster"><noscript><img src="./lounge.webp" alt="客廳 Living room"></noscript></div><div id="boot" role="status">正在建立客廳… / Loading the room…</div>
@@ -100,14 +115,38 @@
 <p id="planNotice" role="status" hidden></p>
 <button id="planReset" type="button" data-en="Reset this plan">重設此平面圖</button><p data-en="The background image stays in the browser; walls must be traced manually. Image is scaled to the full dimensions entered. Direct-path estimates only: illustrative 16 dBm, material transmission, no reflection, interference, diffraction or throughput prediction. Confirm on site.">圖片只保留在瀏覽器，需手動描繪牆面；圖片依輸入的整圖尺寸縮放。僅計直達路徑：16 dBm 教學估算、材質透射，未計反射、干擾、繞射或網速。請以現場量測確認。</p></aside></div></dialog>
 <script>
+// Sharing is available before the module graph loads. Use the same language
+// rule as main.mjs, even when the browser cannot fetch the radio model.
+(()=>{
+ const requested=new URLSearchParams(location.search).get('lang')
+ const en=requested===null ? /^en(?:-|$)/i.test(navigator.language||'') : requested==='en'
+ document.getElementById('app').setAttribute('data-preview','')
+ if(!en)return
+ document.documentElement.lang='en'
+ document.title='Wi-Fi Signal Lab | Future Lab'
+ for(const n of document.querySelectorAll('header [data-en],#intro [data-en],#planDialog [data-en]')){
+  if(n.matches('.opening>h1,.opening>h1+p'))continue
+  n.dataset.zh=n.textContent
+  n.textContent=n.dataset.en
+ }
+ for(const n of document.querySelectorAll('#intro [data-label],#planDialog [data-label]')){
+  n.dataset.zhLabel=n.getAttribute('aria-label')
+  n.setAttribute('aria-label',n.dataset.label)
+ }
+ document.getElementById('boot').textContent='Loading the room…'
+})()
 function plannerReady(){
  const open=document.getElementById('planOpen'),pending=document.getElementById('planPending')
  if(open.onclick){open.hidden=false;pending.hidden=true}
  else{pending.removeAttribute('data-en');pending.textContent='自訂空間規劃未載入。 / Custom planner unavailable.'}
 }
 window.bootFail=function(){
+ if(!document.getElementById('app').hasAttribute('data-inactive'))return
+ document.getElementById('bootExample').hidden=false
  document.getElementById('boot').hidden=false
- document.getElementById('boot').textContent='模擬程式尚未啟動。可先閱讀上方指南，或重新整理。 / Simulation not ready. Try the guide above or reload.'
+ document.getElementById('boot').textContent=document.documentElement.lang==='en'?
+  'The interactive room is not ready. Check the example above or reload to try again.':
+  '互動客廳尚未啟動。可先展開上方模擬結果，或重新整理再試。'
  const poster=document.getElementById('poster')
  if(!poster.querySelector('img')){
   const room=new Image();room.alt='客廳 Living room';room.src='./lounge.webp';poster.append(room)
@@ -131,6 +170,7 @@ function syncSiteLinks(){
   privacy.textContent=en?'Privacy':'隱私說明';
  }
 }
+syncSiteLinks();
 document.addEventListener('DOMContentLoaded',syncSiteLinks,{once:true});
 const share=document.getElementById('wifiChallengeShare'),status=document.getElementById('wifiChallengeStatus'),manual=document.getElementById('wifiChallengeManual');
 if(!share||!status||!manual)return;
