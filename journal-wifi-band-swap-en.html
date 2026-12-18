@@ -37,6 +37,17 @@ details{margin:1em 0}li{margin:.6em 0}.print{display:none}code{white-space:nowra
 #zh h1{line-height:1.25;letter-spacing:0}
 article td{white-space:nowrap}
 @media(max-width:380px){article td,article th{font-size:11px;padding:8px 2px}}
+
+.return-link{display:none}
+@media print{
+  .return-link{break-inside:avoid;margin-top:3mm;align-items:center;gap:3mm;font:10pt/1.4 system-ui,sans-serif}
+  .return-link img{width:25mm;height:25mm;flex:none;image-rendering:pixelated}
+  .return-link strong{display:block;margin-bottom:1mm;font-size:11pt}
+  .return-link a{overflow-wrap:anywhere}
+  #zh:target ~ .return-zh,#zh:not(:target) ~ .return-en,
+  #interactive:not([hidden]):lang(zh-Hant) ~ .return-zh,
+  #interactive:not([hidden]):lang(en) ~ .return-en{display:flex}
+}
 </style>
 <script defer src="assets/site-analytics.js"></script>
 </head>
@@ -106,11 +117,19 @@ article td{white-space:nowrap}
 </section>
 <h2 id="lesson"></h2>
 <ol id="steps"></ol>
-<section class="print"><table><caption id="dataTitle"></caption><thead><tr><th id="site"></th><th>P3 · 5</th><th>P4 · 5</th><th>P3 · 2.4</th><th>P4 · 2.4</th></tr></thead><tbody id="source"></tbody></table><p id="prompt"></p><div class="blank">P3 5 GHz　 /　 P4 2.4 GHz　</div><div class="blank">P3 2.4 GHz　 /　 P4 5 GHz　</div><div class="blank">P3 5 GHz　 /　 P4 5 GHz　</div><p>mm7382.github.io/pec-ai-agent-training/journal-wifi-band-swap-en.html</p></section>
+<section class="print"><table><caption id="dataTitle"></caption><thead><tr><th id="site"></th><th>P3 · 5</th><th>P4 · 5</th><th>P3 · 2.4</th><th>P4 · 2.4</th></tr></thead><tbody id="source"></tbody></table><p id="prompt"></p><div class="blank">P3 5 GHz　 /　 P4 2.4 GHz　</div><div class="blank">P3 2.4 GHz　 /　 P4 5 GHz　</div><div class="blank">P3 5 GHz　 /　 P4 5 GHz　</div></section>
 <div class="screen"><button id="paper"></button>
 <details><summary id="answer"></summary><p id="key"></p><p id="formula"></p></details></div>
 <p class="small" id="limit"></p>
 <footer><a id="guide"></a><a href="wifi-lab/router-seats.csv" download id="csv"></a></footer>
+</div>
+<div class="return-link return-en" lang="en">
+<img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQ4AAAEOAQAAAABQysQIAAACKklEQVR42u2ava3sRgyFv3kjwCHVgUvhduCaXknugLcUF2CACi8wwnHA0QZOXvAiAisIwmDFYAny/JC7Q/ziun/wy+sT8gn5hIwxxnjdYxzXi2scfAHHNcYYR7+MkDQlpS8LKZZppi9Qer1aHTNKZjow06cEKH2mgzfM6Hif5r8nFvf5t66/BuhqD7X7dPg6rtc4vzAdXZnhADBxVVI5F8MSvtaF6nVDHAHgM/93AzTFkZ7TulgX3we6wNSz6zbXgSt9KpSuZJlUH/Zkb3ApZlJPYJmmQknTjNaDo10UkxTVdU0VFlNVZ+FTwva5r2dgo4aZvkxKB1943xptRwdKB7BYuBSSGjNDomRZYLtkywKLvk5V2mVaOKaZLsVU14wWXnSnZCrmTo2ZHfXoBzATLJTcf8b3eN0nU/pDsexnU88gxcNsgWnhenLsiqMitRpj00uJHufQMiMl29oplsVbm/r6uqoR2yREKdGyskNN2duLHGaWyHqBqLEeKZbFlDZdQ2nTbOwZKEKYSZkHivraThPlDZSsTeDBno8aM0MVBSse11RUjdr6Ol9bWP1N41hjX7d3qqa9UH2XjK44ejrt3Xux18XWmOvKeJfzqXV3iVRjX1ddl4CvhxNaT3yFo62quUHUdz56vj+HxfcY2M8iwPvsuvd+fj96lj/4TNZTsr44KjsnBaCkyHz27Lp7jHFywHG9xomScaJ/XvcYDafy8fmHxifkE/LbIf8BHWFsKbrwLp0AAAAASUVORK5CYII=">
+<div><strong>After all three predictions, scan or click to check your choices.</strong><a href="https://mm7382.github.io/pec-ai-agent-training/journal-wifi-band-swap-en.html">https://mm7382.github.io/pec-ai-agent-training/journal-wifi-band-swap-en.html</a></div>
+</div>
+<div class="return-link return-zh" lang="zh-Hant">
+<img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQ4AAAEOAQAAAABQysQIAAACNElEQVR42u1aO4ojQQx9NSpwqIY9wB5FfbNhbiYfZQ6woA4Nat4GqvZONsFEYt00DowCP+rV+1R5EN885xu+fV4jr5H/ewRk7SQTOtQBY1jCGAAgZDYELSQD5wYJpH6cG4QO2ALbcRmPMQEcex67BKZ+nGMHMMbempipPpXnBsCm+uy6j/798FvezwH5s+XccexojUiJA3m858TjF2dsBCZQnx1Zd44xNkzgFnb73AGbxw7cxxhN1ft6nAFGKZ7L9W02RCT0JQ5AAqSThFKiqx8tJ1WH8hYoHjLu52/PpqwLMAwA6VBCnbU6MOnKuvWmFtms3myZglaukwBgAIQudCElkMqmiFKddKinuoSR/hSHplqXgIRJgPQEAMuy3bask0urSwoYVtzru48ubzW5+Ja63LYt6+xLSFhbKdUT1hQRwwArHZBLIp6q3lO9LZVSNTxQTgRYY0TqCUtdDku6BBjoq94SKwuleqoDC45E132EOvlRCp2Lckg0zQxvtSJTHcC5YWwo0bsF5jGaZm8JY5iQ+SW4Mqxv44NylYgFxKvroa0fQb2qa0VWhpX6VQjvqXVWC1SuVCuVC1Rb9Q5bWSgg1WSfbb3tWdAqFLGahVw+lW3vJqAse011wCQap6DViWIxUJbbsqcyfLmbAHAMVFT4HOcYq8z2vTRTAvbYMMZIlFbcZ2dEj7HP63hhqkN9jHegZwqqqFAeVGU21gWfNNe6JePXSXjP7D1e/9B4jbxGfjzyF7SZbsuSjeHFAAAAAElFTkSuQmCC">
+<div><strong>寫完三組預測後，掃碼或點連結，對調頻段核對結果。</strong><a href="https://mm7382.github.io/pec-ai-agent-training/journal-wifi-band-swap-en.html?lang=zh-Hant#zh">https://mm7382.github.io/pec-ai-agent-training/journal-wifi-band-swap-en.html#zh</a></div>
 </div>
 </main>
 <script>
@@ -119,6 +138,9 @@ const el=id=>document.getElementById(id),fmt=x=>x.toFixed(2).replace('-','−');
 function draw(){
  const zh=location.hash==='#zh', t=(a,b)=>zh?b:a, lang=t('en','zh-Hant');
  document.documentElement.lang=lang;
+ // A same-document #zh becomes a PDF bookmark in Chromium. Link out even on a reprint.
+ const printZh=document.querySelector('.return-zh a');
+ printZh.href='https://mm7382.github.io/pec-ai-agent-training/journal-wifi-band-swap-en.html'+(location.search==='?lang=zh-Hant'?'':'?lang=zh-Hant')+'#zh';
  const names=zh?['電視櫃左','電視櫃右','茶几','書桌右','書櫃頂']:['Left console','Right console','Coffee table','Right desk','Bookcase'];
  const x=+el('desk').value,y=+el('chair').value;
  const rows=names.map((name,i)=>{const a=data[i+x][0],b=data[i+y][1];return {i,name,a,b,min:Math.min(a,b),weak:a<=b?3:4}});
