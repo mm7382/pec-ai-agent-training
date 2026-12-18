@@ -145,8 +145,28 @@ function draw(){
  document.querySelectorAll('.action').forEach(a=>a.hidden=true);
  $('board').hidden=false;
 }
-btn.forEach((b,i)=>b.onclick=()=>{mode=i;draw()});
-$('band').onchange=$('desk').onchange=draw;
-window.addEventListener('hashchange',draw);draw();
+// Keep the comparison with this history entry, without changing shared URLs.
+function update(){
+ draw();
+ try{
+  const comparison={band:$('band').value,desk:$('desk').checked,mode};
+  history.replaceState({...history.state,comparison},'');
+ }catch{} // The controls still work if the browser blocks history writes.
+}
+function restore(){
+ const c=history.state?.comparison;
+ if(c && ['5','2.4'].includes(c.band) && typeof c.desk==='boolean' && [0,1,2].includes(c.mode)){
+  $('band').value=c.band;
+  $('desk').checked=c.desk;
+  mode=c.mode;
+  draw();
+ }else update();
+}
+btn.forEach((b,i)=>b.onclick=()=>{mode=i;update()});
+$('band').onchange=$('desk').onchange=update;
+window.addEventListener('hashchange',restore);
+// Some browsers restore form controls after pageshow or popstate.
+for(const event of ['pageshow','popstate'])window.addEventListener(event,()=>setTimeout(restore,0));
+restore();
 })();
 </script></body></html>
