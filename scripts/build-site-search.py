@@ -26,7 +26,7 @@ MANUAL = {
     "services.html": ("site", "技術合作", "Technical Collaboration"),
     "privacy.html": ("site", "隱私說明", "Privacy"),
 }
-# The simulator switches via ?lang=. The two standalone lessons use #zh.
+# The simulator switches via ?lang=. Shared lessons and journal experiments use #zh.
 WIFI_SHARED = {
     "wifi-lab/": (
         "Wi-Fi 放哪裡最好？", "Wi-Fi Signal Lab",
@@ -40,8 +40,28 @@ WIFI_SHARED = {
         "Wi-Fi 課堂練習｜差 1 dB，冠軍會換人嗎？", "Wi-Fi classroom module | Can 1 dB change the winner?",
         "比較兩組座位的訊號差距，可下載中英文 Common Cartridge 課程包。",
         "Test two seat pairs and see when uncertainty changes the ranking. Includes Common Cartridge downloads."),
+    "teaching/wifi-move.html": (
+        "收訊變強，就一定要搬路由器嗎？", "Do we need to move the router?",
+        "列印雙人實驗單，花十分鐘比較兩個座位的收訊，判斷目前擺位是否已達門檻。",
+        "Print a paired worksheet and compare two seats. Decide whether the current signal meets a target before moving the router."),
+    "journal-wifi-averages-en.html": (
+        "Wi-Fi 的 dBm 可以直接平均嗎？", "Can you average Wi-Fi readings in dBm?",
+        "比較五個座位的平均 dBm、平均功率和最弱訊號。拿掉書桌那一席，看看哪個擺位勝出。",
+        "Compare average dBm, mean power and the weakest signal across five seats. Remove the desk seat and check the ranking again."),
+    "journal-wifi-closer-en.html": (
+        "路由器離你更近，Wi-Fi 訊號反而更弱？", "Can moving a Wi-Fi router closer make the signal weaker?",
+        "在模擬客廳移除磚牆，比較兩個頻段下距離和隔牆如何影響沙發收訊。",
+        "Remove a brick wall in the simulated room. Compare the shorter and longer paths to the sofa on both bands."),
+    "journal-wifi-band-swap-en.html": (
+        "對調 Wi-Fi 頻段，路由器要搬嗎？", "Swap the Wi-Fi bands. Would you move the router?",
+        "讓窗邊和書桌的裝置對調 2.4 和 5 GHz，檢查五個擺位中是哪一台裝置收訊較弱。",
+        "Swap 2.4 and 5 GHz between a desk and a window seat. Find the weaker device at each of five router positions."),
 }
 ALIASES = {
+    "teaching/wifi-move.html": "Wi-Fi 學習單 可列印 課堂 print classroom worksheet",
+    "journal-wifi-averages-en.html": "訊號強度 dBm 平均值 average power",
+    "journal-wifi-closer-en.html": "穿牆 訊號衰減 wall signal loss",
+    "journal-wifi-band-swap-en.html": "對調頻段 換頻 雙頻 band swap dual band",
     "wifi-lab/": "Wi-Fi wifi 路由器 收訊 熱圖 模擬器 router placement heatmap simulator",
     "wifi-lab/guide.html": "wifi Wi-Fi 教學 指南 教室 雙人選位 Moodle classroom guide lesson seats",
     "field-lab.html": "免費互動實驗 科技 教學 free interactive experiments browser science",
@@ -134,13 +154,13 @@ class Page(HTMLParser):
 def group(path):
     if path == "wifi-lab/":
         return "work"
+    if path.startswith("journal-"):
+        return "journal"
     if path in WIFI_SHARED or path in {"wifi-lab/guide.html", "wifi-lab/guide-en.html",
                                        "field-lab.html", "field-lab-en.html"}:
         return "lesson"
     if path in MANUAL:
         return MANUAL[path][0]
-    if path.startswith("journal-"):
-        return "journal"
     if path.startswith("pec-training/"):
         return "lesson"
     if path.startswith(("christmas-letter/", "experiments/")):
@@ -191,7 +211,7 @@ def build():
             shared = True
             zh, en, zh_summary, en_summary = WIFI_SHARED[path]
             for lang, title, summary in (("zh-Hant", zh, zh_summary), ("en", en, en_summary)):
-                fragment = "#zh" if lang == "zh-Hant" and path.startswith("teaching/") else ""
+                fragment = "#zh" if lang == "zh-Hant" and path != "wifi-lab/" else ""
                 versions[lang] = {"path": path + fragment, "title": title, "summary": summary,
                                   "terms": "", **({"image": entry.image} if entry.image else {})}
         records.append({"kind": group(path), "versions": versions, "aliases": ALIASES.get(path, ""), "shared": shared})
