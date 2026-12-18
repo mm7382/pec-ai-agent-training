@@ -217,8 +217,11 @@
   // Small Web stacks preloaded posts behind the current one. Even a covered
   // iframe can report visibilityState "visible" and a positive intersection.
   // Keep this check local: never send visibility or click flags as event data.
-  const inKagiDeck = window.self !== window.top && httpOrigin(document.referrer) === "https://kagi.com";
-  let shown = !inKagiDeck;
+  // An embedding page can suppress its referrer. Apply the same visibility
+  // gate in anonymous frames without guessing a source or probing the parent.
+  const needsVisibility = window.self !== window.top
+    && (!document.referrer || httpOrigin(document.referrer) === "https://kagi.com");
+  let shown = !needsVisibility;
   let visibilityObserver;
   function markShown() {
     if (shown) return;
@@ -229,7 +232,7 @@
     state.activeStartedAt = document.visibilityState === "visible" ? Date.now() : null;
   }
   function watchDeck() {
-    if (!inKagiDeck) return;
+    if (!needsVisibility) return;
     shown = false;
     if (typeof IntersectionObserverEntry === "undefined"
       || !("isVisible" in IntersectionObserverEntry.prototype)) return;
@@ -247,10 +250,11 @@
   watchDeck();
 
   function flush() {
-    if (state.sent || !canTrack()) return;
-    if (!shown) return;
-    state.sent = true;
+    if (state.sent || !shown) return;
     try {
+      // A frame may be denied access to the local exclusion setting.
+      if (!canTrack()) return;
+      state.sent = true;
       fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=UTF-8" },
