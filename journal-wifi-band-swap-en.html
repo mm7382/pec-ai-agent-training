@@ -28,7 +28,10 @@ label{font-weight:650}select{display:block;width:100%;margin-top:5px}
 table{width:100%;border-collapse:collapse;font-size:1rem;font-variant-numeric:tabular-nums}
 td,th{padding:10px 5px;text-align:right;border-bottom:1px solid #becac4}
 th:first-child{text-align:left}caption{text-align:left;font-weight:650;font-size:.92rem;margin-top:18px}
-.mark{background:#d4e9df}.mark th{color:#094e43}td strong{border-bottom:2px solid #a85a0a}
+.mark{background:#d4e9df}.mark th{color:#094e43}#live td a{display:block;min-height:32px;line-height:32px;text-decoration-thickness:1px}
+#live td:has(a){padding-block:4px}
+#live td strong{color:#713708;text-decoration:underline double;text-underline-offset:4px}
+#live td a:has(strong){text-decoration:none}
 summary{cursor:pointer;font-weight:650;text-decoration:underline;text-underline-offset:4px}
 details{margin:1em 0}li{margin:.6em 0}.print{display:none}code{white-space:nowrap}footer{border-bottom:0;border-top:1px solid #becac4;margin-top:25px}
 @media(max-width:540px){.pair{grid-template-columns:1fr 1fr;gap:8px}#swap{grid-row:2;grid-column:1/3}td,th{padding:9px 3px;font-size:clamp(12px,3.45vw,15px)}.pair select{padding:10px 3px}label{font-size:.92rem}.result{padding:14px}.links{align-items:stretch;flex-direction:column}}
@@ -36,6 +39,7 @@ details{margin:1em 0}li{margin:.6em 0}.print{display:none}code{white-space:nowra
 #zh:not(:target),#zh:target + #en,#interactive[hidden]{display:none}
 #zh h1{line-height:1.25;letter-spacing:0}
 article td{white-space:nowrap}
+html:lang(en) .fixed-band[lang="zh-Hant"],html:lang(zh-Hant) .fixed-band[lang="en"]{display:none}
 @media(max-width:380px){article td,article th{font-size:11px;padding:8px 2px}}
 
 .handoff{margin-top:12px;font-size:.93rem}
@@ -73,8 +77,10 @@ article td{white-space:nowrap}
 <div class="print"><div class="blank">P3 5 GHz / P4 2.4 GHz</div><div class="blank">P3 2.4 GHz / P4 5 GHz</div><div class="blank">P3 5 GHz / P4 5 GHz</div></div>
 <details class="screen"><summary>核對三次選擇</summary>
 <p>先選書桌右，較弱的是窗邊，為 −41.87 dBm。對調頻段後，路由器留在原處會讓窗邊降到 −49.68 dBm。搬到茶几，較弱的變成書桌，仍有 −39.52 dBm。兩台都用 5 GHz 時，電視櫃右以 −46.07 dBm 勝出。</p>
+<p>路由器固定在書桌右側。窗邊 P4 在 2.4 GHz 為 −41.87 dBm，5 GHz 為 −49.68 dBm。2.4 GHz 強了 7.81 dB，這只能比較訊號功率。想知道哪個頻段較快，請用同一台裝置在窗邊分別測速。</p>
 <p>請用支援 JavaScript 的瀏覽器，逐一開啟模擬座位。</p>
 <ul><li><a href="wifi-lab/?lang=zh-Hant#seat-2.4-3-4">對調前 · 查看窗邊</a></li>
+<li><a href="wifi-lab/?lang=zh-Hant#seat-5-3-4">固定書桌右 · 查看窗邊 5 GHz</a></li>
 <li><a href="wifi-lab/?lang=zh-Hant#seat-2.4-2-3">對調後 · 查看書桌</a></li></ul></details>
 <p class="small">各座位分開模擬，發射功率 16 dBm，頻率為 2.437 或 5.18 GHz。未納入干擾、自動選頻、接收靈敏度或網速。搬設備前請實測兩個座位。</p>
 <footer><a href="wifi-lab/guide.html#power-data">模型與完整資料表</a><a href="wifi-lab/router-seats.csv" download>下載 50 筆模擬值（CSV）</a></footer>
@@ -95,8 +101,10 @@ article td{white-space:nowrap}
 <div class="print"><div class="blank">P3 5 GHz / P4 2.4 GHz</div><div class="blank">P3 2.4 GHz / P4 5 GHz</div><div class="blank">P3 5 GHz / P4 5 GHz</div></div>
 <details class="screen"><summary>Check your choices</summary>
 <p>Start at the right desk. The window seat limits the pair at −41.87 dBm. After the swap, that seat falls to −49.68 dBm there. Moving the router to the coffee table brings the weaker seat, now the desk, to −39.52 dBm. With both on 5 GHz, the right console wins at −46.07 dBm.</p>
+<p>Keep the router at the right side of the desk. At the window (P4), 2.4 GHz gives −41.87 dBm and 5 GHz gives −49.68 dBm. The 7.81 dB advantage at 2.4 GHz tells you about signal power. To compare speeds, test the same device at the window on both bands.</p>
 <p>Open one seat at a time in a browser with JavaScript enabled.</p>
 <ul><li><a href="wifi-lab/?lang=en#seat-2.4-3-4">Before the swap · window seat</a></li>
+<li><a href="wifi-lab/?lang=en#seat-5-3-4">Same router · window at 5 GHz</a></li>
 <li><a href="wifi-lab/?lang=en#seat-2.4-2-3">After the swap · desk</a></li></ul></details>
 <p class="small">Each seat is simulated separately at 16 dBm transmit power and 2.437 or 5.18 GHz. Interference, band steering, receiver sensitivity and speed are outside the model. Measure both seats before moving equipment.</p>
 <footer><a href="wifi-lab/guide-en.html#power-data">Model and full tables</a><a href="wifi-lab/router-seats.csv" download>Download 50 estimates (CSV)</a></footer>
@@ -121,14 +129,14 @@ article td{white-space:nowrap}
 <span id="pairStatus" role="status"></span>
 <input id="manualPair" type="text" readonly hidden>
 </div>
-<table><caption id="cap"></caption><thead><tr><th id="ap"></th><th>P3</th><th>P4</th><th id="low"></th></tr></thead><tbody id="live"></tbody></table>
+<table><caption id="cap"></caption><thead><tr><th id="ap"></th><th scope="col" id="deskBand">P3</th><th scope="col" id="chairBand">P4</th><th id="low"></th></tr></thead><tbody id="live"></tbody></table>
 <p id="hint" class="small"></p>
 </section>
 <h2 id="lesson"></h2>
 <ol id="steps"></ol>
 <section class="print"><table><caption id="dataTitle"></caption><thead><tr><th id="site"></th><th>P3 · 5</th><th>P4 · 5</th><th>P3 · 2.4</th><th>P4 · 2.4</th></tr></thead><tbody id="source"></tbody></table><p id="prompt"></p><div class="blank">P3 5 GHz　 /　 P4 2.4 GHz　</div><div class="blank">P3 2.4 GHz　 /　 P4 5 GHz　</div><div class="blank">P3 5 GHz　 /　 P4 5 GHz　</div></section>
 <div class="screen"><button id="paper"></button>
-<details><summary id="answer"></summary><p id="key"></p><p id="formula"></p></details></div>
+<details><summary id="answer"></summary><p class="fixed-band" lang="en">Keep the router at the right side of the desk. At the window (P4), 2.4 GHz gives −41.87 dBm and 5 GHz gives −49.68 dBm. The 7.81 dB advantage at 2.4 GHz tells you about signal power. To compare speeds, test the same device at the window on both bands.</p><p class="fixed-band" lang="zh-Hant">路由器固定在書桌右側。窗邊 P4 在 2.4 GHz 為 −41.87 dBm，5 GHz 為 −49.68 dBm。2.4 GHz 強了 7.81 dB，這只能比較訊號功率。想知道哪個頻段較快，請用同一台裝置在窗邊分別測速。</p><p id="key"></p><p id="formula"></p></details></div>
 <p class="small" id="limit"></p>
 <footer><a id="guide"></a><a href="wifi-lab/router-seats.csv" download id="csv"></a></footer>
 </div>
@@ -194,7 +202,10 @@ function draw(){
  const rows=names.map((name,i)=>{const a=data[i+x][0],b=data[i+y][1];return {i,name,a,b,min:Math.min(a,b),weak:a<=b?3:4}});
  const [win,next]=[...rows].sort((a,b)=>b.min-a.min);
  const gap=(win.min-next.min).toFixed(2),p=win.weak,q=7-p;
- const link=n=>'wifi-lab/?lang='+lang+'#seat-'+((n===3?x:y)?'2.4':'5')+'-'+win.i+'-'+n;
+ const band=n=>(n===3?x:y)?'2.4':'5';
+ const link=(n,site=win.i)=>'wifi-lab/?lang='+lang+'#seat-'+band(n)+'-'+site+'-'+n;
+ el('deskBand').textContent='P3 · '+band(3);
+ el('chairBand').textContent='P4 · '+band(4);
  el('open').href=link(p);el('other').href=link(q);
  el('language').href=zh?'#en':'#zh';el('language').lang=zh?'en':'zh-Hant';
  el('journal').href='journal.html?lang='+lang;
@@ -207,8 +218,8 @@ function draw(){
  best:win.name+'  ·  '+fmt(win.min)+' dBm',
  why:t('P'+p+' is weaker here. Its simulated signal beats the weaker reading at the '+next.name.toLowerCase()+' by '+gap+' dB.','這裡的較弱點是 P'+p+'，模擬收訊比第二名「'+next.name+'」的較弱點高 '+gap+' dB。'),
  open:t('Try P'+p+' in the room →','在房間裡試 P'+p+' →'),other:t('Compare P'+q,'對照 P'+q),
- cap:t('Simulated received power (dBm)','模擬接收功率（dBm）'),ap:t('Router','路由器'),low:t('Weaker','較弱值'),site:t('Router','路由器'),
- hint:t('A more negative reading is weaker. The underlined reading limits each row. Compare the last column. The room opens one device at a time.','越負表示越弱。每列底線標示較弱點，比較最後一欄，找出其中最大的值。房間每次開啟一台裝置。'),
+ cap:t('Open a reading in the room · GHz / dBm','點讀值進客廳核對 · GHz / dBm'),ap:t('Router','路由器'),low:t('Weaker','較弱值'),site:t('Router','路由器'),
+ hint:t('The more negative reading is weaker (bold). To compare 2.4 and 5 GHz, open one reading, go back, change just that seat’s band and open the same cell again. Keep the router in the same row even if the winner changes.','每列粗體是較弱的訊號，數值更負。要比較 2.4 和 5 GHz，先點一格看模擬，返回後只改那一席的頻段，再點同一格。即使推薦位置改了，也要用同一列。'),
  lesson:t('Two people, one decision','兩人一組，決定擺位'),
  paper:t('Print the exercise without answers','列印無答案練習單'),
  dataTitle:t('Bands in GHz · Simulated power in dBm','頻段以 GHz 表示，模擬功率單位為 dBm'),
@@ -221,7 +232,11 @@ function draw(){
  for(const [k,v] of Object.entries(words))el(k).textContent=v;
  document.title=words.title+' | Future Lab';
  el('steps').innerHTML=(zh?['一人負責書桌，另一人負責窗邊。先假設書桌用 5 GHz，窗邊用 2.4 GHz。各自預測要把路由器放哪裡。','逐列念出自己的讀值，每列保留較負的數字。哪一列保留下來的數字最大？','對調頻段，再把兩台都設成 5 GHz。哪個座位限制了結果？真要搬動路由器之前，你會先量什麼？']:['Take one seat each. Start with the desk on 5 GHz and the window on 2.4 GHz. Each person predicts a router location.','Read your values aloud, row by row. Keep the more negative reading in each row. Which row has the highest remaining value?','Swap bands, then try both on 5 GHz. Which seat limits the result each time? What would you measure before moving a real router?']).map(v=>'<li>'+v+'</li>').join('');
- el('live').innerHTML=rows.map(r=>'<tr class="'+(r===win?'mark':'')+'"><th scope="row">'+r.name+'</th>'+[r.a,r.b].map(v=>'<td>'+(v===r.min?'<strong>'+fmt(v)+'</strong>':fmt(v))+'</td>').join('')+'<td>'+fmt(r.min)+'</td></tr>').join('');
+ el('live').innerHTML=rows.map(r=>'<tr class="'+(r===win?'mark':'')+'"><th scope="row">'+r.name+'</th>'+[r.a,r.b].map((v,j)=>{
+   const n=3+j, reading=fmt(v);
+   const label=r.name+' · P'+n+' · '+band(n)+' GHz · '+reading+' dBm';
+   return '<td><a href="'+link(n,r.i)+'" aria-label="'+label+'">'+(v===r.min?'<strong>'+reading+'</strong>':reading)+'</a></td>';
+ }).join('')+'<td>'+fmt(r.min)+'</td></tr>').join('');
  el('source').innerHTML=names.map((v,i)=>'<tr><th>'+v+'</th>'+[...data[i],...data[i+5]].map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>').join('');
 }
 for(const menu of controls)menu.onchange=changed;
