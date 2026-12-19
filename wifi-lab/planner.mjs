@@ -236,7 +236,6 @@ function boot(){
  // Only these public classroom examples may initialize a plan from a link.
  // File contents and any edits always stay out of the URL.
  const startOpen=new URLSearchParams(location.search).get('mode')==='plan'
- const sample=startOpen&&/^#coverage-([ABC])$/.exec(location.hash)
  const example=startOpen&&new URLSearchParams(location.search).get('example')
  if(example==='bedroom-wall'||example==='bedroom-gap'){
   const gap=example==='bedroom-gap'
@@ -259,11 +258,89 @@ function boot(){
    }
    for(const field of [input,$('planFile')])field?.addEventListener('change',restore,{once:true})
   }
- }else if(sample){
-  $('planBand').value='1'
-  $('planWidth').value=8;$('planHeight').value=6
-  router=[{A:.9,B:.7,C:.6}[sample[1]],.5]
-  walls=[{a:[.5,0],b:[.5,1],kind:'concrete',mm:150}]
+ }else if(startOpen){
+  // Links opened in the same tab share this document. Only public presets
+  // belong in the fragment. Never put a working plan in history or storage.
+  const spots={A:.9,B:.7,C:.6}
+  const readSpot=()=>/^#coverage-([ABC])$/.exec(location.hash)?.[1]
+  const exercise=document.createElement('div')
+  exercise.id='coverageSpots'
+  const caption=document.createElement('p'),buttons=document.createElement('div')
+  const side=dialog.querySelector('.plan-side'),reading=$('planReading'),metrics=$('planMetrics')
+  const label=reading.previousElementSibling,report=document.createElement('div')
+  report.style.cssText='font-size:14px;line-height:1.45;margin-bottom:12px'
+  const value=document.createElement('div')
+  value.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;color:var(--ice)'
+  const guide=dialog.querySelector('.plan-head p')
+  buttons.className='plan-toolbar'
+  caption.style.cssText='font-size:14px;margin:10px 0 6px'
+  caption.dataset.zh='載入 5 GHz 起始圖，比較達到 −65 dBm 的取樣點數。'
+  caption.dataset.en='Load a 5 GHz layout and compare how many points reach −65 dBm.'
+  caption.textContent=tr(caption.dataset.zh,caption.dataset.en)
+  exercise.append(caption,buttons,report)
+  dialog.querySelector('.plan-main').prepend(exercise)
+  const layout=()=>JSON.stringify([fields(),$('planBand').value,router,probe,walls])
+  let active='',baseline=''
+  function load(spot,fromButton=false){
+   const hash=spot?'#coverage-'+spot:''
+   if(baseline&&(img||pending||$('planFile').files.length||layout()!==baseline)){
+    if(!window.confirm(tr('載入起始圖會取代目前的修改、牆面與底圖。要繼續嗎？','Loading this layout replaces your edits, walls and background. Continue?'))){
+     if(!fromButton){
+      try{history.replaceState(history.state,'',location.pathname+location.search+(active?'#coverage-'+active:''))}catch{
+       setStatus('目前規劃已保留，網址未同步。','Plan kept. The address could not be restored.')
+      }
+     }
+     return
+    }
+   }
+   if(fromButton&&location.hash!==hash){
+    try{history.pushState(null,'',hash)}catch{
+     setStatus('無法切換網址，保留目前規劃。','Cannot change the address. Plan kept.')
+     return
+    }
+   }
+   changed();imageRequest++;img=null;$('planFile').value='';clearRanking()
+   $('planBand').value=spot?'1':'0'
+   $('planWidth').value=8;$('planHeight').value=6
+   router=[spots[spot]??.25,.5];probe=[.8,.5]
+   walls=spot?[{a:[.5,0],b:[.5,1],kind:'concrete',mm:150}]:[]
+   // The next draw runs on an animation frame. Don't show the previous
+   // measurements beside the new position for that frame.
+   reading.textContent='—';metrics.textContent=''
+   active=spot;baseline=layout()
+   exercise.hidden=!spot
+   guide.hidden=!!spot
+   if(spot&&!report.contains(reading)){
+    value.append(label,reading)
+    report.append(value,metrics)
+   }else if(!spot&&report.contains(reading))side.prepend(label,reading,metrics)
+   markPosition()
+   if(!dialog.open)dialog.showModal()
+   dialog.scrollTop=0
+   size();choose('router')
+  }
+  for(const [id,zh,en] of [['A','靠右牆','Right'],['B','往中間','Inward'],['C','近隔牆','Partition']]){
+   const b=document.createElement('button')
+   b.type='button';b.dataset.spot=id
+   b.dataset.zh=id+' · '+zh;b.dataset.en=id+' · '+en
+   b.textContent=tr(b.dataset.zh,b.dataset.en)
+   b.onclick=()=>load(id,true)
+   buttons.append(b)
+  }
+  function markPosition(){
+   if(!active)return
+   const matching=!img&&layout()===baseline
+   for(const b of buttons.children)b.setAttribute('aria-pressed',String(matching&&b.dataset.spot===active))
+  }
+  // A manual edit, a file import or a reset can leave every preset.
+  new MutationObserver(markPosition).observe(metrics,{childList:true})
+  load(readSpot()||'')
+  window.addEventListener('hashchange',event=>{
+   if(event.newURL!==location.href)return
+   const spot=readSpot()
+   if(spot||(!location.hash&&active))load(spot||'')
+  })
+  return
  }
  size();draw()
  if(startOpen)$('planOpen').click()
