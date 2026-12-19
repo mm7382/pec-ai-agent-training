@@ -1,9 +1,9 @@
 # Can one Wi-Fi reading locate the router?
 ## 只看一次收訊，猜得出路由器放哪裡嗎？
 
-A laptop reads **−46.5 dBm**. The TV console predicts −46.1 and the coffee table −46.6. Is the closer match enough to tell? Try the first card before looking at the answer.
+A laptop reads **−46.5 dBm**. The TV console predicts −46.1 and the coffee table −46.6. Is the closer match enough to tell? Make a guess, then try the same two locations at a different seat.
 
-筆電顯示 **−46.5 dBm**。電視櫃右側預測 −46.1，茶几預測 −46.6。比較接近就能確定嗎？先猜再翻開第一題。
+筆電顯示 **−46.5 dBm**。電視櫃右側預測 −46.1，茶几預測 −46.6。比較接近就能確定嗎？先猜一次，再換個座位比較相同的兩個位置。
 
 **Rule · 規則**  Each card uses one simulated seat. Allow **±1.0 dB** around each displayed prediction, including the endpoints. Which predictions could explain the reading? Choose **A / B / both / neither**. Use the one-decimal numbers on the card.
 
@@ -11,101 +11,119 @@ A laptop reads **−46.5 dBm**. The TV console predicts −46.1 and the coffee t
 
 [Try the room](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en) · [直接操作客廳](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant) · [Anki download / 下載題卡](#anki)
 
+## Questions
+
+Write down your six choices. To check a prediction, open A or B in the simulator and compare the signal at the seat named on the card. Use [the answer key](#answers) after card 06.
+
+先寫下六題各自的選擇。點各題下方的 A 或 B，進入模擬客廳核對指定座位的收訊。做完第六題再看[解答](#answers)。
+
 ### 01  ·  5 GHz  ·  P3  ·  −46.5 dBm
 
 A  Right console / 電視櫃右  −46.1 dBm  
 B  Coffee table / 茶几  −46.6 dBm
 
-<details>
-<summary>Check / 揭曉</summary>
-
-**Both / 兩者皆可  ·  |ΔA| = 0.4 dB  ·  |ΔB| = 0.1 dB**
-
-The nearer prediction is B, but A also fits. Try P1 next. / B 較接近，但 A 也符合。下一題改看 P1。
-
 [A · EN](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en#seat-5-1-3) · [A · 繁中](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant#seat-5-1-3) · [B · EN](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en#seat-5-2-3) · [B · 繁中](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant#seat-5-2-3)
-
-</details>
 
 ### 02  ·  5 GHz  ·  P1  ·  −34.0 dBm
 
 A  Right console / 電視櫃右  −41.4 dBm  
 B  Coffee table / 茶几  −33.6 dBm
 
-<details>
-<summary>Check / 揭曉</summary>
-
-**B only / 只有 B  ·  |ΔA| = 7.4 dB  ·  |ΔB| = 0.4 dB**
-
-At P1 these two predictions are 7.8 dB apart. / P1 的兩個預測相差 7.8 dB，可以分辨。
-
 [A · EN](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en#seat-5-1-1) · [A · 繁中](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant#seat-5-1-1) · [B · EN](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en#seat-5-2-1) · [B · 繁中](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant#seat-5-2-1)
-
-</details>
 
 ### 03  ·  5 GHz  ·  P2  ·  −39.2 dBm
 
 A  Left console / 電視櫃左  −40.5 dBm  
 B  Right console / 電視櫃右  −40.1 dBm
 
-<details>
-<summary>Check / 揭曉</summary>
-
-**B only / 只有 B  ·  |ΔA| = 1.3 dB  ·  |ΔB| = 0.9 dB**
-
-B fits by 0.1 dB inside the limit. / B 的誤差比上限少 0.1 dB。
-
 [A · EN](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en#seat-5-0-2) · [A · 繁中](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant#seat-5-0-2) · [B · EN](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en#seat-5-1-2) · [B · 繁中](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant#seat-5-1-2)
-
-</details>
 
 ### 04  ·  2.4 GHz  ·  P5  ·  −30.6 dBm
 
 A  Right console / 電視櫃右  −30.3 dBm  
 B  Bookcase / 書櫃頂  −30.1 dBm
 
-<details>
-<summary>Check / 揭曉</summary>
-
-**Both / 兩者皆可  ·  |ΔA| = 0.3 dB  ·  |ΔB| = 0.5 dB**
-
-These readings overlap. Would P4 help? / 兩者範圍重疊，換到 P4 有用嗎？
-
 [A · EN](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en#seat-2.4-1-5) · [A · 繁中](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant#seat-2.4-1-5) · [B · EN](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en#seat-2.4-4-5) · [B · 繁中](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant#seat-2.4-4-5)
-
-</details>
 
 ### 05  ·  2.4 GHz  ·  P4  ·  −36.3 dBm
 
 A  Right console / 電視櫃右  −35.3 dBm  
 B  Bookcase / 書櫃頂  −45.0 dBm
 
-<details>
-<summary>Check / 揭曉</summary>
-
-**A only / 只有 A  ·  |ΔA| = 1.0 dB  ·  |ΔB| = 8.7 dB**
-
-A is exactly on the boundary. / A 剛好在允許範圍的邊界。
-
 [A · EN](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en#seat-2.4-1-4) · [A · 繁中](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant#seat-2.4-1-4) · [B · EN](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en#seat-2.4-4-4) · [B · 繁中](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant#seat-2.4-4-4)
-
-</details>
 
 ### 06  ·  2.4 GHz  ·  P3  ·  −28.0 dBm
 
 A  Coffee table / 茶几  −39.5 dBm  
 B  Right desk / 書桌右  −17.2 dBm
 
+[A · EN](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en#seat-2.4-2-3) · [A · 繁中](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant#seat-2.4-2-3) · [B · EN](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en#seat-2.4-3-3) · [B · 繁中](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant#seat-2.4-3-3)
+
+---
+
+**Before you check / 對答案前**
+
+Which pair of seats would you show someone who thinks the closest prediction always wins? Explain your choice using the two errors on each card.
+
+如果同學堅持「最接近的就一定是答案」，你會請他比較哪兩個座位？用每題 A、B 的誤差說明理由。
+
+## Answers
+
 <details>
-<summary>Check / 揭曉</summary>
+<summary>01 · P3 · −46.5 dBm · Check / 揭曉</summary>
+
+**Both / 兩者皆可  ·  |ΔA| = 0.4 dB  ·  |ΔB| = 0.1 dB**
+
+The nearer prediction is B, but A also fits. Try P1 next. / B 較接近，但 A 也符合。下一題改看 P1。
+
+</details>
+
+<details>
+<summary>02 · P1 · −34.0 dBm · Check / 揭曉</summary>
+
+**B only / 只有 B  ·  |ΔA| = 7.4 dB  ·  |ΔB| = 0.4 dB**
+
+At P1 these two predictions are 7.8 dB apart. / P1 的兩個預測相差 7.8 dB，可以分辨。
+
+</details>
+
+<details>
+<summary>03 · P2 · −39.2 dBm · Check / 揭曉</summary>
+
+**B only / 只有 B  ·  |ΔA| = 1.3 dB  ·  |ΔB| = 0.9 dB**
+
+B fits by 0.1 dB inside the limit. / B 的誤差比上限少 0.1 dB。
+
+</details>
+
+<details>
+<summary>04 · P5 · −30.6 dBm · Check / 揭曉</summary>
+
+**Both / 兩者皆可  ·  |ΔA| = 0.3 dB  ·  |ΔB| = 0.5 dB**
+
+These readings overlap. Would P4 help? / 兩者範圍重疊，換到 P4 有用嗎？
+
+</details>
+
+<details>
+<summary>05 · P4 · −36.3 dBm · Check / 揭曉</summary>
+
+**A only / 只有 A  ·  |ΔA| = 1.0 dB  ·  |ΔB| = 8.7 dB**
+
+A is exactly on the boundary. / A 剛好在允許範圍的邊界。
+
+</details>
+
+<details>
+<summary>06 · P3 · −28.0 dBm · Check / 揭曉</summary>
 
 **Neither / 兩者皆不符  ·  |ΔA| = 11.5 dB  ·  |ΔB| = 10.8 dB**
 
 Check the band, the seat and the candidate list before choosing. / 先核對頻段、座位和候選位置，別硬選一個。
 
-[A · EN](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en#seat-2.4-2-3) · [A · 繁中](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant#seat-2.4-2-3) · [B · EN](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en#seat-2.4-3-3) · [B · 繁中](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant#seat-2.4-3-3)
-
 </details>
+
+[Back to all six questions / 回到六題](#questions)
 
 ## Anki
 
