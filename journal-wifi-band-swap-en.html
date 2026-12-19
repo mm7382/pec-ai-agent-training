@@ -38,6 +38,10 @@ details{margin:1em 0}li{margin:.6em 0}.print{display:none}code{white-space:nowra
 article td{white-space:nowrap}
 @media(max-width:380px){article td,article th{font-size:11px;padding:8px 2px}}
 
+.handoff{margin-top:12px;font-size:.93rem}
+.handoff button{font-size:inherit;color:#075c57;max-width:100%}
+#pairStatus{display:block;color:#285650}
+#manualPair{width:100%;font:inherit;margin-top:6px;padding:8px}
 .return-link{display:none}
 @media print{
   .return-link{break-inside:avoid;margin-top:3mm;align-items:center;gap:3mm;font:10pt/1.4 system-ui,sans-serif}
@@ -112,6 +116,11 @@ article td{white-space:nowrap}
 <div class="result">
 <div aria-live="polite" aria-atomic="true"><h2 id="best"></h2><p id="why"></p></div>
 <div class="links"><a class="go" id="open"></a><a id="other"></a></div></div>
+<div class="handoff">
+<button type="button" id="copyPair"></button>
+<span id="pairStatus" role="status"></span>
+<input id="manualPair" type="text" readonly hidden>
+</div>
 <table><caption id="cap"></caption><thead><tr><th id="ap"></th><th>P3</th><th>P4</th><th id="low"></th></tr></thead><tbody id="live"></tbody></table>
 <p id="hint" class="small"></p>
 </section>
@@ -135,9 +144,48 @@ article td{white-space:nowrap}
 <script>
 const data=[[-49.172362, -38.106955], [-46.067502, -42.547686], [-46.600801, -34.883005], [-23.745087, -49.67516], [-37.501903, -52.854712], [-42.162452, -30.910028], [-39.124112, -35.268489], [-39.524926, -27.677059], [-17.193972, -41.866158], [-30.475479, -45.045153]];
 const el=id=>document.getElementById(id),fmt=x=>x.toFixed(2).replace('-','−');
+// Only the two public, simulated band choices, in P3 then P4 order.
+const controls=[el('desk'),el('chair')];
+const bandString=()=>controls.map(c=>c.value==='0'?'5':'2.4').join('-');
+const pairURL=()=>new URL('journal-wifi-band-swap-en.html?bands='+bandString()+(location.hash==='#zh'?'#zh':''),location.href).href;
+let revision=0,invalid=false;
+function restorePair(){
+ const presets=new URLSearchParams(location.search).getAll('bands');
+ const valid=presets.length===1 && /^(5|2[.]4)-(5|2[.]4)$/.test(presets[0]);
+ invalid=presets.length>0 && !valid;
+ (valid?presets[0]:'5-2.4').split('-').forEach((v,i)=>controls[i].value=v==='5'?'0':'5');
+ draw();
+}
+function changed(){
+ invalid=false;
+ // Keep the address bar usable for bookmarks. Never copy incoming campaign parameters.
+ try{
+  const url=new URL(location.href);
+  url.searchParams.set('bands',bandString());
+  history.replaceState(history.state,'',url.href);
+ }catch{}
+ draw();
+}
+el('copyPair').onclick=async()=>{
+ const n=++revision,zh=location.hash==='#zh',link=pairURL(),manual=el('manualPair');
+ manual.hidden=true;manual.value='';el('pairStatus').textContent='';
+ try{
+  await navigator.clipboard.writeText(link);
+  if(n===revision)el('pairStatus').textContent=zh?'已複製兩個座位的頻段連結。':'Link copied for both seats.';
+ }catch{
+  if(n!==revision)return;
+  el('pairStatus').textContent=zh?'請手動複製下方連結。':'Copy the link below.';
+  manual.value=link;manual.hidden=false;manual.select();
+ }
+};
 function draw(){
  const zh=location.hash==='#zh', t=(a,b)=>zh?b:a, lang=t('en','zh-Hant');
  document.documentElement.lang=lang;
+ revision++;
+ el('manualPair').hidden=true;el('manualPair').value='';
+ el('manualPair').setAttribute('aria-label',t('Link for both seats','兩個座位的頻段連結'));
+ el('copyPair').textContent=t('Copy link with both bands','複製兩個座位的頻段連結');
+ el('pairStatus').textContent=invalid?t('Invalid band pair. Check both menus.','網址的頻段組合無效，請確認兩個選單。'):'';
  // A same-document #zh becomes a PDF bookmark in Chromium. Link out even on a reprint.
  const printZh=document.querySelector('.return-zh a');
  printZh.href='https://mm7382.github.io/pec-ai-agent-training/journal-wifi-band-swap-en.html'+(location.search==='?lang=zh-Hant'?'':'?lang=zh-Hant')+'#zh';
@@ -176,10 +224,10 @@ function draw(){
  el('live').innerHTML=rows.map(r=>'<tr class="'+(r===win?'mark':'')+'"><th scope="row">'+r.name+'</th>'+[r.a,r.b].map(v=>'<td>'+(v===r.min?'<strong>'+fmt(v)+'</strong>':fmt(v))+'</td>').join('')+'<td>'+fmt(r.min)+'</td></tr>').join('');
  el('source').innerHTML=names.map((v,i)=>'<tr><th>'+v+'</th>'+[...data[i],...data[i+5]].map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>').join('');
 }
-for(const id of ['desk','chair'])el(id).onchange=draw;
-el('swap').onclick=()=>{const v=el('desk').value;el('desk').value=el('chair').value;el('chair').value=v;draw()};
+for(const menu of controls)menu.onchange=changed;
+el('swap').onclick=()=>{const v=el('desk').value;el('desk').value=el('chair').value;el('chair').value=v;changed()};
 el('paper').onclick=()=>window.print();
-addEventListener('hashchange',draw);addEventListener('pageshow',()=>setTimeout(draw,0));addEventListener('popstate',()=>setTimeout(draw,0));draw()
+addEventListener('hashchange',draw);addEventListener('pageshow',restorePair);addEventListener('popstate',()=>setTimeout(restorePair,0));restorePair();
 el('zh').remove();el('en').remove();el('interactive').hidden=false;
 </script>
 </body></html>
