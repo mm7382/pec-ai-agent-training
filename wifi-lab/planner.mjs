@@ -237,7 +237,29 @@ function boot(){
  // File contents and any edits always stay out of the URL.
  const startOpen=new URLSearchParams(location.search).get('mode')==='plan'
  const sample=startOpen&&/^#coverage-([ABC])$/.exec(location.hash)
- if(sample){
+ const example=startOpen&&new URLSearchParams(location.search).get('example')
+ if(example==='bedroom-wall'||example==='bedroom-gap'){
+  const gap=example==='bedroom-gap'
+  $('planBand').value='1'
+  $('planWidth').value=10;$('planHeight').value=6
+  router=gap?[.44,.7]:[.37,.25]
+  probe=[.85,.25]
+  // At x=5 m, the 1.2 m doorway runs from y=3.6 m to y=4.8 m.
+  walls=[{a:[.5,0],b:[.5,.6],kind:'concrete',mm:150},
+         {a:[.5,.8],b:[.5,1],kind:'concrete',mm:150}]
+  const hint=dialog.querySelector('.plan-head p')
+  if(hint){
+   const text=hint.dataset.zh??hint.textContent,label=hint.dataset.en
+   const zh=(gap?'B · 門邊':'A · 正對牆面')+' 起始圖。左邊是客廳，右邊是臥室。先看收訊裝置（Rx）的估算值，再移動路由器。'
+   const english=(gap?'B · By the doorway':'A · Facing the wall')+'. Start with the living room on the left and bedroom on the right. Check the receiver (Rx) estimate before moving the router.'
+   hint.dataset.zh=zh;hint.dataset.en=english;hint.textContent=tr(zh,english)
+   // Restore normal guidance when a different plan or background is loaded.
+   const restore=()=>{
+    hint.dataset.zh=text;hint.dataset.en=label;hint.textContent=tr(text,label)
+   }
+   for(const field of [input,$('planFile')])field?.addEventListener('change',restore,{once:true})
+  }
+ }else if(sample){
   $('planBand').value='1'
   $('planWidth').value=8;$('planHeight').value=6
   router=[{A:.9,B:.7,C:.6}[sample[1]],.5]

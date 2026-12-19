@@ -30,6 +30,9 @@ Project the saved results without running code. One team protects the weakest se
 If prompted, choose **Python (Pyodide)**. Click the notebook title inside the page, then **Run → Run All Cells**. In the second code cell, change `[3, 5]` to `[3, 4]` and press **Ctrl+Enter**.  
 若跳出核心選單，選 **Python (Pyodide)**。點一下內文標題，再選 **Run → Run All Cells**。把第二格程式的 `[3, 5]` 改成 `[3, 4]`，按 **Ctrl+Enter**，看看第一名換了沒。
 
+[Weak Wi-Fi in the bedroom? Compare two router spots](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#bedroom) · [臥室收訊弱，路由器該對著牆還是門口？](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#bedroom)  
+Try the two-room simulation before drawing your own plan. 先用雙房範例測試，無須提供住家平面圖。
+
 **[Plan your own Wi-Fi room / 自訂 Wi-Fi 平面規劃](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en&mode=plan)** — Upload a floor-plan image locally, trace walls, compare 2.4/5 GHz direct-path estimates, test router spots and export planning data. [繁中規劃模式](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant&mode=plan)。教學估算，需以現場量測確認。
 
 **[Five free hands-on labs for curious minds](https://mm7382.github.io/pec-ai-agent-training/field-lab-en.html) · [五個未來實驗](https://mm7382.github.io/pec-ai-agent-training/field-lab.html)** — engineering challenges, AI observations and interactive fiction, with a printable discussion guide for educators and direct links for editors.

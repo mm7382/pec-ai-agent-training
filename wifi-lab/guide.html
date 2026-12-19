@@ -139,7 +139,7 @@
 (() => {
   const link = document.querySelector('header nav a[lang]');
   const guide = link.getAttribute('href');
-  const sections = new Set(['#record', '#seats', '#power-data', '#vote', '#offline', '#classroom', '#embed', '#moodle']);
+  const sections = new Set(['#bedroom', '#record', '#seats', '#power-data', '#vote', '#offline', '#classroom', '#embed', '#moodle']);
   function syncLanguageLink() {
     link.setAttribute('href', guide + (sections.has(location.hash) ? location.hash : ''));
   }
@@ -148,6 +148,10 @@
   window.addEventListener('pageshow', syncLanguageLink);
 })();
 </script><main><div class="hero"><h1>Wi-Fi 路由器放哪裡最好？</h1><p class="intro">先搬一搬，再決定是否需要添購設備。從虛擬客廳觀察距離、障礙物與頻段如何影響估算收訊，再到真實空間測試。</p><div class="actions"><a class="btn primary" href="./?lang=zh-Hant">免費開啟 Wi-Fi 互動實驗室</a><button class="btn" type="button" onclick="window.print()">列印實驗紀錄</button><a class="btn" href="#classroom">課堂使用</a></div><figure><img src="cover.webp" alt="Wi-Fi 互動客廳與訊號視覺化" width="960" height="409"><figcaption>Wi-Fi 互動實驗室：移動路由器、接收裝置和家具，比較估算訊號。</figcaption></figure></div><section><h2>先掌握三個擺位原則</h2><p>找出兩三個有電源、能連接數據機的位置。可以先試靠近常用裝置的開放式層架，而不是藏在家具後面或遠離使用處。多個房間可先比較中央位置，但也要考慮隔間及建材。<a href="https://support.google.com/googlehome/answer/7183150?hl=zh-Hant">Google 的 Wi-Fi 設備擺放指南</a>提供相關說明。</p><ol><li><strong>縮短距離：</strong>比較原位置與較靠近使用處的位置。</li><li><strong>減少障礙：</strong>試著減少路由器與裝置之間的牆面及大件物品。</li><li><strong>試試兩個頻段：</strong>2.4 GHz 通常傳得較遠，穿越牆面能力較好；5 GHz 在較短距離可能提供更高容量。實際表現仍受裝置、頻道與壅塞影響。<a href="https://www.intel.com/content/www/us/en/products/docs/wireless/2-4-vs-5ghz.html">Intel 的頻段說明</a>。</li></ol></section>
+<section id="bedroom"><h2>客廳 Wi-Fi 很好，為什麼臥室收訊弱？</h2>
+<p>路由器放 A，離臥室的接收器較近。放 B，距離稍遠，卻靠近敞開的門口。猜猜哪裡收訊比較強？兩個連結會分別在新分頁開啟同一張 10 × 6 公尺的 5 GHz 範例平面圖，免登入，也不用提供住家圖。</p>
+<div class="actions"><a class="btn" target="_blank" rel="noopener" href="./?lang=zh-Hant&amp;mode=plan&amp;example=bedroom-wall">A · 正對牆面（4.80 公尺）</a><a class="btn" target="_blank" rel="noopener" href="./?lang=zh-Hant&amp;mode=plan&amp;example=bedroom-gap">B · 門邊（4.91 公尺）</a></div>
+<details><summary>對照兩個位置的估算值</summary><p>A 的直達路徑穿過 150 毫米厚的混凝土牆，估算為 −63.7 dBm。B 的直達路徑穿過門口，估算為 −44.6 dBm。數值越接近零，訊號越強。把兩頁都切到 2.4 GHz，差距會縮小嗎？模型未計反射、繞射與干擾，選位前仍需在兩個房間實測。</p></details></section>
 <section><h2>五分鐘虛擬實驗</h2><ol class="steps"><li><strong>從原始客廳開始。</strong>開啟實驗室，保持筆電和家具不動，選 2.4 GHz，記下估算 dBm。</li><li><strong>先預測再移動。</strong>猜測哪個位置收訊較好，把路由器移過去，再記下新數值。</li><li><strong>只改變頻段。</strong>不移動其他物件，切換到 5 GHz，比較估算數值和熱圖。</li><li><strong>只改變一種材質。</strong>選取家具或牆面材質，固定其他條件，觀察估算收訊與傳播路徑。</li><li><strong>比較候選擺位。</strong>使用「找路由器最佳位置」功能，看看建議是否符合自己的預測。</li></ol><a class="btn primary" href="./?lang=zh-Hant">立即動手實驗</a></section>
 <section id="record"><h2>四步收訊實驗</h2><p class="note"><a lang="en" hreflang="en" href="guide-en.html#record" target="_blank" rel="noopener noreferrer">English worksheet (new tab)</a></p><p>先猜範例客廳哪裡收訊較好。另開實驗室，確認頻段為 2.4 GHz，固定筆電與家具，按順序記錄筆電收訊。</p>
 <a class="btn primary" href="./?lang=zh-Hant#seat-2.4-0-3" target="_blank" rel="noopener">另開 2.4 GHz 實驗室 ↗</a>
