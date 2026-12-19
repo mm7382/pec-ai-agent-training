@@ -221,6 +221,9 @@
   // gate in anonymous frames without guessing a source or probing the parent.
   const needsVisibility = window.self !== window.top
     && (!document.referrer || httpOrigin(document.referrer) === "https://kagi.com");
+  // A background tab may navigate away before it was ever displayed.
+  // Require both a visible document and the existing frame check for this visit.
+  let wasVisible = document.visibilityState === "visible";
   let shown = !needsVisibility;
   let visibilityObserver;
   function markShown() {
@@ -250,7 +253,7 @@
   watchDeck();
 
   function flush() {
-    if (state.sent || !shown) return;
+    if (state.sent || !shown || !wasVisible) return;
     try {
       // A frame may be denied access to the local exclusion setting.
       if (!canTrack()) return;
@@ -269,7 +272,8 @@
   function resetForRestoredPage() {
     restored = true;
     watchDeck();
-    state.activeStartedAt = Date.now();
+    wasVisible = document.visibilityState === "visible";
+    state.activeStartedAt = wasVisible ? Date.now() : null;
     state.activeMilliseconds = 0;
     state.maxScrollDepth = 0;
     state.outboundClicks = 0;
@@ -302,8 +306,9 @@
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") {
       updateActiveTime();
-    } else if (state.activeStartedAt === null) {
-      state.activeStartedAt = Date.now();
+    } else if (document.visibilityState === "visible") {
+      wasVisible = true;
+      if (state.activeStartedAt === null) state.activeStartedAt = Date.now();
     }
   });
   document.addEventListener("click", (event) => {
