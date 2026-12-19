@@ -93,6 +93,10 @@ function recommendation(p){
  return '<strong>'+where+' · '+label+' '+number(p.start)+' → '+number(p.value)+' dBm'+delta+'</strong><small>'+tr('筆電固定在','Laptop stays on ')+locationOf(points[1])+' · '+detail+' · '+p.count+tr(' 個候選點含現址',' candidates incl. current')+'</small>'+rank
 }
 function panel(){
+ // Changing a material redraws the controls and may reorder the ranking.
+ const focused=document.activeElement
+ const group=focused?.closest('#material, #results, #underSamples')
+ const kind=group&&focused.dataset.kind
  $('locations').innerHTML='<b>Tx '+tr('路由器','Router')+' · '+locationOf(points[0])+'</b><b>Rx '+tr('筆電','Laptop')+' · '+locationOf(points[1])+'</b>'
  const o=selected,hit=interaction(report,o),v=hit?.value,k=o.kind
  const options=[10,1,2,5,6,3,7,0,4,11,12,13,14,15,16,8,9].map(i=>'<option value="'+i+'">'+name(items[i])+(i>=8&&i<10?' '+(i-7):'')+'</option>').join('')
@@ -130,6 +134,10 @@ function panel(){
  const slots=o===wall?['brick','glass','wood','metal']:['wood','glass','metal']
  $('underSamples').innerHTML=!rows?'':slots.map(m=>rows.find(r=>r.kind===m)).filter(Boolean).map(r=>'<button data-kind="'+r.kind+'" aria-pressed="'+(k===r.kind)+'">'+labels(r.kind)+'<small>'+number(r.db)+' dBm</small></button>').join('')
  $('results').innerHTML=result
+ if(kind&&!focused.isConnected){
+  const next=[...group.querySelectorAll('button')].find(b=>b.dataset.kind===kind)
+  next?.focus({preventScroll:true})
+ }
  $('interpret').innerHTML=reason
  let details=pair(name(o)+' / '+labels(k)+(o.mm&&k!=='none'?' · '+o.mm+' mm':''),freq(band)+' GHz')
  if(!o.mm||k==='none')details+='<p>'+tr(k==='none'?'沒有隔間。':'厚度或電性資料不足，未建模，收訊計算略過。',k==='none'?'No partition.':'Missing properties. Not modeled in the link budget.')+'</p>'
@@ -810,7 +818,6 @@ function wire(){
   if(d&&!relocate(selected,selected.dx+d[0],selected.dz+d[1])){$('nudge').querySelector('p').textContent=tr('位置受阻，換個方向試試。','Blocked. Try another direction.')}
  }
  $('goal').onchange=()=>{invalidate();update()}
- $('home').onclick=()=>{resetDemo();preset(0)}
  $('best').onclick=()=>{$('panel').classList.remove('open');proposal=optimize(...points,band,mat,$('goal').selectedIndex);update();showPlacement()}
  $('dismiss').onclick=()=>{proposal=null;update();showReading()}
  $('accept').onclick=()=>{backup=points;points=[proposal.tx,proposal.rx];proposal=null;heatDirty=true;update();showReading()}
@@ -952,12 +959,20 @@ function resetDemo(){
 function watchExamples(){
  const title=document.querySelector('#intro h1')
  const intro=[title,title.nextElementSibling].map(node=>({node,zh:node.textContent,en:node.dataset.en}))
- let active=false
+ // Keep the last recognized lesson even if an unrelated anchor is visited.
+ const home=$('home'),resetLabel=[home.getAttribute('aria-label'),home.dataset.label]
+ let active=''
+ home.onclick=()=>{
+  if(active)openExample(active,false)
+  else{resetDemo();preset(0)}
+ }
  function openExample(hash,initial){
   if(!hash&&!active)return
   const seat=seatExample.exec(hash),sofa=sofaExample.exec(hash)
   if(!seat&&!sofa&&hash!=='#target-room'&&hash!=='')return
-  active=Boolean(hash)
+  active=hash
+  home.dataset.zhLabel=active?'重設至本題起點':resetLabel[0]
+  home.dataset.label=active?'Reset to the start of this experiment':resetLabel[1]
   if(!initial){
    resetDemo()
    for(const {node,zh,en} of intro){node.textContent=zh;node.dataset.en=en;delete node.dataset.zh}
