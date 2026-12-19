@@ -877,9 +877,14 @@ function loadSofaExample(match){
 // The shared URL carries no sender state. Score a fixed example once,
 // before the visitor can move anything. The live room remains editable.
 let translatePick
+// The exercise survives removal of campaign tags. Never recreate those tags.
+// Older shared links used the two tags alone to open this exercise.
+function isChallenge(query){
+ if(query.has('mode'))return query.get('mode')==='challenge'
+ return query.get('utm_source')==='wifi_challenge'&&query.get('utm_medium')==='share'
+}
 function offerPick(){
- const query=new URLSearchParams(location.search)
- if(location.hash||query.get('utm_source')!=='wifi_challenge'||query.get('utm_medium')!=='share')return
+ if(location.hash||!isChallenge(new URLSearchParams(location.search)))return
  const room=optimize(...defaults(),1,1,2).candidates
  const laptop=optimize(...defaults(),1,1,0).candidates
  const sites=['Right desk','Right console']
@@ -986,7 +991,7 @@ function watchExamples(){
  // document, including the translated copy and the previous room settings.
  openExample(location.hash,true)
  const params=new URLSearchParams(location.search)
- if(params.get('mode')==='plan'||params.get('utm_source')==='wifi_challenge')return
+ if(params.get('mode')==='plan'||(isChallenge(params)&&!location.hash))return
  window.addEventListener('hashchange',event=>{
   if(event.newURL===location.href)openExample(location.hash,false)
  })
