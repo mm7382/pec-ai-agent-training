@@ -21,9 +21,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #c8581c;outline-offset:2p
 .row{gap:4px;padding:.5em 0;border-bottom:1px solid #dedaCE;font-size:.95rem;font-variant-numeric:tabular-nums}.row strong{white-space:nowrap}
 #lead{display:block;font-weight:750;font-size:1.2rem;padding:10px 0 2px}.launch{display:block;text-decoration:none;text-align:center;background:#ffbf63;color:#142f32;border:none;margin-top:14px;padding:14px}
 .starts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.starts .launch{padding:13px 5px;font-size:.94rem}.starts .launch:last-child{background:#135952;color:#fff}
+#resume{display:block;margin-top:12px;text-align:center}#resume a{color:#135952;text-underline-offset:3px}
 article{max-width:730px;margin:20px auto}details{border-block:1px solid #cccac1;padding:12px 0}summary{cursor:pointer;font-weight:650}pre{background:#e9e9df;overflow:auto;font-size:.85em;padding:12px}
 @media(max-width:760px){.lab{grid-template-columns:1fr}.plan{padding:10px 14px}svg{max-width:320px;margin:auto}.panel{padding:12px 14px}body{font-size:16px}.controls button{padding:8px 4px}nav{padding:9px 0}h1{font-size:1.85rem;margin-top:.45em}main>p{margin-bottom:12px}.row{font-size:.9rem}}
-@media print{nav,.launch,footer,button{display:none}body{background:white}.plan{print-color-adjust:exact}.lab{grid-template-columns:1.1fr 1fr;break-inside:avoid}details{display:none}}
+@media print{#resume,nav,.launch,footer,button{display:none}body{background:white}.plan{print-color-adjust:exact}.lab{grid-template-columns:1.1fr 1fr;break-inside:avoid}details{display:none}}
 </style>
 <script defer src="./assets/site-analytics.js"></script>
 </head><body><main>
@@ -31,6 +32,7 @@ article{max-width:730px;margin:20px auto}details{border-block:1px solid #cccac1;
 <h1><span lang="en">Can moving a Wi-Fi router closer make the signal weaker?</span><span lang="zh-Hant">路由器離你更近，Wi-Fi 訊號反而更弱？</span></h1>
 <p lang="en">You’re on the sofa. The desk is 31 cm closer, but a brick wall blocks its path. Tap Open to take the wall away.</p>
 <p lang="zh-Hant">坐在沙發上，書桌上的路由器比電視櫃上的近了 31 公分，中間卻隔著一道磚牆。固定兩個擺位，試試把隔間拿掉。</p>
+<noscript><p>Without JavaScript this example shows only the 5 GHz brick wall. 停用 JavaScript 時，僅顯示 5 GHz 磚牆範例。</p></noscript>
 <section class="lab">
 <figure class="plan">
 <svg viewBox="0 0 480 330" role="img" aria-labelledby="desc">
@@ -71,6 +73,7 @@ article{max-width:730px;margin:20px auto}details{border-block:1px solid #cccac1;
 <a class="launch" id="launch" href="wifi-lab/?lang=en#sofa-A-brick-1"><span lang="en">Try A in the lab →</span><span lang="zh-Hant">從 A 開始模擬 →</span></a>
 <a class="launch" id="launchB" href="wifi-lab/?lang=en#sofa-B-brick-1"><span lang="en">Try B in the lab →</span><span lang="zh-Hant">從 B 開始模擬 →</span></a>
 </div>
+<small id="resume" hidden><a id="caseLink"><span lang="en">Link to this comparison</span><span lang="zh-Hant">這組比較的連結</span></a></small>
 </div></section>
 <article>
 <div lang="en">
@@ -108,11 +111,23 @@ for (const kind of ['brick','none','concrete']) {
 const rows={"brick":[[-38.04,-34.72,3.32,4.18],[-45.04,-41.37,3.67,4.59]],"none":[[-33.83,-34.7,0.88,0],[-40.41,-41.35,0.94,0]],"concrete":[[-44.62,-34.74,9.88,10.73],[-58.71,-41.38,17.33,18.19]]}
 let wall='brick',band=1
 const $=id=>document.getElementById(id)
-function render(){
- const zh=location.hash==='#zh'
+// Six public comparisons only. Old #zh and #en links open the original example.
+function fragment(zh){
+ const lang=zh?'zh':'en'
+ return '#'+lang+(wall==='brick'&&band===1?'':'-'+wall+'-'+band)
+}
+function restore(){
+ const match=/^#(en|zh)(?:-(brick|none|concrete)-([01]))?$/.exec(location.hash)
+ wall=match?.[2]||'brick'
+ band=Number(match?.[3]??1)
+ render(match?.[1]==='zh')
+}
+function render(zh){
  document.documentElement.lang=zh?'zh-Hant':'en'
  const tr=(en,cn)=>zh?cn:en
- $('lang').href=zh?'#en':'#zh'
+ $('lang').href=fragment(!zh)
+ $('caseLink').href='https://mm7382.github.io/pec-ai-agent-training/journal-wifi-closer-en.html'+fragment(zh)
+ $('resume').hidden=false
  $('lang').textContent=tr('繁體中文','English')
  const lab='wifi-lab/?lang='+document.documentElement.lang+'#sofa-'
  $('launch').href=lab+'A-'+wall+'-'+band
@@ -129,12 +144,17 @@ function render(){
  $('loss').textContent=tr('Partition loss on A’s direct path: ','A 直達路徑的隔間損耗為 ')+loss.toFixed(2)+' dB'
  for(const el of document.querySelectorAll('[data-wall],[data-band]'))el.setAttribute('aria-pressed',String(el.dataset.wall===wall||el.dataset.band===String(band)))
 }
-for(const el of document.querySelectorAll('[data-wall],[data-band]'))el.onclick=()=>{if(el.dataset.wall)wall=el.dataset.wall;else band=Number(el.dataset.band);render()}
+for(const el of document.querySelectorAll('[data-wall],[data-band]'))el.onclick=()=>{if(el.dataset.wall)wall=el.dataset.wall;else band=Number(el.dataset.band)
+ const zh=document.documentElement.lang==='zh-Hant'
+ // Replace only the current entry so Back still leaves the article in one step.
+ try{history.replaceState(history.state,'',fragment(zh))}catch{}
+ render(zh)
+}
 $('csv').onclick=()=>{
  const lines=['partition,thickness_mm,frequency_GHz,A_dBm,B_dBm,lead_dB,winner,A_partition_loss_dB']
  for(const [kind,pair] of Object.entries(rows))pair.forEach(([a,b,gap,loss],i)=>lines.push([kind,kind==='none'?0:140,i?5.18:2.437,a,b,gap,a>b?'A':'B',loss].join(',')))
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/csv'}))
  link.download='wifi-closer.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }
-window.addEventListener('hashchange',render);render();$('switches').hidden=$('csv').hidden=false
+window.addEventListener('hashchange',restore);restore();$('switches').hidden=$('csv').hidden=false
 </script></body></html>
