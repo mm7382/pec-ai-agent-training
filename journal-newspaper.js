@@ -29,7 +29,7 @@
     const date = node.querySelector('time')?.dateTime;
     const title = node.querySelector('h2,h3')?.textContent.trim();
     if (!key || !/^\d{4}-\d{2}-\d{2}$/.test(date || '') || !title) continue;
-    const lang = node.lang === 'en' || url.pathname.endsWith('-en.html') ? 'en' : 'zh-Hant';
+    const lang = node.lang || (url.pathname.endsWith('-en.html') ? 'en' : 'zh-Hant');
     const o = grouped.get(key) || {rank,date};
     if (date > o.date) o.date = date;
     if (!o[lang]) o[lang] = {url,date,title,desc:node.querySelector('p')?.textContent.trim() || '',image:srcOf(node.querySelector('img'))};
