@@ -4,7 +4,7 @@
 Try this 10-minute activity in pairs. Print two slips per sheet, check the first decision in the simulator, then try a different pair of seats on paper. 一張紙給兩組，先看兩席是否達標，再決定要不要搬。教師可用紙筆比對兩次作答，無須上傳。
 
 **[Same laptop signal. Same coverage?](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-coverage.html) · [筆電訊號一樣，全家收訊也一樣嗎？](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-coverage.html#zh)**  
-Try A and B before revealing C. Two router positions give the laptop the same reading. Which reaches more of the room? [Download the offline classroom demo](https://github.com/mm7382/pec-ai-agent-training/raw/main/teaching/wifi-coverage.html) and open it in a browser. 三張熱圖取自同一間模擬房間。先猜 A、B 哪個位置能讓更多地方收得到，再試 C。下載後可離線操作，無須上傳平面圖。
+Try A and B before revealing C. Two router positions give the laptop the same reading. Which reaches more of the room? [Get the offline demo](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-coverage.html#offline) and choose **Download the offline demo**. 三張熱圖取自同一間模擬房間。先猜 A、B 哪個位置能讓更多地方收得到，再試 C。[前往下載區](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-coverage.html#offline-zh)，點「下載離線教材」後用瀏覽器開啟檔案，無須上傳平面圖。
 
 [Try a fourth spot offline](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#offline) · [離線挑戰第四個位置](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#offline)  
 Download the bilingual 2D planner before class. Keep the laptop above the target while reaching at least 77 of 80 points. Move the router in fine steps, then check what rounding hides. 上課前下載雙語單檔，只移動路由器，同時檢查筆電和全室收訊。練習用範例房間即可，無須提交住家格局。
