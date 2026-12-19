@@ -89,6 +89,25 @@
  #power-data th,#power-data td{font-size:clamp(12px,3.7vw,16px);padding:5px 0}
  #power-data tbody th{padding-left:6px}
 }
+
+#showcase{padding:0;border:1px solid #52666a;background:#10181d;color:var(--ink);width:min(1120px,97vw);max-width:97vw;max-height:98vh;max-height:98dvh;overscroll-behavior:contain}
+#showcase::backdrop{background:#080e12f5}
+#showcase .screen{display:grid;grid-template-columns:min(44%,48vh) 1fr;align-items:center;gap:clamp(12px,3vw,44px);padding:clamp(10px,2vw,24px)}
+#showcase .still{aspect-ratio:9/16;background-size:400% 100%;background-repeat:no-repeat;background-color:#13292e}
+#showcase .topic{font-size:clamp(20px,3.2vw,42px);line-height:1.14;font-weight:750;letter-spacing:-.02em;margin-block:10px}
+#showcase .explain{font-size:clamp(16px,1.85vw,25px);line-height:1.45}
+#showcase .bar{display:flex;align-items:center;justify-content:space-between;color:var(--accent);font-weight:bold}
+#showcase .btn{min-height:44px;justify-content:center}
+#showcase .actions{gap:8px;margin-top:16px}
+#showcase button:disabled{opacity:.48;cursor:default}
+#showcase .btn[hidden],#project[hidden]{display:none}
+#bedroom .film{margin-block:16px;gap:16px;font-size:15px}
+@media(max-width:650px) and (orientation:portrait){
+ #showcase .screen{grid-template-columns:100%;gap:8px}
+ #showcase .still{width:min(100%,26vh);width:min(100%,26dvh);margin:auto}
+ #showcase .topic,#showcase .explain,#showcase .actions{margin-block:7px}
+ #showcase .btn{font-size:14px;padding:8px 10px}
+}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "@id": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#power-data", "name": "Wi-Fi router placement and received power at five seats", "description": "50 simulated received power values (dBm) for five router locations and five seats in one furnished room, at 2.437 and 5.18 GHz. The room and materials stay fixed. These are model estimates only. They cannot tell you the speed of your connection.", "url": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#power-data", "creator": {"@type": "Organization", "name": "Future Lab", "url": "https://mm7382.github.io/pec-ai-agent-training/"}, "measurementTechnique": "The model sums path powers using a 16 dBm transmit level.", "isBasedOn": "https://github.com/mm7382/pec-ai-agent-training/blob/42142f8edc8bf7e0dc4bae3eb839933257b61cca/wifi-lab/radio.mjs", "variableMeasured": "Simulated received power (dBm)", "distribution": {"@type": "DataDownload", "contentUrl": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/router-seats.csv", "encodingFormat": "text/csv"}}</script><script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": [
@@ -151,7 +170,70 @@
 <section id="bedroom"><h2>Good Wi-Fi in the living room, weak in the bedroom?</h2>
 <p>Which spot would you try first? A is closer to the bedroom receiver. B is a little farther away, near an open doorway. Both links open the same 10 × 6 m plan at 5 GHz in separate tabs. No floor plan or sign-in needed.</p>
 <div class="actions"><a class="btn" target="_blank" rel="noopener" href="./?lang=en&amp;mode=plan&amp;example=bedroom-wall">A · Facing the wall (4.80 m)</a><a class="btn" target="_blank" rel="noopener" href="./?lang=en&amp;mode=plan&amp;example=bedroom-gap">B · By the doorway (4.91 m)</a></div>
-<details><summary>Compare the two estimates</summary><p>A gives −63.7 dBm through 150 mm of concrete. At B the direct path passes through the opening, giving −44.6 dBm. The less negative value is stronger. Switch both tabs to 2.4 GHz. Does the gap shrink? This model omits reflections, diffraction and interference. Check both rooms on site before choosing a spot.</p></details></section>
+<div class="actions film"><button type="button" id="project" class="btn primary" hidden aria-haspopup="dialog">Project two class votes</button><a href="WiFi-Bedroom-en.mp4" download>Download the 20s silent video (MP4)</a></div>
+<dialog id="showcase" aria-label="Project two class votes">
+<div class="screen"><div class="still" aria-hidden="true"></div><div>
+<div class="bar"><span class="count"></span><button type="button" class="btn close">Close</button></div>
+<div aria-live="polite" aria-atomic="true"><p class="topic"></p><p class="explain"></p></div>
+<div class="actions"><button class="btn prev" type="button">Back</button><button class="btn primary next" type="button"></button></div>
+</div></div></dialog>
+<script>
+(() => {
+  const trigger = document.getElementById('project');
+  const stage = document.getElementById('showcase');
+  if (typeof stage.showModal !== 'function') return;
+  const slides = [
+  [
+    "Which spot gives a stronger signal at 5 GHz?",
+    "Vote A or B. A is 4.80 m away, behind a concrete wall. B is 4.91 m away with a clear path through the doorway.",
+    "Reveal 5 GHz"
+  ],
+  [
+    "B leads by 19.1 dB.",
+    "A gives −63.7 dBm through 150 mm of concrete. B gives −44.6 dBm through the doorway. If we switch to 2.4 GHz, will the gap widen or shrink?",
+    "Reveal 2.4 GHz"
+  ],
+  [
+    "The gap shrinks to 11.2 dB.",
+    "At 2.4 GHz, A gives −49.2 dBm and B gives −38.0 dBm. A gains 14.5 dB. B gains 6.6 dB. Why does the wall matter more at 5 GHz in this model?",
+    "Try it yourself"
+  ],
+  [
+    "Can you beat B?",
+    "Scan or close and choose B. At 5 GHz, move only the router. Can you beat −44.6 dBm? The model omits reflections and interference.",
+    "Start over"
+  ]
+];
+  const still = stage.querySelector('.still');
+  const back = stage.querySelector('.prev');
+  const next = stage.querySelector('.next');
+  let index = 0;
+  function display(i) {
+    index = i;
+    still.style.backgroundPosition = (100 * i / (slides.length - 1)) + '% 0';
+    stage.querySelector('.count').textContent = (i + 1) + ' / ' + slides.length;
+    stage.querySelector('.topic').textContent = slides[i][0];
+    stage.querySelector('.explain').textContent = slides[i][1];
+    next.textContent = slides[i][2];
+    if (i === 0 && document.activeElement === back) next.focus();
+    back.disabled = i === 0;
+    stage.scrollTop = 0;
+  }
+  trigger.hidden = false;
+  trigger.addEventListener('click', () => {
+    still.style.backgroundImage = 'url("bedroom-en.webp")';
+    display(0);
+    stage.showModal();
+    next.focus({preventScroll:true});
+  });
+  back.addEventListener('click', () => display(Math.max(0, index - 1)));
+  next.addEventListener('click', () => display((index + 1) % slides.length));
+  stage.querySelector('.close').addEventListener('click', () => stage.close());
+  stage.addEventListener('close', () => trigger.focus({preventScroll:true}));
+  window.addEventListener('pagehide', () => { if (stage.open) stage.close(); });
+})();
+</script>
+<details><summary>Compare the two estimates</summary><p>A gives −63.7 dBm through 150 mm of concrete. At B the direct path passes through the opening, giving −44.6 dBm. The less negative value is stronger. Switch both tabs to 2.4 GHz. At 2.4 GHz, A gives −49.2 dBm and B gives −38.0 dBm. The gap falls from 19.1 to 11.2 dB. Keep the receiver fixed and try a third spot. This model omits reflections, diffraction and interference. Check both rooms on site before choosing a spot.</p></details></section>
 <section><h2>Five-minute virtual experiment</h2><ol class="steps"><li><strong>Start from the original room.</strong> Open the lab. Keep the laptop and furniture fixed, choose 2.4 GHz and note the estimated dBm.</li><li><strong>Predict before moving.</strong> Identify where you expect the signal to improve. Drag the router to that location and note the new reading.</li><li><strong>Change only the frequency.</strong> Switch to 5 GHz without moving anything. Compare the two estimated readings and the coverage heatmap.</li><li><strong>Change one material.</strong> Select a furniture or wall material. Keep every other condition unchanged. Watch the estimated reading and paths.</li><li><strong>Compare candidate positions.</strong> Run the lab's best-router-location comparison. Check whether the suggested result agrees with your prediction.</li></ol><a class="btn primary" href="./?lang=en">Try the experiment now</a></section>
 <section id="record"><h2>Four Wi-Fi readings</h2><p class="note"><a lang="zh-Hant" hreflang="zh-Hant" href="guide.html#record" target="_blank" rel="noopener noreferrer">繁中紀錄表（另開分頁）</a></p><p>Predict a better router spot in the example room. Open the lab in a new tab, check that 2.4 GHz is selected and keep the laptop and furniture in place. Record the laptop signal in order.</p>
 <a class="btn primary" href="./?lang=en#seat-2.4-0-3" target="_blank" rel="noopener">Open lab at 2.4 GHz ↗</a>

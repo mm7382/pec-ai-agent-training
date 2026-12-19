@@ -89,6 +89,25 @@
  #power-data th,#power-data td{font-size:clamp(12px,3.7vw,16px);padding:5px 0}
  #power-data tbody th{padding-left:6px}
 }
+
+#showcase{padding:0;border:1px solid #52666a;background:#10181d;color:var(--ink);width:min(1120px,97vw);max-width:97vw;max-height:98vh;max-height:98dvh;overscroll-behavior:contain}
+#showcase::backdrop{background:#080e12f5}
+#showcase .screen{display:grid;grid-template-columns:min(44%,48vh) 1fr;align-items:center;gap:clamp(12px,3vw,44px);padding:clamp(10px,2vw,24px)}
+#showcase .still{aspect-ratio:9/16;background-size:400% 100%;background-repeat:no-repeat;background-color:#13292e}
+#showcase .topic{font-size:clamp(20px,3.2vw,42px);line-height:1.14;font-weight:750;letter-spacing:-.02em;margin-block:10px}
+#showcase .explain{font-size:clamp(16px,1.85vw,25px);line-height:1.45}
+#showcase .bar{display:flex;align-items:center;justify-content:space-between;color:var(--accent);font-weight:bold}
+#showcase .btn{min-height:44px;justify-content:center}
+#showcase .actions{gap:8px;margin-top:16px}
+#showcase button:disabled{opacity:.48;cursor:default}
+#showcase .btn[hidden],#project[hidden]{display:none}
+#bedroom .film{margin-block:16px;gap:16px;font-size:15px}
+@media(max-width:650px) and (orientation:portrait){
+ #showcase .screen{grid-template-columns:100%;gap:8px}
+ #showcase .still{width:min(100%,26vh);width:min(100%,26dvh);margin:auto}
+ #showcase .topic,#showcase .explain,#showcase .actions{margin-block:7px}
+ #showcase .btn{font-size:14px;padding:8px 10px}
+}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "@id": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#power-data", "name": "五個座位的 Wi-Fi 接收功率與路由器擺位", "description": "同一間客廳固定家具與材質，讓路由器輪流放在五個位置，分別計算五個座位在 2.437 和 5.18 GHz 的接收功率，共 50 筆模擬值（dBm）。這些數字來自模型，無法據此推算實際網速。", "url": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#power-data", "creator": {"@type": "Organization", "name": "Future Lab", "url": "https://mm7382.github.io/pec-ai-agent-training/"}, "measurementTechnique": "模型以 16 dBm 的發射功率計算，再將各路徑的功率相加。", "isBasedOn": "https://github.com/mm7382/pec-ai-agent-training/blob/42142f8edc8bf7e0dc4bae3eb839933257b61cca/wifi-lab/radio.mjs", "variableMeasured": "Simulated received power (dBm)", "distribution": {"@type": "DataDownload", "contentUrl": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/router-seats.csv", "encodingFormat": "text/csv"}, "sameAs": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#power-data"}</script><script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": [
@@ -151,7 +170,70 @@
 <section id="bedroom"><h2>客廳 Wi-Fi 很好，為什麼臥室收訊弱？</h2>
 <p>路由器放 A，離臥室的接收器較近。放 B，距離稍遠，卻靠近敞開的門口。猜猜哪裡收訊比較強？兩個連結會分別在新分頁開啟同一張 10 × 6 公尺的 5 GHz 範例平面圖，免登入，也不用提供住家圖。</p>
 <div class="actions"><a class="btn" target="_blank" rel="noopener" href="./?lang=zh-Hant&amp;mode=plan&amp;example=bedroom-wall">A · 正對牆面（4.80 公尺）</a><a class="btn" target="_blank" rel="noopener" href="./?lang=zh-Hant&amp;mode=plan&amp;example=bedroom-gap">B · 門邊（4.91 公尺）</a></div>
-<details><summary>對照兩個位置的估算值</summary><p>A 的直達路徑穿過 150 毫米厚的混凝土牆，估算為 −63.7 dBm。B 的直達路徑穿過門口，估算為 −44.6 dBm。數值越接近零，訊號越強。把兩頁都切到 2.4 GHz，差距會縮小嗎？模型未計反射、繞射與干擾，選位前仍需在兩個房間實測。</p></details></section>
+<div class="actions film"><button type="button" id="project" class="btn primary" hidden aria-haspopup="dialog">投影兩輪舉手表決</button><a href="WiFi-Bedroom-zh-Hant.mp4" download>下載 20 秒無聲字幕短片（MP4）</a></div>
+<dialog id="showcase" aria-label="投影兩輪舉手表決">
+<div class="screen"><div class="still" aria-hidden="true"></div><div>
+<div class="bar"><span class="count"></span><button type="button" class="btn close">關閉</button></div>
+<div aria-live="polite" aria-atomic="true"><p class="topic"></p><p class="explain"></p></div>
+<div class="actions"><button class="btn prev" type="button">上一步</button><button class="btn primary next" type="button"></button></div>
+</div></div></dialog>
+<script>
+(() => {
+  const trigger = document.getElementById('project');
+  const stage = document.getElementById('showcase');
+  if (typeof stage.showModal !== 'function') return;
+  const slides = [
+  [
+    "5 GHz 下，哪裡收訊比較強？",
+    "請舉手選 A 或 B。A 距離 4.80 公尺，中間隔著混凝土牆。B 距離 4.91 公尺，直線剛好穿過門口。",
+    "看 5 GHz 結果"
+  ],
+  [
+    "B 領先 19.1 dB",
+    "A 穿過 150 毫米的混凝土牆，估算為 −63.7 dBm。B 通過門口，為 −44.6 dBm。只換成 2.4 GHz，差距會變大還是縮小？",
+    "看 2.4 GHz 結果"
+  ],
+  [
+    "差距縮小到 11.2 dB",
+    "2.4 GHz 下，A 為 −49.2 dBm，B 為 −38.0 dBm。A 增強 14.5 dB，B 增強 6.6 dB。在這個模型裡，為什麼混凝土牆對 5 GHz 影響更大？",
+    "換你試試"
+  ],
+  [
+    "你能找到比 B 更好的位置嗎？",
+    "掃碼或關閉投影後選 B。保持接收器位置和 5 GHz 頻段不變，只移動路由器，能超過 −44.6 dBm 嗎？直達路徑估算未計反射與干擾。",
+    "重新開始"
+  ]
+];
+  const still = stage.querySelector('.still');
+  const back = stage.querySelector('.prev');
+  const next = stage.querySelector('.next');
+  let index = 0;
+  function display(i) {
+    index = i;
+    still.style.backgroundPosition = (100 * i / (slides.length - 1)) + '% 0';
+    stage.querySelector('.count').textContent = (i + 1) + ' / ' + slides.length;
+    stage.querySelector('.topic').textContent = slides[i][0];
+    stage.querySelector('.explain').textContent = slides[i][1];
+    next.textContent = slides[i][2];
+    if (i === 0 && document.activeElement === back) next.focus();
+    back.disabled = i === 0;
+    stage.scrollTop = 0;
+  }
+  trigger.hidden = false;
+  trigger.addEventListener('click', () => {
+    still.style.backgroundImage = 'url("bedroom-zh-Hant.webp")';
+    display(0);
+    stage.showModal();
+    next.focus({preventScroll:true});
+  });
+  back.addEventListener('click', () => display(Math.max(0, index - 1)));
+  next.addEventListener('click', () => display((index + 1) % slides.length));
+  stage.querySelector('.close').addEventListener('click', () => stage.close());
+  stage.addEventListener('close', () => trigger.focus({preventScroll:true}));
+  window.addEventListener('pagehide', () => { if (stage.open) stage.close(); });
+})();
+</script>
+<details><summary>對照兩個位置的估算值</summary><p>A 的直達路徑穿過 150 毫米厚的混凝土牆，估算為 −63.7 dBm。B 的直達路徑穿過門口，估算為 −44.6 dBm。數值越接近零，訊號越強。把兩頁都切到 2.4 GHz，此時 A 為 −49.2 dBm，B 為 −38.0 dBm，差距從 19.1 縮小到 11.2 dB。保持接收器不動，試試第三個位置。模型未計反射、繞射與干擾，選位前仍需在兩個房間實測。</p></details></section>
 <section><h2>五分鐘虛擬實驗</h2><ol class="steps"><li><strong>從原始客廳開始。</strong>開啟實驗室，保持筆電和家具不動，選 2.4 GHz，記下估算 dBm。</li><li><strong>先預測再移動。</strong>猜測哪個位置收訊較好，把路由器移過去，再記下新數值。</li><li><strong>只改變頻段。</strong>不移動其他物件，切換到 5 GHz，比較估算數值和熱圖。</li><li><strong>只改變一種材質。</strong>選取家具或牆面材質，固定其他條件，觀察估算收訊與傳播路徑。</li><li><strong>比較候選擺位。</strong>使用「找路由器最佳位置」功能，看看建議是否符合自己的預測。</li></ol><a class="btn primary" href="./?lang=zh-Hant">立即動手實驗</a></section>
 <section id="record"><h2>四步收訊實驗</h2><p class="note"><a lang="en" hreflang="en" href="guide-en.html#record" target="_blank" rel="noopener noreferrer">English worksheet (new tab)</a></p><p>先猜範例客廳哪裡收訊較好。另開實驗室，確認頻段為 2.4 GHz，固定筆電與家具，按順序記錄筆電收訊。</p>
 <a class="btn primary" href="./?lang=zh-Hant#seat-2.4-0-3" target="_blank" rel="noopener">另開 2.4 GHz 實驗室 ↗</a>
