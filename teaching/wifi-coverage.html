@@ -50,6 +50,15 @@ function display(){
  const t=zh?'zh-Hant':'en',n=[60,76,80][i]
  document.documentElement.lang=t;$('langBtn').textContent=zh?'English':'繁中'
  for(const [el,en] of labels)el.textContent=zh?el.dataset.zh:en
+ // The classroom iframe permits new tabs but blocks direct downloads.
+ if(window.self!==window.top && location.protocol!=='file:'){
+  const offline=$('offline-zh')
+  offline.removeAttribute('download')
+  offline.href='wifi-coverage.html'+(zh?'#offline-zh':'#offline')
+  offline.target='_blank'
+  offline.rel='noopener noreferrer'
+  offline.textContent=zh?'另開分頁下載離線教材（雙語 HTML）↗':'Open a new tab to download the offline demo (bilingual HTML) ↗'
+ }
  buttons.forEach((b,k)=>b.setAttribute('aria-pressed',i===k))
  $('render').src=frames[i];$('render').alt=zh?'路由器位置 '+('ABC'[i])+' 模擬熱圖':'Simulated heatmap for position '+('ABC'[i])
  $('mark').style.left=[90,70,60][i]+'%'
