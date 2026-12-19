@@ -103,7 +103,9 @@
     // its own external referrer and explicit URL tags, even on Forward.
     const historyVisit = restored || navigation?.type === "back_forward";
     const external = incoming !== window.location.origin;
-    const newEntry = historyVisit || (navigation?.type === "navigate" && external);
+    // Without a navigation type, only a same-origin referrer supports carrying
+    // the tab's previous campaign forward. A missing referrer stays unknown.
+    const newEntry = historyVisit || (external && (!navigation?.type || navigation.type === "navigate"));
     const referrer = newEntry || stored === null
       ? (external ? incoming : "") : httpOrigin(stored);
     if (newEntry) sessionStorage.removeItem(campaignKey);
