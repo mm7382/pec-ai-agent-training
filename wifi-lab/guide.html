@@ -158,7 +158,7 @@
 (() => {
   const link = document.querySelector('header nav a[lang]');
   const guide = link.getAttribute('href');
-  const sections = new Set(['#bedroom', '#record', '#seats', '#power-data', '#vote', '#offline', '#classroom', '#embed', '#moodle']);
+  const sections = new Set(['#bedroom', '#record', '#seats', '#power-data', '#vote', '#offline', '#classroom', '#pairs', '#embed', '#moodle']);
   function syncLanguageLink() {
     link.setAttribute('href', guide + (sections.has(location.hash) ? location.hash : ''));
   }
@@ -233,7 +233,8 @@
   window.addEventListener('pagehide', () => { if (stage.open) stage.close(); });
 })();
 </script>
-<details><summary>對照兩個位置的估算值</summary><p>A 的直達路徑穿過 150 毫米厚的混凝土牆，估算為 −63.7 dBm。B 的直達路徑穿過門口，估算為 −44.6 dBm。數值越接近零，訊號越強。把兩頁都切到 2.4 GHz，此時 A 為 −49.2 dBm，B 為 −38.0 dBm，差距從 19.1 縮小到 11.2 dB。保持接收器不動，試試第三個位置。模型未計反射、繞射與干擾，選位前仍需在兩個房間實測。</p></details></section>
+<details><summary>對照兩個位置的估算值</summary><p>A 的直達路徑穿過 150 毫米厚的混凝土牆，估算為 −63.7 dBm。B 的直達路徑穿過門口，估算為 −44.6 dBm。數值越接近零，訊號越強。把兩頁都切到 2.4 GHz，此時 A 為 −49.2 dBm，B 為 −38.0 dBm，差距從 19.1 縮小到 11.2 dB。保持接收器不動，試試第三個位置。模型未計反射、繞射與干擾，選位前仍需在兩個房間實測。</p></details>
+<p><a href="#pairs">分兩組挑戰 Wi-Fi 覆蓋率（4 分鐘，附可列印學生卡）</a></p></section>
 <section><h2>五分鐘虛擬實驗</h2><ol class="steps"><li><strong>從原始客廳開始。</strong>開啟實驗室，保持筆電和家具不動，選 2.4 GHz，記下估算 dBm。</li><li><strong>先預測再移動。</strong>猜測哪個位置收訊較好，把路由器移過去，再記下新數值。</li><li><strong>只改變頻段。</strong>不移動其他物件，切換到 5 GHz，比較估算數值和熱圖。</li><li><strong>只改變一種材質。</strong>選取家具或牆面材質，固定其他條件，觀察估算收訊與傳播路徑。</li><li><strong>比較候選擺位。</strong>使用「找路由器最佳位置」功能，看看建議是否符合自己的預測。</li></ol><a class="btn primary" href="./?lang=zh-Hant">立即動手實驗</a></section>
 <section id="record"><h2>四步收訊實驗</h2><p class="note"><a lang="en" hreflang="en" href="guide-en.html#record" target="_blank" rel="noopener noreferrer">English worksheet (new tab)</a></p><p>先猜範例客廳哪裡收訊較好。另開實驗室，確認頻段為 2.4 GHz，固定筆電與家具，按順序記錄筆電收訊。</p>
 <a class="btn primary" href="./?lang=zh-Hant#seat-2.4-0-3" target="_blank" rel="noopener">另開 2.4 GHz 實驗室 ↗</a>
@@ -358,6 +359,7 @@
 <section id="classroom"><h2>給老師與自學者</h2><p class="note"><a lang="en" hreflang="en" href="guide-en.html#classroom" target="_blank" rel="noopener noreferrer">Teaching activities in English (new tab)</a></p><p>請學生先解釋兩個路由器位置為何可能不同，再只改變一個變因驗證。這是認識無線電傳播的短實驗，不是專業安裝規範。</p><p>由 Michael Chuang 的未來實驗室製作。也可以探索<a href="../field-lab.html">五個免費互動實驗</a>，延伸其他課堂活動。</p><h3>依課堂設備選活動</h3>
 <ul>
 <li><a href="#record">每人一台裝置</a>　一次只改一個條件。哪項變動對筆電的收訊影響最大？</li>
+<li id="pairs"><strong>兩組各一台裝置</strong>　甲組換頻段，乙組移路由器。畫面顯示 98% 就一定合格嗎？算算 80 個取樣點中至少要有幾個達標，覆蓋率才有 98%。 <a href="../teaching/wifi-pairs-zh-Hant.pdf">列印兩張學生卡（A4 一頁，PDF）</a> · <a href="https://github.com/mm7382/pec-ai-agent-training/blob/main/teaching/wifi-pairs.md#zh">教師解答與 Classroom 分組連結</a></li>
 <li><a href="#vote">全班共用一個螢幕</a>　每題先投票再揭曉。為什麼多算一個座位，最佳擺位就可能改變？</li>
 <li><a href="#power-data">兩人共用試算表</a>　一人依各擺位收訊最弱的座位排名，另一人用模擬讀值核對。</li>
 <li><a href="#offline">教室沒有網路</a>　課前先下載規劃工具。試著增加覆蓋範圍，同時讓筆電收訊達標。</li>
