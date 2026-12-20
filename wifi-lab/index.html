@@ -25,8 +25,26 @@
 #app[data-inactive][data-preview] .opening>h1+p{display:none}
 #bootPreview [role=heading]{font-size:clamp(19px,2.25vw,32px);font-weight:700;line-height:1.24}
 #bootPreview summary{color:var(--ice);cursor:pointer;padding:12px 0 4px}
+/* A bedroom assignment must not display the unrelated living-room reading. */
+#bedroomCard{max-width:34rem;margin:6vh auto;padding:0 18px}
+#bedroomCard:not([hidden]) + #app{visibility:hidden;position:fixed;inset:0;overflow:hidden}
+#bedroomCard h2{font-size:clamp(22px,5vw,32px)}
+#bedroomCard p{margin:12px 0}
+#bedroomCard details{margin:10px 0;border:1px solid var(--rule);border-radius:10px;background:#142023;padding:0 15px}
+#bedroomCard summary{padding:13px 0;color:var(--ice)}
+#bedroomCard button{padding:10px 16px;background:var(--sun);color:var(--ink);border-radius:8px}
+#bedroomCard a{display:inline-block;padding:12px;color:var(--ice)}
 </style></head>
 <body>
+<section id="bedroomCard" hidden aria-labelledby="bedroomName">
+<h2 id="bedroomName"></h2><p id="bedroomState" role="status"></p>
+<div hidden id="bedroomData">
+<details><summary>5 GHz</summary><p></p></details>
+<details><summary>2.4 GHz</summary><p></p></details>
+<button id="retryBedroom" type="button"></button>
+<a id="bedroomGuide" href="guide.html#bedroom"></a>
+</div>
+</section>
 <div id="app" data-inactive>
 <header><div class="brand"><a href="../works.html" style="color:inherit;text-decoration:none"><span data-en="Future Lab">未來實驗室</span></a><small data-en="Wi-Fi Lab">WI-FI LAB</small></div>
 <div class="freq"><button id="low">2.4 GHz</button><button id="high">5 GHz</button></div>
@@ -135,7 +153,41 @@
  }
  document.getElementById('boot').textContent='Loading the room…'
 })()
+// Only public starting layouts. No edited plan, measurements or extra requests.
+const finishBedroom=(()=>{
+ const params=new URLSearchParams(location.search), example=params.get('example')
+ if(params.get('mode')!=='plan'||!['bedroom-wall','bedroom-gap'].includes(example))return ()=>{}
+ const el=id=>document.getElementById(id), card=el('bedroomCard'), state=el('bedroomState')
+ const en=document.documentElement.lang==='en', gap=example==='bedroom-gap'
+ el('bedroomName').textContent=en?(gap?'B · By the doorway':'A · Facing the wall'):(gap?'乙組 · 門邊':'甲組 · 正對牆面')
+ state.textContent=en?'Loading the bedroom plan…':'正在載入臥室平面圖…'
+ card.hidden=false
+ function showReadings(){
+  if(card.hidden||!el('bedroomData').hidden)return
+  state.textContent=en?'The interactive plan is unavailable. Choose a band to see the simulated starting values for this layout.':'互動平面圖尚未載入。請選擇頻段，查看這張起始圖預先算好的模擬值。'
+  // 5 GHz, then 2.4 GHz. Recheck against planner.mjs if the model changes.
+  const readings=gap?[['−44.6',78],['−38.0',80]]:[['−63.7',66],['−49.2',80]]
+  card.querySelectorAll('details p').forEach((p,i)=>{
+   const [signal,count]=readings[i]
+   p.textContent=en?'Bedroom '+signal+' dBm · '+count+'/80 sample points at or above −65 dBm.':
+    '臥室 '+signal+' dBm · 達到 −65 dBm 的取樣點 '+count+'/80。'
+  })
+  el('retryBedroom').textContent=en?'Reload plan':'重新載入平面圖'
+  el('retryBedroom').onclick=()=>location.reload()
+  const guide=el('bedroomGuide')
+  guide.textContent=en?'Lesson guide':'實驗指南'
+  if(en)guide.href='guide-en.html#bedroom'
+  el('bedroomData').hidden=false
+ }
+ const timer=setTimeout(showReadings,6500)
+ return ()=>{
+  clearTimeout(timer)
+  if(el('planDialog').open)card.hidden=true
+  else showReadings()
+ }
+})()
 function plannerReady(){
+ finishBedroom()
  const open=document.getElementById('planOpen'),pending=document.getElementById('planPending')
  if(open.onclick){open.hidden=false;pending.hidden=true}
  else{pending.removeAttribute('data-en');pending.textContent='自訂空間規劃未載入。 / Custom planner unavailable.'}
