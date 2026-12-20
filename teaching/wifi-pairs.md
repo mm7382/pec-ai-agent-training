@@ -2,6 +2,8 @@
 
 [繁體中文](#zh) · Two teams · Four minutes · No account needed for the simulation
 
+[Project both team codes on one screen (16:9 PDF)](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-projector-en.pdf)
+
 [Print two student cards (one A4 sheet, PDF)](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-pairs-en.pdf) · Cut along the dotted line. Each team can scan or tap its own code to open the simulation. For US Letter, choose “Fit”.
 
 The router faces a wall at 5 GHz. You can make **one change**. The bedroom needs at least **−50 dBm**, and at least **98% of the 80 sample points** must reach −65 dBm. Which change passes both tests?
@@ -36,6 +38,8 @@ These are model estimates at fixed sample points. They do not measure home throu
 <a id="zh"></a>
 
 ## 顯示 98%，Wi-Fi 覆蓋率就達標了嗎？
+
+[同時投影兩組 QR 碼（16:9 單頁 PDF）](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-projector-zh-Hant.pdf)
 
 [列印兩張學生任務卡（單張 A4 PDF）](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-pairs-zh-Hant.pdf)　沿虛線剪開，每組掃碼或點選自己的場景。使用 Letter 紙張時，請選擇符合頁面大小。
 
