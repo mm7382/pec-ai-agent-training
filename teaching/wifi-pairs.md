@@ -4,6 +4,8 @@
 
 [Project both team codes on one screen (16:9 PDF)](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-projector-en.pdf)
 
+[Download the two-question H5P activity](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-pairs-en.h5p) · Students open their rooms from the activity, compare readings and check each vote. Try the file in a practice course first. Your platform needs Column 1.18, Advanced Text 1.1 and Multiple Choice 1.16 with their dependencies already installed. The file contains only lesson data. Course settings may record scores. If import is unavailable, use the PDF above.
+
 [Print two student cards (one A4 sheet, PDF)](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-pairs-en.pdf) · Cut along the dotted line. Each team can scan or tap its own code to open the simulation. For US Letter, choose “Fit”.
 
 The router faces a wall at 5 GHz. You can make **one change**. The bedroom needs at least **−50 dBm**, and at least **98% of the 80 sample points** must reach −65 dBm. Which change passes both tests?
@@ -40,6 +42,8 @@ These are model estimates at fixed sample points. They do not measure home throu
 ## 顯示 98%，Wi-Fi 覆蓋率就達標了嗎？
 
 [同時投影兩組 QR 碼（16:9 單頁 PDF）](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-projector-zh-Hant.pdf)
+
+[下載兩題 H5P 活動檔](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-pairs-zh-Hant.h5p)　學生從題目開啟各組房間，交換讀值後分兩輪作答、核對解說。請先在練習課程試匯入。檔案只含教材，平台須已安裝 Column 1.18、Advanced Text 1.1、Multiple Choice 1.16 及相依套件。課程可能依設定記錄分數。若無法匯入，可直接投影上方 PDF。
 
 [列印兩張學生任務卡（單張 A4 PDF）](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-pairs-zh-Hant.pdf)　沿虛線剪開，每組掃碼或點選自己的場景。使用 Letter 紙張時，請選擇符合頁面大小。
 
