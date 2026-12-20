@@ -120,7 +120,11 @@ function boot(){
   const speech=result.replace(/-(?=\d)/g,tr('負 ','minus '))
   if(summary.textContent!==speech)summary.textContent=speech
  }
+ // History traversal can silently restore form fields after the first draw.
+ const planInputs=()=>[$('planWidth').value,$('planHeight').value,$('planBand').value].join('|')
+ let drawnInputs
  function draw(){
+  drawnInputs=planInputs()
   cancelAnimationFrame(frame)
   const invalid=!valid()
   $('planOptimize').disabled=$('planExport').disabled=invalid
@@ -261,6 +265,11 @@ function boot(){
  const startOpen=new URLSearchParams(location.search).get('mode')==='plan'
  const example=startOpen&&new URLSearchParams(location.search).get('example')
  if(example==='bedroom-wall'||example==='bedroom-gap'){
+  // Read the restored controls after pageshow. Never overwrite a student's
+  // selection or discard an unchanged ranking on a cached return.
+  window.addEventListener('pageshow',()=>setTimeout(()=>{
+   if(dialog.open&&planInputs()!==drawnInputs)updatePlan()
+  },0))
   const gap=example==='bedroom-gap'
   $('planBand').value='1'
   $('planWidth').value=10;$('planHeight').value=6
