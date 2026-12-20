@@ -88,6 +88,7 @@ function boot(){
  if(!dialog||!ctx)return
  const en=()=>document.documentElement.lang==='en',tr=(zh,x)=>en()?x:zh
  let walls=[],router=[.25,.5],probe=[.8,.5],mode='router',pending=null,img=null,best=[],frame=0,imageRequest=0
+ let leaveBedroom=()=>{}
  const fields=()=>[Number($('planWidth').value),Number($('planHeight').value)]
  function valid(){return fields().every(x=>Number.isFinite(x)&&x>=2&&x<=50)}
  function size(){if(!valid())return;const [w,h]=fields(),ratio=w/h;canvas.width=Math.round(ratio>1?900:900*ratio);canvas.height=Math.round(ratio>1?900/ratio:900)}
@@ -186,20 +187,21 @@ function boot(){
        w+' × '+h+' m · '+(band?'5':'2.4')+' GHz · '+tr('牆面 ','Walls ')+traced.length))return
    imageRequest++;img=null;$('planFile').value=''
    $('planWidth').value=w;$('planHeight').value=h;$('planBand').value=band
+   leaveBedroom()
    router=tx;probe=rx;walls=traced
    size();clearRanking();choose('router')
    if(nearWall(router,walls,w,h,true)||nearWall(probe,walls,w,h,true))return
    tell('已重算收訊。可重新選取相同底圖，或直接比較位置。','Signal recalculated. Reattach the same background if needed, or compare spots now.')
   }
  }
- $('planReset').onclick=()=>{imageRequest++;walls=[];pending=null;img=null;router=[.25,.5];probe=[.8,.5];$('planFile').value='';$('planWidth').value=8;$('planHeight').value=6;size();invalidate();choose('router')}
+ $('planReset').onclick=()=>{leaveBedroom();imageRequest++;walls=[];pending=null;img=null;router=[.25,.5];probe=[.8,.5];$('planFile').value='';$('planWidth').value=8;$('planHeight').value=6;size();invalidate();choose('router')}
  $('planFile').onchange=()=>{
   const request=++imageRequest,f=$('planFile').files[0];if(!f)return
   if(f.size>8*1024*1024||!['image/png','image/jpeg','image/webp'].includes(f.type)){setStatus('請選擇不超過 8 MB 的 PNG、JPG 或 WebP。','Choose PNG, JPG or WebP up to 8 MB.');return}
   const u=URL.createObjectURL(f),picture=new Image()
   picture.onload=()=>{URL.revokeObjectURL(u);if(request!==imageRequest)return;if(picture.naturalWidth*picture.naturalHeight>25000000){setStatus('圖片解析度過大。','Image resolution is too large.');return}if(walls.length){
    if(!window.confirm(tr('保留現有牆面並套用底圖？請確認圖片範圍與方向一致。','Keep the traced walls and apply this background? Check that the image matches the same area and orientation.'))){$('planFile').value='';return}
-   img=picture;invalidate();setStatus('已套用底圖，請核對牆面位置。','Background applied. Check wall alignment.');return
+   leaveBedroom();img=picture;invalidate();setStatus('已套用底圖，請核對牆面位置。','Background applied. Check wall alignment.');return
   }
   img=picture;invalidate();setStatus('圖片只存於此頁。請設定整張圖的實際長寬，再描繪牆面。','Image stays on this page. Set the physical size of the whole image, then trace the walls.')}
   picture.onerror=()=>{URL.revokeObjectURL(u);if(request!==imageRequest)return;setStatus('無法讀取圖片。','Cannot read image.')}
@@ -246,17 +248,49 @@ function boot(){
   // At x=5 m, the 1.2 m doorway runs from y=3.6 m to y=4.8 m.
   walls=[{a:[.5,0],b:[.5,.6],kind:'concrete',mm:150},
          {a:[.5,.8],b:[.5,1],kind:'concrete',mm:150}]
+  // In the one-column layout, keep the band and its live results together.
+  // Move the original controls, so edits and exports use the same values.
+  const narrow=window.matchMedia('(max-width:760px)')
+  const band=$('planBand'),field=band.closest('label'),fieldsRow=field.parentElement
+  const reading=$('planReading'),metrics=$('planMetrics'),side=reading.parentElement
+  const label=reading.previousElementSibling
+  const report=document.createElement('div'),result=document.createElement('div')
+  report.className='plan-fields'
+  report.id='bedroomReport'
+  const styles=document.createElement('style')
+  styles.textContent='#bedroomReport #planReading{font-size:20px}#bedroomReport #planMetrics{flex-basis:100%;margin:0!important;font-size:14px;line-height:1.45}'
+  report.append(styles)
+  report.style.cssText='align-items:center;column-gap:16px;padding-bottom:12px;border-bottom:1px solid var(--rule)'
+  result.style.cssText='display:grid;gap:2px;color:var(--ice);font-size:14px'
+  function arrange(compact){
+   const focused=document.activeElement===band
+   if(compact){
+    result.append(label,reading)
+    report.append(field,result,metrics)
+    dialog.querySelector('.plan-main').prepend(report)
+   }else if(report.isConnected){
+    fieldsRow.append(field)
+    side.prepend(label,reading,metrics)
+    report.remove()
+   }
+   if(focused&&document.activeElement!==band)band.focus({preventScroll:true})
+  }
+  const resize=()=>arrange(narrow.matches)
+  narrow.addEventListener('change',resize)
+  resize()
   const hint=dialog.querySelector('.plan-head p')
   if(hint){
    const text=hint.dataset.zh??hint.textContent,label=hint.dataset.en
-   const zh=(gap?'B · 門邊':'A · 正對牆面')+' 起始圖。左邊是客廳，右邊是臥室。先看收訊裝置（Rx）的估算值，再移動路由器。'
-   const english=(gap?'B · By the doorway':'A · Facing the wall')+'. Start with the living room on the left and bedroom on the right. Check the receiver (Rx) estimate before moving the router.'
+   const zh=(gap?'B · 門邊':'A · 正對牆面')+' 起始圖。右側是臥室，括號內是達標點數與總點數。'
+   const english=(gap?'B · By the doorway':'A · Facing the wall')+'. Bedroom on the right. Sample counts are in parentheses.'
    hint.dataset.zh=zh;hint.dataset.en=english;hint.textContent=tr(zh,english)
-   // Restore normal guidance when a different plan or background is loaded.
-   const restore=()=>{
+   // Only a successful replacement or reset ends the exercise.
+   leaveBedroom=()=>{
+    narrow.removeEventListener('change',resize)
+    arrange(false)
+    leaveBedroom=()=>{}
     hint.dataset.zh=text;hint.dataset.en=label;hint.textContent=tr(text,label)
    }
-   for(const field of [input,$('planFile')])field?.addEventListener('change',restore,{once:true})
   }
  }else if(startOpen){
   // Links opened in the same tab share this document. Only public presets
