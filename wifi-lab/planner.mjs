@@ -103,14 +103,30 @@ function boot(){
   ctx.font='bold '+Math.max(13,canvas.width*.018)+'px system-ui';ctx.textBaseline='middle';ctx.fillStyle='#101719';ctx.fillRect(Math.min(x+r+5,canvas.width-85),Math.max(2,y-13),80,25);ctx.fillStyle='#fff';ctx.fillText(label,Math.min(x+r+9,canvas.width-81),Math.max(14,y))
  }
  function color(db){if(!Number.isFinite(db)||db<-100)return 'rgba(80,89,97,.47)';const hue=clamp((db+90)/45,0,1)*125;return 'hsla('+hue+',78%,49%,.49)'}
+ // The band, reading and coverage move between panels at the mobile
+ // breakpoint. Keep a single, stable live result for keyboard users.
+ const summary=document.createElement('div')
+ summary.id='planSummary'
+ summary.setAttribute('role','status')
+ summary.setAttribute('aria-atomic','true')
+ summary.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap'
+ dialog.append(summary)
+ for(const control of [$('planBand'),canvas])control.setAttribute('aria-describedby',summary.id)
+ function reportPlan(value,metrics,spoken=metrics){
+  $('planReading').textContent=value
+  $('planMetrics').textContent=metrics
+  const result=value==='—'?spoken:tr('收訊裝置估算 ','Receiver estimate ')+value+' · '+spoken
+  // Name the sign even when punctuation is skipped by the reader.
+  const speech=result.replace(/-(?=\d)/g,tr('負 ','minus '))
+  if(summary.textContent!==speech)summary.textContent=speech
+ }
  function draw(){
   cancelAnimationFrame(frame)
   const invalid=!valid()
   $('planOptimize').disabled=$('planExport').disabled=invalid
   if(invalid){
    ctx.clearRect(0,0,canvas.width,canvas.height)
-   $('planReading').textContent='—'
-   $('planMetrics').textContent=tr('請輸入有效的長寬。','Enter valid dimensions.')
+   reportPlan('—',tr('請輸入有效的長寬。','Enter valid dimensions.'))
    $('planWallCount').textContent=tr('牆面 ','Walls ')+walls.length+'/40'
    ready()
    return
@@ -131,16 +147,21 @@ function boot(){
    $('planWallCount').textContent=tr('牆面 ','Walls ')+walls.length+'/40'
    if(txInWall||rxInWall){
     const which=txInWall&&rxInWall?'Tx + Rx':txInWall?'Tx':'Rx'
-    $('planReading').textContent='—'
-    $('planMetrics').textContent=tr(which+' 與牆面重疊。請將重疊的設備移到牆外再比較。','Wall overlap ('+which+'). Move the marked equipment clear of the wall to compare.')
+    reportPlan('—',tr(which+' 與牆面重疊。請將重疊的設備移到牆外再比較。','Wall overlap ('+which+'). Move the marked equipment clear of the wall to compare.'))
     return
    }
    const r=estimate(router,probe,w,h,walls,band),s=score(router,w,h,walls,band)
-   $('planReading').textContent=number(r.db)
-   $('planMetrics').textContent=s?tr('穿牆 ','Walls crossed ')+r.hits+' · '+tr('取樣 ≥ −65 dBm ','Samples ≥ −65 dBm ')+Math.round(s.coverage*100)+'% ('+Math.round(s.coverage*s.samples)+'/'+s.samples+') · '+tr('低端 10% ','10th percentile ')+number(s.p10):tr('無有效取樣點','No valid sampling points')
+   const value=number(r.db)
+   if(!s)return reportPlan(value,tr('無有效取樣點','No valid sampling points'))
+   const count=Math.round(s.coverage*s.samples),percent=Math.round(s.coverage*100)
+   const wallsText=tr('穿牆 ','Walls crossed ')+r.hits+' · '
+   const tail=' · '+tr('低端 10% ','10th percentile ')+number(s.p10)
+   const visible=tr('取樣 ≥ −65 dBm ','Samples ≥ −65 dBm ')+percent+'% ('+count+'/'+s.samples+')'
+   const spoken=tr(s.samples+' 個取樣點中有 '+count+' 個達到負 65 dBm，畫面顯示 '+percent+'%',
+    count+' out of '+s.samples+' samples reach minus 65 dBm or higher. Displayed as '+percent+'%')
+   reportPlan(value,wallsText+visible+tail,wallsText+spoken+tail)
   })
  }
- $('planMetrics').setAttribute('role','status')
  function choose(m){
   mode=m;pending=null
   for(const v of ['router','probe','wall'])$('planMode'+v).setAttribute('aria-pressed',String(v===mode))
@@ -280,12 +301,15 @@ function boot(){
   resize()
   const hint=dialog.querySelector('.plan-head p')
   if(hint){
+   hint.id='bedroomHint'
+   dialog.setAttribute('aria-describedby',hint.id)
    const text=hint.dataset.zh??hint.textContent,label=hint.dataset.en
    const zh=(gap?'B · 門邊':'A · 正對牆面')+' 起始圖。右側是臥室，括號內是達標點數與總點數。'
    const english=(gap?'B · By the doorway':'A · Facing the wall')+'. Bedroom on the right. Sample counts are in parentheses.'
    hint.dataset.zh=zh;hint.dataset.en=english;hint.textContent=tr(zh,english)
    // Only a successful replacement or reset ends the exercise.
    leaveBedroom=()=>{
+    dialog.removeAttribute('aria-describedby')
     narrow.removeEventListener('change',resize)
     arrange(false)
     leaveBedroom=()=>{}
@@ -340,7 +364,7 @@ function boot(){
    walls=spot?[{a:[.5,0],b:[.5,1],kind:'concrete',mm:150}]:[]
    // The next draw runs on an animation frame. Don't show the previous
    // measurements beside the new position for that frame.
-   reading.textContent='—';metrics.textContent=''
+   reportPlan('—','')
    active=spot;baseline=layout()
    exercise.hidden=!spot
    guide.hidden=!!spot
