@@ -135,3 +135,29 @@ window.addEventListener('pageshow', () => setTimeout(() => {
   display()
   syncLinks()
 }, 0))
+
+// The vote follows a different exercise on this page. A plain #seats link
+// would reuse the previous group's band and receivers. Keep the static
+// instructions for readers without modules and load the named setup on demand.
+const checkVote = document.querySelector('#vote a[href="#seats"]')
+if (checkVote) {
+  const line = checkVote.parentElement
+  line.replaceChildren(english
+    ? 'Check the vote. Which spot wins for four seats when you switch bands?'
+    : '驗算投票結果。四個座位都有人時，換頻段會改變首選嗎？')
+  const checks = document.createElement('ol')
+  for (const [ghz, seats] of [['5','35'], ['5','235'], ['5','2345'], ['2.4','2345']]) {
+    const item = document.createElement('li')
+    const link = document.createElement('a')
+    link.href = '#seats-' + ghz + '-' + seats
+    link.textContent = ghz + ' GHz · ' + Array.from(seats, id => 'P' + id).join(' + ')
+    item.append(link)
+    checks.append(item)
+  }
+  line.after(checks)
+  window.addEventListener('hashchange', () => {
+    if (checks.contains(document.activeElement) && preset.test(location.hash)) {
+      form.querySelector('input:checked')?.focus({preventScroll: true})
+    }
+  })
+}
