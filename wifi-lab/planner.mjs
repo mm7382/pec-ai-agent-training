@@ -88,7 +88,7 @@ function boot(){
  if(!dialog||!ctx)return
  const en=()=>document.documentElement.lang==='en',tr=(zh,x)=>en()?x:zh
  let walls=[],router=[.25,.5],probe=[.8,.5],mode='router',pending=null,img=null,best=[],frame=0,imageRequest=0
- let leaveBedroom=()=>{}
+ let leaveBedroom=()=>{},bedroomNote=()=>""
  const fields=()=>[Number($('planWidth').value),Number($('planHeight').value)]
  function valid(){return fields().every(x=>Number.isFinite(x)&&x>=2&&x<=50)}
  function size(){if(!valid())return;const [w,h]=fields(),ratio=w/h;canvas.width=Math.round(ratio>1?900:900*ratio);canvas.height=Math.round(ratio>1?900/ratio:900)}
@@ -113,11 +113,12 @@ function boot(){
  dialog.append(summary)
  for(const control of [$('planBand'),canvas])control.setAttribute('aria-describedby',summary.id)
  function reportPlan(value,metrics,spoken=metrics){
+  const note=bedroomNote()
   $('planReading').textContent=value
-  $('planMetrics').textContent=metrics
+  $('planMetrics').textContent=note+metrics
   const result=value==='—'?spoken:tr('收訊裝置估算 ','Receiver estimate ')+value+' · '+spoken
   // Name the sign even when punctuation is skipped by the reader.
-  const speech=result.replace(/-(?=\d)/g,tr('負 ','minus '))
+  const speech=note+result.replace(/-(?=\d)/g,tr('負 ','minus '))
   if(summary.textContent!==speech)summary.textContent=speech
  }
  // History traversal can silently restore form fields after the first draw.
@@ -228,7 +229,7 @@ function boot(){
    if(!window.confirm(tr('保留現有牆面並套用底圖？請確認圖片範圍與方向一致。','Keep the traced walls and apply this background? Check that the image matches the same area and orientation.'))){$('planFile').value='';return}
    leaveBedroom();img=picture;invalidate();setStatus('已套用底圖，請核對牆面位置。','Background applied. Check wall alignment.');return
   }
-  img=picture;invalidate();setStatus('圖片只存於此頁。請設定整張圖的實際長寬，再描繪牆面。','Image stays on this page. Set the physical size of the whole image, then trace the walls.')}
+  leaveBedroom();img=picture;invalidate();setStatus('圖片只存於此頁。請設定整張圖的實際長寬，再描繪牆面。','Image stays on this page. Set the physical size of the whole image, then trace the walls.')}
   picture.onerror=()=>{URL.revokeObjectURL(u);if(request!==imageRequest)return;setStatus('無法讀取圖片。','Cannot read image.')}
   picture.src=u
  }
@@ -272,12 +273,19 @@ function boot(){
   },0))
   const gap=example==='bedroom-gap'
   $('planBand').value='1'
-  $('planWidth').value=10;$('planHeight').value=6
-  router=gap?[.44,.7]:[.37,.25]
-  probe=[.85,.25]
-  // At x=5 m, the 1.2 m doorway runs from y=3.6 m to y=4.8 m.
-  walls=[{a:[.5,0],b:[.5,.6],kind:'concrete',mm:150},
-         {a:[.5,.8],b:[.5,1],kind:'concrete',mm:150}]
+  function startRoom(){
+   $('planWidth').value=10;$('planHeight').value=6
+   router=gap?[.44,.7]:[.37,.25]
+   probe=[.85,.25]
+   // At x=5 m, the 1.2 m doorway runs from y=3.6 m to y=4.8 m.
+   walls=[{a:[.5,0],b:[.5,.6],kind:'concrete',mm:150},
+          {a:[.5,.8],b:[.5,1],kind:'concrete',mm:150}]
+  }
+  startRoom()
+  // The lesson compares two frequencies on the same layout. A change of
+  // band alone is valid. Moving either endpoint can reverse the verdict.
+  const geometry=()=>JSON.stringify([fields(),router,probe,walls])
+  const original=geometry()
   // In the one-column layout, keep the band and its live results together.
   // Move the original controls, so edits and exports use the same values.
   const narrow=window.matchMedia('(max-width:760px)')
@@ -316,8 +324,38 @@ function boot(){
    const zh=(gap?'B · 門邊':'A · 正對牆面')+' 起始圖。右側是臥室，括號內是達標點數與總點數。'
    const english=(gap?'B · By the doorway':'A · Facing the wall')+'. Bedroom on the right. Sample counts are in parentheses.'
    hint.dataset.zh=zh;hint.dataset.en=english;hint.textContent=tr(zh,english)
+   const restore=document.createElement('button')
+   restore.type='button'
+   restore.id='restoreBedroom'
+   restore.hidden=true
+   const role=gap?'B':'A'
+   restore.dataset.zh='還原 '+role+' 組格局，保留頻段'
+   restore.dataset.en='Restore layout '+role+' and keep band'
+   restore.textContent=tr(restore.dataset.zh,restore.dataset.en)
+   hint.after(restore)
+   bedroomNote=()=>{
+    const edited=geometry()!==original
+    if(edited===restore.hidden){
+     restore.hidden=!edited
+     hint.dataset.zh=edited?'格局已修改，請還原後再記錄 '+role+' 組答案。':zh
+     hint.dataset.en=edited?'Layout edited. Restore '+role+' before recording your answer.':english
+    }
+    const message=tr(hint.dataset.zh,hint.dataset.en)
+    if(hint.textContent!==message)hint.textContent=message
+    return edited?tr('已修改格局 · ','Edited layout · '):''
+   }
+   restore.onclick=()=>{
+    if(restore.hidden||!window.confirm(tr('捨棄目前的位置、尺寸與牆面修改，還原題目格局？','Discard changes to positions, dimensions and walls and restore the assigned layout?')))return
+    imageRequest++;$('planFile').value=''
+    startRoom()
+    size();clearRanking();choose('router')
+    dialog.scrollTop=0
+    band.focus()
+   }
    // Only a successful replacement or reset ends the exercise.
    leaveBedroom=()=>{
+    restore.remove()
+    bedroomNote=()=>""
     dialog.removeAttribute('aria-describedby')
     narrow.removeEventListener('change',resize)
     arrange(false)
