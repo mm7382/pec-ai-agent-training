@@ -31,8 +31,9 @@ If prompted, choose **Python (Pyodide)**. Click the notebook title inside the pa
 若跳出核心選單，選 **Python (Pyodide)**。點一下內文標題，再選 **Run → Run All Cells**。把第二格程式的 `[3, 5]` 改成 `[3, 4]`，按 **Ctrl+Enter**，看看第一名換了沒。
 
 [Weak Wi-Fi in the bedroom? Compare two router spots](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#bedroom) · [臥室收訊弱，路由器該對著牆還是門口？](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#bedroom)  
-Open the guide for two class votes, or pause the [20-second video](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/WiFi-Bedroom-en.mp4) at 0:04 to pick A or B and at 0:09 to predict what changes at 2.4 GHz.  
-指南內可逐步投影，或播放[繁中短片](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/WiFi-Bedroom-zh-Hant.mp4)。第 4 秒先選 A 或 B，第 9 秒猜換頻後的差距。片尾掃碼，用相同的模擬房間試第三個位置。
+[Play with two prediction stops](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/watch-bedroom-en.html) · [播放短片，停兩次猜答案](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/watch-bedroom.html)  
+The player pauses at 4 s and 9 s. Open A or B to try that exact position, or [download the silent MP4](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/WiFi-Bedroom-en.mp4).  
+第 4 秒先選位置，第 9 秒猜換頻後的差距。播放頁可直接開啟 A、B 兩個場景，也能[下載繁中短片](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/WiFi-Bedroom-zh-Hant.mp4)。
 
 **[Plan your own Wi-Fi room / 自訂 Wi-Fi 平面規劃](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en&mode=plan)** — Upload a floor-plan image locally, trace walls, compare 2.4/5 GHz direct-path estimates, test router spots and export planning data. [繁中規劃模式](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant&mode=plan)。教學估算，需以現場量測確認。
 
