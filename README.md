@@ -1,5 +1,9 @@
 # 未來實驗室 / Future Lab
 
+**[Does “98%” pass a 98% Wi-Fi coverage test?](teaching/wifi-pairs.md) · [顯示 98%，Wi-Fi 覆蓋率就達標了嗎？](teaching/wifi-pairs.md#zh)**  
+[Team A · Switch to 2.4 GHz](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en&mode=plan&example=bedroom-wall) · [Team B · Move to the doorway at 5 GHz](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en&mode=plan&example=bedroom-gap) · [甲組只換頻段](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant&mode=plan&example=bedroom-wall) · [乙組只移到門口](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant&mode=plan&example=bedroom-gap)  
+Compare the bedroom reading and the exact count out of 80. 兩組交換臥室讀值和達標點數，判斷哪個方案同時通過 −50 dBm 與 98% 兩道門檻。
+
 **[Do we need to move the router?](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-move.html) · [收訊變強，就一定要搬路由器嗎？](https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-move.html#zh)**  
 Try this 10-minute activity in pairs. Print two slips per sheet, check the first decision in the simulator, then try a different pair of seats on paper. 一張紙給兩組，先看兩席是否達標，再決定要不要搬。教師可用紙筆比對兩次作答，無須上傳。
 

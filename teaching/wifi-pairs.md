@@ -1,0 +1,65 @@
+# Does “98%” pass a 98% Wi-Fi coverage test?
+
+[繁體中文](#zh) · Two teams · Four minutes · No account needed for the simulation
+
+The router faces a wall at 5 GHz. You can make **one change**. The bedroom needs at least **−50 dBm**, and at least **98% of the 80 sample points** must reach −65 dBm. Which change passes both tests?
+
+1. Pick a role. Open only your own room. Leave the laptop and walls alone.
+2. Tell your partner the bedroom reading in dBm and the count in parentheses. Keep the displayed percentage to yourself for now.
+3. Work out how many points you need. Choose a plan, then compare your calculation with the displayed percentage.
+
+| Role | Open the simulator | What to do |
+| --- | --- | --- |
+| A | [Keep the router facing the wall](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en&mode=plan&example=bedroom-wall) | Select **2.4 GHz**. Keep everything else in place. |
+| B | [Move the router to the doorway](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en&mode=plan&example=bedroom-gap) | The move is already applied. Keep **5 GHz**. |
+
+**Second vote** — The coverage requirement drops to **97%**. If both plans pass, choose the stronger bedroom signal. Does your choice change?
+
+<details>
+<summary>Teacher key and classroom links</summary>
+
+Share the question above with both teams. Use [Classroom A](https://classroom.google.com/share?url=https%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fwifi-lab%2F%3Flang%3Den%26mode%3Dplan%26example%3Dbedroom-wall%26utm_source%3Dclassroom%26utm_medium%3Dreferral%26utm_campaign%3Dwifi_placement) or [Classroom B](https://classroom.google.com/share?url=https%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fwifi-lab%2F%3Flang%3Den%26mode%3Dplan%26example%3Dbedroom-gap%26utm_source%3Dclassroom%26utm_medium%3Dreferral%26utm_campaign%3Dwifi_placement) to share just that team's room. Tell A to select 2.4 GHz. B stays at 5 GHz. The direct links in the table also work without Classroom.
+
+| Change | Bedroom | Points reaching −65 dBm | Passes both at 98%? |
+| --- | ---: | ---: | --- |
+| Switch band | −49.2 dBm | 80/80 = 100% | Yes |
+| Move router | −44.6 dBm | 78/80 = 97.5% | No |
+
+98% of 80 is 78.4, so **79** points are required. The display rounds 97.5% to 98%. At 97%, **78** points suffice. Both pass and B wins by 4.6 dB at the bedroom. Ask which reading would be lost in a report that showed only whole percentages.
+
+</details>
+
+These are model estimates at fixed sample points. They do not measure home throughput or exact floor area. [Explore the room setup](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#bedroom)
+
+<a id="zh"></a>
+
+## 顯示 98%，Wi-Fi 覆蓋率就達標了嗎？
+
+兩組，四分鐘。模擬器免登入。起始位置是對著牆的 5 GHz 路由器，只能改一件事。臥室收訊至少要有 **−50 dBm**，且 80 個取樣點中至少 **98%** 要達到 −65 dBm。哪一組能同時過關？
+
+1. 各組只開自己的場景，筆電和牆都不要動。
+2. 交換臥室讀值和括號裡的達標點數，先別說畫面的百分比。
+3. 算出至少要幾點達標，選出方案，再對照畫面的百分比。
+
+| 分組 | 直接開啟模擬器 | 操作 |
+| --- | --- | --- |
+| 甲 | [路由器留在牆前](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant&mode=plan&example=bedroom-wall) | 只把頻段切換成 **2.4 GHz**。 |
+| 乙 | [路由器移到門口](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant&mode=plan&example=bedroom-gap) | 已移到定位，維持 **5 GHz**。 |
+
+**第二次投票**　若覆蓋率門檻降到 **97%**，兩組都合格時就選臥室訊號較強的方案。你會改選嗎？
+
+<details>
+<summary>教師解答與分組派題連結</summary>
+
+把題目交給兩組後，可用 [Classroom 甲組](https://classroom.google.com/share?url=https%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fwifi-lab%2F%3Flang%3Dzh-Hant%26mode%3Dplan%26example%3Dbedroom-wall%26utm_source%3Dclassroom%26utm_medium%3Dreferral%26utm_campaign%3Dwifi_placement) 和 [Classroom 乙組](https://classroom.google.com/share?url=https%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fwifi-lab%2F%3Flang%3Dzh-Hant%26mode%3Dplan%26example%3Dbedroom-gap%26utm_source%3Dclassroom%26utm_medium%3Dreferral%26utm_campaign%3Dwifi_placement) 分別分享各組場景。提醒甲組換到 2.4 GHz，乙組維持 5 GHz。沒有 Classroom 也能用表格裡的直達連結。
+
+| 方案 | 臥室 | 達到 −65 dBm 的點數 | 98% 門檻下兩項都過關？ |
+| --- | ---: | ---: | --- |
+| 只換頻段 | −49.2 dBm | 80/80 = 100% | 是 |
+| 只搬位置 | −44.6 dBm | 78/80 = 97.5% | 否 |
+
+80 × 98% = 78.4，至少需 **79 點**。乙組畫面顯示的 98% 已四捨五入。降到 97% 時，**78 點**就夠了，兩組都過關，乙組臥室強 4.6 dB。請學生說說，只報整數百分比會漏掉哪個判斷依據。
+
+</details>
+
+這裡比較的是模型在固定取樣點的估算值。實際網速與精確覆蓋面積仍須另測。[查看房間設定](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#bedroom)
