@@ -32,7 +32,7 @@ export async function furnished(scene,update){
  function cyl(x,y,z,r,h,m,p,b=r){return mesh(new T.CylinderGeometry(r,b,h,32),m,x,y,z,p)}
  const ball=new T.SphereGeometry(1,20,14)
  function oval(x,y,z,w,h,d,m,p){let o=mesh(ball,m,x,y,z,p);o.scale.set(w,h,d);return o}
- function rod(a,b,r,m,p){const dir=b.clone().sub(a),c=b.clone().lerp(a,.5);let o=cyl(c.x,c.y,c.z,r,dir.length,m,p);o.quaternion.setFromUnitVectors(vec(0,1,0),dir.normalize());return o}
+ function rod(a,b,r,m,p){const dir=b.clone().sub(a),c=b.clone().lerp(a,.5);let o=cyl(c.x,c.y,c.z,r,dir.length(),m,p);o.quaternion.setFromUnitVectors(vec(0,1,0),dir.normalize());return o}
  const ao=canvas(128,128),gr=ao.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'#130903f0');gr.addColorStop(.55,'#1d0c0666');gr.addColorStop(1,'#24130800');ao.fillStyle=gr;ao.fillRect(0,0,128,128)
  const ambient=texture(ao)
  function shadow(x,y,z,w,d,p,opacity=.79){
