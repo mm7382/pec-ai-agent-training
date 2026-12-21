@@ -54,12 +54,17 @@ function nearWall(p,walls,w,h,device=false){
   return device?d<=o.mm/2000+1e-10:d<.25
  })
 }
-export function score(tx,w,h,walls,band){
+const passes=db=>db>=-65
+export function score(tx,w,h,walls,band,marks=null){
  if(nearWall(tx,walls,w,h,true))return null
  const points=grid(10,8).filter(p=>!nearWall(p,walls,w,h))
- const values=points.map(p=>Math.max(-130,estimate(tx,p,w,h,walls,band).db)).sort((a,b)=>a-b)
+ const values=points.map(p=>{
+  const db=Math.max(-130,estimate(tx,p,w,h,walls,band).db)
+  if(marks)marks.push({p,pass:passes(db)})
+  return db
+ }).sort((a,b)=>a-b)
  if(!values.length)return null
- return {p10:values[Math.floor((values.length-1)*.1)],coverage:values.filter(x=>x>=-65).length/values.length,min:values[0],samples:values.length}
+ return {p10:values[Math.floor((values.length-1)*.1)],coverage:values.filter(passes).length/values.length,min:values[0],samples:values.length}
 }
 export function optimize(tx,w,h,walls,band){
  const candidates=grid(5,5).filter(p=>!nearWall(p,walls,w,h))
@@ -88,6 +93,7 @@ function boot(){
  if(!dialog||!ctx)return
  const en=()=>document.documentElement.lang==='en',tr=(zh,x)=>en()?x:zh
  let walls=[],router=[.25,.5],probe=[.8,.5],mode='router',pending=null,img=null,best=[],frame=0,imageRequest=0
+ let sampleView=null
  let leaveBedroom=()=>{},bedroomNote=()=>""
  const fields=()=>[Number($('planWidth').value),Number($('planHeight').value)]
  function valid(){return fields().every(x=>Number.isFinite(x)&&x>=2&&x<=50)}
@@ -128,6 +134,7 @@ function boot(){
   drawnInputs=planInputs()
   cancelAnimationFrame(frame)
   const invalid=!valid()
+  if(invalid)sampleView?.clear()
   $('planOptimize').disabled=$('planExport').disabled=invalid
   if(invalid){
    ctx.clearRect(0,0,canvas.width,canvas.height)
@@ -151,12 +158,16 @@ function boot(){
    if(best.length)dot(best[0].p,tr('建議','Best'),'#afadff')
    $('planWallCount').textContent=tr('牆面 ','Walls ')+walls.length+'/40'
    if(txInWall||rxInWall){
+    sampleView?.clear()
     const which=txInWall&&rxInWall?'Tx + Rx':txInWall?'Tx':'Rx'
     reportPlan('—',tr(which+' 與牆面重疊。請將重疊的設備移到牆外再比較。','Wall overlap ('+which+'). Move the marked equipment clear of the wall to compare.'))
     return
    }
-   const r=estimate(router,probe,w,h,walls,band),s=score(router,w,h,walls,band)
+   const marks=sampleView?.enabled()?[]:null
+   const r=estimate(router,probe,w,h,walls,band),s=score(router,w,h,walls,band,marks)
    const value=number(r.db)
+   if(marks&&s)sampleView.paint(marks,value)
+   else sampleView?.clear()
    if(!s)return reportPlan(value,tr('無有效取樣點','No valid sampling points'))
    const count=Math.round(s.coverage*s.samples),percent=Math.round(s.coverage*100)
    const wallsText=tr('穿牆 ','Walls crossed ')+r.hits+' · '
@@ -352,9 +363,63 @@ function boot(){
     dialog.scrollTop=0
     band.focus()
    }
+   // The heat map uses a finer mesh than the score. Show the actual
+   // samples on request, without intercepting clicks or changing exports.
+   const wrap=canvas.parentElement
+   const toggle=document.createElement('label'),check=document.createElement('input'),caption=document.createElement('span')
+   check.type='checkbox'
+   check.id='showPlanSamples'
+   check.autocomplete='off'
+   check.style.cssText='width:18px;height:18px;accent-color:#79f3d6;margin:0'
+   toggle.style.cssText='display:flex;align-items:center;gap:8px;min-height:36px;cursor:pointer;font-size:14px'
+   caption.dataset.zh='顯示計分點'
+   caption.dataset.en='Show scoring points'
+   caption.textContent=tr(caption.dataset.zh,caption.dataset.en)
+   toggle.append(check,caption)
+   wrap.before(toggle)
+   const overlay=document.createElement('div'),key=document.createElement('div')
+   overlay.setAttribute('aria-hidden','true')
+   overlay.id='sampleOverlay'
+   overlay.style.cssText='position:absolute;inset:1px;pointer-events:none;container-type:size'
+   wrap.style.position='relative'
+   wrap.append(overlay)
+   key.id='sampleKey'
+   key.setAttribute('role','status')
+   key.setAttribute('aria-atomic','true')
+   key.style.cssText='font-size:14px;line-height:1.45;color:var(--ice);margin-top:6px'
+   wrap.after(key)
+   check.setAttribute('aria-describedby',key.id)
+   check.onchange=draw
+   sampleView={
+    enabled:()=>check.checked,
+    clear(){overlay.replaceChildren();key.textContent='';key.hidden=true},
+    paint(marks,value){
+     const cells=document.createDocumentFragment(),miss=[]
+     for(const {p:[x,y],pass} of marks){
+      const cell=document.createElement('span')
+      const symbol=pass?'●':'×'
+      cell.textContent=symbol
+      cell.style.cssText='position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;font:bold 1em/1 Arial,sans-serif;left:'+100*x+'%;top:'+100*y+'%;'+
+       (pass?'font-size:10px;font-size:min(12px,3.6cqw,7cqh);color:#fff;text-shadow:0 0 2px #000,0 0 2px #000':
+        'font-size:15px;font-size:min(20px,5.6cqw,9cqh);color:white;background:#941833;box-shadow:0 0 0 1px white;width:1em;height:1em')
+      if(!pass)miss.push([Math.floor(y*8)+1,Math.floor(x*10)+1])
+      cells.append(cell)
+     }
+     overlay.replaceChildren(cells)
+     const passed=marks.length-miss.length
+     const legend=tr('● 達標　× 低於 −65 dBm','● Pass　× Below −65 dBm')
+     const locations=miss.length&&miss.length<=4?' · '+miss.map(([row,col])=>tr('上起第 '+row+' 列左起第 '+col+' 點','row '+row+', column '+col)).join(' / '):''
+     const message=legend+' · '+passed+'/'+marks.length+' · Rx '+value.replace('-','−')+locations
+     key.hidden=false
+     if(key.textContent!==message)key.textContent=message
+    }
+   }
    // Only a successful replacement or reset ends the exercise.
    leaveBedroom=()=>{
     restore.remove()
+    toggle.remove();overlay.remove();key.remove()
+    wrap.style.removeProperty('position')
+    sampleView=null
     bedroomNote=()=>""
     dialog.removeAttribute('aria-describedby')
     narrow.removeEventListener('change',resize)
