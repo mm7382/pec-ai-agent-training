@@ -7,12 +7,12 @@ window.withBrowserLessons = function (data) {
       "terms": "wifi Wi-Fi 教學 指南 教室 雙人選位 Moodle classroom guide lesson seats router placement 路由器擺位 Wi‑Fi Wi Fi",
       "zh-Hant": {
         "title": "Wi-Fi 路由器放哪裡最好？免費互動擺位實驗指南",
-        "summary": "用免費 Wi-Fi 互動模擬比較路由器位置、牆面材質及 2.4／5 GHz 收訊，再用實際測試確認家中網路。未來實驗室五分鐘入門指南。",
+        "summary": "免費 Wi-Fi 互動模擬，五分鐘比較路由器擺位、牆面和 2.4／5 GHz 收訊，再到家中實測。下載單檔 HTML 離線規劃器，在桌機瀏覽器做離線實驗，移動路由器、比較覆蓋範圍並存檔續做。",
         "path": "wifi-lab/guide.html"
       },
       "en": {
         "title": "Where should I put my Wi-Fi router? A free interactive placement guide",
-        "summary": "Compare router positions, walls, and 2.4 vs 5 GHz Wi-Fi in a free browser simulator, then verify your coverage at home. A five-minute practical guide from Future Lab.",
+        "summary": "Compare Wi-Fi router placement, walls and 2.4 vs 5 GHz in a free five-minute simulation. Download the offline planner as one HTML file to move the router and save your work in a desktop browser.",
         "path": "wifi-lab/guide-en.html"
       }
     },
