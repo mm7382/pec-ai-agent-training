@@ -68,6 +68,7 @@
 #record .db:has([aria-invalid=true]){border-color:#ffad98}
 #record output{color:var(--accent);font-variant-numeric:tabular-nums;text-align:right}
 #record [hidden]{display:none}
+#pairs button[hidden]{display:none}
 #record .note,#classroom .note{font-size:15px;color:var(--dim)}
 #record textarea{font-size:16px}
 @media(max-width:640px){
@@ -359,7 +360,69 @@
 <section id="classroom"><h2>給老師與自學者</h2><p class="note"><a lang="en" hreflang="en" href="guide-en.html#classroom" target="_blank" rel="noopener noreferrer">Teaching activities in English (new tab)</a></p><p>請學生先解釋兩個路由器位置為何可能不同，再只改變一個變因驗證。這是認識無線電傳播的短實驗，不是專業安裝規範。</p><p>由 Michael Chuang 的未來實驗室製作。也可以探索<a href="../field-lab.html">五個免費互動實驗</a>，延伸其他課堂活動。</p><h3>依課堂設備選活動</h3>
 <ul>
 <li><a href="#record">每人一台裝置</a>　一次只改一個條件。哪項變動對筆電的收訊影響最大？</li>
-<li id="pairs"><strong>兩組各一台裝置</strong>　甲組換頻段，乙組移路由器。畫面顯示 98% 就一定合格嗎？算算 80 個取樣點中至少要有幾個達標，覆蓋率才有 98%。 <a href="../teaching/wifi-pairs-zh-Hant.pdf">列印兩張學生卡（A4 一頁，PDF）</a> · <a href="https://github.com/mm7382/pec-ai-agent-training/blob/main/teaching/wifi-pairs.md#zh">教師解答與 Classroom 分組連結</a></li>
+<li id="pairs"><strong>兩組各一台裝置</strong>　甲組換頻段，乙組移路由器。畫面顯示 98% 就一定合格嗎？算算 80 個取樣點中至少要有幾個達標，覆蓋率才有 98%。 <a href="../teaching/wifi-pairs-zh-Hant.pdf">列印兩張學生卡（A4 一頁，PDF）</a> · <a href="https://github.com/mm7382/pec-ai-agent-training/blob/main/teaching/wifi-pairs.md#zh">教師解答與 Classroom 分組連結</a>
+<p class="note">各組只需收到自己的任務和房間連結，免下載檔案或登入 Classroom。</p>
+<details class="team-task" data-team="甲">
+<summary>甲組任務與連結</summary>
+<button type="button" class="btn" hidden>複製給甲組</button>
+<span class="class-status" role="status"></span>
+<textarea class="class-task" aria-label="甲組任務與房間連結" readonly rows="9" spellcheck="false">甲組｜Wi-Fi 模擬實驗（4 分鐘）
+路由器正對牆面。請把 5 GHz 切換到 2.4 GHz。
+https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant&amp;mode=plan&amp;example=bedroom-wall&amp;utm_source=classroom&amp;utm_medium=referral&amp;utm_campaign=wifi_placement
+
+不要移動任何物件。和另一組交換臥室收訊（dBm）與括號內的達標點數，先別說畫面的百分比。
+
+臥室收訊至少要有 −50 dBm，80 個取樣點中至少 98% 要達到 −65 dBm。哪個方案兩項都過關？寫出至少需要幾點。
+
+把 98% 改成 97%。若兩組都過關，選臥室收訊較強的方案。你的選擇變了嗎？</textarea>
+</details>
+<details class="team-task" data-team="乙">
+<summary>乙組任務與連結</summary>
+<button type="button" class="btn" hidden>複製給乙組</button>
+<span class="class-status" role="status"></span>
+<textarea class="class-task" aria-label="乙組任務與房間連結" readonly rows="9" spellcheck="false">乙組｜Wi-Fi 模擬實驗（4 分鐘）
+路由器已經移到門邊。請維持 5 GHz。
+https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant&amp;mode=plan&amp;example=bedroom-gap&amp;utm_source=classroom&amp;utm_medium=referral&amp;utm_campaign=wifi_placement
+
+不要移動任何物件。和另一組交換臥室收訊（dBm）與括號內的達標點數，先別說畫面的百分比。
+
+臥室收訊至少要有 −50 dBm，80 個取樣點中至少 98% 要達到 −65 dBm。哪個方案兩項都過關？寫出至少需要幾點。
+
+把 98% 改成 97%。若兩組都過關，選臥室收訊較強的方案。你的選擇變了嗎？</textarea>
+</details>
+
+<script>
+(()=>{
+ const root = document.getElementById('pairs')
+ const tasks = root.querySelectorAll('.team-task')
+ let busy = false
+ const en = document.documentElement.lang === 'en'
+ for (const task of tasks) {
+  const button = task.querySelector('button')
+  const field = task.querySelector('textarea')
+  const team = en ? 'Team ' + task.dataset.team : task.dataset.team + '組'
+  const status = task.querySelector('[role="status"]')
+  button.hidden = false
+  button.addEventListener('click', async () => {
+   if (busy) return
+   busy = true
+   root.querySelectorAll('[role="status"]').forEach(s => s.textContent = '')
+   try {
+    await navigator.clipboard.writeText(field.value)
+    status.textContent = team + (en ? ' copied. Check the group before posting.' : '任務已複製。貼上後請確認組別。')
+   } catch {
+    task.open = true
+    field.focus()
+    field.select()
+    status.textContent = team + (en ? ' selected. Copy the text manually.' : '任務已選取，請手動複製。')
+   } finally {
+    busy = false
+   }
+  })
+ }
+})()
+</script>
+</li>
 <li><a href="#vote">全班共用一個螢幕</a>　每題先投票再揭曉。為什麼多算一個座位，最佳擺位就可能改變？</li>
 <li><a href="#power-data">兩人共用試算表</a>　一人依各擺位收訊最弱的座位排名，另一人用模擬讀值核對。</li>
 <li><a href="#offline">教室沒有網路</a>　課前先下載規劃工具。試著增加覆蓋範圍，同時讓筆電收訊達標。</li>

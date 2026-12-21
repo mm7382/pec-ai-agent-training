@@ -68,6 +68,7 @@
 #record .db:has([aria-invalid=true]){border-color:#ffad98}
 #record output{color:var(--accent);font-variant-numeric:tabular-nums;text-align:right}
 #record [hidden]{display:none}
+#pairs button[hidden]{display:none}
 #record .note,#classroom .note{font-size:15px;color:var(--dim)}
 #record textarea{font-size:16px}
 @media(max-width:640px){
@@ -359,7 +360,69 @@ Four seats at 5 GHz. Minimums are −46.07 dBm at the TV console and −46.60 dB
 <section id="classroom"><h2>For teachers and self-learners</h2><p class="note"><a lang="zh-Hant" hreflang="zh-Hant" href="guide.html#classroom" target="_blank" rel="noopener noreferrer">繁中教學活動（另開分頁）</a></p><p>Ask learners to explain why two router locations behave differently, then change just one variable and test again. This is a short investigation about radio propagation, not an installation prescription.</p><p>Built by Michael Chuang's Future Lab. Explore the <a href="../field-lab-en.html">five free interactive experiences</a> for other classroom activities.</p><h3>Choose an activity</h3>
 <ul>
 <li><a href="#record">One device per student</a> · Change one variable at a time. Which change made the biggest difference to the laptop signal?</li>
-<li id="pairs"><strong>One device per team</strong> · Team A switches bands. Team B moves the router. Is a displayed 98% enough? Work out how many of the 80 sample points must pass to reach at least 98% coverage. <a href="../teaching/wifi-pairs-en.pdf">Print both student cards (one A4 sheet, PDF)</a> · <a href="https://github.com/mm7382/pec-ai-agent-training/blob/main/teaching/wifi-pairs.md">Teacher key and Classroom links</a></li>
+<li id="pairs"><strong>One device per team</strong> · Team A switches bands. Team B moves the router. Is a displayed 98% enough? Work out how many of the 80 sample points must pass to reach at least 98% coverage. <a href="../teaching/wifi-pairs-en.pdf">Print both student cards (one A4 sheet, PDF)</a> · <a href="https://github.com/mm7382/pec-ai-agent-training/blob/main/teaching/wifi-pairs.md">Teacher key and Classroom links</a>
+<p class="note">Send each team its own text and room link. No file or Classroom account needed.</p>
+<details class="team-task" data-team="A">
+<summary>Team A · Assignment and link</summary>
+<button type="button" class="btn" hidden>Copy for team A</button>
+<span class="class-status" role="status"></span>
+<textarea class="class-task" aria-label="Team A assignment with room link" readonly rows="9" spellcheck="false">Team A · Wi-Fi simulation (4 minutes)
+The router faces the wall. Switch from 5 GHz to 2.4 GHz.
+https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en&amp;mode=plan&amp;example=bedroom-wall&amp;utm_source=classroom&amp;utm_medium=referral&amp;utm_campaign=wifi_placement
+
+Leave the layout unchanged. Exchange the bedroom reading (dBm) and the count in parentheses with the other team. Keep the displayed percentage to yourself.
+
+Which plan gives at least −50 dBm in the bedroom and at least −65 dBm at 98% or more of the 80 sample points? Show how many points you need.
+
+Try 97% instead. If both pass, pick the stronger bedroom signal. Does your choice change?</textarea>
+</details>
+<details class="team-task" data-team="B">
+<summary>Team B · Assignment and link</summary>
+<button type="button" class="btn" hidden>Copy for team B</button>
+<span class="class-status" role="status"></span>
+<textarea class="class-task" aria-label="Team B assignment with room link" readonly rows="9" spellcheck="false">Team B · Wi-Fi simulation (4 minutes)
+The router is already by the doorway. Keep 5 GHz.
+https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en&amp;mode=plan&amp;example=bedroom-gap&amp;utm_source=classroom&amp;utm_medium=referral&amp;utm_campaign=wifi_placement
+
+Leave the layout unchanged. Exchange the bedroom reading (dBm) and the count in parentheses with the other team. Keep the displayed percentage to yourself.
+
+Which plan gives at least −50 dBm in the bedroom and at least −65 dBm at 98% or more of the 80 sample points? Show how many points you need.
+
+Try 97% instead. If both pass, pick the stronger bedroom signal. Does your choice change?</textarea>
+</details>
+
+<script>
+(()=>{
+ const root = document.getElementById('pairs')
+ const tasks = root.querySelectorAll('.team-task')
+ let busy = false
+ const en = document.documentElement.lang === 'en'
+ for (const task of tasks) {
+  const button = task.querySelector('button')
+  const field = task.querySelector('textarea')
+  const team = en ? 'Team ' + task.dataset.team : task.dataset.team + '組'
+  const status = task.querySelector('[role="status"]')
+  button.hidden = false
+  button.addEventListener('click', async () => {
+   if (busy) return
+   busy = true
+   root.querySelectorAll('[role="status"]').forEach(s => s.textContent = '')
+   try {
+    await navigator.clipboard.writeText(field.value)
+    status.textContent = team + (en ? ' copied. Check the group before posting.' : '任務已複製。貼上後請確認組別。')
+   } catch {
+    task.open = true
+    field.focus()
+    field.select()
+    status.textContent = team + (en ? ' selected. Copy the text manually.' : '任務已選取，請手動複製。')
+   } finally {
+    busy = false
+   }
+  })
+ }
+})()
+</script>
+</li>
 <li><a href="#vote">One screen for the class</a> · Vote before revealing each answer. Why might adding a seat change the winning spot?</li>
 <li><a href="#power-data">Spreadsheet pairs</a> · One student ranks the router spots by their weakest seat. The other checks the result using the simulated readings.</li>
 <li><a href="#offline">No connection in class</a> · Download the planner beforehand. Try to improve coverage without losing the laptop signal.</li>
