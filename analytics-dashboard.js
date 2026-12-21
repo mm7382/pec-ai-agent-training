@@ -62,6 +62,69 @@
     return Number.isSafeInteger(value) && value >= 0;
   }
 
+  // Only compare daily counts to the distinct count in this same response.
+  // A marker on k dates contributes k - 1 extra daily memberships.
+  function dateOverlap(data) {
+    const rows = data.trend;
+    if (!Array.isArray(rows) || rows.length < 2 || rows.length > 16
+      || !Number.isFinite(reportTimestamp(data.generatedAt))) return null;
+    const { views, uniqueVisitors: total } = data.totals || {};
+    if (!isCount(views) || !isCount(total) || !total || total > views) return null;
+    let remaining = views, sum = 0, active = 0, peak = 0;
+    for (const [i, row] of rows.entries()) {
+      if (typeof row?.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(row.date)
+        || !Number.isFinite(Date.parse(row.date)) || !new Date(row.date).toISOString().startsWith(row.date)
+        || (i && Date.parse(row.date) - Date.parse(rows[i - 1].date) !== 86400000)
+        || !isCount(row.views) || !isCount(row.visitors) || row.views > remaining
+        || row.visitors > total || row.visitors > row.views || (row.views && !row.visitors)) return null;
+      remaining -= row.views;
+      sum += row.visitors;
+      if (row.visitors) active++;
+      if (row.visitors > rows[peak].visitors) peak = i;
+    }
+    if (remaining || sum < total) return null;
+    const extra = sum - total;
+    const low = extra ? Math.ceil(extra / (active - 1)) : 0;
+    const high = Math.min(total, extra);
+    // Each returning peak marker also needs at least one later membership.
+    const later = rows.slice(peak + 1).reduce((n, row) => n + row.visitors, 0);
+    const peakLimit = Math.min(high, rows[peak].visitors, later);
+    return { low, high, peak, peakLimit };
+  }
+
+  function renderDateOverlap(data) {
+    const summary = document.querySelector("#trendSummary");
+    if (!summary) return;
+    let panel = document.querySelector("#dateOverlap");
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = "dateOverlap";
+      summary.after(panel);
+    }
+    const result = dateOverlap(data);
+    panel.textContent = "全站跨報表日期的標記數待核。";
+    if (!result) return;
+    const { low, high, peak, peakLimit } = result;
+    const row = data.trend[peak];
+    const title = document.createElement("strong");
+    title.textContent = high
+      ? "全站有 " + formatNumber(low) + (low === high ? "" : "–" + formatNumber(high))
+        + " 個匿名標記出現在至少兩個報表日期。"
+      : "這份全站彙總未顯示跨報表日期的標記重疊。";
+    panel.replaceChildren(title);
+    if (peakLimit && peak < data.trend.length - 1) {
+      panel.append(" " + row.date + " 的標記數最高，當天的 " + formatNumber(row.visitors)
+        + " 個標記中，最多 " + formatNumber(peakLimit) + " 個也出現在本區間較晚的日期。");
+    }
+    const note = document.createElement("p");
+    note.textContent = "假設每日與整段使用相同去重方式。報表的換日時間待核，無法判定專案的台北跨日留存。";
+    const details = document.createElement("details");
+    const label = document.createElement("summary");
+    label.textContent = "同一天開兩次會計入嗎？";
+    details.append(label, "同日只算一次。每日標記數相加後減去整段去重數，每個跨日標記至少貢獻 1，最多貢獻有紀錄的日期數減 1。由此限制跨日標記數。最高日若並列取最早的一天，後續重現數也受其後各日標記數限制。可能包含機器與自測。");
+    panel.append(note, details);
+  }
+
   // One report, one path per view. Each unlisted view can add at most one
   // marker. Subtract known within-path repeats before bounding overlaps.
   function audienceBounds(data, prefix) {
@@ -333,6 +396,7 @@
     document.querySelector("#updatedAt").textContent = `更新 ${formatTime(data.generatedAt)}（台北）`;
     const summary = document.querySelector("#trendSummary");
     if (summary) summary.textContent = trendSummary(data.trend);
+    renderDateOverlap(data);
     renderTrend(data.trend);
     renderWifi(data);
     renderPopular(data.topPages);
