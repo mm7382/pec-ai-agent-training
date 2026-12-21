@@ -1005,6 +1005,16 @@ function run(){
  $('scene').addEventListener('webglcontextlost',e=>{e.preventDefault();generation++;fallback('lost')})
  if(window.ResizeObserver){const watcher=new ResizeObserver(resize);for(let el of [stage,$('miniA'),$('miniB')])watcher.observe(el)}
  else window.addEventListener('resize',resize)
- setTimeout(initGraphics,35)
+ // Direct planner links open a modal from the next module. Wait for it
+ // before allocating a WebGL context or downloading the hidden living room.
+ if(new URLSearchParams(location.search).get('mode')==='plan'){
+  const plan=$('planDialog')
+  function showRoom(){
+   if(plan?.open)plan.addEventListener('close',showRoom,{once:true})
+   // The static bedroom fallback also hides the living room.
+   else if(!$('bedroomCard') || $('bedroomCard').hidden)initGraphics()
+  }
+  document.addEventListener('DOMContentLoaded',showRoom,{once:true})
+ }else setTimeout(initGraphics,35)
 }
 run()
