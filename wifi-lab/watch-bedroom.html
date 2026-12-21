@@ -39,6 +39,18 @@ details{border-top:1px solid #cbcfca;margin-top:17px}
 #prompt:empty{display:none}
 @media(max-width:700px){main{display:block}video{margin:0 auto 18px;width:min(100%,32vh,300px)}header{font-size:.92rem;padding:10px 0}h1{font-size:1.65rem}nav a{padding:10px 5px;font-size:1rem}body{width:91%}}
 @media(max-height:510px) and (orientation:landscape){main{display:grid;grid-template-columns:44vh 1fr;align-items:start}video{width:100%}h1{font-size:1.45rem}}
+/* Keep both prediction stops and Continue in view beside the clip on small screens. */
+@media(max-width:700px),(max-height:510px) and (orientation:landscape){
+ .prediction{display:flex;flex-direction:column}
+ video{margin-bottom:8px}
+ .control{order:-2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:6px}
+ .control label{line-height:1.28;gap:4px}
+ .control input{flex:none}
+ .control button{padding-inline:10px;min-width:6em}
+ #prompt{order:-1;margin:6px 0 12px;line-height:1.35}
+}
+@media(max-width:700px) and (max-height:540px) and (orientation:portrait){video{width:28vh}}
+@media(min-width:701px) and (max-height:650px){main{align-items:start}video{max-width:calc(56.25vh - 48px)}}
 </style>
 <script defer src="../assets/site-analytics.js"></script>
 </head>
@@ -47,11 +59,13 @@ details{border-top:1px solid #cbcfca;margin-top:17px}
 <main>
 <video controls playsinline preload="metadata" aria-label="臥室 Wi-Fi 訊號弱，路由器該靠牆還是靠門？" poster="watch-bedroom.jpg" src="WiFi-Bedroom-zh-Hant.mp4" width="1080" style="height:auto"></video>
 <section>
+<div class="prediction">
 <small>20 秒 · 無聲模擬</small>
 <h1>臥室 Wi-Fi 訊號弱，路由器該靠牆還是靠門？</h1>
 <p>A 離接收端近 11 公分，B 則正對敞開的門。你會把路由器放哪裡？</p>
 <div class="control" hidden><label><input type="checkbox" checked>第 4、9 秒停下來猜一猜</label><button type="button">播放</button></div>
 <p role="status" id="prompt"></p>
+</div>
 <h2>在同一張平面圖試擺兩個位置（5 GHz）</h2>
 <nav><a href="./?lang=zh-Hant&amp;mode=plan&amp;example=bedroom-wall">A · 隔牆<br>4.80 m</a>
 <a href="./?lang=zh-Hant&amp;mode=plan&amp;example=bedroom-gap">B · 門口<br>4.91 m</a></nav>
