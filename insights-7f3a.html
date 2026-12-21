@@ -49,6 +49,16 @@
       <article><span>捲動達標率</span><strong id="metricCompletion">—</strong><small>深度達 80% 即計入</small></article>
     </section>
 
+    <section class="dashboard-panel" aria-labelledby="projectTitle">
+      <div class="panel-heading"><h2 id="projectTitle">未來實驗室專案範圍</h2><span>依本次報表推算</span></div>
+      <p><strong id="projectRange" aria-live="polite">範圍待核</strong></p>
+      <p>僅限以 <code style="overflow-wrap:anywhere">/pec-ai-agent-training/</code> 開頭的路徑。可能含自測、機器及舊客，當月新增與跨日回訪待核。</p>
+      <details><summary>如何從全站資料算出範圍？</summary>
+        <p>假設全站和各頁採相同的去重方式，每次瀏覽只記在一個路徑。下限從全站標記數扣除其他路徑各頁的標記數和未列出的瀏覽次數，至少保留專案單頁最高值。上限假設各專案頁的標記互不重疊，且未列瀏覽每次都新增一個專案標記，最多取全站標記數。</p>
+        <p>全站瀏覽扣掉全站標記數及已列頁面內的重複瀏覽，餘額限制了跨頁重疊。下方兩篇教材與實驗室主頁的對照也使用這項限制。</p>
+      </details>
+    </section>
+
     <section class="dashboard-panel trend-panel" aria-labelledby="trendTitle">
       <div class="panel-heading">
         <div><p>趨勢</p><h2 id="trendTitle">每日瀏覽與訪客</h2></div>
@@ -70,9 +80,11 @@
           <p>繁中指南　<strong id="wifiZhStats">—</strong></p>
           <p>英文指南　<strong id="wifiEnStats">—</strong></p>
           <p>平均值教材（英）　<strong id="wifiArticleStats">—</strong></p>
+          <p>換頻教材（英）　<strong id="wifiSwapStats">—</strong></p>
+          <p id="wifiGap">兩篇教材與主頁的對照待核</p>
           <p id="wifiRepeat" aria-live="polite">主頁重複瀏覽待核</p>
           <p id="wifiOverlap">兩頁重疊待核</p>
-          <small>各頁含所有來源，可能有自測或預載。主頁只看 /wifi-lab/，不含另寫 index.html 的路徑。缺列即未知。重複瀏覽可能在同一天，兩頁都有紀錄也無法確定先後、來源或實驗是否完成。</small>
+          <small>各頁含所有來源，可能有自測或預載。可直接在教材內試做。主頁只看 /wifi-lab/，不含另寫 index.html 的路徑。缺列即未知。重複瀏覽可能在同一天，兩頁都有紀錄也無法確定先後、來源或實驗是否完成。</small>
         </div>
         <div class="rank-list" style="margin-bottom:1rem">
           <h3>從日記進入空橋</h3>
@@ -130,6 +142,6 @@
       <a href="./privacy.html">查看完整隱私說明</a>
     </footer>
   </main>
-  <script src="./analytics-dashboard.js?v=20261219-wifi"></script>
+  <script src="./analytics-dashboard.js?v=20261221-scope"></script>
 </body>
 </html>

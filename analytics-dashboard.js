@@ -62,6 +62,46 @@
     return Number.isSafeInteger(value) && value >= 0;
   }
 
+  // One report, one path per view. Each unlisted view can add at most one
+  // marker. Subtract known within-path repeats before bounding overlaps.
+  function audienceBounds(data, prefix) {
+    const { views, uniqueVisitors: total } = data.totals;
+    if (!Number.isFinite(reportTimestamp(data.generatedAt)) || !isCount(views)
+      || !isCount(total) || !total || total > views || !Array.isArray(data.topPages)) return null;
+    if (!Array.isArray(data.trend) || !data.trend.length) return null;
+    let remainingViews = views, unaccounted = total;
+    for (const [i, day] of data.trend.entries()) {
+      if (typeof day?.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(day.date)
+        || !Number.isFinite(Date.parse(day.date)) || !new Date(day.date).toISOString().startsWith(day.date)
+        || (i && data.trend[i - 1].date >= day.date) || !isCount(day.views) || !isCount(day.visitors)
+        || day.visitors > total || day.visitors > day.views || day.views > remainingViews
+        || (day.views && !day.visitors)) return null;
+      remainingViews -= day.views;
+      unaccounted -= day.visitors;
+    }
+    if (remainingViews || unaccounted > 0) return null;
+    const seen = new Set();
+    let remainder = views, capacity = 0, largest = 0, spare = views - total;
+    for (const row of data.topPages) {
+      if (!row || typeof row.path !== "string" || !row.path.startsWith("/") || seen.has(row.path)
+        || !isCount(row.views) || row.views > remainder || !isCount(row.uniqueVisitors)
+        || row.uniqueVisitors > total || row.uniqueVisitors > row.views
+        || (row.views > 0 && !row.uniqueVisitors)) return null;
+      seen.add(row.path);
+      remainder -= row.views;
+      spare -= row.views - row.uniqueVisitors;
+      if (spare < 0) return null;
+      if (row.path.startsWith(prefix)) {
+        capacity += row.uniqueVisitors;
+        largest = Math.max(largest, row.uniqueVisitors);
+      }
+    }
+    if (!largest) return null;
+    // spare includes cross-page overlaps and any repeats on omitted pages.
+    return { low: Math.max(largest, capacity - spare), high: Math.min(total, capacity + remainder),
+      spare, remainder };
+  }
+
   // A page can fall out of topPages. Never substitute zero or use a different report.
   function renderWifi(data) {
     const base = "/pec-ai-agent-training/";
@@ -80,16 +120,38 @@
         : "未知";
       return valid ? row : null;
     }
+    const bounds = audienceBounds(data, base);
+    const scope = document.querySelector("#projectRange");
+    if (scope) {
+      scope.textContent = bounds
+        ? formatNumber(bounds.low) + (bounds.low === bounds.high ? "" : "–" + formatNumber(bounds.high))
+          + " 個匿名標記（排行未列 " + formatNumber(bounds.remainder) + " 次全站瀏覽）"
+        : "資料不足或不一致，範圍待核";
+    }
+    const swap = pageStats("#wifiSwapStats", "journal-wifi-band-swap-en.html");
     const lab = pageStats("#wifiLabStats", "wifi-lab/");
     pageStats("#wifiZhStats", "wifi-lab/guide.html");
     pageStats("#wifiEnStats", "wifi-lab/guide-en.html");
     const article = pageStats("#wifiArticleStats", "journal-wifi-averages-en.html");
     const repeat = document.querySelector("#wifiRepeat");
     const overlap = document.querySelector("#wifiOverlap");
+    const gap = document.querySelector("#wifiGap");
+    if (gap) {
+      gap.textContent = "兩篇教材與主頁的對照待核。";
+      if (bounds && lab && article && swap && article.uniqueVisitors && swap.uniqueVisitors) {
+        const a = article.uniqueVisitors, b = swap.uniqueVisitors;
+        // An overlap between articles or with the lab costs at least one
+        // spare view. A marker on all three costs two.
+        const absent = Math.max(0, Math.max(a, b) - lab.uniqueVisitors, a + b - bounds.spare);
+        gap.textContent = absent
+          ? "兩篇教材合看，至少 " + formatNumber(absent) + " 個匿名標記未出現在實驗室主頁紀錄。"
+          : "目前無法確認有多少教材標記未出現在主頁。";
+      }
+    }
     const dated = Number.isFinite(reportTimestamp(data.generatedAt));
     if (repeat) {
       repeat.textContent = "主頁重複瀏覽待核。";
-      if (dated && lab && lab.views) {
+      if (dated && bounds && lab && lab.views) {
         const extra = lab.views - lab.uniqueVisitors;
         repeat.textContent = extra
           ? "主頁每個標記扣除首次後，共多 " + formatNumber(extra) + " 次瀏覽。跨日回訪待核。"
@@ -99,7 +161,7 @@
     if (overlap) {
       overlap.textContent = "兩頁重疊待核。";
       // At most min(A,B) distinct markers can occur in both sets. Never infer a click.
-      if (dated && lab && article && article.uniqueVisitors && lab.views + article.views <= totals.views) {
+      if (dated && bounds && lab && article && article.uniqueVisitors && lab.views + article.views <= totals.views) {
         const maxShared = Math.min(article.uniqueVisitors, lab.uniqueVisitors);
         const onlyArticle = article.uniqueVisitors - maxShared;
         overlap.textContent = "同一區間內，英文平均值教材和主頁最多共用 " + formatNumber(maxShared) + " 個標記。"
