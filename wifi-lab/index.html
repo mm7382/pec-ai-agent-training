@@ -79,6 +79,10 @@
 <div id="intro"><section class="opening">
 <div id="bootPreview">
 <div role="heading" aria-level="1" data-en="Where should you put your Wi-Fi router?">Wi-Fi 路由器放哪裡，收訊會比較好？</div>
+<div hidden id="bootSeat" role="status">
+<p></p>
+<a href="guide.html#power-data" style="color:var(--ice);text-decoration:underline" data-en="Compare all five seats in both bands">對照兩個頻段的五席資料表</a>
+</div>
 <details id="bootExample" hidden>
 <summary data-en="Desk or TV console? Check the weakest of six signals at 5 GHz">書桌或電視櫃？看 5 GHz 六個測點中最弱的收訊</summary>
 <p data-en="In the simulation, placing the router at the right end of the TV console gives a weakest signal of −46.1 dBm. At the right end of the desk it gives −49.7 dBm. The console wins by 3.6 dB. For the laptop alone, the desk wins at −23.7 dBm.">模擬客廳中，路由器放電視櫃右側時，最弱點為 −46.1 dBm，放書桌右側則為 −49.7 dBm。電視櫃右側強 3.6 dB。只比筆電收訊，書桌右側以 −23.7 dBm 勝出。</p>
@@ -90,8 +94,8 @@
 <div id="poster"><noscript><img src="./lounge.webp" alt="客廳 Living room"></noscript></div><div id="boot" role="status">正在建立客廳… / Loading the room…</div>
 <noscript><style>#app #boot,#planPending,#wifiChallengeShare{display:none!important}</style>
 <section style="padding:1rem;line-height:1.6">
-<p>互動需要 JavaScript。先看預設 5 GHz 的模擬結果。移到書桌右側，筆電估算收訊從 −49.2 變成 −23.7 dBm。要兼顧六個位置，請比較各位置中最弱的訊號。<a href="guide.html">查看實驗步驟與限制</a></p>
-<p lang="en">Enable JavaScript to move the router. In the default 5 GHz simulation, moving it to the right side of the desk changes the laptop estimate from −49.2 to −23.7 dBm. For room coverage, compare the weakest of six readings. <a href="guide-en.html">See the steps and limitations</a>.</p>
+<p>互動需要 JavaScript。指定座位請查<a href="guide.html#power-data">兩頻段座位表</a>。以下只示範預設 5 GHz。移到書桌右側，筆電估算收訊從 −49.2 變成 −23.7 dBm。要兼顧六個位置，請比較各位置中最弱的訊號。<a href="guide.html">查看實驗步驟與限制</a></p>
+<p lang="en">Enable JavaScript to move the router. For a specific seat, see the <a href="guide-en.html#power-data">tables for both bands</a>. In the default 5 GHz simulation, moving it to the right side of the desk changes the laptop estimate from −49.2 to −23.7 dBm. For room coverage, compare the weakest of six readings. <a href="guide-en.html">See the steps and limitations</a>.</p>
 </section></noscript>
 <div id="left">
 <nav></nav>
@@ -221,11 +225,40 @@ function plannerReady(){
 }
 window.bootFail=function(){
  if(!document.getElementById('app').hasAttribute('data-inactive'))return
- document.getElementById('bootExample').hidden=false
- document.getElementById('boot').hidden=false
- document.getElementById('boot').textContent=document.documentElement.lang==='en'?
-  'The interactive room is not ready. Check the example above or reload to try again.':
-  '互動客廳尚未啟動。可先展開上方模擬結果，或重新整理再試。'
+ const en=document.documentElement.lang==='en'
+ const card=document.getElementById('bootSeat'),boot=document.getElementById('boot')
+ const seat=/^#seat-(5|2\.4)-([0-4])-([1-5])$/.exec(location.hash)
+ document.getElementById('bootExample').hidden=!!seat
+ card.hidden=!seat
+ boot.hidden=false
+ if(seat){
+  // Public router-seats.csv in file order, rounded as in main.mjs.
+  // Recheck all 50 presets when the signal model changes.
+  const values=[
+   [-40.2,-40.5,-49.2,-38.1,-39.8],
+   [-41.4,-40.1,-46.1,-42.5,-36.9],
+   [-33.6,-35.0,-46.6,-34.9,-41.0],
+   [-46.9,-43.4,-23.7,-49.7,-42.5],
+   [-47.7,-45.6,-37.5,-52.9,-36.7],
+   [-33.6,-33.9,-42.2,-30.9,-33.3],
+   [-34.7,-33.5,-39.1,-35.3,-30.3],
+   [-27.1,-28.4,-39.5,-27.7,-34.4],
+   [-39.9,-36.4,-17.2,-41.9,-35.4],
+   [-40.7,-38.6,-30.5,-45.0,-30.1]
+  ]
+  const [,ghz,router,p]=seat
+  const names=en?['Left console','Right console','Coffee table','Right desk','Bookcase']:
+   ['電視櫃左','電視櫃右','茶几','書桌右','書櫃頂']
+  const db=values[Number(router)+(ghz==='5'?0:5)][p-1].toFixed(1).replace('-','−')
+  card.querySelector('p').textContent=(en?'Simulated starting value · ':'起始模擬值 · ')+names[router]+' · '+ghz+' GHz · P'+p+' · '+db+' dBm'
+  card.querySelector('a').href=en?'guide-en.html#power-data':'guide.html#power-data'
+  boot.textContent=en?'Interactive room unavailable. Reload to retry.':'互動客廳尚未啟動，可重新整理再試。'
+ }else{
+  boot.textContent=en?'The interactive room is not ready. Check the example above or reload to try again.':
+   '互動客廳尚未啟動。可先展開上方模擬結果，或重新整理再試。'
+ }
+ // A second lesson may reuse this document while the module is unavailable.
+ window.addEventListener('hashchange',window.bootFail)
  const poster=document.getElementById('poster')
  if(!poster.querySelector('img')){
   const room=new Image();room.alt='客廳 Living room';room.src='./lounge.webp';poster.append(room)
