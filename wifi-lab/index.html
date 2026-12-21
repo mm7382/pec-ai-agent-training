@@ -19,7 +19,14 @@
  #stage[data-photo="no"]:not(.expanded):not(.original){max-height:80vh;max-height:80svh}
 }
 /* Leave the live lesson heading untouched until the room builds its examples. */
-#bootPreview{display:none}
+/* Reserve the actual controls' space while the room downloads. */
+#app[data-inactive][data-preview] header .freq{display:flex;visibility:hidden}
+#app[data-inactive][data-preview] header button{display:block;visibility:hidden}
+#planPending:not([hidden]){display:inline-block;margin-top:12px;padding:9px 0;font-size:15px}
+#bootPreview,#waitingIntro{display:none}
+#app[data-inactive][data-preview] #waitingIntro{display:block}
+#waitingChoices{margin:12px 0;max-width:650px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#waitingChoices button{padding:10px 8px;border:1px solid var(--rule);border-radius:8px;font-size:15px;min-height:46px;color:var(--dim);cursor:wait}
 #app[data-inactive][data-preview] #bootPreview{display:block}
 #app[data-inactive][data-preview] .opening>h1,
 #app[data-inactive][data-preview] .opening>h1+p{display:none}
@@ -169,7 +176,46 @@
 (()=>{
  const requested=new URLSearchParams(location.search).get('lang')
  const en=requested===null ? /^en(?:-|$)/i.test(navigator.language||'') : requested==='en'
- document.getElementById('app').setAttribute('data-preview','')
+ const app=document.getElementById('app')
+ app.setAttribute('data-preview','')
+ if(en)document.getElementById('lang').textContent='繁中'
+ // The model reads the original Chinese heading when it wires up language
+ // switching and hash navigation. Keep it first in DOM order and untouched.
+ const query=new URLSearchParams(location.search)
+ if(!location.hash && query.get('mode')!=='plan'){
+  const exercise=query.has('mode') ? query.get('mode')==='challenge' :
+   query.get('utm_source')==='wifi_challenge' && query.get('utm_medium')==='share'
+  const title=app.querySelector('.opening>h1'),hint=title.nextElementSibling
+  const preview=document.createElement('div')
+  preview.id='waitingIntro'
+  function line(tag,zh,english){
+   const node=document.createElement(tag)
+   node.textContent=en?english:zh
+   preview.append(node)
+   return node
+  }
+  if(exercise){
+   line('p','路由器挑戰　／　5 GHz 模擬','ROUTER CHALLENGE   /   5 GHz SIMULATION').className='spot-label'
+   line('h1','路由器放哪裡，能改善收訊最差的地方？','Where would you put the router to improve the weakest signal?')
+   line('p','先選一個位置，再比較預設客廳六個測點中最弱的訊號。','Pick a spot. We’ll compare the lowest of six readings in the default living room.')
+   const choices=document.createElement('div')
+   choices.id='waitingChoices'
+   for(const label of (en?['Desk · right end','TV unit · right end']:['書桌右側','電視櫃右側'])){
+    const button=document.createElement('button')
+    button.disabled=true
+    button.textContent=label
+    choices.append(button)
+   }
+   preview.append(choices)
+  }else{
+   for(const node of [title,hint])line(node.localName,node.textContent,node.dataset.en)
+  }
+  hint.after(preview)
+  document.getElementById('bootPreview').hidden=true
+  document.addEventListener('DOMContentLoaded',()=>{
+   if(!app.hasAttribute('data-inactive'))preview.remove()
+  },{once:true})
+ }
  if(!en)return
  document.documentElement.lang='en'
  document.title='Wi-Fi Signal Lab | Future Lab'
@@ -226,6 +272,8 @@ function plannerReady(){
 window.bootFail=function(){
  if(!document.getElementById('app').hasAttribute('data-inactive'))return
  const en=document.documentElement.lang==='en'
+ document.getElementById('waitingIntro')?.remove()
+ document.getElementById('bootPreview').hidden=false
  const card=document.getElementById('bootSeat'),boot=document.getElementById('boot')
  const seat=/^#seat-(5|2\.4)-([0-4])-([1-5])$/.exec(location.hash)
  document.getElementById('bootExample').hidden=!!seat
