@@ -344,6 +344,25 @@ function boot(){
    restore.dataset.en='Restore layout '+role+' and keep band'
    restore.textContent=tr(restore.dataset.zh,restore.dataset.en)
    hint.after(restore)
+   // Classroom attribution is shared by several lessons. Only an explicit
+   // task link adds instructions. Never change the student's model or band.
+   const task=document.createElement('details'),action=document.createElement('summary')
+   const votes=document.createElement('p')
+   task.id='pairTask'
+   action.style.cssText='padding:8px 0;cursor:pointer;color:var(--ice);font-size:15px;font-weight:700'
+   task.append(action,votes)
+   const target=gap?'5 GHz':'2.4 GHz'
+   const syncTask=()=>{
+    if(location.hash==='#pairs'){
+     restore.after(task)
+    }else{
+     task.remove()
+     task.open=false
+    }
+   }
+   const changeTask=()=>{syncTask();if(dialog.open)draw()}
+   syncTask()
+   window.addEventListener('hashchange',changeTask)
    bedroomNote=()=>{
     const edited=geometry()!==original
     if(edited===restore.hidden){
@@ -353,6 +372,15 @@ function boot(){
     }
     const message=tr(hint.dataset.zh,hint.dataset.en)
     if(hint.textContent!==message)hint.textContent=message
+    if(task.isConnected){
+     const title=tr(gap?'乙組維持 5 GHz · 投票規則':'甲組切到 2.4 GHz · 投票規則',
+                    gap?'B · Keep 5 GHz · How to vote':'A · Select 2.4 GHz · How to vote')
+     const rules=tr('位置和牆面都不動。和另一組交換臥室讀值（dBm）與括號裡的點數，先不說百分比。臥室至少要有 −50 dBm，且 80 點中至少 98% 要達到 −65 dBm。哪組過關？改成 97% 再投一次。兩組都過關就選臥室訊號較強的那組。',
+                    'Leave devices and walls in place. Exchange bedroom dBm and counts in parentheses with the other team. Keep percentages private. Which plan reaches −50 dBm or better in the bedroom and −65 dBm or better at 98% or more of the 80 points? Vote again at 97%. If both pass, pick the stronger bedroom signal.')
+     if(action.textContent!==title)action.textContent=title
+     if(votes.textContent!==rules)votes.textContent=rules
+     if(!edited&&band.value!==(gap?'1':'0'))return tr('請先切到 '+target+' 再記錄。','Select '+target+' before recording. ')
+    }
     return edited?tr('已修改格局 · ','Edited layout · '):''
    }
    function restoreLayout(){
@@ -454,6 +482,8 @@ function boot(){
    }
    // Only a successful replacement or reset ends the exercise.
    leaveBedroom=()=>{
+    window.removeEventListener('hashchange',changeTask)
+    task.remove()
     restore.remove()
     toggle.remove();overlay.remove();key.remove()
     wrap.style.removeProperty('position')

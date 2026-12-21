@@ -16,15 +16,15 @@ The router faces a wall at 5 GHz. You can make **one change**. The bedroom needs
 
 | Role | Open the simulator | What to do |
 | --- | --- | --- |
-| A | [Keep the router facing the wall](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en&mode=plan&example=bedroom-wall) | Select **2.4 GHz**. Keep everything else in place. |
-| B | [Move the router to the doorway](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en&mode=plan&example=bedroom-gap) | The move is already applied. Keep **5 GHz**. |
+| A | [Keep the router facing the wall](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en&mode=plan&example=bedroom-wall#pairs) | Select **2.4 GHz**. Keep everything else in place. |
+| B | [Move the router to the doorway](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en&mode=plan&example=bedroom-gap#pairs) | The move is already applied. Keep **5 GHz**. |
 
 **Second vote** — The coverage requirement drops to **97%**. If both plans pass, choose the stronger bedroom signal. Does your choice change?
 
 <details>
 <summary>Teacher key and classroom links</summary>
 
-Share the question above with both teams. Use [Classroom A](https://classroom.google.com/share?url=https%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fwifi-lab%2F%3Flang%3Den%26mode%3Dplan%26example%3Dbedroom-wall%26utm_source%3Dclassroom%26utm_medium%3Dreferral%26utm_campaign%3Dwifi_placement) or [Classroom B](https://classroom.google.com/share?url=https%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fwifi-lab%2F%3Flang%3Den%26mode%3Dplan%26example%3Dbedroom-gap%26utm_source%3Dclassroom%26utm_medium%3Dreferral%26utm_campaign%3Dwifi_placement) to share just that team's room. Tell A to select 2.4 GHz. B stays at 5 GHz. The direct links in the table also work without Classroom.
+Share the question above with both teams. Use [Classroom A](https://classroom.google.com/share?url=https%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fwifi-lab%2F%3Flang%3Den%26mode%3Dplan%26example%3Dbedroom-wall%26utm_source%3Dclassroom%26utm_medium%3Dreferral%26utm_campaign%3Dwifi_placement%23pairs) or [Classroom B](https://classroom.google.com/share?url=https%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fwifi-lab%2F%3Flang%3Den%26mode%3Dplan%26example%3Dbedroom-gap%26utm_source%3Dclassroom%26utm_medium%3Dreferral%26utm_campaign%3Dwifi_placement%23pairs) to send each team its own room. Students can expand **How to vote** in the simulator. If the link loses `#pairs` or the instructions don’t load, send the question and role separately. A selects 2.4 GHz and B keeps 5 GHz. The direct links in the table also work without Classroom.
 
 | Change | Bedroom | Points reaching −65 dBm | Passes both at 98%? |
 | --- | ---: | ---: | --- |
@@ -55,15 +55,15 @@ These are model estimates at fixed sample points. They do not measure home throu
 
 | 分組 | 直接開啟模擬器 | 操作 |
 | --- | --- | --- |
-| 甲 | [路由器留在牆前](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant&mode=plan&example=bedroom-wall) | 只把頻段切換成 **2.4 GHz**。 |
-| 乙 | [路由器移到門口](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant&mode=plan&example=bedroom-gap) | 已移到定位，維持 **5 GHz**。 |
+| 甲 | [路由器留在牆前](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant&mode=plan&example=bedroom-wall#pairs) | 只把頻段切換成 **2.4 GHz**。 |
+| 乙 | [路由器移到門口](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant&mode=plan&example=bedroom-gap#pairs) | 已移到定位，維持 **5 GHz**。 |
 
 **第二次投票**　若覆蓋率門檻降到 **97%**，兩組都合格時就選臥室訊號較強的方案。你會改選嗎？
 
 <details>
 <summary>教師解答與分組派題連結</summary>
 
-把題目交給兩組後，可用 [Classroom 甲組](https://classroom.google.com/share?url=https%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fwifi-lab%2F%3Flang%3Dzh-Hant%26mode%3Dplan%26example%3Dbedroom-wall%26utm_source%3Dclassroom%26utm_medium%3Dreferral%26utm_campaign%3Dwifi_placement) 和 [Classroom 乙組](https://classroom.google.com/share?url=https%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fwifi-lab%2F%3Flang%3Dzh-Hant%26mode%3Dplan%26example%3Dbedroom-gap%26utm_source%3Dclassroom%26utm_medium%3Dreferral%26utm_campaign%3Dwifi_placement) 分別分享各組場景。提醒甲組換到 2.4 GHz，乙組維持 5 GHz。沒有 Classroom 也能用表格裡的直達連結。
+把題目交給兩組後，可用 [Classroom 甲組](https://classroom.google.com/share?url=https%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fwifi-lab%2F%3Flang%3Dzh-Hant%26mode%3Dplan%26example%3Dbedroom-wall%26utm_source%3Dclassroom%26utm_medium%3Dreferral%26utm_campaign%3Dwifi_placement%23pairs) 和 [Classroom 乙組](https://classroom.google.com/share?url=https%3A%2F%2Fmm7382.github.io%2Fpec-ai-agent-training%2Fwifi-lab%2F%3Flang%3Dzh-Hant%26mode%3Dplan%26example%3Dbedroom-gap%26utm_source%3Dclassroom%26utm_medium%3Dreferral%26utm_campaign%3Dwifi_placement%23pairs) 分別分享各組場景。學生可在模擬器展開「投票規則」。若平台移除 `#pairs` 或規則未載入，請另附題目和分工，提醒甲組換到 2.4 GHz，乙組維持 5 GHz。沒有 Classroom 也能用表格裡的直達連結。
 
 | 方案 | 臥室 | 達到 −65 dBm 的點數 | 98% 門檻下兩項都過關？ |
 | --- | ---: | ---: | --- |
