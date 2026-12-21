@@ -355,13 +355,51 @@ function boot(){
     if(hint.textContent!==message)hint.textContent=message
     return edited?tr('已修改格局 · ','Edited layout · '):''
    }
-   restore.onclick=()=>{
-    if(restore.hidden||!window.confirm(tr('捨棄目前的位置、尺寸與牆面修改，還原題目格局？','Discard changes to positions, dimensions and walls and restore the assigned layout?')))return
+   function restoreLayout(){
+    if(restore.hidden||!restore.isConnected||!dialog.open)return
     imageRequest++;$('planFile').value=''
     startRoom()
     size();clearRanking();choose('router')
     dialog.scrollTop=0
     band.focus()
+   }
+   restore.onclick=()=>{
+    if(restore.hidden)return
+    const question=tr('捨棄目前的位置、尺寸與牆面修改，還原題目格局？','Discard changes to positions, dimensions and walls and restore the assigned layout?')
+    if(window.self===window.top){
+     if(window.confirm(question))restoreLayout()
+     return
+    }
+    // School embeds may disallow browser prompts. Keep the decision
+    // within the frame and leave the current work intact on dismissal.
+    const ask=document.createElement('dialog'),message=document.createElement('p')
+    message.id='restoreQuestion'
+    message.textContent=question
+    ask.setAttribute('aria-labelledby',message.id)
+    ask.append(message)
+    function action(label,apply){
+     const button=document.createElement('button')
+     button.type='button'
+     button.textContent=label
+     button.style.cssText='min-height:44px;padding:8px 12px;margin:4px;border:1px solid currentColor;border-radius:6px'
+     button.onclick=()=>{
+      ask.close()
+      if(apply)restoreLayout()
+     }
+     ask.append(button)
+     return button
+    }
+    const keep=action(tr('取消','Cancel'),false)
+    keep.autofocus=true
+    action(tr('還原 ','Restore ')+role,true)
+    function dismiss(){ask.close()}
+    dialog.addEventListener('close',dismiss)
+    ask.onclose=()=>{
+     dialog.removeEventListener('close',dismiss)
+     ask.remove()
+    }
+    dialog.append(ask)
+    ask.showModal()
    }
    // The heat map uses a finer mesh than the score. Show the actual
    // samples on request, without intercepting clicks or changing exports.
