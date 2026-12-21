@@ -36,6 +36,33 @@
 #bedroomCard a{display:inline-block;padding:12px;color:var(--ice)}
 </style></head>
 <body>
+<noscript>
+<style>
+#paperTeams{width:min(100%,42rem);margin:auto;padding:16px;line-height:1.5}
+#paperTeams h2{font-size:20px;margin:0 0 6px}
+#paperTeams>p{margin:0 0 10px}
+#paperTeams details{border:1px solid var(--rule);border-radius:10px;padding:0 12px;margin:8px 0}
+#paperTeams summary{padding:12px 0;color:var(--ice)}
+#paperTeams details p{margin:0 0 12px;font-variant-numeric:tabular-nums}
+#paperTeams a{color:var(--ice);display:inline-block;padding:8px 0}
+</style>
+<!-- With scripting off, query parameters cannot select a team. Keep both closed.
+     Check all four rows against planner.mjs and the module fallback below. -->
+<section id="paperTeams" aria-labelledby="paperTitle">
+<h2 id="paperTitle">臥室分組實驗 · <span lang="en">Bedroom lab</span></h2>
+<p>JavaScript 已停用。依紙卡選組別和頻段，查看模擬的臥室訊號、達到 −65 dBm 的點數與四捨五入的覆蓋率。</p>
+<p lang="en">JavaScript is off. Find your team and band. Each simulation shows the bedroom signal, points at or above −65&nbsp;dBm and rounded coverage.</p>
+<details><summary>A · 正對牆面 / <span lang="en">Facing the wall</span></summary>
+<p>5 GHz · −63.7 dBm · 66/80 (83%)</p>
+<p>2.4 GHz · −49.2 dBm · 80/80 (100%)</p>
+</details>
+<details><summary>B · 門邊 / <span lang="en">By the doorway</span></summary>
+<p>5 GHz · −44.6 dBm · 78/80 (98%)</p>
+<p>2.4 GHz · −38.0 dBm · 80/80 (100%)</p>
+</details>
+<a href="guide.html#pairs">分組任務</a> · <a lang="en" href="guide-en.html#pairs">Team instructions</a>
+</section>
+</noscript>
 <section id="bedroomCard" hidden aria-labelledby="bedroomName">
 <h2 id="bedroomName"></h2><p id="bedroomState" role="status"></p>
 <div hidden id="bedroomData">
