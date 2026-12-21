@@ -28,7 +28,11 @@ canvas{display:block;max-width:100%;max-height:59vh;width:auto;height:auto;margi
 .plan-side button{display:block;width:100%;margin:8px 0}.plan-choice{color:var(--accent)}
 #planReading{display:block;color:var(--light);font-size:clamp(24px,3vw,36px);font-variant-numeric:tabular-nums}
 footer{margin-top:12px;padding:14px 0;border-top:1px solid var(--line)}a{color:var(--light)}
-@media(max-width:850px){body{padding:12px}.plan-layout{grid-template-columns:minmax(0,1fr);gap:4px}.plan-fields{grid-template-columns:1fr 1fr}.plan-toolbar button{flex:1 0 46%;font-size:14px}#planWallCount{grid-column:1/-1;padding:0}header{font-size:12px}}
+@media(max-width:850px){
+ #offlineResult{background:#182a2b;padding:6px 10px;font-size:14px;line-height:1.35}
+ #planReading{font-size:19px}
+ #planMetrics{margin:3px 0 0}
+ body{padding:12px}.plan-layout{grid-template-columns:minmax(0,1fr);gap:4px}.plan-fields{grid-template-columns:1fr 1fr}.plan-toolbar button{flex:1 0 46%;font-size:14px}#planWallCount{grid-column:1/-1;padding:0}header{font-size:12px}}
 </style></head><body>
 <header>FUTURE LAB · WI-FI <button id="lang" type="button">English</button></header>
 <noscript>請在支援 JavaScript 的瀏覽器中開啟。Open this file in a browser with JavaScript enabled.</noscript>
@@ -41,7 +45,7 @@ footer{margin-top:12px;padding:14px 0;border-top:1px solid var(--line)}a{color:v
 <div class="plan-fields wall-fields"><label><span data-en="Wall material">牆材</span><select id="planMaterial"><option value="gypsum" data-en="Drywall">石膏板</option><option value="brick" data-en="Brick">磚牆</option><option value="concrete" data-en="Concrete">混凝土</option><option value="glass" data-en="Glass">玻璃</option><option value="wood" data-en="Wood">木頭</option><option value="metal" data-en="Metal">金屬</option></select></label><label><span data-en="Thickness (mm)">厚度（mm）</span><input id="planThickness" type="number" value="100" min="1" max="500" step="1"></label><span id="planWallCount"></span></div>
 <div class="plan-canvas-wrap"><canvas id="planCanvas" tabindex="0" aria-label="自訂平面圖，使用滑鼠或方向鍵放置設備" data-label="Custom plan. Click or use arrow keys to position a device"></canvas></div><div class="plan-legend"><span>−90 dBm</span><i></i><span>−45 dBm</span><small data-en="Gray: blocked or very weak">灰色：受阻或極弱</small></div>
 <p class="plan-status" id="planStatus" role="status"></p></div>
-<aside class="plan-side"><span data-en="Receiver estimate">收訊裝置估算</span><strong id="planReading">—</strong><p id="planMetrics"></p><button id="planOptimize" type="button" data-en="Find better router spots">比較較佳路由器位置</button><div id="planResults"></div><button id="planExport" type="button" data-en="Export planning data (JSON)">匯出規劃資料（JSON）</button><button id="planResume" type="button" hidden aria-describedby="planPrivacy" data-en="Reopen a saved plan (JSON)">開啟舊規劃（JSON）</button>
+<aside class="plan-side"><div id="offlineResult"><span data-en="Receiver estimate">收訊裝置估算</span><strong id="planReading">—</strong><p id="planMetrics"></p></div><button id="planOptimize" type="button" data-en="Find better router spots">比較較佳路由器位置</button><div id="planResults"></div><button id="planExport" type="button" data-en="Export planning data (JSON)">匯出規劃資料（JSON）</button><button id="planResume" type="button" hidden aria-describedby="planPrivacy" data-en="Reopen a saved plan (JSON)">開啟舊規劃（JSON）</button>
 <input id="planImport" type="file" hidden accept=".json,application/json">
 <p id="planPrivacy" data-en="Save a JSON file to continue later. It contains the layout and device positions, without the image. Keep it private. Files open locally.">想下次接著做，請先匯出 JSON。檔案含格局與設備位置，不含底圖，請妥善保管。開檔只在本機處理。</p>
 <p id="planNotice" role="status" hidden></p>
@@ -322,12 +326,17 @@ function nearWall(p,walls,w,h,device=false){
   return device?d<=o.mm/2000+1e-10:d<.25
  })
 }
-function score(tx,w,h,walls,band){
+const passes=db=>db>=-65
+function score(tx,w,h,walls,band,marks=null){
  if(nearWall(tx,walls,w,h,true))return null
  const points=grid(10,8).filter(p=>!nearWall(p,walls,w,h))
- const values=points.map(p=>Math.max(-130,estimate(tx,p,w,h,walls,band).db)).sort((a,b)=>a-b)
+ const values=points.map(p=>{
+  const db=Math.max(-130,estimate(tx,p,w,h,walls,band).db)
+  if(marks)marks.push({p,pass:passes(db)})
+  return db
+ }).sort((a,b)=>a-b)
  if(!values.length)return null
- return {p10:values[Math.floor((values.length-1)*.1)],coverage:values.filter(x=>x>=-65).length/values.length,min:values[0],samples:values.length}
+ return {p10:values[Math.floor((values.length-1)*.1)],coverage:values.filter(passes).length/values.length,min:values[0],samples:values.length}
 }
 function optimize(tx,w,h,walls,band){
  const candidates=grid(5,5).filter(p=>!nearWall(p,walls,w,h))
@@ -356,6 +365,8 @@ function boot(){
  if(!dialog||!ctx)return
  const en=()=>document.documentElement.lang==='en',tr=(zh,x)=>en()?x:zh
  let walls=[],router=[.25,.5],probe=[.8,.5],mode='router',pending=null,img=null,best=[],frame=0,imageRequest=0
+ let sampleView=null
+ let leaveBedroom=()=>{},bedroomNote=()=>""
  const fields=()=>[Number($('planWidth').value),Number($('planHeight').value)]
  function valid(){return fields().every(x=>Number.isFinite(x)&&x>=2&&x<=50)}
  function size(){if(!valid())return;const [w,h]=fields(),ratio=w/h;canvas.width=Math.round(ratio>1?900:900*ratio);canvas.height=Math.round(ratio>1?900/ratio:900)}
@@ -370,14 +381,36 @@ function boot(){
   ctx.font='bold '+Math.max(13,canvas.width*.018)+'px system-ui';ctx.textBaseline='middle';ctx.fillStyle='#101719';ctx.fillRect(Math.min(x+r+5,canvas.width-85),Math.max(2,y-13),80,25);ctx.fillStyle='#fff';ctx.fillText(label,Math.min(x+r+9,canvas.width-81),Math.max(14,y))
  }
  function color(db){if(!Number.isFinite(db)||db<-100)return 'rgba(80,89,97,.47)';const hue=clamp((db+90)/45,0,1)*125;return 'hsla('+hue+',78%,49%,.49)'}
+ // The band, reading and coverage move between panels at the mobile
+ // breakpoint. Keep a single, stable live result for keyboard users.
+ const summary=document.createElement('div')
+ summary.id='planSummary'
+ summary.setAttribute('role','status')
+ summary.setAttribute('aria-atomic','true')
+ summary.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap'
+ dialog.append(summary)
+ for(const control of [$('planBand'),canvas])control.setAttribute('aria-describedby',summary.id)
+ function reportPlan(value,metrics,spoken=metrics){
+  const note=bedroomNote()
+  $('planReading').textContent=value
+  $('planMetrics').textContent=note+metrics
+  const result=value==='—'?spoken:tr('收訊裝置估算 ','Receiver estimate ')+value+' · '+spoken
+  // Name the sign even when punctuation is skipped by the reader.
+  const speech=note+result.replace(/-(?=\d)/g,tr('負 ','minus '))
+  if(summary.textContent!==speech)summary.textContent=speech
+ }
+ // History traversal can silently restore form fields after the first draw.
+ const planInputs=()=>[$('planWidth').value,$('planHeight').value,$('planBand').value].join('|')
+ let drawnInputs
  function draw(){
+  drawnInputs=planInputs()
   cancelAnimationFrame(frame)
   const invalid=!valid()
+  if(invalid)sampleView?.clear()
   $('planOptimize').disabled=$('planExport').disabled=invalid
   if(invalid){
    ctx.clearRect(0,0,canvas.width,canvas.height)
-   $('planReading').textContent='—'
-   $('planMetrics').textContent=tr('請輸入有效的長寬。','Enter valid dimensions.')
+   reportPlan('—',tr('請輸入有效的長寬。','Enter valid dimensions.'))
    $('planWallCount').textContent=tr('牆面 ','Walls ')+walls.length+'/40'
    ready()
    return
@@ -397,20 +430,29 @@ function boot(){
    if(best.length)dot(best[0].p,tr('建議','Best'),'#afadff')
    $('planWallCount').textContent=tr('牆面 ','Walls ')+walls.length+'/40'
    if(txInWall||rxInWall){
+    sampleView?.clear()
     const which=txInWall&&rxInWall?'Tx + Rx':txInWall?'Tx':'Rx'
-    $('planReading').textContent='—'
-    $('planMetrics').textContent=tr(which+' 與牆面重疊。請將重疊的設備移到牆外再比較。','Wall overlap ('+which+'). Move the marked equipment clear of the wall to compare.')
+    reportPlan('—',tr(which+' 與牆面重疊。請將重疊的設備移到牆外再比較。','Wall overlap ('+which+'). Move the marked equipment clear of the wall to compare.'))
     return
    }
-   const r=estimate(router,probe,w,h,walls,band),s=score(router,w,h,walls,band)
-   $('planReading').textContent=number(r.db)
+   const marks=sampleView?.enabled()?[]:null
+   const r=estimate(router,probe,w,h,walls,band),s=score(router,w,h,walls,band,marks)
+   let value=number(r.db)
    if(Number.isFinite(r.db)&&Math.abs(r.db+30)<.05){
-    $('planReading').textContent+=' '+(r.db < -30 ? tr('（低於門檻）','(below target)') : tr('（達標）','(meets target)'))
+    value+=' '+(r.db < -30 ? tr('（低於門檻）','(below target)') : tr('（達標）','(meets target)'))
    }
-   $('planMetrics').textContent=s?tr('穿牆 ','Walls crossed ')+r.hits+' · '+tr('取樣 ≥ −65 dBm ','Samples ≥ −65 dBm ')+Math.round(s.coverage*100)+'% ('+Math.round(s.coverage*s.samples)+'/'+s.samples+') · '+tr('低端 10% ','10th percentile ')+number(s.p10):tr('無有效取樣點','No valid sampling points')
+   if(marks&&s)sampleView.paint(marks,value)
+   else sampleView?.clear()
+   if(!s)return reportPlan(value,tr('無有效取樣點','No valid sampling points'))
+   const count=Math.round(s.coverage*s.samples),percent=Math.round(s.coverage*100)
+   const wallsText=tr('穿牆 ','Walls crossed ')+r.hits+' · '
+   const tail=' · '+tr('低端 10% ','10th percentile ')+number(s.p10)
+   const visible=tr('取樣 ≥ −65 dBm ','Samples ≥ −65 dBm ')+percent+'% ('+count+'/'+s.samples+')'
+   const spoken=tr(s.samples+' 個取樣點中有 '+count+' 個達到負 65 dBm，畫面顯示 '+percent+'%',
+    count+' out of '+s.samples+' samples reach minus 65 dBm or higher. Displayed as '+percent+'%')
+   reportPlan(value,wallsText+visible+tail,wallsText+spoken+tail)
   })
  }
- $('planMetrics').setAttribute('role','status')
  function choose(m){
   mode=m;pending=null
   for(const v of ['router','probe','wall'])$('planMode'+v).setAttribute('aria-pressed',String(v===mode))
@@ -457,22 +499,23 @@ function boot(){
        w+' × '+h+' m · '+(band?'5':'2.4')+' GHz · '+tr('牆面 ','Walls ')+traced.length))return
    imageRequest++;img=null;$('planFile').value=''
    $('planWidth').value=w;$('planHeight').value=h;$('planBand').value=band
+   leaveBedroom()
    router=tx;probe=rx;walls=traced
    size();clearRanking();choose('router')
    if(nearWall(router,walls,w,h,true)||nearWall(probe,walls,w,h,true))return
    tell('已重算收訊。可重新選取相同底圖，或直接比較位置。','Signal recalculated. Reattach the same background if needed, or compare spots now.')
   }
  }
- $('planReset').onclick=()=>{imageRequest++;walls=[];pending=null;img=null;router=[.25,.5];probe=[.8,.5];$('planFile').value='';$('planWidth').value=8;$('planHeight').value=6;size();invalidate();choose('router')}
+ $('planReset').onclick=()=>{leaveBedroom();imageRequest++;walls=[];pending=null;img=null;router=[.25,.5];probe=[.8,.5];$('planFile').value='';$('planWidth').value=8;$('planHeight').value=6;size();invalidate();choose('router')}
  $('planFile').onchange=()=>{
   const request=++imageRequest,f=$('planFile').files[0];if(!f)return
   if(f.size>8*1024*1024||!['image/png','image/jpeg','image/webp'].includes(f.type)){setStatus('請選擇不超過 8 MB 的 PNG、JPG 或 WebP。','Choose PNG, JPG or WebP up to 8 MB.');return}
   const u=URL.createObjectURL(f),picture=new Image()
   picture.onload=()=>{URL.revokeObjectURL(u);if(request!==imageRequest)return;if(picture.naturalWidth*picture.naturalHeight>25000000){setStatus('圖片解析度過大。','Image resolution is too large.');return}if(walls.length){
    if(!window.confirm(tr('保留現有牆面並套用底圖？請確認圖片範圍與方向一致。','Keep the traced walls and apply this background? Check that the image matches the same area and orientation.'))){$('planFile').value='';return}
-   img=picture;invalidate();setStatus('已套用底圖，請核對牆面位置。','Background applied. Check wall alignment.');return
+   leaveBedroom();img=picture;invalidate();setStatus('已套用底圖，請核對牆面位置。','Background applied. Check wall alignment.');return
   }
-  img=picture;invalidate();setStatus('圖片只存於此頁。請設定整張圖的實際長寬，再描繪牆面。','Image stays on this page. Set the physical size of the whole image, then trace the walls.')}
+  leaveBedroom();img=picture;invalidate();setStatus('圖片只存於此頁。請設定整張圖的實際長寬，再描繪牆面。','Image stays on this page. Set the physical size of the whole image, then trace the walls.')}
   picture.onerror=()=>{URL.revokeObjectURL(u);if(request!==imageRequest)return;setStatus('無法讀取圖片。','Cannot read image.')}
   picture.src=u
  }
@@ -502,6 +545,17 @@ function boot(){
   const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));a.href=u;a.download='futurelab-wifi-plan.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)
  }
 
+ const result=$('offlineResult'),mapBox=canvas.closest('.plan-canvas-wrap')
+ const narrow=matchMedia('(max-width:850px)')
+ function placeResult(){
+  if(narrow.matches)mapBox.after(result)
+  else $('planOptimize').before(result)
+ }
+ placeResult()
+ narrow.addEventListener('change',placeResult)
+ window.addEventListener('pageshow',()=>setTimeout(()=>{
+  if(planInputs()!==drawnInputs)updatePlan()
+ },0))
  for (const [key,x] of Object.entries({A:.9,B:.7,C:.6})){
   $('ex'+key).onclick=()=>{
    if(!confirm(tr('套用範例並清除目前的格局與底圖？','Replace the plan and image with this example?')))return
@@ -511,7 +565,17 @@ function boot(){
    router=[x,.5]
    walls=[{a:[.5,0],b:[.5,1],kind:'concrete',mm:150}]
    choose('router')
-   canvas.focus()
+   canvas.focus({preventScroll:true})
+   // Wait until draw has updated the text and reset the canvas size.
+   requestAnimationFrame(()=>{
+    if(document.activeElement!==canvas)return
+    const top=Math.min(mapBox.getBoundingClientRect().top,result.getBoundingClientRect().top)
+    const bottom=Math.max(mapBox.getBoundingClientRect().bottom,result.getBoundingClientRect().bottom)
+    if(top<4||bottom>innerHeight-4){
+     const margin=Math.max(6,(innerHeight-(bottom-top))/2)
+     window.scrollBy(0,top-margin)
+    }
+   })
    setStatus(key+tr(' · 5 GHz，中央為 150 mm 混凝土牆。',' · 5 GHz with a 150 mm concrete wall at the centre.'))
   }
  }

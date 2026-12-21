@@ -25,12 +25,18 @@ assert 'a.download=' in planner and 'import ' not in planner
 assert planner.count("p[0]=clamp(p[0]+dx,0,1)")==1
 planner=planner.replace("p[0]=clamp(p[0]+dx,0,1)", "if(e.shiftKey){dx/=20;dy/=20}p[0]=clamp(p[0]+dx,0,1)")
 # Compare the unrounded estimate against the classroom target.
-label = "$('planReading').textContent=number(r.db)"
-assert planner.count(label)==1
-planner=planner.replace(label,label+"""
+label = "const value=number(r.db)"
+assert planner.count(label)==1 and "function reportPlan(" in planner
+# Add the verdict before reportPlan so visual and spoken results agree.
+planner=planner.replace(label,"""let value=number(r.db)
    if(Number.isFinite(r.db)&&Math.abs(r.db+30)<.05){
-    $('planReading').textContent+=' '+(r.db < -30 ? tr('（低於門檻）','(below target)') : tr('（達標）','(meets target)'))
+    value+=' '+(r.db < -30 ? tr('（低於門檻）','(below target)') : tr('（達標）','(meets target)'))
    }""")
+# Keep one result next to the map on small screens.
+start_result = form.index('<span data-en="Receiver estimate">')
+end_result = form.index('<button id="planOptimize"', start_result)
+form = (form[:start_result] + '<div id="offlineResult">' +
+        form[start_result:end_result] + '</div>' + form[end_result:])
 page = """<!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -61,7 +67,11 @@ canvas{display:block;max-width:100%;max-height:59vh;width:auto;height:auto;margi
 .plan-side button{display:block;width:100%;margin:8px 0}.plan-choice{color:var(--accent)}
 #planReading{display:block;color:var(--light);font-size:clamp(24px,3vw,36px);font-variant-numeric:tabular-nums}
 footer{margin-top:12px;padding:14px 0;border-top:1px solid var(--line)}a{color:var(--light)}
-@media(max-width:850px){body{padding:12px}.plan-layout{grid-template-columns:minmax(0,1fr);gap:4px}.plan-fields{grid-template-columns:1fr 1fr}.plan-toolbar button{flex:1 0 46%;font-size:14px}#planWallCount{grid-column:1/-1;padding:0}header{font-size:12px}}
+@media(max-width:850px){
+ #offlineResult{background:#182a2b;padding:6px 10px;font-size:14px;line-height:1.35}
+ #planReading{font-size:19px}
+ #planMetrics{margin:3px 0 0}
+ body{padding:12px}.plan-layout{grid-template-columns:minmax(0,1fr);gap:4px}.plan-fields{grid-template-columns:1fr 1fr}.plan-toolbar button{flex:1 0 46%;font-size:14px}#planWallCount{grid-column:1/-1;padding:0}header{font-size:12px}}
 </style></head><body>
 <header>FUTURE LAB · WI-FI <button id="lang" type="button">English</button></header>
 <noscript>請在支援 JavaScript 的瀏覽器中開啟。Open this file in a browser with JavaScript enabled.</noscript>
@@ -78,6 +88,17 @@ const {slab,freq}=(()=>{
 return {slab,freq}
 })();
 """ + planner + """
+ const result=$('offlineResult'),mapBox=canvas.closest('.plan-canvas-wrap')
+ const narrow=matchMedia('(max-width:850px)')
+ function placeResult(){
+  if(narrow.matches)mapBox.after(result)
+  else $('planOptimize').before(result)
+ }
+ placeResult()
+ narrow.addEventListener('change',placeResult)
+ window.addEventListener('pageshow',()=>setTimeout(()=>{
+  if(planInputs()!==drawnInputs)updatePlan()
+ },0))
  for (const [key,x] of Object.entries({A:.9,B:.7,C:.6})){
   $('ex'+key).onclick=()=>{
    if(!confirm(tr('套用範例並清除目前的格局與底圖？','Replace the plan and image with this example?')))return
@@ -87,7 +108,17 @@ return {slab,freq}
    router=[x,.5]
    walls=[{a:[.5,0],b:[.5,1],kind:'concrete',mm:150}]
    choose('router')
-   canvas.focus()
+   canvas.focus({preventScroll:true})
+   // Wait until draw has updated the text and reset the canvas size.
+   requestAnimationFrame(()=>{
+    if(document.activeElement!==canvas)return
+    const top=Math.min(mapBox.getBoundingClientRect().top,result.getBoundingClientRect().top)
+    const bottom=Math.max(mapBox.getBoundingClientRect().bottom,result.getBoundingClientRect().bottom)
+    if(top<4||bottom>innerHeight-4){
+     const margin=Math.max(6,(innerHeight-(bottom-top))/2)
+     window.scrollBy(0,top-margin)
+    }
+   })
    setStatus(key+tr(' · 5 GHz，中央為 150 mm 混凝土牆。',' · 5 GHz with a 150 mm concrete wall at the centre.'))
   }
  }
