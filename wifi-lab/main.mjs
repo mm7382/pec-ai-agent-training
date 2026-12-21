@@ -76,10 +76,42 @@ function selectItem(o){
 function bars(v){
  return '<div class="power">'+[[tr('穿透','Through'),v.T,'#70f4d5'],[tr('反射','Reflection'),v.R,'#ffbd70'],[tr('散射¹','Scatter¹'),v.S,'#85c2ff'],[tr('其餘','Other'),v.A,'#c7ced0']].map(([l,a,c])=>'<div class="row" style="--tint:'+c+'"><span>'+l+'</span><i><b style="width:'+a*100+'%"></b></i><strong>'+pct(a)+'</strong></div>').join('')+'</div>'
 }
+// Lesson probes include a support height. A free move can snap the laptop
+// to a lower surface even if the user returns to the same plan coordinates.
+let lessonSeat=0
+const returnSeat=document.createElement('button')
+returnSeat.type='button'
+returnSeat.id='returnSeat'
+returnSeat.style.cssText='text-decoration:underline;min-height:44px'
+function atSeat(p){return lessonSeat&&dist(p,samples[lessonSeat-1])<1e-6}
 function locationOf(p){
- if(dist(p,samples[0])<1e-6)return tr('沙發 P1（高 0.75 m）','Sofa P1 (0.75 m)')
+ if(atSeat(p)){
+  const label=tr(['沙發左','沙發右','書桌','窗邊單椅','右前方'],['Left sofa','Right sofa','Desk','Window chair','Front right'])[lessonSeat-1]
+  return label+' P'+lessonSeat+tr('（高 '+p[2].toFixed(2)+' m）',' ('+p[2].toFixed(2)+' m)')
+ }
  const found=objects.find(o=>o.id!==4&&contains(p[0],p[1],o)&&p[2]>.04)
  return found?name(found):tr('地板','Floor')
+}
+function showLocations(){
+ const line=$('locations')
+ if(!line.firstElementChild)line.append(document.createElement('b'),document.createElement('b'),returnSeat)
+ line.children[0].textContent='Tx '+tr('路由器','Router')+' · '+locationOf(points[0])
+ line.children[1].textContent='Rx '+tr('筆電','Laptop')+' · '+locationOf(points[1])
+ returnSeat.hidden=!lessonSeat||!!atSeat(points[1])
+ if(returnSeat.hidden)return
+ const target=samples[lessonSeat-1],label='P'+lessonSeat
+ // Never put the receiver into moved furniture or on top of the router.
+ const blocked=objects.some(o=>(o.dx||o.dz)&&(contains(...target.slice(0,2),o.base)||contains(...target.slice(0,2),o)))
+ const near=dist(points[0],target)<.46
+ returnSeat.disabled=blocked||near
+ returnSeat.textContent=blocked?tr('請先復原'+label+'的家具','Restore furniture at '+label+' first'):
+  near?tr('請將路由器移離 '+label+' 至少 46 公分','Move router at least 46 cm from '+label):
+  tr('只把筆電放回 '+label,'Return laptop to '+label)+' ('+target[2].toFixed(2)+' m)'
+}
+returnSeat.onclick=()=>{
+ if(!lessonSeat||returnSeat.hidden||returnSeat.disabled)return
+ moveTo(1,samples[lessonSeat-1].slice())
+ showReading()
 }
 function recommendation(p){
  const whole=$('goal').selectedIndex===2
@@ -90,14 +122,14 @@ function recommendation(p){
  const delta=isFinite(p.value)&&isFinite(p.start)?' ('+diff(p.value-p.start)+' dB)':''
  const rows=p.candidates.map(c=>'<li><span>'+(c.site?c.site[3+Number(en)]:tr('現在的位置','Current position'))+'</span><b>'+number(c.value)+' dBm</b></li>').join('')
  const rank='<details><summary>'+tr('查看候選點排名','See ranked locations')+'</summary><ol>'+rows+'</ol></details>'
- return '<strong>'+where+' · '+label+' '+number(p.start)+' → '+number(p.value)+' dBm'+delta+'</strong><small>'+tr('筆電固定在','Laptop stays on ')+locationOf(points[1])+' · '+detail+' · '+p.count+tr(' 個候選點含現址',' candidates incl. current')+'</small>'+rank
+ return '<strong>'+where+' · '+label+' '+number(p.start)+' → '+number(p.value)+' dBm'+delta+'</strong><small>'+tr('筆電固定在','Laptop stays at ')+locationOf(points[1])+' · '+detail+' · '+p.count+tr(' 個候選點含現址',' candidates incl. current')+'</small>'+rank
 }
 function panel(){
  // Changing a material redraws the controls and may reorder the ranking.
  const focused=document.activeElement
  const group=focused?.closest('#material, #results, #underSamples')
  const kind=group&&focused.dataset.kind
- $('locations').innerHTML='<b>Tx '+tr('路由器','Router')+' · '+locationOf(points[0])+'</b><b>Rx '+tr('筆電','Laptop')+' · '+locationOf(points[1])+'</b>'
+ showLocations()
  const o=selected,hit=interaction(report,o),v=hit?.value,k=o.kind
  const options=[10,1,2,5,6,3,7,0,4,11,12,13,14,15,16,8,9].map(i=>'<option value="'+i+'">'+name(items[i])+(i>=8&&i<10?' '+(i-7):'')+'</option>').join('')
  if($('object').innerHTML!==options)$('object').innerHTML=options
@@ -869,6 +901,7 @@ floorMap.renderOrder=90;floorMap.rotation.x=-Math.PI/2;floorMap.position.y=.04;s
 const sofaExample=/^#sofa-([AB])-(brick|none|concrete)-([01])$/
 function loadSofaExample(match){
  const [,spot,kind,frequency]=match
+ lessonSeat=1
  wall.kind=kind
  mat=wallTypes.indexOf(kind)
  band=Number(frequency)
@@ -945,6 +978,7 @@ function loadSeatExample(match){
  const sites=[null,'Right console','Coffee table','Right desk','Bookcase']
  const choice=optimize(...defaults(),frequency,1,2).candidates.find(c=>(c.site?.[4]??null)===sites[router])
  if(!choice)return
+ lessonSeat=Number(seat)
  points=[choice.tx.slice(),samples[seat-1].slice()]
  band=frequency
  const heading=document.querySelector('#intro h1'),hint=heading.nextElementSibling
@@ -955,6 +989,7 @@ function loadSeatExample(match){
  hint.dataset.en='This simulation starts with one seat. Move just the router and see how the signal changes there.'
 }
 function resetDemo(){
+ lessonSeat=0
  resetRoom()
  $('panel').classList.remove('open')
  $('panel').scrollTop=0
