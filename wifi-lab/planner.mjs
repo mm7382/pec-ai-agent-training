@@ -93,7 +93,7 @@ function boot(){
  if(!dialog||!ctx)return
  const en=()=>document.documentElement.lang==='en',tr=(zh,x)=>en()?x:zh
  let walls=[],router=[.25,.5],probe=[.8,.5],mode='router',pending=null,img=null,best=[],frame=0,imageRequest=0
- let sampleView=null
+ let sampleView=null,paintArc=null
  let leaveBedroom=()=>{},bedroomNote=()=>""
  const fields=()=>[Number($('planWidth').value),Number($('planHeight').value)]
  function valid(){return fields().every(x=>Number.isFinite(x)&&x>=2&&x<=50)}
@@ -154,7 +154,8 @@ function boot(){
    walls.forEach(o=>line(o.a,o.b,'#f3d6a1',Math.max(3,canvas.width*.006)))
    if(pending)dot(pending,'1','#ffa521')
    if(!txInWall&&!rxInWall)line(router,probe,'#ffffffb0',2)
-   dot(router,'Tx','#79f3d6');dot(probe,'Rx','#ffa521')
+   if(paintArc)paintArc()
+   else{dot(router,'Tx','#79f3d6');dot(probe,'Rx','#ffa521')}
    if(best.length)dot(best[0].p,tr('建議','Best'),'#afadff')
    $('planWallCount').textContent=tr('牆面 ','Walls ')+walls.length+'/40'
    if(txInWall||rxInWall){
@@ -276,6 +277,14 @@ function boot(){
  // File contents and any edits always stay out of the URL.
  const startOpen=new URLSearchParams(location.search).get('mode')==='plan'
  const example=startOpen&&new URLSearchParams(location.search).get('example')
+ function bedroom(gap){
+  $('planWidth').value=10;$('planHeight').value=6
+  router=gap?[.44,.7]:[.37,.25]
+  probe=[.85,.25]
+  // At x=5 m, the 1.2 m doorway runs from y=3.6 m to y=4.8 m.
+  walls=[{a:[.5,0],b:[.5,.6],kind:'concrete',mm:150},
+         {a:[.5,.8],b:[.5,1],kind:'concrete',mm:150}]
+ }
  if(example==='bedroom-wall'||example==='bedroom-gap'){
   // Read the restored controls after pageshow. Never overwrite a student's
   // selection or discard an unchanged ranking on a cached return.
@@ -284,14 +293,7 @@ function boot(){
   },0))
   const gap=example==='bedroom-gap'
   $('planBand').value='1'
-  function startRoom(){
-   $('planWidth').value=10;$('planHeight').value=6
-   router=gap?[.44,.7]:[.37,.25]
-   probe=[.85,.25]
-   // At x=5 m, the 1.2 m doorway runs from y=3.6 m to y=4.8 m.
-   walls=[{a:[.5,0],b:[.5,.6],kind:'concrete',mm:150},
-          {a:[.5,.8],b:[.5,1],kind:'concrete',mm:150}]
-  }
+  const startRoom=()=>bedroom(gap)
   startRoom()
   // The lesson compares two frequencies on the same layout. A change of
   // band alone is valid. Moving either endpoint can reverse the verdict.
@@ -496,6 +498,110 @@ function boot(){
     hint.dataset.zh=text;hint.dataset.en=label;hint.textContent=tr(text,label)
    }
   }
+ }else if(example==='equal-distance'){
+  // This doorway position is NOT bedroom-gap. Keep distance in metres,
+  // not normalized canvas coordinates, constant along the entire arc.
+  const last=192,angle=Math.atan2(3,4),band=$('planBand')
+  const at=n=>{
+   if(n===0)return [.37,.25]
+   if(n===last)return [.466,.73]
+   const a=angle*n/last
+   return [(8.5-4.8*Math.cos(a))/10,(1.5+4.8*Math.sin(a))/6]
+  }
+  const task=document.createElement('section')
+  task.id='arcTask'
+  task.innerHTML=`
+   <style>
+    #planDialog.arc{width:min(96vw,750px)}
+    .arc .plan-head>div,.arc .plan-main>:not(.plan-canvas-wrap,.plan-legend,#arcTask,#arcNote),
+    .arc .plan-side,.arc #planSummary{display:none}
+    .arc .plan-layout{display:block}
+    .arc .plan-head{align-items:center;margin-bottom:10px;padding-bottom:9px}
+    .arc .plan-head h2{font-size:clamp(18px,3.4vw,25px);line-height:1.25}
+    #planDialog.arc #planClose{flex-shrink:0}
+    .arc #planCanvas{cursor:default}
+    .arc .plan-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}
+    .arc .plan-toolbar button{min-height:42px;font-size:14px;padding:5px}
+    .arc .plan-toolbar button[aria-pressed=true]:hover{color:var(--ink)}
+    #arcMove{display:block;width:100%;height:34px;accent-color:var(--ice);margin:0;cursor:pointer}
+    #arcResult{display:flex;gap:2px 12px;align-items:baseline;flex-wrap:wrap;margin:6px 0 9px;font-size:14px}
+    #arcResult strong{font-size:clamp(20px,4vw,26px);color:var(--ice);font-variant-numeric:tabular-nums}
+    #arcNote p{font-size:14px;color:var(--dim);margin:6px 0}
+    #arcEdit{color:var(--ice);padding:10px 0;text-decoration:underline}
+   </style>
+   <div class="plan-toolbar"><button id="arcA" type="button"></button><button id="arcB" type="button"></button></div>
+   <input id="arcMove" type="range" min="0" max="192" value="0" step="1" autocomplete="off">
+   <div class="plan-toolbar"><button type="button" id="arc5">5.18 GHz</button><button type="button" id="arc2">2.437 GHz</button></div>
+   <div id="arcResult" role="status" aria-atomic="true"><strong></strong><span></span></div>`
+  const heading=document.createElement('h2'),note=document.createElement('div')
+  heading.id='arcHeading';note.id='arcNote'
+  note.innerHTML='<p></p><p></p><button type="button" id="arcEdit"></button>'
+  dialog.querySelector('.plan-head').prepend(heading)
+  dialog.querySelector('.plan-main').prepend(task)
+  dialog.querySelector('.plan-legend').after(note)
+  dialog.classList.add('arc')
+  dialog.setAttribute('aria-labelledby',heading.id)
+  canvas.inert=true
+  const slider=$('arcMove'),value=$('arcResult').firstElementChild,detail=value.nextElementSibling
+  paintArc=()=>{
+   const [x,y]=pix(probe)
+   ctx.save();ctx.lineWidth=4;ctx.strokeStyle='#fff';ctx.setLineDash([8,7])
+   ctx.beginPath();ctx.arc(x,y,canvas.width*.48,Math.PI-angle,Math.PI);ctx.stroke()
+   ctx.font='bold 32px system-ui';ctx.fillStyle='white'
+   for(const [n,letter] of [[0,'A'],[last,'B']]){
+    const [u,v]=pix(at(n));ctx.fillText(letter,u-45,v+10)
+   }
+   ctx.setLineDash([])
+   for(const [p,label,fill] of [[router,'Tx','#79f3d6'],[probe,'Rx','#ffa521']]){
+    const [u,v]=pix(p)
+    ctx.fillStyle=fill;ctx.beginPath();ctx.arc(u,v,13,0,2*Math.PI);ctx.fill()
+    ctx.strokeStyle='white';ctx.lineWidth=3;ctx.stroke()
+    ctx.fillStyle='#101719';ctx.fillRect(u+18,v-21,55,42)
+    ctx.fillStyle=fill;ctx.fillText(label,u+23,v+11)
+   }
+   ctx.restore()
+  }
+  let channel=1
+  function refresh(){
+   if(!paintArc)return
+   bedroom(false)
+   if(canvas.width!==900||canvas.height!==540)size()
+   const n=+slider.value
+   router=at(n);band.value=String(channel)
+   heading.textContent=tr('相距 4.80 公尺，收訊一樣嗎？','Same 4.80 m. Same signal?')
+   $('arcA').textContent=tr('A · 正對牆面','A · Wall')
+   $('arcB').textContent=tr('B · 對準門口','B · Doorway')
+   for(const [id,active] of [['arcA',n===0],['arcB',n===last],['arc5',channel===1],['arc2',channel===0]])
+    $(id).setAttribute('aria-pressed',String(active))
+   slider.setAttribute('aria-label',tr('沿圓弧從 A 移到 B','Move from A to B along the arc'))
+   const point=n===0?'A':n===last?'B':n+' / '+last
+   slider.setAttribute('aria-valuetext',point)
+   const estimateAt=p=>estimate(p,probe,10,6,walls,channel)
+   const {db,hits}=estimateAt(router),delta=db-estimateAt(at(0)).db
+   value.textContent=db.toFixed(2).replace('-','−')+' dBm'
+   value.setAttribute('aria-label',db.toFixed(2).replace('-',tr('負 ','minus '))+' dBm')
+   detail.textContent=tr('模擬 ','Simulated ')+point+' · '+(hits?tr('穿過混凝土牆','Through concrete'):tr('通過門口','Through doorway'))+
+    (n?' · '+tr('相較 A ','vs A ')+(delta>=0?'+':'')+delta.toFixed(2)+' dB':'')
+   note.children[0].textContent=tr('點 A、B 或拖動滑桿。路由器 Tx 沿虛線移動，接收器 Rx 固定。換個頻段，差距會變多少？','Tap A or B, or slide the router (Tx) along the dotted arc. The receiver (Rx) stays put. How does the gap change with frequency?')
+   note.children[1].textContent=tr('只模擬直達路徑。白線移出 15 公分厚的混凝土牆時，估算值會跳變。未計反射、繞射與干擾，網速須實測。','Direct path only. The estimate jumps when the white line clears the 15 cm concrete wall. Reflections, diffraction and interference are omitted. Test speed on site.')
+   $('arcEdit').textContent=tr('結束等距比較，自由編輯這個房間','End comparison and edit this room')
+   draw()
+  }
+  $('arcA').onclick=()=>{slider.value=0;refresh()}
+  $('arcB').onclick=()=>{slider.value=last;refresh()}
+  $('arc5').onclick=()=>{channel=1;refresh()}
+  $('arc2').onclick=()=>{channel=0;refresh()}
+  slider.oninput=refresh
+  const language=new MutationObserver(refresh)
+  language.observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+  window.addEventListener('pageshow',()=>setTimeout(refresh,0))
+  $('arcEdit').onclick=()=>{
+   language.disconnect();paintArc=null;canvas.inert=false
+   dialog.classList.remove('arc');dialog.setAttribute('aria-labelledby','planTitle')
+   task.remove();heading.remove();note.remove()
+   choose('router');$('planBand').focus()
+  }
+  refresh()
  }else if(startOpen){
   // Links opened in the same tab share this document. Only public presets
   // belong in the fragment. Never put a working plan in history or storage.
