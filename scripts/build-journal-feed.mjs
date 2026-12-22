@@ -314,6 +314,15 @@ for (const file of new Set([...journalFiles, ...STANDALONE_RESOURCES])) {
     lang: pick(html, /<html[^>]*\slang="([^"]+)"/) || "zh-Hant",
     when,
   };
+  if (file === "journal-knowledge-value.html" || file === "journal-knowledge-value-en.html") {
+    const english = item.lang.startsWith("en");
+    Object.assign(item, {
+      thumbnail: SITE + "assets/journal/knowledge-value/share.jpg",
+      category: english ? "AI / Professional judgment" : "AI／專業判斷",
+      alt: decode(pick(html, /<meta[^>]+property="og:image:alt"[^>]+content="([^"]+)"/) || "") || item.title,
+      action: english ? "Watch the 10-second film and read the essay" : "看 10 秒短片，讀完整文章",
+    });
+  }
   const lesson = wifiLessons.get(file);
   if (lesson) {
     const preview = SITE + "assets/" + lesson.image;
