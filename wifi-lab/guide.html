@@ -39,6 +39,10 @@
 #vote [hidden]{display:none}
 @media(max-width:540px){#vote .options{grid-template-columns:1fr}}
 
+/* Resolve shared seats even when the classroom browser blocks modules. */
+.seat-sheet > *{display:none}
+#seats form[hidden] + .seat-sheet b:target{display:block;scroll-margin-top:16px;color:var(--accent);font-size:1.2em}
+#seats form[hidden] + .seat-sheet b:target ~ p{display:block}
 #seat-pairs{margin:12px 0 16px}
 #seat-pairs summary{cursor:pointer;color:var(--accent);font-weight:650;padding:12px 0;text-decoration:underline;text-underline-offset:4px}
 #seat-pairs table{width:100%;min-width:0;font-size:clamp(14px,3.8vw,16px);font-variant-numeric:tabular-nums}
@@ -161,7 +165,8 @@
   const guide = link.getAttribute('href');
   const sections = new Set(['#bedroom', '#record', '#seats', '#power-data', '#vote', '#offline', '#classroom', '#pairs', '#embed', '#moodle']);
   function syncLanguageLink() {
-    link.setAttribute('href', guide + (sections.has(location.hash) ? location.hash : ''));
+    const seatTask = /^#seats-(5|2[.]4)-(?=[1-5])1?2?3?4?5?$/.test(location.hash);
+    link.setAttribute('href', guide + (sections.has(location.hash) || seatTask ? location.hash : ''));
   }
   syncLanguageLink();
   window.addEventListener('hashchange', syncLanguageLink);
@@ -285,6 +290,72 @@
 <output aria-live="polite"></output>
 <ol aria-label="路由器依最弱訊號由強至弱排序"></ol>
 </form>
+<div class="seat-sheet">
+<b id="seats-5-1">5 GHz · P1</b>
+<b id="seats-5-2">5 GHz · P2</b>
+<b id="seats-5-3">5 GHz · P3</b>
+<b id="seats-5-4">5 GHz · P4</b>
+<b id="seats-5-5">5 GHz · P5</b>
+<b id="seats-5-12">5 GHz · P1 + P2</b>
+<b id="seats-5-13">5 GHz · P1 + P3</b>
+<b id="seats-5-14">5 GHz · P1 + P4</b>
+<b id="seats-5-15">5 GHz · P1 + P5</b>
+<b id="seats-5-23">5 GHz · P2 + P3</b>
+<b id="seats-5-24">5 GHz · P2 + P4</b>
+<b id="seats-5-25">5 GHz · P2 + P5</b>
+<b id="seats-5-34">5 GHz · P3 + P4</b>
+<b id="seats-5-35">5 GHz · P3 + P5</b>
+<b id="seats-5-45">5 GHz · P4 + P5</b>
+<b id="seats-5-123">5 GHz · P1 + P2 + P3</b>
+<b id="seats-5-124">5 GHz · P1 + P2 + P4</b>
+<b id="seats-5-125">5 GHz · P1 + P2 + P5</b>
+<b id="seats-5-134">5 GHz · P1 + P3 + P4</b>
+<b id="seats-5-135">5 GHz · P1 + P3 + P5</b>
+<b id="seats-5-145">5 GHz · P1 + P4 + P5</b>
+<b id="seats-5-234">5 GHz · P2 + P3 + P4</b>
+<b id="seats-5-235">5 GHz · P2 + P3 + P5</b>
+<b id="seats-5-245">5 GHz · P2 + P4 + P5</b>
+<b id="seats-5-345">5 GHz · P3 + P4 + P5</b>
+<b id="seats-5-1234">5 GHz · P1 + P2 + P3 + P4</b>
+<b id="seats-5-1235">5 GHz · P1 + P2 + P3 + P5</b>
+<b id="seats-5-1245">5 GHz · P1 + P2 + P4 + P5</b>
+<b id="seats-5-1345">5 GHz · P1 + P3 + P4 + P5</b>
+<b id="seats-5-2345">5 GHz · P2 + P3 + P4 + P5</b>
+<b id="seats-5-12345">5 GHz · P1 + P2 + P3 + P4 + P5</b>
+<b id="seats-2.4-1">2.4 GHz · P1</b>
+<b id="seats-2.4-2">2.4 GHz · P2</b>
+<b id="seats-2.4-3">2.4 GHz · P3</b>
+<b id="seats-2.4-4">2.4 GHz · P4</b>
+<b id="seats-2.4-5">2.4 GHz · P5</b>
+<b id="seats-2.4-12">2.4 GHz · P1 + P2</b>
+<b id="seats-2.4-13">2.4 GHz · P1 + P3</b>
+<b id="seats-2.4-14">2.4 GHz · P1 + P4</b>
+<b id="seats-2.4-15">2.4 GHz · P1 + P5</b>
+<b id="seats-2.4-23">2.4 GHz · P2 + P3</b>
+<b id="seats-2.4-24">2.4 GHz · P2 + P4</b>
+<b id="seats-2.4-25">2.4 GHz · P2 + P5</b>
+<b id="seats-2.4-34">2.4 GHz · P3 + P4</b>
+<b id="seats-2.4-35">2.4 GHz · P3 + P5</b>
+<b id="seats-2.4-45">2.4 GHz · P4 + P5</b>
+<b id="seats-2.4-123">2.4 GHz · P1 + P2 + P3</b>
+<b id="seats-2.4-124">2.4 GHz · P1 + P2 + P4</b>
+<b id="seats-2.4-125">2.4 GHz · P1 + P2 + P5</b>
+<b id="seats-2.4-134">2.4 GHz · P1 + P3 + P4</b>
+<b id="seats-2.4-135">2.4 GHz · P1 + P3 + P5</b>
+<b id="seats-2.4-145">2.4 GHz · P1 + P4 + P5</b>
+<b id="seats-2.4-234">2.4 GHz · P2 + P3 + P4</b>
+<b id="seats-2.4-235">2.4 GHz · P2 + P3 + P5</b>
+<b id="seats-2.4-245">2.4 GHz · P2 + P4 + P5</b>
+<b id="seats-2.4-345">2.4 GHz · P3 + P4 + P5</b>
+<b id="seats-2.4-1234">2.4 GHz · P1 + P2 + P3 + P4</b>
+<b id="seats-2.4-1235">2.4 GHz · P1 + P2 + P3 + P5</b>
+<b id="seats-2.4-1245">2.4 GHz · P1 + P2 + P4 + P5</b>
+<b id="seats-2.4-1345">2.4 GHz · P1 + P3 + P4 + P5</b>
+<b id="seats-2.4-2345">2.4 GHz · P2 + P3 + P4 + P5</b>
+<b id="seats-2.4-12345">2.4 GHz · P1 + P2 + P3 + P4 + P5</b>
+<p>本題請用上方指定的座位。若互動選單未載入，請開啟<a href="router-seats.csv" download>模擬資料（CSV）</a>。5 GHz 用第 2–6 列，2.4 GHz 用第 7–11 列。每列只看指定座位，留下最低的 dBm 數值。五列中數值最高的擺位勝出，減去第二名的數值就是領先幅度（dB）。</p>
+<p>如果是雙人題，展開下方的「<a href="#seat-pairs">看全部十組雙人結果</a>」即可核對答案。</p>
+</div>
 <p>每種擺位只看所選位置中最弱的訊號，數值越高越好。5 GHz 下，P3 和 P5 的首選是書櫃頂（−37.5 dBm）。換成 P3 和 P4，電視櫃右側只領先茶几 0.53 dB，值得兩處都實測。</p>
 <p class="note">這是預設房間的接收功率模擬，差距按未四捨五入的數值計算。第六點與茶几上的路由器候選點重疊，這裡只用前五點，實驗室的全室模式仍用六點。本題未計多人分用頻寬及干擾。</p>
 <details id="seat-pairs"><summary>看全部十組雙人結果</summary>
