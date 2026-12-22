@@ -35,6 +35,29 @@ function gitDate(file) {
 }
 
 const items = [
+  ...[
+    {
+      lang: "en",
+      title: "IPC Design Studio | Which video output is free when you remove the top screen?",
+      description: "Open the cabinet in 3D and trace the cable from the industrial PC to the main display controller. In step 6, remove the top screen. Check which DisplayPort output still carries video, then put the screen back. This interactive preview shows a design example. Actual connectors and power requirements need verification.",
+      category: "Engineering / 3D hardware tour",
+      alt: "A display assembly shown in layers beside the cabinet",
+      action: "Start the seven-step cabinet tour",
+    },
+    {
+      lang: "zh-Hant",
+      title: "拆掉頂屏，哪個影像輸出會空出來？｜工業電腦設計室",
+      description: "打開 3D 機台的背門，沿著亮線從工業電腦找到主螢幕控制板。第 6 步拆掉頂屏，看看 DP 1 和 DP 2 哪一個還在傳送畫面，再裝回去比對。這是開發中的模擬預覽，實機接頭與供電需求仍待核對。",
+      category: "工程實作／3D 機內導覽",
+      alt: "機台旁分層展示螢幕面板、控制板與背架",
+      action: "開始七步機內導覽",
+    },
+  ].map(entry => ({
+    ...entry,
+    link: SITE + "ipc-design-studio.html?lang=" + entry.lang + "&tour=1",
+    thumbnail: SITE + "assets/feeds/ipc-tour.jpg",
+    when: new Date("2026-12-22T09:42:47Z"),
+  })),
   {
     title: "Can one Wi-Fi reading locate the router? Six bilingual Anki cards",
     link: "https://github.com/mm7382/pec-ai-agent-training/tree/main/teaching/wifi-detective",
