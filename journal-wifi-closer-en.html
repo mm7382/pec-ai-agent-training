@@ -80,6 +80,13 @@ article{max-width:730px;margin:20px auto}details{border-block:1px solid #cccac1;
 <h2>Why does the longer path win?</h2>
 <p>At 5 GHz, A would lead by just 0.94 dB in the open room. The brick takes 4.59 dB off A’s direct path. B’s direct path misses the wall entirely. The lab also adds reflected and scattered power, so the final gap isn’t a simple subtraction. The less negative dBm reading is stronger.</p>
 <p><b>Try a second prediction.</b> Switch to concrete. Before changing bands, guess whether B’s lead will grow or shrink at 2.4 GHz. Then check the gap. The result depends on this layout and the material model.</p>
+<h2>What if both spots are the same distance away?</h2>
+<p>The sofa distances differ by 31 cm. In a separate bedroom simulation, both router spots are 4.80 m from the receiver. The direct path from A crosses 15 cm of concrete. The path from B goes through the doorway. This model uses only the direct path.</p>
+<p><b>Which spot gains more when you switch bands? Which ends up stronger?</b> Compare A and B at 5.18 GHz, then repeat at 2.437 GHz. Write down all four readings.</p>
+<p><a href="wifi-lab/?lang=en&amp;mode=plan&amp;example=equal-distance" target="_blank" rel="noopener">Compare A and B at 4.80 m (opens in a new tab)</a></p>
+<details class="compare"><summary>Check your prediction</summary>
+<p>A goes from −63.71 to −49.18 dBm, a gain of <b>14.53 dB</b>. B goes from −44.36 to −37.81 dBm, a gain of <b>6.55 dB</b>.</p>
+<p>A gains more because the model assigns less loss to concrete at the lower frequency. B still has the stronger signal. Its lead shrinks from 19.35 to 11.37 dB, a change of 7.98 dB. You’ll need a speed test to compare actual data rates.</p></details>
 <h2>Try it at home</h2>
 <p>Keep one device in the same seat and on the same band. Compare two practical router spots three times each, alternating positions. If the readings overlap, repeat at another time before choosing. Open A or B to keep this partition, band and sofa receiver (P1 at 0.75 m). The lab rounds to one decimal place. Drag the router to test a third spot. Select <b>Room</b> to compare the weakest of six seats instead of P1 alone.</p>
 </div>
@@ -87,6 +94,13 @@ article{max-width:730px;margin:20px auto}details{border-block:1px solid #cccac1;
 <h2>比較遠的電視櫃為什麼贏了？</h2>
 <p>在 5 GHz、沒有隔間的情況下，A 只領先 0.94 dB。換成磚牆後，A 的直達路徑損失 4.59 dB，B 的直線則完全沒碰到牆。模型還會把反射與散射的功率加進來，所以最後的差距不能直接用減法算出來。讀值同為負數時，越接近 0 dBm 越強。</p>
 <p><b>再猜一次。</b>先換成混凝土。若從 5 GHz 切到 2.4 GHz，B 的領先幅度會變大還是縮小？切換後核對差距。這個結果取決於示範格局和材質模型。</p>
+<h2>如果兩個位置一樣遠呢？</h2>
+<p>剛才兩個擺位到沙發的距離差了 31 公分。這次換到另一個模擬臥室，兩個擺位離接收器都是 4.80 公尺。A 的訊號穿過 15 公分厚的混凝土牆，B 則通過門口。這次只計算直達路徑。</p>
+<p><b>換頻段後，哪個位置改善得比較多？最後哪個位置的訊號比較強？</b>先在 5.18 GHz 點選 A、B，再切到 2.437 GHz 各試一次，記下四個讀值。</p>
+<p><a href="wifi-lab/?lang=zh-Hant&amp;mode=plan&amp;example=equal-distance" target="_blank" rel="noopener">比較同樣距離 4.80 公尺的 A 和 B（另開分頁）</a></p>
+<details class="compare"><summary>看看猜對了嗎？</summary>
+<p>A 從 −63.71 變成 −49.18 dBm，改善了 <b>14.53 dB</b>。B 從 −44.36 變成 −37.81 dBm，改善了 <b>6.55 dB</b>。</p>
+<p>在這個模型裡，頻率降低後，訊號穿過混凝土的損失也變小，所以 A 改善得比較多。B 的訊號仍然比較強，領先幅度從 19.35 降到 11.37 dB，縮小了 7.98 dB。要知道哪個位置上網比較快，還得實際測速。</p></details>
 <h2>在家怎麼試？</h2>
 <p>同一台裝置留在同一個座位並固定頻段。選兩個可以放路由器的位置，交替各測三次。如果兩組讀值重疊，換個時段再測。從 A 或 B 進入客廳，保留隔間、頻段和沙發接收點 P1（高 0.75 公尺）。讀值顯示至小數一位。試著拖動路由器找第三個位置。切到「全室取樣」就能比較六個位置當中最弱的訊號，與這裡只看 P1 不同。</p>
 </div>
