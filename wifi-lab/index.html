@@ -45,16 +45,39 @@
 <body>
 <noscript>
 <style>
-#paperTeams{width:min(100%,42rem);margin:auto;padding:16px;line-height:1.5}
+#paperRoom,#paperTeams{width:min(100%,42rem);margin:auto;padding:16px;line-height:1.5}
+#paperVote fieldset{border:none;min-width:0;margin:0;padding:0}
+#paperVote legend{padding:0;margin-bottom:6px}
+#paperVote label{display:block;cursor:pointer;padding:10px 0}
+#paperVote input{accent-color:var(--ice);margin:0 4px 0 0}
+#paperVote label:focus-within{outline:2px solid var(--ice)}
+#paperRoom{padding-bottom:0}
 #paperTeams h2{font-size:20px;margin:0 0 6px}
 #paperTeams>p{margin:0 0 10px}
-#paperTeams details{border:1px solid var(--rule);border-radius:10px;padding:0 12px;margin:8px 0}
-#paperTeams summary{padding:12px 0;color:var(--ice)}
-#paperTeams details p{margin:0 0 12px;font-variant-numeric:tabular-nums}
+#paperRoom details,#paperTeams details{border:1px solid var(--rule);border-radius:10px;padding:0 12px;margin:8px 0}
+#paperRoom summary,#paperTeams summary{padding:12px 0;color:var(--ice)}
+#paperRoom details p,#paperTeams details p{margin:0 0 12px;font-variant-numeric:tabular-nums}
 #paperTeams a{color:var(--ice);display:inline-block;padding:8px 0}
 </style>
 <!-- With scripting off, query parameters cannot select a team. Keep both closed.
      Check all four rows against planner.mjs and the module fallback below. -->
+<section id="paperRoom" aria-labelledby="voteLabel">
+<!-- Without scripts we cannot read ?mode. Offer both assignments without revealing either result.
+     Values follow offerPick() in main.mjs for a freshly loaded room. -->
+<details id="paperVote">
+<summary id="voteLabel">客廳路由器挑戰 · <span lang="en">Living room router challenge</span> · 5 GHz</summary>
+<fieldset>
+<legend>哪裡能讓六個測點中最弱的收訊更好？<br><span lang="en">Which spot gives the strongest signal at the weakest of six locations?</span></legend>
+<label><input type="radio" name="paperPick"> 書桌右側 · <span lang="en">Right end of the desk</span></label>
+<label><input type="radio" name="paperPick"> 電視櫃右側 · <span lang="en">Right end of the TV unit</span></label>
+</fieldset>
+<details>
+<summary>核對模擬結果 · <span lang="en">Check the simulation</span></summary>
+<p>電視櫃右側勝出。最弱點為 −46.1 dBm，比書桌右側的 −49.7 dBm 強 3.6 dB。只看筆電，書桌右側反而更強（−23.7 對 −46.1 dBm）。</p>
+<p lang="en">The TV unit wins. Its weakest signal is −46.1 dBm, 3.6 dB stronger than the desk’s −49.7 dBm. For the laptop alone, the desk wins (−23.7 vs −46.1 dBm).</p>
+</details>
+</details>
+</section>
 <section id="paperTeams" aria-labelledby="paperTitle">
 <h2 id="paperTitle">臥室分組實驗 · <span lang="en">Bedroom lab</span></h2>
 <p>JavaScript 已停用。依紙卡選組別和頻段，查看模擬的臥室訊號、達到 −65 dBm 的點數與四捨五入的覆蓋率。</p>
