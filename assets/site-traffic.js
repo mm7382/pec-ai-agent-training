@@ -1,6 +1,17 @@
 (() => {
   const badge = document.querySelector('[data-site-traffic]');
   if (!badge) return;
+  function attachToQuickLinks() {
+    const nav = document.querySelector('header.lab-header > nav.lab-main-nav') || document.querySelector('header.lab-header > nav');
+    if (nav && badge.parentElement !== nav) nav.append(badge);
+    badge.hidden = false;
+  }
+  if (document.readyState === 'loading' || !document.querySelector('header.future-lab-header')) {
+    document.addEventListener('DOMContentLoaded', attachToQuickLinks, { once: true });
+    window.addEventListener('load', attachToQuickLinks, { once: true });
+  } else {
+    attachToQuickLinks();
+  }
   const zh = badge.querySelector('[lang="zh-Hant"]');
   const en = badge.querySelector('[lang="en"]');
   function syncLanguage() {

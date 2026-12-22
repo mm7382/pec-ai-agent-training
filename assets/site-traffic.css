@@ -1,1 +1,4 @@
-.future-lab-traffic{box-sizing:border-box;width:fit-content;max-width:calc(100% - 2rem);margin:.7rem auto;padding:.34rem .8rem;border:1px solid #bd9d6a;border-radius:.3rem;background:#f4e8cb;color:#4b1720;font:600 .87rem/1.4 system-ui,sans-serif;text-align:center;overflow-wrap:anywhere}.future-lab-traffic [hidden]{display:none!important}
+.future-lab-traffic[hidden],.future-lab-traffic [hidden]{display:none!important}
+html body header.lab-header .future-lab-traffic{margin:0 0 0 auto;padding:0;max-width:100%;min-width:0;color:inherit;opacity:.84;font:500 .6875rem/1.4 system-ui,sans-serif;text-align:end;overflow-wrap:anywhere}
+html body header.lab-header nav.lab-main-nav>.future-lab-traffic{flex:0 1 auto;align-self:center;white-space:normal}
+@media(max-width:620px){html body header.lab-header nav.lab-main-nav>.future-lab-traffic{flex-basis:100%;margin:0;text-align:end}}
