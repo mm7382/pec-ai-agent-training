@@ -2,3 +2,4 @@
 html body header.lab-header .future-lab-traffic{margin:0 0 0 auto;padding:0;max-width:100%;min-width:0;color:inherit;opacity:.84;font:500 .6875rem/1.4 system-ui,sans-serif;text-align:end;overflow-wrap:anywhere}
 html body header.lab-header nav.lab-main-nav>.future-lab-traffic{flex:0 1 auto;align-self:center;white-space:normal}
 @media(max-width:620px){html body header.lab-header nav.lab-main-nav>.future-lab-traffic{flex-basis:100%;margin:0;text-align:end}}
+@media(min-width:901px){html body header.lab-header.future-lab-header>nav.lab-main-nav:has(>.future-lab-traffic){column-gap:.65rem!important}}
