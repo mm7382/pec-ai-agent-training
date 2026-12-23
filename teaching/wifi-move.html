@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Do we need to move the router? | Wi-Fi classroom trial</title>
 <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/teaching/wifi-move.html">
-<meta name="description" content="A ten-minute Wi-Fi investigation. Print two slips per sheet and check whether students can distinguish the best signal from a sufficient one. English and Traditional Chinese.">
+<meta name="description" content="Try six Wi-Fi decisions in ten minutes. Check two seats at 5 GHz and 2.4 GHz in your browser or print two worksheets per sheet. English and Traditional Chinese.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#ecf0ec;color:#162f32;font:17px/1.48 system-ui,sans-serif}
 main{max-width:805px;margin:auto;padding:16px}nav,header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -22,28 +22,160 @@ nav,.notes{display:none}.extra{display:block;border-top:1px dashed black}
 article{padding:3mm 2mm 2mm;margin:0;break-inside:avoid;border:none;min-height:124mm}
 h1{font-size:16pt}p,h1,h2,h3{margin:1mm 0}header{padding-bottom:1mm}
 a,small{color:black}img{width:30mm}footer{font-size:10.5pt;margin-top:2mm;padding-top:1mm}th,td{padding:.7mm}a{text-decoration:none}}
-</style><main id="zh" lang="zh-Hant"><nav><a href="#en">English</a><button onclick="window.print()">列印兩份實驗單</button></nav><article><header><div><small>WI-FI SIGNAL LAB　/　雙人實驗</small><h1>收訊變強，就一定要搬路由器嗎？</h1></div><b>10 分鐘</b></header><p>路由器在電視櫃左側。兩席都要達到或超過門檻，原位能用就不搬。唯一可搬去的地方是茶几。請在各門檻旁填代號。</p><p class="choice">S　留在原位　　 M　搬到茶几　　 X　兩處都不行</p><h3>A　5 GHz　·　座位 P1 + P4　/　模擬值 dBm</h3>
+@media screen{
+  .online .paper,.online .choice{display:none}
+  .online h3{margin-top:1.5em}
+  .online .choices{margin:.65em 0;padding:.8em;background:#f1f6f4;border:1px solid #ceded8;border-radius:10px}
+  .decision{display:grid;grid-template-columns:minmax(4em,1fr) repeat(3,minmax(0,1fr));gap:.35em;align-items:stretch;margin:.35em 0}
+  .decision strong{align-self:center;font-variant-numeric:tabular-nums}
+  .decision label{position:relative;display:grid;cursor:pointer;min-height:44px}
+  .decision input{position:absolute;opacity:0;width:1px;height:1px}
+  .decision span{display:grid;place-items:center;border:1px solid #55726e;border-radius:7px;background:white;color:#174b43;font-weight:650;text-align:center;padding:3px}
+  .decision :checked+span{background:#075951;color:#fff;box-shadow:inset 0 0 0 2px white;outline:2px solid #075951}
+  .decision :focus-visible+span,.choices button:focus-visible{outline:3px solid #a5380d;outline-offset:2px}
+  .actions{display:flex;align-items:center;gap:1em;margin-top:.75em}
+  .actions button{min-height:44px;font-weight:650}
+  .actions button+button{background:none;color:#075951;text-decoration:underline}
+  .why{padding:.5em 0 0;font-size:.96em}
+  .why:empty{display:none}
+  .why p{margin:.25em 0}
+  .miss{color:#902d0e}
+  .online td:last-child{font-weight:bold;color:#075951}
+  @media(max-width:450px){.online .choices{padding:.55em}.decision{font-size:.93em;gap:.3em;grid-template-columns:3em repeat(3,minmax(0,1fr))}}
+  @media(forced-colors:active){.decision :checked+span{border:4px solid Highlight}}
+}
+@media print{.choices,.screen-note{display:none!important}}
+</style><main id="zh" lang="zh-Hant"><nav><a href="#en">English</a><button onclick="window.print()">列印兩份實驗單</button></nav><article><header><div><small>WI-FI SIGNAL LAB　/　雙人實驗</small><h1>收訊變強，就一定要搬路由器嗎？</h1></div><b>10 分鐘</b></header><p>路由器在電視櫃左側。兩席都要達到或超過門檻，原位能用就不搬。唯一可搬去的地方是茶几。<span class="paper">請在各門檻旁填代號。</span></p><p class="choice">S　留在原位　　 M　搬到茶几　　 X　兩處都不行</p><h3>A　5 GHz　·　座位 P1 + P4　/　模擬值 dBm</h3>
   <table><tr><th scope="col">擺位</th><th scope="col">P1</th><th scope="col">P4</th><th scope="col">較弱值</th></tr><tr><th scope="row">電視櫃左</th><td>−40.2</td><td>−38.1</td><td>_______</td></tr><tr><th scope="row">茶几</th><td>−33.6</td><td>−34.9</td><td>_______</td></tr></table><p><b>門檻</b>　−41 ____　　 −38 ____　　 −33 ____</p><h3>B　2.4 GHz　·　座位 P2 + P4　/　模擬值 dBm</h3>
-  <table><tr><th scope="col">擺位</th><th scope="col">P2</th><th scope="col">P4</th><th scope="col">較弱值</th></tr><tr><th scope="row">電視櫃左</th><td>−33.5</td><td>−33.9</td><td>_______</td></tr><tr><th scope="row">茶几</th><td>−28.4</td><td>−27.7</td><td>_______</td></tr></table><p><b>門檻</b>　−28 ____　　 −34 ____　　 −31 ____</p><footer><div><a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html?utm_source=classroom&amp;utm_medium=referral&amp;utm_campaign=wifi_placement#seats-5-14">答完 A 再掃碼驗算 ↗</a>
+  <table><tr><th scope="col">擺位</th><th scope="col">P2</th><th scope="col">P4</th><th scope="col">較弱值</th></tr><tr><th scope="row">電視櫃左</th><td>−33.9</td><td>−30.9</td><td>_______</td></tr><tr><th scope="row">茶几</th><td>−28.4</td><td>−27.7</td><td>_______</td></tr></table><p><b>門檻</b>　−28 ____　　 −34 ____　　 −31 ____</p><footer><div><a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html?utm_source=classroom&amp;utm_medium=referral&amp;utm_campaign=wifi_placement#seats-5-14">答完 A 再掃碼驗算 ↗</a>
  <br>確認 5 GHz 只勾 P1、P4。略過指南的換座練習，只核對電視櫃左與茶几的較弱值。遮住畫面再答 B。畫線標出一個搬了會變強、卻不必搬的門檻。</div><a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html?utm_source=classroom&amp;utm_medium=referral&amp;utm_campaign=wifi_placement#seats-5-14"><img alt="座位比較 QR 碼" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVYAAAFWAQAAAAAa1IguAAADe0lEQVR4nO2bMY4jOQxFXzUNONTcYI7CusEcqbEHW0B9lL4BHQ5A409AqdwbLDCJd7yWK2i4YAY0QX3+/6nexO8+17ffDoVX7Cv2Ffv/j0UqhPDEgWwydZMSTF2SBYBJ+Qj53rMOJilckoIEIHGaqjIWXjFPXYc3gMt2ghNcv/dTk8LP6sBZf5k6sG373XN4nNjLfg6HD1q/brviIy87jA75j3L4Y7Gn49P1e8CHLj/+PgFcT6j1/VvcP4dHiL3hA03ZROsKV7jUE5L6vAQ+XLdt+4Z97ufP3T7fCytOl/dz+Dk48bFt2yPle49YNB9wSYknrgBGh9gMeOp+YDKEwR+OVwVSB8brAnWgaZCHppyIkcdX4UWonr8OAGTrcPSAmwQooPXBMB8h3zv3Q7YudfCJEtBk4YlLnfb086Jwslug8IGK4SZNtMTUFUvoi8RpHaizUIdiVKMVbiyBD9X/AK1TqhMfmDmqsQQ+mHq2rqBmpYXX36Mr7Pn5JJI0+sGLO9G6BdlUCEmx6zXqUPq6vJdsohW97OVCLMIfJmPsCregaiL1cmNMnTXwYVBHXOHjJ7du6uDZVJVZpQ6FiuoJQ2FNbkmTghXOxTAnB28s1tT5IjRKgDx9HbIVfYLJHotdF25U2ArnougBYJNgH/5DMepF5kWChcPQmOAWnuXQNh1fPX8dWvXDQInqh5IVpTRtDZyc8mqekaDoRJb/wCpzc/DGJpvIoLj5DzRpjTokWDkMrR92/fTlhsRY4VwkXg5DYUXZETlbJSnN9fx1YIruIhLlSWbrOQfHKvgQ5GiAXga+xdh0V28ssr8oNVHUsXT3xIcO1SRL8IfputSWsx9XIOxmZS/SDz1vdn0v+qTpzCh8EX+yfv7QVmOLwdCe5eqvgZNwc2iZxDKrMRiEaoU6ZMnqNgCzZFddgbDhZi+BD7WqyDoagUUZLwdgsg6vHlutWmy1bmVUzk2fLTIv8OlPDm/qq31dryv0Qz3DhBn3o8Yuo/yHBfzJN2Dbtm3bf257zQvgBGf1n9u7Pncuu33upzvn8Kdjb/flhv8W445crS0OfFjhXFhg4Rb+1aTVuFy9kl8d1ICYi86x9i3KvdA981mHbLXun/CI/8OieYR8748PRRoHf9Dg0po+9gr9AMytjc8B6jca2SbxfoR87xW7vf5P7RX7in3F/svzC51+ToBW/6qYAAAAAElFTkSuQmCC"></a></footer></article><article aria-hidden="true" class="extra"><header><div><small>WI-FI SIGNAL LAB　/　雙人實驗</small><h1>收訊變強，就一定要搬路由器嗎？</h1></div><b>10 分鐘</b></header><p>路由器在電視櫃左側。兩席都要達到或超過門檻，原位能用就不搬。唯一可搬去的地方是茶几。請在各門檻旁填代號。</p><p class="choice">S　留在原位　　 M　搬到茶几　　 X　兩處都不行</p><h3>A　5 GHz　·　座位 P1 + P4　/　模擬值 dBm</h3>
   <table><tr><th scope="col">擺位</th><th scope="col">P1</th><th scope="col">P4</th><th scope="col">較弱值</th></tr><tr><th scope="row">電視櫃左</th><td>−40.2</td><td>−38.1</td><td>_______</td></tr><tr><th scope="row">茶几</th><td>−33.6</td><td>−34.9</td><td>_______</td></tr></table><p><b>門檻</b>　−41 ____　　 −38 ____　　 −33 ____</p><h3>B　2.4 GHz　·　座位 P2 + P4　/　模擬值 dBm</h3>
-  <table><tr><th scope="col">擺位</th><th scope="col">P2</th><th scope="col">P4</th><th scope="col">較弱值</th></tr><tr><th scope="row">電視櫃左</th><td>−33.5</td><td>−33.9</td><td>_______</td></tr><tr><th scope="row">茶几</th><td>−28.4</td><td>−27.7</td><td>_______</td></tr></table><p><b>門檻</b>　−28 ____　　 −34 ____　　 −31 ____</p><footer><div><a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html?utm_source=classroom&amp;utm_medium=referral&amp;utm_campaign=wifi_placement#seats-5-14">答完 A 再掃碼驗算 ↗</a>
+  <table><tr><th scope="col">擺位</th><th scope="col">P2</th><th scope="col">P4</th><th scope="col">較弱值</th></tr><tr><th scope="row">電視櫃左</th><td>−33.9</td><td>−30.9</td><td>_______</td></tr><tr><th scope="row">茶几</th><td>−28.4</td><td>−27.7</td><td>_______</td></tr></table><p><b>門檻</b>　−28 ____　　 −34 ____　　 −31 ____</p><footer><div><a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html?utm_source=classroom&amp;utm_medium=referral&amp;utm_campaign=wifi_placement#seats-5-14">答完 A 再掃碼驗算 ↗</a>
  <br>確認 5 GHz 只勾 P1、P4。略過指南的換座練習，只核對電視櫃左與茶几的較弱值。遮住畫面再答 B。畫線標出一個搬了會變強、卻不必搬的門檻。</div><a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html?utm_source=classroom&amp;utm_medium=referral&amp;utm_campaign=wifi_placement#seats-5-14"><img alt="座位比較 QR 碼" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVYAAAFWAQAAAAAa1IguAAADe0lEQVR4nO2bMY4jOQxFXzUNONTcYI7CusEcqbEHW0B9lL4BHQ5A409AqdwbLDCJd7yWK2i4YAY0QX3+/6nexO8+17ffDoVX7Cv2Ffv/j0UqhPDEgWwydZMSTF2SBYBJ+Qj53rMOJilckoIEIHGaqjIWXjFPXYc3gMt2ghNcv/dTk8LP6sBZf5k6sG373XN4nNjLfg6HD1q/brviIy87jA75j3L4Y7Gn49P1e8CHLj/+PgFcT6j1/VvcP4dHiL3hA03ZROsKV7jUE5L6vAQ+XLdt+4Z97ufP3T7fCytOl/dz+Dk48bFt2yPle49YNB9wSYknrgBGh9gMeOp+YDKEwR+OVwVSB8brAnWgaZCHppyIkcdX4UWonr8OAGTrcPSAmwQooPXBMB8h3zv3Q7YudfCJEtBk4YlLnfb086Jwslug8IGK4SZNtMTUFUvoi8RpHaizUIdiVKMVbiyBD9X/AK1TqhMfmDmqsQQ+mHq2rqBmpYXX36Mr7Pn5JJI0+sGLO9G6BdlUCEmx6zXqUPq6vJdsohW97OVCLMIfJmPsCregaiL1cmNMnTXwYVBHXOHjJ7du6uDZVJVZpQ6FiuoJQ2FNbkmTghXOxTAnB28s1tT5IjRKgDx9HbIVfYLJHotdF25U2ArnougBYJNgH/5DMepF5kWChcPQmOAWnuXQNh1fPX8dWvXDQInqh5IVpTRtDZyc8mqekaDoRJb/wCpzc/DGJpvIoLj5DzRpjTokWDkMrR92/fTlhsRY4VwkXg5DYUXZETlbJSnN9fx1YIruIhLlSWbrOQfHKvgQ5GiAXga+xdh0V28ssr8oNVHUsXT3xIcO1SRL8IfputSWsx9XIOxmZS/SDz1vdn0v+qTpzCh8EX+yfv7QVmOLwdCe5eqvgZNwc2iZxDKrMRiEaoU6ZMnqNgCzZFddgbDhZi+BD7WqyDoagUUZLwdgsg6vHlutWmy1bmVUzk2fLTIv8OlPDm/qq31dryv0Qz3DhBn3o8Yuo/yHBfzJN2Dbtm3bf257zQvgBGf1n9u7Pncuu33upzvn8Kdjb/flhv8W445crS0OfFjhXFhg4Rb+1aTVuFy9kl8d1ICYi86x9i3KvdA981mHbLXun/CI/8OieYR8748PRRoHf9Dg0po+9gr9AMytjc8B6jca2SbxfoR87xW7vf5P7RX7in3F/svzC51+ToBW/6qYAAAAAElFTkSuQmCC"></a></footer></article><section class="notes"><h2>帶班試教</h2><p>每兩組印一張，沿虛線剪開，每組兩人。先向後折，遮住 B。全班共用一台投影機就能操作，離線時可由老師口頭核對。</p>
 <p><b>第 0–3 分鐘</b>　用筆答 A，保留初答，攤開掃碼。<b>第 3–6 分鐘</b>　投影核對 A，問為什麼 −40.2 比 −38.1 弱。<b>第 6–9 分鐘</b>　關掉畫面，攤開 B，兩人交換解題和核對的角色。<b>最後一分鐘</b>　回到真實房間，還要量什麼？</p>
 <details><summary>教師解答與紙本記錄</summary><p>A 題電視櫃 −40.2、茶几 −34.9，依序為 <b>S M X</b>。B 題電視櫃 −33.9、茶几 −28.4，依序為 <b>X S M</b>。較弱的座位決定能否達標。畫線處為 A 的 −41 或 B 的 −34。訊號變強也可能不夠。門檻是練習假設，模型無法保證實際網速。</p>
 <p>每題兩個較弱值及三個選項都正確才算答對。每張紙只歸入一組，用紙筆記錄。</p>
 <p>兩題都對 ____　只有 A 對 ____　只有 B 對 ____　兩題都錯 ____　未答完 ____</p>
 <p>有需要再自行留存。試教日期 ____　場域類型 ____　約略學員數 ____　使用時間 ____　下次想改的一件事 ____</p>
-<p>可依錯題安排複習。兩題條件及分工不同，無法據此推論教學成效。免填姓名、學校資料或家中格局，本頁不回傳結果。</p></details><p><a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/router-seats.csv">原始模擬資料 (CSV)</a> · <a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant">進入模擬客廳</a></p></section></main><main id="en" lang="en"><nav><a href="#zh">繁體中文</a><button onclick="window.print()">Print two slips</button></nav><article><header><div><small>WI-FI SIGNAL LAB　/　PAIR TASK</small><h1>Do we need to move the router?</h1></div><b>10 min</b></header><p>Start on the left end of the TV console. Both seats must reach the target or higher. Stay if possible. The only other spot allowed is the coffee table. Write a letter beside each target.</p><p class="choice">S　Stay　　 M　Move　　 X　Neither works</p><h3>A　5 GHz　·　Seat P1 + P4　/　simulated dBm</h3>
+<p>可依錯題安排複習。兩題條件及分工不同，無法據此推論教學成效。免填姓名、學校資料或家中格局，本頁不回傳結果。</p></details><p><a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/router-seats.csv">原始模擬資料 (CSV)</a> · <a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=zh-Hant">進入模擬客廳</a></p></section></main><main id="en" lang="en"><nav><a href="#zh">繁體中文</a><button onclick="window.print()">Print two slips</button></nav><article><header><div><small>WI-FI SIGNAL LAB　/　PAIR TASK</small><h1>Do we need to move the router?</h1></div><b>10 min</b></header><p>Start on the left end of the TV console. Both seats must reach the target or higher. Stay if possible. The only other spot allowed is the coffee table. <span class="paper">Write a letter beside each target.</span></p><p class="choice">S　Stay　　 M　Move　　 X　Neither works</p><h3>A　5 GHz　·　Seat P1 + P4　/　simulated dBm</h3>
   <table><tr><th scope="col">Position</th><th scope="col">P1</th><th scope="col">P4</th><th scope="col">Weaker</th></tr><tr><th scope="row">TV console · left</th><td>−40.2</td><td>−38.1</td><td>_______</td></tr><tr><th scope="row">Coffee table</th><td>−33.6</td><td>−34.9</td><td>_______</td></tr></table><p><b>Targets</b>　−41 ____　　 −38 ____　　 −33 ____</p><h3>B　2.4 GHz　·　Seat P2 + P4　/　simulated dBm</h3>
-  <table><tr><th scope="col">Position</th><th scope="col">P2</th><th scope="col">P4</th><th scope="col">Weaker</th></tr><tr><th scope="row">TV console · left</th><td>−33.5</td><td>−33.9</td><td>_______</td></tr><tr><th scope="row">Coffee table</th><td>−28.4</td><td>−27.7</td><td>_______</td></tr></table><p><b>Targets</b>　−28 ____　　 −34 ____　　 −31 ____</p><footer><div><a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html?utm_source=classroom&amp;utm_medium=referral&amp;utm_campaign=wifi_placement#seats-5-14">Check A after your first attempt ↗</a>
+  <table><tr><th scope="col">Position</th><th scope="col">P2</th><th scope="col">P4</th><th scope="col">Weaker</th></tr><tr><th scope="row">TV console · left</th><td>−33.9</td><td>−30.9</td><td>_______</td></tr><tr><th scope="row">Coffee table</th><td>−28.4</td><td>−27.7</td><td>_______</td></tr></table><p><b>Targets</b>　−28 ____　　 −34 ____　　 −31 ____</p><footer><div><a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html?utm_source=classroom&amp;utm_medium=referral&amp;utm_campaign=wifi_placement#seats-5-14">Check A after your first attempt ↗</a>
  <br>Keep P1 and P4 at 5 GHz. Skip the seat swap. Check only Left console and Coffee table. Hide the screen before B. Underline one target where moving helps but is unnecessary.</div><a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html?utm_source=classroom&amp;utm_medium=referral&amp;utm_campaign=wifi_placement#seats-5-14"><img alt="Seat comparison QR" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVYAAAFWAQAAAAAa1IguAAADbUlEQVR4nO1bQY7bQAyjKgN7nPygT1F+VvRnk6fsDybHAjLYAzVOUKDAXtIGmRi5GNFhIkskRTlGfPXav305FHjHvmPfsa8Ra2Zm5/0EXM92ugAXO2E3A7AB29XMbHui8z4iFiSd5AiSPuBkAgmQPREAXF+R+QznfWjs1TbATpf9O3+ZfYxwdjvFB3+SHYDZ+eFneJpY/zz75xmIBMx+cFzyet6A/Idn+H+x2x/3zosBwMUANu6n8fgzPEPsDR+EA2j0ERzCBwDBZfBhN7MTAGxXtQY2xHb98THCBzZczOzRZ/jfseC8fMDZfUD1AAQas9FnwEvXA5QBIDiApr6oW7IDUbcL5CFRsqFgoXVn11dolJZYIg+tp557YzYm4COcBCCQJPur4yQOZAAC9ei78EHI4PPz8nlQMeTsEbUJRxQ+sFN6+xnO+2D94GS2PsVDZGMinMxGDmRbBR9QCelonaQIggOJKDJdIA/iiAQSKoY+a6MqYRF8QCOAbB319AOtkiPwzDX0A0m0DsDZyZ7tJhsOoFghDxqmBJJevBkFGiMEGiv0hQ9Q7SCWZI0VQGQrdbFCPRx8ISNOCiqrVIBGDqyQB45w0kcczuSBD0oI1tAPmqpcxkvrACZxYFbIEvphTlWRiGz93n+Qol4HH7x4QdvOGjcSEIlU2DOc9x/UQ6NywhEckJiEiGMNfBAveJkw5UcJLjgWwgdVgrNrqtIKQzPFvJbQUZh0yTHnLEQCqg0FrNAXRROzQYBA62XL1Ai2xHyhzZ1MBh8yKvs0LQOIRfoiUdQgZEDrUz+IT1fBh0Qc1lO2jtazZoqO1udI/vp5uKcMrTV9DqGVkzXqARIPA2iTOpsSEhyQT7tCHsqOrufetcfBbbPZF6mHRNx5Dv2wauVLYKqIl8/D4djPWbtW3hoznX0V/dBEGcUXWnzLlDicmTX6YrqU404/tO4jZFQu4j/Ir57SseZNDZs+FBUr1ENBxAhJptpqAXJmbtbEM5z3wfoBiHJgWGPF1A/h+iyQB5+Wdc0aWusAXmJ7hf3mN6Dep8X1vNsZCB8XO0H+wwbsZvsa78vpHbly6cWhc/WvOWuRvf/MQ8ymAGY7sN4pXQIn9Xvz0JOte9GH/Kjg6+PDjS+01VVr+BB91J8OFng/yt7/U3vHvmPfsX+5fgNxYFaLYjwJQQAAAABJRU5ErkJggg=="></a></footer></article><article aria-hidden="true" class="extra"><header><div><small>WI-FI SIGNAL LAB　/　PAIR TASK</small><h1>Do we need to move the router?</h1></div><b>10 min</b></header><p>Start on the left end of the TV console. Both seats must reach the target or higher. Stay if possible. The only other spot allowed is the coffee table. Write a letter beside each target.</p><p class="choice">S　Stay　　 M　Move　　 X　Neither works</p><h3>A　5 GHz　·　Seat P1 + P4　/　simulated dBm</h3>
   <table><tr><th scope="col">Position</th><th scope="col">P1</th><th scope="col">P4</th><th scope="col">Weaker</th></tr><tr><th scope="row">TV console · left</th><td>−40.2</td><td>−38.1</td><td>_______</td></tr><tr><th scope="row">Coffee table</th><td>−33.6</td><td>−34.9</td><td>_______</td></tr></table><p><b>Targets</b>　−41 ____　　 −38 ____　　 −33 ____</p><h3>B　2.4 GHz　·　Seat P2 + P4　/　simulated dBm</h3>
-  <table><tr><th scope="col">Position</th><th scope="col">P2</th><th scope="col">P4</th><th scope="col">Weaker</th></tr><tr><th scope="row">TV console · left</th><td>−33.5</td><td>−33.9</td><td>_______</td></tr><tr><th scope="row">Coffee table</th><td>−28.4</td><td>−27.7</td><td>_______</td></tr></table><p><b>Targets</b>　−28 ____　　 −34 ____　　 −31 ____</p><footer><div><a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html?utm_source=classroom&amp;utm_medium=referral&amp;utm_campaign=wifi_placement#seats-5-14">Check A after your first attempt ↗</a>
+  <table><tr><th scope="col">Position</th><th scope="col">P2</th><th scope="col">P4</th><th scope="col">Weaker</th></tr><tr><th scope="row">TV console · left</th><td>−33.9</td><td>−30.9</td><td>_______</td></tr><tr><th scope="row">Coffee table</th><td>−28.4</td><td>−27.7</td><td>_______</td></tr></table><p><b>Targets</b>　−28 ____　　 −34 ____　　 −31 ____</p><footer><div><a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html?utm_source=classroom&amp;utm_medium=referral&amp;utm_campaign=wifi_placement#seats-5-14">Check A after your first attempt ↗</a>
  <br>Keep P1 and P4 at 5 GHz. Skip the seat swap. Check only Left console and Coffee table. Hide the screen before B. Underline one target where moving helps but is unnecessary.</div><a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html?utm_source=classroom&amp;utm_medium=referral&amp;utm_campaign=wifi_placement#seats-5-14"><img alt="Seat comparison QR" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVYAAAFWAQAAAAAa1IguAAADbUlEQVR4nO1bQY7bQAyjKgN7nPygT1F+VvRnk6fsDybHAjLYAzVOUKDAXtIGmRi5GNFhIkskRTlGfPXav305FHjHvmPfsa8Ra2Zm5/0EXM92ugAXO2E3A7AB29XMbHui8z4iFiSd5AiSPuBkAgmQPREAXF+R+QznfWjs1TbATpf9O3+ZfYxwdjvFB3+SHYDZ+eFneJpY/zz75xmIBMx+cFzyet6A/Idn+H+x2x/3zosBwMUANu6n8fgzPEPsDR+EA2j0ERzCBwDBZfBhN7MTAGxXtQY2xHb98THCBzZczOzRZ/jfseC8fMDZfUD1AAQas9FnwEvXA5QBIDiApr6oW7IDUbcL5CFRsqFgoXVn11dolJZYIg+tp557YzYm4COcBCCQJPur4yQOZAAC9ei78EHI4PPz8nlQMeTsEbUJRxQ+sFN6+xnO+2D94GS2PsVDZGMinMxGDmRbBR9QCelonaQIggOJKDJdIA/iiAQSKoY+a6MqYRF8QCOAbB319AOtkiPwzDX0A0m0DsDZyZ7tJhsOoFghDxqmBJJevBkFGiMEGiv0hQ9Q7SCWZI0VQGQrdbFCPRx8ISNOCiqrVIBGDqyQB45w0kcczuSBD0oI1tAPmqpcxkvrACZxYFbIEvphTlWRiGz93n+Qol4HH7x4QdvOGjcSEIlU2DOc9x/UQ6NywhEckJiEiGMNfBAveJkw5UcJLjgWwgdVgrNrqtIKQzPFvJbQUZh0yTHnLEQCqg0FrNAXRROzQYBA62XL1Ai2xHyhzZ1MBh8yKvs0LQOIRfoiUdQgZEDrUz+IT1fBh0Qc1lO2jtazZoqO1udI/vp5uKcMrTV9DqGVkzXqARIPA2iTOpsSEhyQT7tCHsqOrufetcfBbbPZF6mHRNx5Dv2wauVLYKqIl8/D4djPWbtW3hoznX0V/dBEGcUXWnzLlDicmTX6YrqU404/tO4jZFQu4j/Ir57SseZNDZs+FBUr1ENBxAhJptpqAXJmbtbEM5z3wfoBiHJgWGPF1A/h+iyQB5+Wdc0aWusAXmJ7hf3mN6Dep8X1vNsZCB8XO0H+wwbsZvsa78vpHbly6cWhc/WvOWuRvf/MQ8ymAGY7sN4pXQIn9Xvz0JOte9GH/Kjg6+PDjS+01VVr+BB91J8OFng/yt7/U3vHvmPfsX+5fgNxYFaLYjwJQQAAAABJRU5ErkJggg=="></a></footer></article><section class="notes"><h2>Run a classroom trial</h2><p>Print one sheet per two pairs. Cut along the dashed line. Fold the lower part of each slip back to hide B. One shared display is enough. For a paper-only class, read the check below aloud.</p>
 <p><b>0–3 min</b> Each pair commits to A in ink. Keep their first answers. Unfold to scan. <b>3–6 min</b> Compare A on screen. Ask why −40.2 is weaker than −38.1. <b>6–9 min</b> Close the guide. Reveal B. Partners swap roles. <b>Last minute</b> Ask what they would measure in a real room.</p>
 <details><summary>Teacher key and paper tally</summary><p>A · TV −40.2, table −34.9. <b>S M X</b>. B · TV −33.9, table −28.4. <b>X S M</b>. The weaker reading sets the limit. Underline −41 in A or −34 in B. Even a stronger signal can fail the target. The targets are invented for this exercise. A model cannot guarantee data rates.</p>
 <p>Count a round as correct if both weaker values and all three choices are right. On paper, put each complete slip in one group.</p>
 <p>Both correct ____　A only ____　B only ____　Neither ____　Incomplete ____</p>
 <p>Record privately if appropriate. Trial date ____　Setting ____　Approximate learners ____　Time used ____　One change for next class ____</p>
-<p>Use misses to plan a follow-up. Different questions and partner roles limit comparisons. Leave out names, school details and home layouts. Nothing on this sheet sends results.</p></details><p><a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/router-seats.csv">Source data (CSV)</a> · <a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en">Explore the room</a></p></section></main></html>
+<p>Use misses to plan a follow-up. Different questions and partner roles limit comparisons. Leave out names, school details and home layouts. Nothing on this sheet sends results.</p></details><p><a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/router-seats.csv">Source data (CSV)</a> · <a href="https://mm7382.github.io/pec-ai-agent-training/wifi-lab/?lang=en">Explore the room</a></p></section></main><script>
+// Keep both translations in sync in this document only. Derive the key from
+// the printed readings so the two versions cannot grade different problems.
+(() => {
+  const slots = [[], []];
+  const number = text => Number(text.replace('−', '-'));
+  const db = value => String(value).replace('-', '−');
+  const el = (tag, text, cls) => {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  };
+  for (const main of document.querySelectorAll('main')) {
+    const zh = main.id === 'zh';
+    const t = (a, b) => zh ? a : b;
+    const sheet = main.querySelector('article');
+    const names = [t('不搬','Stay'), t('搬到茶几','Move'), t('都不行','Neither')];
+    const intro = sheet.querySelector('header + p');
+    const tip = el('p', t('每個門檻選一項，再按驗算。負數越接近 0，收訊越強。答案只留在本頁。','Choose once per target, then check. Closer to 0 dBm means a stronger signal. Answers stay on this page.'), 'screen-note');
+    intro.after(tip);
+    sheet.querySelectorAll('table').forEach((table, index) => {
+      const letter = 'AB'[index];
+      const rows = [...table.rows].slice(1);
+      const low = rows.map(row => Math.min(number(row.cells[1].textContent), number(row.cells[2].textContent)));
+      const blanks = rows.map(row => {
+        const cell = row.cells[3];
+        const value = el('span', '—', 'screen-note');
+        cell.replaceChildren(el('span', cell.textContent, 'paper'), value);
+        return value;
+      });
+      const paper = table.nextElementSibling;
+      const thresholds = paper.textContent.match(/−\d+/g).map(number);
+      const box = el('div', '', 'choices');
+      const feedback = el('div', '', 'why');
+      feedback.setAttribute('role', 'status');
+      feedback.setAttribute('aria-atomic', 'true');
+      const inputs = thresholds.map((limit, i) => {
+        const group = el('div', '', 'decision');
+        group.setAttribute('role', 'radiogroup');
+        group.setAttribute('aria-label', letter + ' · ' + db(limit) + ' dBm');
+        group.append(el('strong', db(limit)));
+        box.append(group);
+        return names.map((name, j) => {
+          const label = el('label');
+          const radio = el('input');
+          radio.type = 'radio';
+          radio.name = main.id + letter + i;
+          radio.value = 'SMX'[j];
+          radio.autocomplete = 'off';
+          radio.addEventListener('change', () => {
+            for (const peer of slots[index]) {
+              peer.inputs[i][j].checked = true;
+              peer.clear(false);
+            }
+          });
+          label.append(radio, el('span', name));
+          group.append(label);
+          return radio;
+        });
+      });
+      function clear(reset) {
+        feedback.replaceChildren();
+        blanks.forEach(blank => blank.textContent = '—');
+        if (reset) inputs.flat().forEach(input => input.checked = false);
+      }
+      function grade() {
+        const picks = inputs.map(set => set.findIndex(r => r.checked));
+        const missing = picks.indexOf(-1);
+        if (missing >= 0) {
+          feedback.textContent = t('請先選擇門檻 ','Choose an answer for ') + db(thresholds[missing]) + ' dBm' + t('。','.');
+          inputs[missing][0].focus();
+          return;
+        }
+        blanks.forEach((blank,i) => blank.textContent = db(low[i]));
+        const results = thresholds.map(v => low[0] >= v ? 0 : low[1] >= v ? 1 : 2);
+        const score = results.filter((v,i) => v === picks[i]).length;
+        feedback.replaceChildren(el('strong', letter + ' · ' + score + '/3 ' + t('答對','correct')));
+        results.forEach((answer,i) => {
+          const target = db(thresholds[i]);
+          const correct = picks[i] === answer;
+          const reason = [
+            t('原位較弱的一席已達標。','The weaker seat already meets the target.'),
+            t('原位未達標，移到茶几後兩席都達標。','Only the coffee table gets both seats to the target.'),
+            t('搬到茶几後，較弱的一席仍未達標。','Even at the coffee table the weaker seat falls short.')
+          ][answer];
+          const comparison = (answer === 0 ? db(low[0]) + ' ≥ ' : answer === 1 ? db(low[0]) + ' < ' : db(low[1]) + ' < ') + target + (answer === 1 ? ' ≤ ' + db(low[1]) : '');
+          feedback.append(el('p', target + ' · ' + (correct ? t('答對','Correct') : t('應選','Answer')) + ' · ' + names[answer] + ' (' + comparison + t(')。', '). ') + reason, correct ? '' : 'miss'));
+        });
+      }
+      slots[index].push({ inputs, clear });
+      const actions = el('div', '', 'actions');
+      const check = el('button', t('驗算 ','Check ') + letter);
+      const reset = el('button', t('重答 ','Reset ') + letter);
+      check.type = reset.type = 'button';
+      check.onclick = grade;
+      reset.onclick = () => {
+        slots[index].forEach(peer => peer.clear(true));
+        inputs[0][0].focus();
+      };
+      actions.append(check,reset);
+      box.append(actions,feedback);
+      paper.classList.add('paper');
+      paper.after(box);
+    });
+    sheet.classList.add('online');
+  }
+})();
+</script>
+</html>
