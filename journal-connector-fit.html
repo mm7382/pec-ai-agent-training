@@ -62,8 +62,9 @@ footer a { display: inline-block; margin: .2rem 1.25rem .2rem 0; }
 <section><h2>圖上，穿過去的是哪一部分？</h2><figure><img src="./assets/learning-studio/cad.webp" alt="機殼的 CAD 模型示意" loading="lazy"></figure><p>從正面看，金屬插頭能穿過開孔，後面較寬的塑膠外殼卻可能撞到面板。在圖上分別畫出這兩個輪廓，再標出插座離面板外側有多深。</p></section>
 <section><h2>拿起那條線，先量哪裡？</h2><figure><img src="./assets/learning-studio/port.webp" alt="電路板邊緣的接頭位置" loading="lazy"></figure><p>先拔下線，量需要伸進開孔的接頭外殼最寬、最高的地方，和開孔的寬高對照。再從側面看深度：插座若縮在面板後方，金屬頭還差一截，塑膠肩部就可能先碰到面板。</p>
 <aside class="offset-example" id="offset-example" aria-labelledby="offset-title">
-  <h3 id="offset-title">開孔多了 0.6 mm，怎麼還會卡住？</h3>
-  <p>開孔高 9 mm，接頭外殼高 8.4 mm。對準中心時，上下各剩 0.3 mm。接頭往上偏 0.4 mm，上緣就會撞到面板，重疊 0.1 mm。試著把垂直偏移改成 0.2 mm，看看還剩多少空間。</p>
+  <h3 id="offset-title">怎麼估接頭和面板開孔的間隙？</h3>
+  <p>USB-C、HDMI 是介面名稱，不是面板開孔尺寸。矩形開孔可先看水平、垂直兩軸：每軸較小側間隙＝（開孔尺寸 − 插頭外殼尺寸）÷ 2 − 中心偏移量的絕對值，再取兩軸中較小的值。這個例子裡，開孔高 9 mm、外殼高 8.4 mm，置中時上下各剩 0.3 mm；往上偏 0.4 mm，上緣間隙就變成 −0.1 mm，表示與面板重疊 0.1 mm。</p>
+  <p>這只檢查正面輪廓，不代表插得到底。出圖前仍要核對實際料號、原廠尺寸圖與公差，用實際線材確認插拔行程及後方的折彎空間。</p>
   <a href="./connector-offset-clearance-calculator.html?lang=zh-Hant&amp;utm_source=fit_notes&amp;utm_medium=internal&amp;utm_campaign=lab_tools&amp;utm_content=offset_example">試算偏移後的間隙 →</a><br><a href="./connector-offset-clearance-calculator.html?lang=zh-Hant&amp;utm_source=fit_notes&amp;utm_medium=internal&amp;utm_campaign=lab_tools&amp;utm_content=excel#batch">多組尺寸？貼上 Excel，下載每一列的間隙結果 →</a>
 </aside>
 </section>
