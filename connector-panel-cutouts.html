@@ -108,6 +108,13 @@ ul{max-width:74ch}li{margin:.3rem 0}
       <p data-zh="USB-IF、IEC 61076-2-101、MIL-DTL-24308 規範的是接頭本身與配合界面，不是你要在鈑金上開的那個孔。下表全部是廠商建議開孔，換一家廠商就可能換一組數字。最接近「業界事實標準」的只有 XLR 的 Ø24 mm 圓孔，HDMI 與 RJ45 的 D 型面板版都沿用它。">USB-IF, IEC 61076-2-101 and MIL-DTL-24308 specify the connector and its mating interface, not the hole you cut in sheet metal. Everything below is a vendor recommendation, and a different vendor may well want a different hole. The closest thing to a de facto standard is the XLR Ø24 mm hole, which the D-type HDMI and RJ45 panel parts reuse.</p>
     </div>
 
+
+    <section class="card" id="how-to-check" aria-labelledby="how-to-check-title">
+      <h2 id="how-to-check-title" data-zh="工業接頭的面板開孔怎麼抓？">How do you size a panel cutout for an industrial connector?</h2>
+      <p data-zh="不要只看 USB-C、RJ45 或 M12 這個名稱。先用完整料號找原廠圖，把主孔形狀與尺寸、公差、固定孔中心距分開抄到面板圖上。再對照接頭實際安裝方向，檢查插頭外殼會不會撞面板、背面線材有沒有彎折空間。">Do not size a cutout from the USB-C, RJ45 or M12 label alone. Find the manufacturer’s drawing for the exact part number. Transfer the opening shape, dimensions and tolerances separately from the mounting-hole centre spacing. Check the mounting orientation, plug housing clearance and room for the cable to bend behind the panel.</p>
+      <p><a href="./connector-offset-clearance-calculator.html?lang=en" data-zh="輸入開孔與插頭尺寸，試算偏移間隙">Check the clearance with your opening, plug and offset</a> · <a href="./journal-connector-fit-en.html" data-fit-zh="./journal-connector-fit.html" data-zh="看實例：金屬頭過得去，為什麼還是插不進去？">See a real example: the metal tip fits, so why won’t the plug go in?</a></p>
+    </section>
+
     <section class="cutout-preview" aria-labelledby="cutout-example-heading">
       <figure aria-hidden="true">
         <svg viewBox="0 0 300 172" width="300" height="172" aria-hidden="true">
@@ -395,6 +402,7 @@ ul{max-width:74ch}li{margin:.3rem 0}
     function renderLanguage(lang = new URLSearchParams(location.search).get('lang')) {
       zh = lang === 'zh-Hant';
       document.documentElement.lang = zh ? 'zh-Hant' : 'en';
+      document.querySelectorAll('[data-fit-zh]').forEach(a => { a.href = zh ? a.dataset.fitZh : './journal-connector-fit-en.html'; });
       document.title = zh ? '常見接頭面板開孔速查表｜未來實驗室' : englishTitle;
       for (const [el, en] of labels) el.innerHTML = zh ? el.dataset.zh : en;
       for (const [el, href] of links) el.setAttribute('href', zh ? href.replace('lang=en', 'lang=zh-Hant') : href);
