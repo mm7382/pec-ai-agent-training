@@ -337,6 +337,27 @@ for (const file of new Set([...journalFiles, ...STANDALONE_RESOURCES])) {
     lang: pick(html, /<html[^>]*\slang="([^"]+)"/) || "zh-Hant",
     when,
   };
+  if (file === "journal-genesis-ai.html") {
+    // One Chinese article, with the English listing used only in the English feed.
+    Object.assign(item, {
+      thumbnail: SITE + "assets/journal/genesis-ai/cover.jpg",
+      category: "AI／人文隨筆",
+      alt: decode(pick(html, /<meta[^>]+property="og:image:alt"[^>]+content="([^"]+)"/) || item.title),
+      action: "讀完整文章",
+    });
+    if (!journalFiles.includes("journal-genesis-ai-en.html")) {
+      items.push({
+        ...item,
+        lang: "en",
+        localizedFeedOnly: true,
+        title: "Reading Genesis, I Thought About the AI We’re Building",
+        description: "If we depended on AI to keep essential services running, could we still switch it off? A personal reflection on Genesis, the Tower of Babel and the limits we set for AI. The essay is in Traditional Chinese.",
+        category: "AI / Personal essay",
+        alt: "A figure on a bridge faces the Tree of Life rising through a city in orbit.",
+        action: "Read the essay in Traditional Chinese",
+      });
+    }
+  }
   if (file === "journal-knowledge-value.html" || file === "journal-knowledge-value-en.html") {
     const english = item.lang.startsWith("en");
     Object.assign(item, {
