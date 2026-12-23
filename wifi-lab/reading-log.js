@@ -1,6 +1,20 @@
 // Classroom worksheet. The simulator displays tenths of a dBm.
 // Compare consecutive readings in integer tenths, with no network or storage.
 (() => {
+  // The assignment opens the lab in a separate noopener tab so the worksheet
+  // stays editable. Carry only the existing public classroom label, never
+  // arbitrary parameters, student input, visitor IDs or session state.
+  const classroom = 'utm_source=classroom&utm_medium=referral&utm_campaign=wifi_placement';
+  if (location.search === '?' + classroom && location.hash === '#record') {
+    const start = document.querySelector('#record a.btn.primary');
+    const lang = document.documentElement.lang === 'en' ? 'en' : 'zh-Hant';
+    const lab = './?lang=' + lang;
+    const seat = '#seat-2.4-0-3';
+    if (start?.getAttribute('href') === lab + seat) {
+      start.setAttribute('href', lab + '&' + classroom + seat);
+    }
+  }
+
   const byId = id => document.getElementById(id);
   const log = byId('digital-log');
   const tr = (zh, en) => document.documentElement.lang === 'en' ? en : zh;
