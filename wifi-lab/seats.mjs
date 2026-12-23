@@ -35,10 +35,16 @@ manual.dir = 'ltr'
 manual.setAttribute('aria-label', english ? 'Seat link' : '座位連結')
 let revision = 0
 let fragment = '#seats'
+// The seat language switch opens an isolated tab. Preserve only the
+// published classroom tag for this activity. Shared links stay untagged.
+const classroom = '?utm_source=classroom&utm_medium=referral&utm_campaign=wifi_placement'
 function syncLinks() {
-  other.setAttribute('href', otherPage + fragment)
-  if (location.hash === '#seats' || preset.test(location.hash)) {
-    header.setAttribute('href', otherPage + fragment)
+  const inSeats = location.hash === '#seats' || preset.test(location.hash)
+  const tag = inSeats && location.search === classroom ? classroom : ''
+  const alternate = otherPage + tag + fragment
+  other.setAttribute('href', alternate)
+  if (inSeats) {
+    header.setAttribute('href', alternate)
   }
 }
 copy.onclick = async () => {
