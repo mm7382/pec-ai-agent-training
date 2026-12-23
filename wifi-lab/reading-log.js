@@ -13,6 +13,25 @@
     if (start?.getAttribute('href') === lab + seat) {
       start.setAttribute('href', lab + '&' + classroom + seat);
     }
+
+    // Both language controls open a new guide document. Its lab link is
+    // rebuilt from the URL, even when the worksheet suppresses referrers.
+    const alternate = lang === 'en' ? 'guide.html' : 'guide-en.html';
+    function labelWorksheet(link) {
+      if (link?.getAttribute('href') === alternate + '#record') {
+        link.setAttribute('href', alternate + '?' + classroom + '#record');
+      }
+    }
+    labelWorksheet(document.querySelector('#record a[hreflang]'));
+    // The guide resets the header link on section changes and page restore.
+    function syncHeader() {
+      if (location.hash === '#record' && location.search === '?' + classroom) {
+        labelWorksheet(document.querySelector('header nav a[lang]'));
+      }
+    }
+    syncHeader();
+    window.addEventListener('hashchange', syncHeader);
+    window.addEventListener('pageshow', syncHeader);
   }
 
   const byId = id => document.getElementById(id);
