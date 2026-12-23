@@ -38,8 +38,8 @@ WIFI_SHARED = {
         "Compare three simulated heatmaps and 80 sample points across a concrete wall. Works offline once saved."),
     "teaching/wifi-course.html": (
         "Wi-Fi 課堂練習｜差 1 dB，冠軍會換人嗎？", "Wi-Fi classroom module | Can 1 dB change the winner?",
-        "比較兩組座位的訊號差距，可下載中英文 Common Cartridge 課程包。",
-        "Test two seat pairs and see when uncertainty changes the ranking. Includes Common Cartridge downloads."),
+        "國中生活科技一節課 45 分鐘，三組座位比較路由器擺位與讀值誤差。可列印學習單，另附 12 分鐘課程包。",
+        "A 45-minute middle school Wi-Fi lesson on router placement. Compare three seat pairs and test measurement errors. Printable worksheet and 12-minute module."),
     "teaching/wifi-move.html": (
         "收訊變強，就一定要搬路由器嗎？", "Do we need to move the router?",
         "列印雙人實驗單，花十分鐘比較兩個座位的收訊，判斷目前擺位是否已達門檻。",
@@ -66,7 +66,7 @@ ALIASES = {
     "wifi-lab/guide.html": "wifi Wi-Fi 教學 指南 教室 雙人選位 Moodle classroom guide lesson seats",
     "field-lab.html": "免費互動實驗 科技 教學 free interactive experiments browser science",
     "teaching/wifi-coverage.html": "wifi Wi-Fi 離線 隔牆 覆蓋 offline coverage",
-    "teaching/wifi-course.html": "wifi Wi-Fi 教案 課程包 Canvas Common Cartridge imscc",
+    "teaching/wifi-course.html": "wifi Wi-Fi 教案 課程包 Canvas Common Cartridge imscc Open edX 45 minute lesson",
     "christmas-letter/": "聖誕節 聖誕片 影片 短片 Christmas film holiday animation",
     "journal-christmas-letter-behind-scenes.html": "聖誕節 聖誕影片 電影 製作幕後 Christmas film behind the scenes",
     "pec-training/christmas-film-workflow.html": "聖誕節 聖誕影片 製作教學 分鏡 定裝照 影像生成 Christmas film tutorial",
