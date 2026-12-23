@@ -13,6 +13,9 @@ Try A and B before revealing C. Two router positions give the laptop the same re
 [Try a fourth spot offline](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#offline) · [離線挑戰第四個位置](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#offline)  
 Download the bilingual 2D planner before class. Keep the laptop above the target while reaching at least 77 of 80 points. Move the router in fine steps, then check what rounding hides. 上課前下載雙語單檔，只移動路由器，同時檢查筆電和全室收訊。練習用範例房間即可，無須提交住家格局。
 
+**[Wi-Fi lab for Moodle 5.2 · Moodle 教師課程包](teaching/wifi-moodle/)**  
+Restore three investigation pages and a four-question practice quiz together. 兩種語言可選，一次還原三頁探究活動與四題隨堂練習。
+
 [Print the student worksheet](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#classroom) · [列印學生實驗單](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#classroom)  
 In 10–15 minutes, change the router position, band and material one at a time. Use four readings to defend a choice. 學生掃碼進入同一個範例客廳，用四筆模擬讀值判斷哪項改變影響最大，並說明一項模型限制。
 
