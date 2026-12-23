@@ -13,6 +13,10 @@ Try A and B before revealing C. Two router positions give the laptop the same re
 [Try a fourth spot offline](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#offline) · [離線挑戰第四個位置](https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#offline)  
 Download the bilingual 2D planner before class. Keep the laptop above the target while reaching at least 77 of 80 points. Move the router in fine steps, then check what rounding hides. 上課前下載雙語單檔，只移動路由器，同時檢查筆電和全室收訊。練習用範例房間即可，無須提交住家格局。
 
+[Which spot tolerates a small placement error? · 路由器沒放準，哪個位置還能過關？](teaching/wifi-offsets.mjs)  
+In the offline planner, start each trial at B. Hold Shift and press ← 13 times, or ← 6 then ↓ 32. Compare 49 offsets per spot with `node teaching/wifi-offsets.mjs > offsets.csv` from the repository root.  
+離線版每次從 B 開始，按住 Shift，第一組向左 13 次，第二組向左 6 次再向下 32 次。兩組都過關。若兩軸各偏移 −3 到 +3 公分，每隔 1 公分測一次，哪一組仍能讓筆電達到 −30 dBm，且至少 77 個取樣點達到 −65 dBm？這是模擬，實際擺位請現場量測。
+
 **[Wi-Fi lab for Moodle 5.2 · Moodle 教師課程包](teaching/wifi-moodle/)**  
 Restore three investigation pages and a four-question practice quiz together. 兩種語言可選，一次還原三頁探究活動與四題隨堂練習。
 
