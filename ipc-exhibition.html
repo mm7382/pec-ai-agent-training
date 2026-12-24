@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14120f">
-<title>工業電腦設計室：3D 機台拆解與接線教材｜未來實驗室</title>
-<meta name="description" content="不用安裝，直接在瀏覽器拆看 3D 機台：開背門、找工業電腦、跟著 DP1 影像線到主螢幕控制板，並分辨觸控 USB。適合電子實習與系統整合教學。">
-<meta property="og:title" content="工業電腦設計室｜3D 機台拆解與接線教材">
-<meta property="og:description" content="在瀏覽器打開 3D 機台，找出工業電腦，沿著影像線追到螢幕。">
+<title>工業電腦設計室｜從客戶需求到整機設計｜未來實驗室</title>
+<meta name="description" content="工業電腦設計室把客戶需求變成看得懂的整機方案。在 3D 看配置、追接線、比較用料變化；下一步是現貨估價、測試模擬與工程交付。">
+<meta property="og:title" content="工業電腦設計室｜設備還沒做，先看見整機">
+<meta property="og:description" content="從需求到可討論的整機方案。先在 3D 看配置、接線和用料怎麼變，再往成本試算、模擬和工程圖推進。">
 <meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/ipc-exhibition.webp">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html">
 <script>
 if(new URLSearchParams(location.search).get('lang')==='en'){
  document.documentElement.lang='en';
- document.title='IPC Design Studio: Interactive 3D Cabinet Wiring Lab | Future Lab';
- document.querySelector('meta[name="description"]').content='A free browser-based lab for electronics and system integration. Open a 3D cabinet, locate the industrial PC, and trace display video and touch USB.';
+ document.title='IPC Design Studio: From Requirements to a System Design | Future Lab';
+ document.querySelector('meta[name="description"]').content='See an industrial system before it is built. Explore the 3D layout, wiring and parts changes. Cost estimates, design simulation and engineering handoff are planned.';
 }
 </script>
 <style>
@@ -68,8 +68,10 @@ footer{padding:24px 0 38px;color:var(--quiet);font-size:.81rem}
 <header>
 <div class="mark">FUTURE LAB / ENGINEERING GALLERY</div>
 <h1 lang="zh-Hant">工業電腦設計室</h1><h1 lang="en">IPC Design Studio</h1>
-<p lang="zh-Hant">打開一台設備，順著一條線，看懂它怎麼運作。</p>
-<p lang="en">Open a machine. Follow a wire. See how it works.</p>
+<p lang="zh-Hant"><strong>設備還沒做，先看見整機。</strong> 客戶只知道想做什麼，也能先看方案長怎樣、零件怎麼接、改一項需求會影響哪裡。目標是在打樣前就能試設計、估成本、找問題，不必等實機出來才一起對答案。</p>
+<p lang="en"><strong>See the whole system before you build it.</strong> Start with what the customer needs. See how the parts fit and connect, and what changes when a requirement changes. The goal is to explore designs, estimate cost, and find problems before the first prototype.</p>
+<a lang="zh-Hant" class="action" href="ipc-design-studio.html?lang=zh-Hant&amp;tour=1">試看第一個整機案例 ↗</a>
+<a lang="en" class="action" href="ipc-design-studio.html?lang=en&amp;tour=1">Try the first system example ↗</a>
 </header>
 <section class="gallery" aria-label="Exhibits">
 <figure class="scene">
@@ -79,7 +81,7 @@ footer{padding:24px 0 38px;color:var(--quiet);font-size:.81rem}
 </figure>
 <ol class="exhibits">
  <li class="live" id="slot-cabinet"><span class="number">01</span>
-  <h2 lang="zh-Hant">拉霸機</h2><h2 lang="en">Slot cabinet</h2>
+  <h2 lang="zh-Hant">整機案例：拉霸機</h2><h2 lang="en">System example: Slot cabinet</h2>
   <span class="status" lang="zh-Hant">● 可試用</span><span class="status" lang="en">● Open now</span>
   <p lang="zh-Hant">用免費的瀏覽器 3D 教學模型打開機櫃背門，找出工業電腦，沿著 DP1 影像線追到主螢幕控制板，並分辨另一條觸控 USB。</p><p lang="en">Open the rear door of a free browser-based 3D cabinet, find the industrial PC, and trace its DP1 video cable to the main display controller. Compare that path with the separate touch USB connection.</p>
   <a lang="zh-Hant" class="action" href="ipc-design-studio.html?lang=zh-Hant&amp;tour=1">開始 3D 導覽</a>
@@ -96,6 +98,16 @@ footer{padding:24px 0 38px;color:var(--quiet);font-size:.81rem}
   <p lang="zh-Hant">按下按鈕後，哪台電腦收到訊號？</p><p lang="en">When you press a button, which computer gets the signal?</p>
  </li>
 </ol>
+</section>
+<section class="lesson" id="design-scope" aria-label="Design workflow">
+ <h2 lang="zh-Hant">從一句需求，到工程可以接手</h2>
+ <h2 lang="en">From a customer brief to an engineering handoff</h2>
+ <p lang="zh-Hant"><strong>現在可試用：</strong>在同一台 3D 教學機台裡看主機與周邊位置、追影像和觸控接線，再取消頂屏，比較輸出埠、供電分支和用料怎麼變。</p>
+ <p lang="en"><strong>Available now:</strong> Explore the 3D cabinet, trace the video and touch connections, and remove the optional top display to compare output ports, power branches, and parts.</p>
+ <p lang="zh-Hant"><strong>規劃中：</strong>把需求變成整機選型，核對板卡、尺寸、走線與干涉，做模擬和測試規劃；再以有日期的現貨料件價格估算整機成本，逐步整理電路圖、PCB 佈局與 2D 加工圖。</p>
+ <p lang="en"><strong>Planned:</strong> Turn requirements into a system configuration, check board placement, dimensions, routing and clearances, simulate the design and plan tests, then use dated market pricing for in-stock parts to estimate system cost and prepare schematics, PCB layouts and 2D fabrication drawings.</p>
+ <p lang="zh-Hant">這是設計室的「虛擬工廠」構想：先在數位模型裡把方案走一遍。試算不是正式報價；模擬不取代實機驗證；工程圖仍須審核才可加工。</p>
+ <p lang="en">The long-term idea is a virtual factory for working through the design before building it. Estimates are not quotes, simulation does not replace physical validation, and fabrication drawings require engineering review.</p>
 </section>
 <section class="lesson" id="wiring-lesson">
  <h2 lang="zh-Hant">用 3D 機台練習：螢幕有畫面，為什麼不能觸控？</h2>
