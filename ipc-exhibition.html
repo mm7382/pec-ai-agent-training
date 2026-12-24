@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14120f">
-<title>工業電腦設計室｜未來實驗室</title>
-<meta name="description" content="打開一台設備，順著一條線看懂它如何運作。從可操作的 3D 拉霸機開始，接下來探索人形機器人和汽車。">
-<meta property="og:title" content="工業電腦設計室｜Future Lab">
-<meta property="og:description" content="打開一台設備，順著一條線看懂它如何運作。">
+<title>工業電腦設計室：3D 機台拆解與接線教材｜未來實驗室</title>
+<meta name="description" content="不用安裝，直接在瀏覽器拆看 3D 機台：開背門、找工業電腦、跟著 DP1 影像線到主螢幕控制板，並分辨觸控 USB。適合電子實習與系統整合教學。">
+<meta property="og:title" content="工業電腦設計室｜3D 機台拆解與接線教材">
+<meta property="og:description" content="在瀏覽器打開 3D 機台，找出工業電腦，沿著影像線追到螢幕。">
 <meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/ipc-exhibition.webp">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html">
 <script>
 if(new URLSearchParams(location.search).get('lang')==='en'){
  document.documentElement.lang='en';
- document.title='IPC Design Studio | Future Lab';
+ document.title='IPC Design Studio: Interactive 3D Cabinet Wiring Lab | Future Lab';
+ document.querySelector('meta[name="description"]').content='A free browser-based lab for electronics and system integration. Open a 3D cabinet, locate the industrial PC, and trace display video and touch USB.';
 }
 </script>
 <style>
@@ -49,6 +50,9 @@ header p{color:var(--quiet);font-size:clamp(.95rem,2vw,1.17rem);text-wrap:pretty
 .exhibits p{margin-top:.45rem;color:var(--quiet);font-size:.92rem;text-wrap:pretty}
 .action{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:.33em .75em;background:var(--accent);color:#22180e;text-decoration:none;font-weight:720;font-size:clamp(.71rem,1.65vw,.98rem)}
 .action:hover{background:#ffe3bd}
+.lesson{max-width:980px;margin:24px auto 0;padding-inline:clamp(8px,2.2vw,24px)}
+.lesson h2{font-size:1.16rem;margin-bottom:.4rem}
+.lesson p{color:var(--quiet);font-size:.94rem;max-width:72ch}
 footer{padding:24px 0 38px;color:var(--quiet);font-size:.81rem}
 @media(max-width:540px){.frame{width:calc(100% - 32px)}header{padding-bottom:18px}.number{font-size:.67rem}.exhibits p{display:none}.exhibits li{padding-inline:7px}.scene .cue{font-size:.72rem;padding:.23rem .35rem}}
 </style>
@@ -92,6 +96,12 @@ footer{padding:24px 0 38px;color:var(--quiet);font-size:.81rem}
   <p lang="zh-Hant">按下按鈕後，哪台電腦收到訊號？</p><p lang="en">When you press a button, which computer gets the signal?</p>
  </li>
 </ol>
+</section>
+<section class="lesson" id="wiring-lesson">
+ <h2 lang="zh-Hant">用 3D 機台練習：螢幕有畫面，為什麼不能觸控？</h2>
+ <p lang="zh-Hant">先打開機台背門，沿著工業電腦的 DP1 影像線追到主螢幕控制板，再找另一條觸控 USB。這個教學模型裡，影像和觸控分兩條線：有畫面只代表影像有送到，不代表觸控也有連上。老師可以請學生在模型裡各指出一條線的兩端，再說明它的用途。</p>
+ <h2 lang="en">3D wiring exercise: Why can a screen show video but not respond to touch?</h2>
+ <p lang="en">Open the cabinet's rear door, trace DP1 from the industrial PC to the main display controller, then find the separate USB touch connection. In this model, video and touch travel on separate cables. A visible image does not prove that touch is connected. For a class exercise, ask students to point out both ends of each cable and explain what it carries.</p>
 </section>
 <footer>
  <span lang="zh-Hant">展廳圖為概念示意，非實機照片。拉霸機是免費的工程教學模型，不能用真錢遊玩。</span>
