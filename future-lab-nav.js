@@ -55,6 +55,14 @@ html body header.lab-header.future-lab-header .lab-main-nav #fl-gallery a {
   display:flex;align-items:center;justify-content:flex-start;min-height:54px;gap:12px;line-height:1.3;padding:5px 12px;
   font:650 16px/1.3 -apple-system,"PingFang TC",sans-serif;white-space:normal;text-decoration:none;border:0;
 }
+html body header.lab-header.future-lab-header .lab-main-nav #fl-gallery a.fl-studio {
+ color:#ffe3ad!important;background:transparent;justify-content:space-between;gap:4px;min-height:50px;padding:8px 12px;border-radius:3px;
+}
+#fl-gallery .fl-studio::after {content:"↗";font-size:18px}
+html body header.lab-header.future-lab-header .lab-main-nav #fl-gallery a.fl-studio:is(:hover,:focus-visible,[aria-current]) {background:#345749}
+@media(max-width:700px){
+ html body header.lab-header.future-lab-header .lab-main-nav #fl-gallery a.fl-studio {justify-content:center;min-height:44px;font-size:15px}
+}
 #fl-gallery a img {flex:none;width:74px;height:44px;border-radius:3px;object-fit:cover;background:#eadcc7;object-position:var(--crop,center);border:none}
 #fl-gallery a::after {content:"→";position:static;display:inline-block;flex:none;margin-inline-start:auto;font:normal 20px/1 Georgia;color:inherit}
 #fl-gallery .lab-portfolio-overview {grid-area:4/2;border-top:1px solid #d8bd93;margin:0 12px;padding:0}
@@ -146,6 +154,9 @@ body.home-issue:has(.lab-portfolio-dropdown[open]) main {filter:brightness(.56);
    list.id='fl-gallery';
    const rail=el('div','fl-rail',list);
    texts.push([el('strong','',rail),...group.title]);
+   const studio=el('a','fl-studio',rail);
+   registerLink(studio,'工業電腦設計室','IPC Design Studio','ipc-exhibition.html');
+   if(page==='ipc-exhibition.html')studio.setAttribute('aria-current','page');
    const tabs=el('div','',rail);
    tabs.setAttribute('role','tablist');listLabels.push([tabs,...group.title]);
    const feature=el('button','fl-feature',list);

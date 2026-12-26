@@ -24,7 +24,7 @@
     } };
   </script>
   <script defer src="assets/site-languages.js?v=20261209-teaching"></script>
-  <script defer src="/pec-ai-agent-training/future-lab-nav.js?v=portfolio-workshop"></script>
+  <script defer src="/pec-ai-agent-training/future-lab-nav.js?v=portfolio-studio"></script>
   <script defer src="./assets/site-analytics.js?v=20261205-chimes"></script>
 <style>
 *{box-sizing:border-box}
@@ -354,24 +354,7 @@ body.work-night header.lab-header .lab-brand{font-size:18px}body.work-night head
     const header = document.querySelector('header.lab-header');
     const nav = header.querySelector('nav.lab-main-nav');
     if (!nav) return;
-    const menu = document.createElement('button');
-    menu.id = 'work-menu';
-    menu.type = 'button';
     nav.id = 'work-links';
-    menu.setAttribute('aria-controls', nav.id);
-    menu.setAttribute('aria-expanded', 'false');
-    menu.dataset.userContent = '';
-    function label() {menu.textContent = document.documentElement.lang.startsWith('en') ? 'Menu' : '選單'}
-    label();
-    document.addEventListener('site-language-change',label);
-    nav.before(menu);
-    menu.addEventListener('click', () => menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true'));
-    header.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && !e.target.closest('details') && menu.getAttribute('aria-expanded') === 'true') {
-        menu.setAttribute('aria-expanded','false');
-        menu.focus();
-      }
-    });
   });
   const root = document.getElementById('exhibit');
   const categories = [...root.querySelectorAll('[data-group]')];
