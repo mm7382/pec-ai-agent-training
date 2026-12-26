@@ -79,6 +79,17 @@ function bars(v){
 // Lesson probes include a support height. A free move can snap the laptop
 // to a lower surface even if the user returns to the same plan coordinates.
 let lessonSeat=0
+// Only fixed seat links have a reference level. Keep the original heading
+// stable and show the laptop reading beside the band controls on small screens.
+let seatStart,seatReading
+function showSeatReading(db){
+ if(!seatReading)return
+ const level=Number.isFinite(db)
+  ?number(db)+' dBm · Δ '+diff(db-seatStart)+' dB'
+  :tr('模型無可用路徑','No modeled path')
+ const line=tr('目前 ','Now ')+(band?'5':'2.4')+' GHz · '+level
+ if(seatReading.textContent!==line)seatReading.textContent=line
+}
 const returnSeat=document.createElement('button')
 returnSeat.type='button'
 returnSeat.id='returnSeat'
@@ -268,6 +279,7 @@ function update(){
  }
  let n=quality(db)
  $('db').textContent=number(db)
+ showSeatReading(db)
  $('quality').textContent=qname(n)
  const tone=['#655343','#992b16','#a04c03','#486747','#336140'][n]
  $('quality').style.color=tone
@@ -982,13 +994,21 @@ function loadSeatExample(match){
  points=[choice.tx.slice(),samples[seat-1].slice()]
  band=frequency
  const heading=document.querySelector('#intro h1'),hint=heading.nextElementSibling
- const label=ghz+' GHz · P'+seat+' · '+number(signal(...points,band,mat))+' dBm'
+ seatStart=signal(...points,band,mat)
+ const label=ghz+' GHz · P'+seat+' · '+number(seatStart)+' dBm'
  heading.textContent='起始擺位：'+(choice.site?.[3]??'電視櫃左')+' · '+label
  heading.dataset.en='Starting position: '+(choice.site?.[4]??'Left console')+' · '+label
- hint.textContent='這是單一座位的模擬讀數。試著只移動路由器，看看這一席的收訊怎麼變。'
- hint.dataset.en='This simulation starts with one seat. Move just the router and see how the signal changes there.'
+ hint.textContent='切換頻段或移動路由器。Δ 是筆電相對起點的收訊變化，以未捨入值計算。'
+ hint.dataset.en='Switch bands or move the router. Δ compares the laptop’s signal with its starting level before rounding.'
+ seatReading=document.createElement('strong')
+ seatReading.id='seatReading'
+ seatReading.setAttribute('role','status')
+ seatReading.style.cssText='display:block;color:var(--ice);margin-top:6px;font-size:clamp(14px,1.2vw,20px);font-variant-numeric:tabular-nums'
+ hint.before(seatReading)
 }
 function resetDemo(){
+ seatReading?.remove()
+ seatReading=seatStart=undefined
  lessonSeat=0
  resetRoom()
  $('panel').classList.remove('open')
