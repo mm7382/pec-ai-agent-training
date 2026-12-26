@@ -113,6 +113,19 @@
  #showcase .topic,#showcase .explain,#showcase .actions{margin-block:7px}
  #showcase .btn{font-size:14px;padding:8px 10px}
 }
+
+#offset-test{border-left:3px solid var(--accent);padding-left:14px;margin:18px 0}
+#offset-test summary{font-weight:700;color:var(--accent);cursor:pointer;padding:9px 0}
+#offset-test :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#offset-test .controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:12px 0}
+#offset-test select{display:block;background:#10181d;color:inherit;border:1px solid #8ba0ae;border-radius:6px;font:inherit;min-height:44px;padding:4px 10px}
+#offset-test .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;font-variant-numeric:tabular-nums}
+#offset-test .results p{padding:12px;margin:0;background:#1c2b32;border-radius:8px;font-size:16px}
+#offset-test .results strong{display:block;color:#8ee3cb}
+#offset-test .results strong.miss{color:#ffbc8d}
+#offset-test .results span{display:block}
+#offset-test .why{color:var(--dim);font-size:15px}
+@media print{#offset-test{display:none}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "@id": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#power-data", "name": "五個座位的 Wi-Fi 接收功率與路由器擺位", "description": "同一間客廳固定家具與材質，讓路由器輪流放在五個位置，分別計算五個座位在 2.437 和 5.18 GHz 的接收功率，共 50 筆模擬值（dBm）。這些數字來自模型，無法據此推算實際網速。", "url": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide.html#power-data", "creator": {"@type": "Organization", "name": "Future Lab", "url": "https://mm7382.github.io/pec-ai-agent-training/"}, "measurementTechnique": "模型以 16 dBm 的發射功率計算，再將各路徑的功率相加。", "isBasedOn": "https://github.com/mm7382/pec-ai-agent-training/blob/42142f8edc8bf7e0dc4bae3eb839933257b61cca/wifi-lab/radio.mjs", "variableMeasured": "Simulated received power (dBm)", "distribution": {"@type": "DataDownload", "contentUrl": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/router-seats.csv", "encodingFormat": "text/csv"}, "sameAs": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#power-data"}</script><script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": [
@@ -270,6 +283,30 @@
 <script src="reading-log.js" defer></script>
 <p>以上是模擬估算。請交出四筆紀錄、說明換了什麼材質，並用兩筆數值解釋哪項改動影響最大。再寫出一項在家實測可能不同的原因。</p><p>較好的位置取決於目標：是改善某台筆電，還是讓整個房間收訊更平均？差異很小時，請用真實設備確認，不要只看模擬排序。</p></section>
 <section id="offline"><h2>沒有網路，也能找到比 B 更好的位置嗎？</h2>
+<details id="offset-test">
+<summary>筆電訊號變強，全室達標點也會增加嗎？點開試移 1 公分</summary>
+<p>用 5 GHz 範例房間，固定筆電。把兩個擺位各向右移 1 公分。筆電須達 −30 dBm，且 80 個取樣點中至少 77 個須達 −65 dBm。</p>
+<div class="trial"></div>
+<p class="fallback">向右移 1 公分，① 的筆電從 −29.86 升到 −29.76 dBm，達標點卻從 78 減到 76。② 仍達標。可用下方原始碼驗算。</p>
+<p class="why">為什麼少兩點？① 右移 1 公分後，最左欄第 2、7 列均從 −64.9923 降到 −65.0066 dBm。兩數只看一位小數都是 −65.0，判定要用未捨入值。</p>
+<p class="why">重建起點時，每次都先選 B，按住 Shift。① 向左 13 次。② 向左 6 次，再向下 32 次。每軸 ±3 公分、每隔 1 公分共測 49 個擺位。格點比例不能當成面積或成功機率。模擬的小數位數也不代表實測精度。</p>
+<div class="actions"><a class="btn" href="./?lang=zh-Hant&amp;mode=plan#coverage-B">開啟範例 B 自己擺</a><a href="https://github.com/mm7382/pec-ai-agent-training/blob/main/teaching/wifi-offsets.mjs">查閱 98 組驗算程式</a></div>
+</details>
+<script type="module">
+const trial = document.getElementById('offset-test');
+async function loadTrial() {
+  if (!trial.open) return;
+  trial.removeEventListener('toggle', loadTrial);
+  try {
+    const module = await import('./offset-test.mjs');
+    module.start(trial);
+  } catch {
+    // Keep the worked example and the original planner accessible without modules.
+  }
+}
+trial.addEventListener('toggle', loadTrial);
+loadTrial();
+</script>
 <p>先連網下載雙語 2D 規劃器，再用支援 JavaScript 的桌面瀏覽器開啟存好的 HTML。直接用範例房間，不必提供照片。檔案在本機運算，沒有訪客追蹤。想隔天繼續，請匯出 JSON，檔內含格局及設備位置，請自行保管。</p>
 <a class="btn primary" href="offline-planner.html" download="offline-planner.html">下載離線規劃器（.html）</a>
 <p>選 B，固定筆電，只移動路由器。能讓筆電至少達到 −30 dBm，同時讓全室 80 點中至少 77 點達到 −65 dBm 嗎？把焦點移到圖上，用方向鍵移動，按住 Shift 可微調。</p>

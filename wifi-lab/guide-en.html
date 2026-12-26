@@ -113,6 +113,19 @@
  #showcase .topic,#showcase .explain,#showcase .actions{margin-block:7px}
  #showcase .btn{font-size:14px;padding:8px 10px}
 }
+
+#offset-test{border-left:3px solid var(--accent);padding-left:14px;margin:18px 0}
+#offset-test summary{font-weight:700;color:var(--accent);cursor:pointer;padding:9px 0}
+#offset-test :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#offset-test .controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:12px 0}
+#offset-test select{display:block;background:#10181d;color:inherit;border:1px solid #8ba0ae;border-radius:6px;font:inherit;min-height:44px;padding:4px 10px}
+#offset-test .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;font-variant-numeric:tabular-nums}
+#offset-test .results p{padding:12px;margin:0;background:#1c2b32;border-radius:8px;font-size:16px}
+#offset-test .results strong{display:block;color:#8ee3cb}
+#offset-test .results strong.miss{color:#ffbc8d}
+#offset-test .results span{display:block}
+#offset-test .why{color:var(--dim);font-size:15px}
+@media print{#offset-test{display:none}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "@id": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#power-data", "name": "Wi-Fi router placement and received power at five seats", "description": "50 simulated received power values (dBm) for five router locations and five seats in one furnished room, at 2.437 and 5.18 GHz. The room and materials stay fixed. These are model estimates only. They cannot tell you the speed of your connection.", "url": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/guide-en.html#power-data", "creator": {"@type": "Organization", "name": "Future Lab", "url": "https://mm7382.github.io/pec-ai-agent-training/"}, "measurementTechnique": "The model sums path powers using a 16 dBm transmit level.", "isBasedOn": "https://github.com/mm7382/pec-ai-agent-training/blob/42142f8edc8bf7e0dc4bae3eb839933257b61cca/wifi-lab/radio.mjs", "variableMeasured": "Simulated received power (dBm)", "distribution": {"@type": "DataDownload", "contentUrl": "https://mm7382.github.io/pec-ai-agent-training/wifi-lab/router-seats.csv", "encodingFormat": "text/csv"}}</script><script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": [
@@ -270,6 +283,30 @@
 <script src="reading-log.js" defer></script>
 <p>These are estimates. Turn in four readings, name the material change and use two readings to explain which change had the largest effect. Give one reason a home measurement could differ.</p><p>The winner is the location that better meets your chosen goal: a particular laptop or more consistent room coverage. If the differences are small, test them at home rather than assuming they are meaningful.</p></section>
 <section id="offline"><h2>Can you beat spot B without Wi-Fi?</h2>
+<details id="offset-test">
+<summary>A stronger laptop signal. More points covered? Try a 1 cm move here.</summary>
+<p>In the 5 GHz sample room, keep the laptop fixed. Move each router placement 1 cm right. The laptop must reach −30 dBm and at least 77 of 80 points must reach −65 dBm.</p>
+<div class="trial"></div>
+<p class="fallback">Moving 1 cm right improves the laptop at ① from −29.86 to −29.76 dBm, yet coverage drops from 78 to 76 points. Placement ② still passes. See the calculation below.</p>
+<p class="why">Why lose two points? Moving ① right by 1 cm takes rows 2 and 7 of the leftmost column from −64.9923 to −65.0066 dBm. Both round to −65.0, so check the threshold before rounding.</p>
+<p class="why">To rebuild either starting point, reset to B and hold Shift. For ① press left 13 times. For ② press left 6 times, then down 32. Each test covers 49 positions at 1 cm intervals within ±3 cm on each axis. Counts describe sampled positions only. Extra decimals show a model threshold, not measurement accuracy.</p>
+<div class="actions"><a class="btn" href="./?lang=en&amp;mode=plan#coverage-B">Open layout B and try your own move</a><a href="https://github.com/mm7382/pec-ai-agent-training/blob/main/teaching/wifi-offsets.mjs">Check the code for all 98 tests</a></div>
+</details>
+<script type="module">
+const trial = document.getElementById('offset-test');
+async function loadTrial() {
+  if (!trial.open) return;
+  trial.removeEventListener('toggle', loadTrial);
+  try {
+    const module = await import('./offset-test.mjs');
+    module.start(trial);
+  } catch {
+    // Keep the worked example and the original planner accessible without modules.
+  }
+}
+trial.addEventListener('toggle', loadTrial);
+loadTrial();
+</script>
 <p>Download the bilingual 2D planner while connected. Open the saved HTML in a desktop browser with JavaScript enabled. Use the sample room, no picture required. The file runs locally and has no analytics. To continue another day, export your JSON and keep it private. It contains the layout and device positions.</p>
 <a class="btn primary" href="offline-planner.html" download="offline-planner.html">Download the offline planner (.html)</a>
 <p>Choose B and keep the receiver still. Can the router give the laptop at least −30 dBm while 77 of 80 points reach −65 dBm? Focus the map and use the arrow keys. Hold Shift for fine steps.</p>
