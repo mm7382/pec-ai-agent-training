@@ -241,7 +241,7 @@
 <link rel="stylesheet" href="/pec-ai-agent-training/christmas-atelier.css?v=20261205-layout">
 <style id="selected-christmas-art-14">
 html body .workshop-note .trial-samples {
-  background: url("assets/campaign/christmas-interactive-workbench.webp") center / 100% 100% no-repeat;
+  background: url("assets/campaign/studio-workbench-3d.webp") center / 100% 100% no-repeat;
 }
 html body .workshop-note .trial-samples {
   grid-template-columns: repeat(3,minmax(0,1fr)) 1fr;
@@ -298,7 +298,7 @@ html body .workshop-note .trial-samples .bench-mail {
   font-size: clamp(.78rem,1.6vw,1rem)
 }
 </style>
-<link rel="preload" as="image" href="assets/campaign/christmas-interactive-workbench.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/campaign/studio-workbench-3d.webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/campaign/christmas-mail-slot-selected.webp" fetchpriority="high">
 <meta name="christmas-finish-14" content="approved-artwork">
 <style>
@@ -312,7 +312,15 @@ html body #christmas-workbench.trial-samples button {
  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
  background:#312017;padding:0;color:#fff0d5;overflow:hidden
 }
-html body #christmas-workbench.trial-samples button img {display:block;width:100%;aspect-ratio:1.4;object-fit:cover}
+/* Frame each model above its Chinese plate for mobile and translated labels. */
+html body #christmas-workbench.trial-samples button::before {
+ content:"";display:block;width:100%;aspect-ratio:480/276;flex:none;
+ background:url("assets/campaign/studio-workbench-3d.webp") var(--model-x) 26.8% / 452.29% auto no-repeat
+}
+#christmas-workbench [data-example="web"] {--model-x:9.46%}
+#christmas-workbench [data-example="enclosure"] {--model-x:37.85%}
+#christmas-workbench [data-example="studio3d"] {--model-x:66.23%}
+html body #christmas-workbench.trial-samples button[aria-pressed="true"] {outline:2px solid #ffcd79;outline-offset:-3px}
 html body #christmas-workbench.trial-samples button span {background:none;color:inherit;text-align:center;padding:.6em .2em}
 html body #christmas-workbench.trial-samples .bench-mail {
  grid-column:1/-1;min-height:44px;justify-self:stretch;margin:0;display:grid;place-items:center;
@@ -320,13 +328,13 @@ html body #christmas-workbench.trial-samples .bench-mail {
 }
 @media(min-width:800px) and (forced-colors:none){
  html[lang="zh-Hant"] body #christmas-workbench.trial-samples {
- grid-template-columns:7% 22% 22% 22% 24% 3%;gap:0;aspect-ratio:4.25;
- background:#352011 url("assets/campaign/christmas-interactive-workbench.webp") center/100% 100% no-repeat
+ grid-template-columns:7% 22.2% 22.4% 22.4% 23% 3%;gap:0;aspect-ratio:2171/490;
+ background:#352011 url("assets/campaign/studio-workbench-3d.webp") center/100% auto no-repeat
  }
  html[lang="zh-Hant"] body #christmas-workbench.trial-samples button:first-child{grid-column:2}
  html[lang="zh-Hant"] body #christmas-workbench.trial-samples .bench-mail{grid-column:5;align-self:stretch}
  html[lang="zh-Hant"] body #christmas-workbench.trial-samples :is(button,.bench-mail){background:transparent;border:0;box-shadow:none;cursor:pointer}
- html[lang="zh-Hant"] body #christmas-workbench.trial-samples button img{display:none}
+ html[lang="zh-Hant"] body #christmas-workbench.trial-samples button::before{display:none}
  html[lang="zh-Hant"] body #christmas-workbench.trial-samples span{opacity:0}
  html[lang="zh-Hant"] body #christmas-workbench.trial-samples :is(button,.bench-mail):is(:hover,:focus-visible){box-shadow:inset 0 0 24px #ffce7766;outline:2px solid #ffe1a0;outline-offset:-3px}
 }
@@ -356,9 +364,9 @@ html[lang="en"] #ipc-interview [lang="zh-Hant"],html:not([lang="en"]) #ipc-inter
             <p id="inquiry-brief" data-user-content><span lang="zh-Hant">挑一件樣品，看看第一封信可以怎麼寫。</span><span lang="en">Choose a sample for an opening line you can adapt.</span></p>
             <div class="trial-bench" data-user-content hidden>
               <div class="trial-samples" id="christmas-workbench" elementtiming="workbench-art">
-                <button type="button" data-example="web" aria-pressed="false"><img src="assets/about-project-home.webp" alt="" loading="lazy"><span lang="zh-Hant">小型網頁</span><span lang="en">Small website</span></button>
-                <button type="button" data-example="enclosure" aria-pressed="false"><img src="assets/learning/sculta/tray-isometric.png" alt="" loading="lazy"><span lang="zh-Hant">機構外殼</span><span lang="en">Enclosure</span></button>
-                <button type="button" data-example="film" aria-pressed="false"><img src="assets/learning/christmas-film/ball-in.jpg" alt="" loading="lazy"><span lang="zh-Hant">剪輯短片</span><span lang="en">Short film</span></button>
+                <button type="button" data-example="web" aria-pressed="false"><span lang="zh-Hant">小型網頁</span><span lang="en">Small website</span></button>
+                <button type="button" data-example="enclosure" aria-pressed="false"><span lang="zh-Hant">機構外殼</span><span lang="en">Enclosure</span></button>
+                <button type="button" data-example="studio3d" aria-pressed="false"><span lang="zh-Hant">3D 互動展示</span><span lang="en">Interactive 3D</span></button>
                 <a class="bench-mail" data-static-mail href="#christmas-mail-slot"><span lang="zh-Hant">寫信</span><span lang="en">Write an email</span></a>
               </div>
               <p class="trial-opening" role="status" hidden></p>
@@ -418,9 +426,9 @@ html[lang="en"] #ipc-interview [lang="zh-Hant"],html:not([lang="en"]) #ipc-inter
         zh: '我想先做一版機構外殼。目前卡在＿＿，希望先核對＿＿的尺寸或裝配。',
         en: 'I’d like to prototype an enclosure. I’m stuck on __ and want to check the dimensions or fit of __ first.'
       },
-      film: {
-        zh: '我想先試做一個短片鏡頭。目前卡在＿＿，希望先試拍＿＿。',
-        en: 'I’d like to prototype one shot for a short film. I’m stuck on __ and would like to try filming __ first.'
+      studio3d: {
+        zh: '我想為＿＿做一個 3D 互動展示，希望使用者能旋轉模型、拆解零件，先看清楚＿＿。',
+        en: 'I’d like an interactive 3D view of __. Visitors should be able to rotate the model and pull the parts apart to see __.'
       }
     };
     let sample;
