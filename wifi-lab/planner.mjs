@@ -363,11 +363,35 @@ function boot(){
    const switcher=document.createElement('button'),scope=document.createElement('small')
    pair.id='twoRooms'
    pair.style.cssText='display:grid;gap:6px;margin:10px 0;font:15px/1.4 system-ui;color:var(--ice)'
+   // Reserve the wrapped readout height so a second tap lands on the same key.
+   const layout=document.createElement('style')
+   layout.textContent='#twoRooms strong{white-space:pre-line;min-height:2.8em}@media(max-width:480px){#twoRooms strong{min-height:5.6em}}'
+   pair.append(layout)
    values.setAttribute('role','status')
    values.setAttribute('aria-atomic','true')
    switcher.type='button'
-   switcher.style.cssText='padding:9px;border:1px solid currentColor;border-radius:6px;font:inherit;color:inherit;background:transparent'
-   pair.append(values,switcher,scope)
+   switcher.style.cssText='min-height:44px;padding:9px;border:1px solid currentColor;border-radius:6px;font:inherit;color:inherit;background:transparent'
+   // The public bedroom is 6 m deep. One vertical key step is 12 cm.
+   // Use the same step on touch screens without requiring a precise canvas tap.
+   const steps=document.createElement('div')
+   steps.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px'
+   function moveButton(direction){
+    const btn=document.createElement('button')
+    btn.type='button'
+    btn.style.cssText=switcher.style.cssText+';padding:6px;touch-action:manipulation'
+    btn.onclick=()=>{
+     if(!pair.isConnected||roomKey()!==desks)return
+     const y=router[1]+direction*.02
+     if(y < -1e-12||y > 1+1e-12)return
+     router=[router[0],clamp(y,0,1)]
+     clearRanking()
+     choose('router')
+    }
+    steps.append(btn)
+    return btn
+   }
+   const up=moveButton(-1),down=moveButton(1)
+   pair.append(values,switcher,steps,scope)
    const atA=()=>router[0]===.37&&router[1]===.25
    switcher.onclick=()=>{
     if(roomKey()!==desks)return
@@ -378,18 +402,28 @@ function boot(){
    function compareDesks(validPath){
     const fixed=roomKey()===desks
     switcher.hidden=!fixed
+    steps.style.display=fixed?'grid':'none'
+    up.disabled=router[1]<.02-1e-12
+    down.disabled=router[1]>.98+1e-12
+    up.textContent=tr('Tx ↑ 12 公分','Tx ↑ 12 cm')
+    down.textContent=tr('Tx ↓ 12 公分','Tx ↓ 12 cm')
+    up.setAttribute('aria-label',tr('路由器往圖上方移 12 公分','Move router up 12 cm on the map'))
+    down.setAttribute('aria-label',tr('路由器往圖下方移 12 公分','Move router down 12 cm on the map'))
     switcher.textContent=atA()?tr('移到 B · 門邊','Move to B · Doorway'):tr('移到 A · 牆前','Move to A · Wall')
     scope.textContent=tr('L 為固定參考點。匯出只存 Rx，排名看全圖覆蓋。訊號無法預測通話品質。','L is a fixed reference. Files save only Rx. Ranking uses area coverage. Signal alone cannot predict call quality.')
     let message=tr('請還原範例格局，再比較兩房。','Restore the example layout to compare both rooms.')
     if(fixed&&!validPath)message=tr('請將路由器移出牆面。','Move the router clear of the wall.')
     if(fixed&&validPath){
-     const read=p=>estimate(router,p,10,6,walls,+band.value).db
-     const l=read(left),r=read(probe)
+     const read=p=>estimate(router,p,10,6,walls,+band.value)
+     const right=read(probe),l=read(left).db,r=right.db
      line(router,left,'#e5d5ff',2)
      dot(left,'L','#cfabff')
-     const place=atA()?'A':router[0]===.44&&router[1]===.7?'B':tr('自選','Custom')
+     const offset=router[0]===.44?Math.round((.7-router[1])*600):null
+     const onStep=offset!==null&&[0,12,24].includes(offset)&&Math.abs(.7-router[1]-offset/600)<1e-10
+     const place=atA()?'A':onStep?(offset?'B ↑'+offset+' cm':'B'):tr('自選','Custom')
      const side=number(l)===number(r)?tr('顯示值相同','Same displayed level'):l<r?tr('左側較弱','Left weaker'):tr('右側較弱','Right weaker')
-     message=place+' · '+tr('左 L ','Left L ')+number(l)+' · '+tr('右 Rx ','Right Rx ')+number(r)+' · '+side
+     message=tr('左 L ','Left L ')+number(l)+' · '+tr('右 Rx ','Right Rx ') + number(r)+'\n'+place+' · '+side
+     message+=' · '+(right.hits?tr('右側穿牆','Rx through wall'):tr('右側無牆阻隔','Rx clear path'))
     }
     if(values.textContent!==message){
      values.textContent=message
@@ -422,7 +456,7 @@ function boot(){
      hint.dataset.en=edited?'Layout edited. Restore '+role+' before recording your answer.':english
     }
     const message=deskView&&roomKey()===desks
-     ?tr('移動路由器 Tx，比較左右兩側。下方單點讀值為右側 Rx。','Move Tx to compare both desks. The single receiver reading below is for Rx on the right.')
+     ?tr('從 B 往上移兩次，哪一步讓右側變弱？下方單點為右側 Rx。','From B, tap ↑ twice. Which step weakens the right signal? The reading below is for Rx.')
      :tr(hint.dataset.zh,hint.dataset.en)
     if(hint.textContent!==message)hint.textContent=message
     if(task.isConnected){
