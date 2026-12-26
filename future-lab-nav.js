@@ -29,7 +29,13 @@ html body header.lab-header.future-lab-header .lab-portfolio-dropdown #fl-galler
 #fl-gallery button {cursor:pointer;margin:0;border:none;box-shadow:none;font:inherit;text-align:start;text-transform:none;letter-spacing:normal;min-width:0}
 #fl-gallery .fl-rail {
   grid-area:1/1/5/2;padding:26px 13px 100px;
-  background:linear-gradient(#071e1efa 25%,#071e1dbf 64%,#071e1d12),url("/pec-ai-agent-training/assets/campaign/future-lab-winter-street.webp") 72% bottom/cover #092421;
+  background:linear-gradient(#390c14 0%,#390c14 57%,#390c14cf 71%,transparent 87%),url("/pec-ai-agent-training/assets/campaign/ram-night-2027.webp") center bottom/198% auto no-repeat #390c14;
+}
+#fl-gallery .fl-year{display:block;margin:0 0 6px 12px;font:600 13px/1.3 Georgia,serif;color:#f7ce84;letter-spacing:.09em}
+#fl-gallery .fl-rail strong{margin-bottom:10px}
+@media(max-width:700px){
+ #fl-gallery .fl-year{margin:0;text-align:center;padding:4px}
+
 }
 #fl-gallery .fl-rail strong {display:block;font:700 30px/1.22 Georgia,"Songti TC",serif;color:#fff5dd;letter-spacing:.06em;margin:0 0 22px 12px}
 #fl-gallery [role=tab] {width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:50px;background:none;padding:10px 12px;color:#fff7e6;font:650 16px/1.3 -apple-system,"PingFang TC",sans-serif;white-space:normal;border-radius:3px}
@@ -55,13 +61,12 @@ html body header.lab-header.future-lab-header .lab-main-nav #fl-gallery a {
   display:flex;align-items:center;justify-content:flex-start;min-height:54px;gap:12px;line-height:1.3;padding:5px 12px;
   font:650 16px/1.3 -apple-system,"PingFang TC",sans-serif;white-space:normal;text-decoration:none;border:0;
 }
-html body header.lab-header.future-lab-header .lab-main-nav #fl-gallery a.fl-studio {
- color:#ffe3ad!important;background:transparent;justify-content:space-between;gap:4px;min-height:50px;padding:8px 12px;border-radius:3px;
-}
-#fl-gallery .fl-studio::after {content:"↗";font-size:18px}
-html body header.lab-header.future-lab-header .lab-main-nav #fl-gallery a.fl-studio:is(:hover,:focus-visible,[aria-current]) {background:#345749}
+#fl-gallery .fl-machine{display:flex;align-items:center;gap:12px;padding:5px 12px;min-height:54px;color:#43201b;font:650 16px/1.3 -apple-system,"PingFang TC",sans-serif}
+#fl-gallery .fl-machine small{display:block;font:500 13px/1.4 -apple-system,sans-serif;color:#775448}
+#fl-gallery .fl-model-art{width:74px;height:44px;flex:none;border-radius:3px;background:url("/pec-ai-agent-training/assets/ipc-exhibition.webp") var(--model) var(--height) / 300% auto no-repeat #351916}
 @media(max-width:700px){
- html body header.lab-header.future-lab-header .lab-main-nav #fl-gallery a.fl-studio {justify-content:center;min-height:44px;font-size:15px}
+ #fl-gallery .fl-machine{padding:5px 8px;gap:7px;font-size:15px}
+ #fl-gallery .fl-studio{grid-column:1/-1}
 }
 #fl-gallery a img {flex:none;width:74px;height:44px;border-radius:3px;object-fit:cover;background:#eadcc7;object-position:var(--crop,center);border:none}
 #fl-gallery a::after {content:"→";position:static;display:inline-block;flex:none;margin-inline-start:auto;font:normal 20px/1 Georgia;color:inherit}
@@ -78,7 +83,7 @@ body.home-issue:has(.lab-portfolio-dropdown[open]) main {filter:brightness(.56);
   grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;
   width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important;max-height:min(78dvh,580px);
  }
- #fl-gallery .fl-rail {grid-area:1/1;padding:6px;background-position:50% 70%;background-image:linear-gradient(#071e1ef2,#071e1ed6),url("/pec-ai-agent-training/assets/campaign/future-lab-winter-street.webp")}
+ #fl-gallery .fl-rail {grid-area:1/1;padding:6px;background:linear-gradient(#340611ad,#340611d9),url("/pec-ai-agent-training/assets/campaign/ram-night-2027.webp") center bottom/135% auto no-repeat #390c14}
  #fl-gallery .fl-rail strong {display:none}
  #fl-gallery [role=tablist] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
  #fl-gallery [role=tab] {justify-content:center;line-height:1.2;font-size:14px;min-height:44px;padding:4px;text-align:center;text-wrap:balance}
@@ -153,8 +158,9 @@ body.home-issue:has(.lab-portfolio-dropdown[open]) main {filter:brightness(.56);
    list.classList.add('lab-portfolio-options');
    list.id='fl-gallery';
    const rail=el('div','fl-rail',list);
+   texts.push([el('div','fl-year',rail),'2027 ✦ 丁未羊年','2027 ✦ Year of the Ram']);
    texts.push([el('strong','',rail),...group.title]);
-   const studio=el('a','fl-studio',rail);
+   const studio=document.createElement('a');
    registerLink(studio,'工業電腦設計室','IPC Design Studio','ipc-exhibition.html');
    if(page==='ipc-exhibition.html')studio.setAttribute('aria-current','page');
    const tabs=el('div','',rail);
@@ -178,6 +184,8 @@ body.home-issue:has(.lab-portfolio-dropdown[open]) main {filter:brightness(.56);
     genre.textContent=english?en:zh;
     action.textContent=(english?goEn:go)+'  →';
    }
+   const studioFeature={link:studio,art:['assets/ipc-exhibition.webp','研發焦點','Design spotlight','進入展廳','Enter the gallery','50% 28%']};
+
    feature.addEventListener('click',()=>current?.link.click());
    function activate(index,focus=false){
     const section=sections[index];
@@ -191,12 +199,13 @@ body.home-issue:has(.lab-portfolio-dropdown[open]) main {filter:brightness(.56);
      for(const image of section.panel.querySelectorAll('img:not([src])'))image.src=image.dataset.src;
      const first=section.panel.querySelector('[aria-current="page"]')||
       section.panel.querySelector('[data-film]')||section.panel.querySelector('a');
-     show(records.get(first));
+     show(index===0?studioFeature:records.get(first));
     }
     if(focus)section.tab.focus();
    }
    batches.length=0;
-   group.sections.forEach((category,index)=>{
+   const studioCategory={label:['工業電腦設計室','IPC Design Studio']};
+   [studioCategory,...group.sections].forEach((category,index)=>{
     const tab=el('button','',tabs);
     tab.type='button';tab.id='fl-tab-'+index;
     tab.setAttribute('role','tab');texts.push([tab,...category.label]);
@@ -206,7 +215,24 @@ body.home-issue:has(.lab-portfolio-dropdown[open]) main {filter:brightness(.56);
     panel.setAttribute('aria-labelledby',tab.id);
     tab.setAttribute('aria-controls',panel.id);
     sections.push({tab,panel});
-    batches.push([panel,category.items,category.image]);
+    if(category===studioCategory){
+     tab.classList.add('fl-studio');
+     const models=[
+      ['拉霸機','Slot machine','進入 3D 導覽','Take the 3D tour','0%'],
+      ['人形機器人','Humanoid robot','開發中','In development','50%'],
+      ['電動車','Electric vehicle','規劃中','Planned','100%']
+     ];
+     models.forEach(([zh,en,status,statusEn,position],i)=>{
+      const row=el(i===0?'a':'div','fl-machine',el('li','',panel));
+      if(i===0)links.push([row,'ipc-design-studio.html?tour=1']);
+      const image=el('span','fl-model-art',row);
+      image.setAttribute('aria-hidden','true');
+      image.style.setProperty('--model',position);
+      image.style.setProperty('--height',['35%','14%','83%'][i]);
+      const copy=el('div','',row);
+      texts.push([el('span','',copy),zh,en],[el('small','',copy),status,statusEn]);
+     });
+    }else batches.push([panel,category.items,category.image]);
     tab.addEventListener('click',()=>activate(index));
     tab.addEventListener('keydown',event=>{
      const next={ArrowUp:index-1,ArrowLeft:index-1,ArrowDown:index+1,ArrowRight:index+1,Home:0,End:sections.length-1}[event.key];
@@ -235,7 +261,8 @@ body.home-issue:has(.lab-portfolio-dropdown[open]) main {filter:brightness(.56);
    window.addEventListener('resize',placeGallery);
    details.addEventListener('toggle',()=>{
     if(!details.open)return;
-    if(!selected)activate(Math.max(0,sections.findIndex(s=>s.panel.querySelector('[aria-current="page"]'))));
+    activate(0);
+    show(studioFeature);
     list.scrollTop=0;
     placeGallery();
    });
