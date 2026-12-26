@@ -93,7 +93,7 @@ function boot(){
  if(!dialog||!ctx)return
  const en=()=>document.documentElement.lang==='en',tr=(zh,x)=>en()?x:zh
  let walls=[],router=[.25,.5],probe=[.8,.5],mode='router',pending=null,img=null,best=[],frame=0,imageRequest=0
- let sampleView=null,paintArc=null
+ let sampleView=null,paintArc=null,deskView=null
  let leaveBedroom=()=>{},bedroomNote=()=>""
  const fields=()=>[Number($('planWidth').value),Number($('planHeight').value)]
  function valid(){return fields().every(x=>Number.isFinite(x)&&x>=2&&x<=50)}
@@ -134,7 +134,7 @@ function boot(){
   drawnInputs=planInputs()
   cancelAnimationFrame(frame)
   const invalid=!valid()
-  if(invalid)sampleView?.clear()
+  if(invalid){sampleView?.clear();deskView?.(false)}
   $('planOptimize').disabled=$('planExport').disabled=invalid
   if(invalid){
    ctx.clearRect(0,0,canvas.width,canvas.height)
@@ -154,6 +154,7 @@ function boot(){
    walls.forEach(o=>line(o.a,o.b,'#f3d6a1',Math.max(3,canvas.width*.006)))
    if(pending)dot(pending,'1','#ffa521')
    if(!txInWall&&!rxInWall)line(router,probe,'#ffffffb0',2)
+   deskView?.(!txInWall&&!rxInWall)
    if(paintArc)paintArc()
    else{dot(router,'Tx','#79f3d6');dot(probe,'Rx','#ffa521')}
    if(best.length)dot(best[0].p,tr('建議','Best'),'#afadff')
@@ -354,7 +355,55 @@ function boot(){
    action.style.cssText='padding:8px 0;cursor:pointer;color:var(--ice);font-size:15px;font-weight:700'
    task.append(action,votes)
    const target=gap?'5 GHz':'2.4 GHz'
+   // A second, fixed reference desk for this public example only. It never
+   // becomes part of the editable plan, optimizer, file or share link.
+   const roomKey=()=>JSON.stringify([fields(),probe,walls])
+   const desks=roomKey(),left=[.15,.25]
+   const pair=document.createElement('div'),values=document.createElement('strong')
+   const switcher=document.createElement('button'),scope=document.createElement('small')
+   pair.id='twoRooms'
+   pair.style.cssText='display:grid;gap:6px;margin:10px 0;font:15px/1.4 system-ui;color:var(--ice)'
+   values.setAttribute('role','status')
+   values.setAttribute('aria-atomic','true')
+   switcher.type='button'
+   switcher.style.cssText='padding:9px;border:1px solid currentColor;border-radius:6px;font:inherit;color:inherit;background:transparent'
+   pair.append(values,switcher,scope)
+   const atA=()=>router[0]===.37&&router[1]===.25
+   switcher.onclick=()=>{
+    if(roomKey()!==desks)return
+    router=atA()?[.44,.7]:[.37,.25]
+    clearRanking()
+    choose('router')
+   }
+   function compareDesks(validPath){
+    const fixed=roomKey()===desks
+    switcher.hidden=!fixed
+    switcher.textContent=atA()?tr('移到 B · 門邊','Move to B · Doorway'):tr('移到 A · 牆前','Move to A · Wall')
+    scope.textContent=tr('L 為固定參考點。匯出只存 Rx，排名看全圖覆蓋。訊號無法預測通話品質。','L is a fixed reference. Files save only Rx. Ranking uses area coverage. Signal alone cannot predict call quality.')
+    let message=tr('請還原範例格局，再比較兩房。','Restore the example layout to compare both rooms.')
+    if(fixed&&!validPath)message=tr('請將路由器移出牆面。','Move the router clear of the wall.')
+    if(fixed&&validPath){
+     const read=p=>estimate(router,p,10,6,walls,+band.value).db
+     const l=read(left),r=read(probe)
+     line(router,left,'#e5d5ff',2)
+     dot(left,'L','#cfabff')
+     const place=atA()?'A':router[0]===.44&&router[1]===.7?'B':tr('自選','Custom')
+     const side=number(l)===number(r)?tr('顯示值相同','Same displayed level'):l<r?tr('左側較弱','Left weaker'):tr('右側較弱','Right weaker')
+     message=place+' · '+tr('左 L ','Left L ')+number(l)+' · '+tr('右 Rx ','Right Rx ')+number(r)+' · '+side
+    }
+    if(values.textContent!==message){
+     values.textContent=message
+     values.setAttribute('aria-label',message.replace(/-(?=\d)/g,tr('負 ','minus ')))
+    }
+   }
    const syncTask=()=>{
+    if(location.hash==='#two-rooms'){
+     hint.closest('.plan-head').after(pair)
+     deskView=compareDesks
+    }else{
+     deskView=null
+     pair.remove()
+    }
     if(location.hash==='#pairs'){
      restore.after(task)
     }else{
@@ -372,7 +421,9 @@ function boot(){
      hint.dataset.zh=edited?'格局已修改，請還原後再記錄 '+role+' 組答案。':zh
      hint.dataset.en=edited?'Layout edited. Restore '+role+' before recording your answer.':english
     }
-    const message=tr(hint.dataset.zh,hint.dataset.en)
+    const message=deskView&&roomKey()===desks
+     ?tr('移動路由器 Tx，比較左右兩側。下方單點讀值為右側 Rx。','Move Tx to compare both desks. The single receiver reading below is for Rx on the right.')
+     :tr(hint.dataset.zh,hint.dataset.en)
     if(hint.textContent!==message)hint.textContent=message
     if(task.isConnected){
      const title=tr(gap?'乙組維持 5 GHz · 投票規則':'甲組切到 2.4 GHz · 投票規則',
@@ -486,6 +537,7 @@ function boot(){
    leaveBedroom=()=>{
     window.removeEventListener('hashchange',changeTask)
     task.remove()
+    pair.remove();deskView=null
     restore.remove()
     toggle.remove();overlay.remove();key.remove()
     wrap.style.removeProperty('position')
