@@ -30,11 +30,6 @@
 *{box-sizing:border-box}
 body.work-night{margin:0;background:#230608;color:#ffe7bb;--ser:Georgia,"Songti TC","Noto Serif TC",serif;font:16px/1.55 -apple-system,"PingFang TC",sans-serif}
 html[lang^="en"] #exhibit [lang="zh-Hant"],html:not([lang^="en"]) #exhibit [lang="en"],#exhibit [hidden]{display:none!important}
-body.work-night header.lab-header{background:#30070a!important;border-bottom:1px solid #9a5c34!important;color:#ffebc4}
-body.work-night header.lab-header .lab-brand{display:inline-flex;align-items:center;gap:9px;font:700 23px var(--ser);color:#ffe8bd!important;white-space:nowrap}
-body.work-night header.lab-header .lab-brand:before{content:"";height:36px;width:36px;background:#000 url("assets/campaign/future-lab-m.png") center/cover;border-radius:3px}
-body.work-night header.lab-header nav.lab-main-nav>a,body.work-night header.lab-header nav.lab-main-nav>details>summary,body.work-night .site-language-bar button{color:#ffe7bc!important;background-color:transparent!important}
-body.work-night header.lab-header nav.lab-main-nav>a:hover,body.work-night header.lab-header nav.lab-main-nav>details:is([open],:hover)>summary,body.work-night .site-language-bar button:is(:hover,[aria-pressed=true]){background:#ffe0a8!important;color:#350508!important}
 #exhibit{--gold:#f8c374;--line:#bf824c70;background:radial-gradient(ellipse at 74% 36%,#7b1618 0%,#43090d 35%,#260507 70%);color:#ffedcf;max-width:100%;margin:0;padding:0;overflow:clip}
 #exhibit a{color:inherit;text-decoration:none}
 #exhibit button{color:inherit;background:transparent;border:0;font:inherit;cursor:pointer;text-align:left;padding:0}
@@ -108,16 +103,6 @@ body.work-night header.lab-header .lab-brand{font-size:18px}body.work-night head
 }
 @media(prefers-reduced-motion:no-preference){#exhibit .piece{animation:appear .3s ease-out}@keyframes appear{from{opacity:.6}to{opacity:1}}}
 @media print{#exhibit .piece[hidden]{display:block!important}}
-#work-menu{display:none}
-@media(max-width:740px){
-html body.work-night header.lab-header.future-lab-header{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;gap:6px!important;padding:10px 4%!important;align-items:center}
-html body.work-night header.lab-header.future-lab-header .lab-brand{grid-area:1/1;font-size:clamp(16px,4.7vw,20px);gap:6px}
-html body.work-night header.lab-header.future-lab-header .site-language-bar{grid-area:1/3;padding:0;justify-self:end}
-html body.work-night header.lab-header.future-lab-header .site-language-bar button{min-width:35px;min-height:40px;padding:0 6px}
-#work-menu{display:block;grid-area:1/2;min-height:42px;color:#ffe2ae;background:transparent;border:1px solid #be875a;padding:0 10px;border-radius:3px}
-html body.work-night header.lab-header.future-lab-header #work-links{grid-area:2/1/auto/-1!important;display:flex!important;width:100%;flex-wrap:wrap}
-html body.work-night header.lab-header.future-lab-header #work-menu[aria-expanded="false"]~#work-links{display:none!important}
-}
 #exhibit .piece .copy .go i,#exhibit .more i{font-style:normal}
 #exhibit .piece .copy .more i{margin-left:6px}
 #exhibit .piece .copy .go:focus-visible{outline-offset:3px}
@@ -125,6 +110,7 @@ html body.work-night header.lab-header.future-lab-header #work-menu[aria-expande
 #exhibit .trail i{font-style:normal}
 @media(max-width:740px){#exhibit .trail a.contact{margin-left:0}}
 </style>
+<link rel="stylesheet" href="./spring-gallery.css?v=2027-01">
 </head>
 <body class="lab-page work-night">
   <header class="lab-header">
@@ -141,8 +127,33 @@ html body.work-night header.lab-header.future-lab-header #work-menu[aria-expande
   </header>
 
 <main id="exhibit" data-user-content>
-  <div class="frame">
-    <div class="heading"><h1><span lang="zh-Hant">作品集</span><span lang="en">Portfolio</span></h1><span class="seal"><span lang="zh-Hant">丁未　✦　臺北</span><span lang="en">2027　✦　TAIPEI</span></span></div>
+<section id="studio-floor" class="folio-scene" aria-labelledby="studio-title" data-user-content>
+    <div class="layout floor">
+      <div class="gallery">
+        <div class="window" aria-hidden="true"></div>
+        <div class="title">
+          <p><span lang="zh-Hant">作品集　／　研發焦點</span><span lang="en">Portfolio　/　In the lab</span></p>
+          <h1 id="studio-title"><a data-fixed-home lang="zh-Hant" class="" href="ipc-exhibition.html?lang=zh-Hant">工業電腦設計室</a>
+        <a data-fixed-home lang="en" class="" href="ipc-exhibition.html?lang=en">IPC Design Studio</a></h1>
+        </div>
+        <ol class="models">
+          <li><a data-fixed-home lang="zh-Hant" class="model" href="ipc-design-studio.html?lang=zh-Hant&amp;tour=1"><strong><i>01</i>拉霸機</strong><small>進入 3D 導覽 →</small></a>
+        <a data-fixed-home lang="en" class="model" href="ipc-design-studio.html?lang=en&amp;tour=1"><strong><i>01</i>Slot cabinet</strong><small>Take the 3D tour →</small></a></li>
+          <li><div class="model"><strong><i>02</i><span lang="zh-Hant">人形機器人</span><span lang="en">Humanoid robot</span></strong><small><span lang="zh-Hant">開發中</span><span lang="en">In development</span></small></div></li>
+          <li><div class="model"><strong><i>03</i><span lang="zh-Hant">汽車</span><span lang="en">Automotive</span></strong><small><span lang="zh-Hant">規劃中</span><span lang="en">Planned</span></small></div></li>
+        </ol>
+      </div>
+      <nav class="index" aria-label="作品分類 / Portfolio categories">
+        <a data-fixed-home href="#all-projects"><span lang="zh-Hant">全部作品</span><span lang="en">All projects</span> ↓</a>
+        <a data-fixed-home href="#returning-cover"><span lang="zh-Hant">故事與影像</span><span lang="en">Stories & film</span></a>
+        <a data-fixed-home href="#ipc-feature"><span lang="zh-Hant">工程工具</span><span lang="en">Engineering tools</span></a>
+        <a data-fixed-home href="#stories-zh"><span lang="zh-Hant">AI 互動</span><span lang="en">Interactive AI</span></a>
+        <a data-fixed-home href="#app-showcase"><span lang="zh-Hant">App Store 下載</span><span lang="en">App Store</span></a>
+      </nav>
+    </div>
+  </section>
+  <div class="frame" id="all-projects">
+    <div class="heading"><h2><span lang="zh-Hant">全部作品</span><span lang="en">All projects</span></h2><span class="seal"><span lang="zh-Hant">丁未　✦　臺北</span><span lang="en">2027　✦　TAIPEI</span></span></div>
     <div class="stage">
     <div class="categories" role="group" aria-labelledby="category-label">
       <span id="category-label" hidden><span lang="zh-Hant">作品分類</span><span lang="en">Categories</span></span>
@@ -381,7 +392,20 @@ html body.work-night header.lab-header.future-lab-header #work-menu[aria-expande
     select(active.getAttribute('aria-controls'), true);
   }));
   root.querySelectorAll('.choices button').forEach(b => b.addEventListener('click', () => select(b.getAttribute('aria-controls'), true)));
-  addEventListener('hashchange', () => select(location.hash.slice(1), false));
+  const gallery = document.getElementById('all-projects');
+  document.querySelectorAll('#studio-floor .index a').forEach(link => {
+    link.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const target = link.hash.slice(1);
+      if (target !== 'all-projects') select(target, true);
+      gallery.scrollIntoView({block: 'start'});
+      gallery.querySelector('.categories [aria-pressed=true]').focus({preventScroll:true});
+    });
+  });
+  addEventListener('hashchange', () => {
+    if (location.hash && location.hash !== '#all-projects') select(location.hash.slice(1), false);
+  });
   select(location.hash.slice(1), false);
 })();
 </script>

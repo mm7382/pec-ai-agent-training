@@ -39,6 +39,41 @@
   const featuredKeys = [];
   for (const lang of ['zh-Hant','en']) {
     const grid = edition.querySelector('[data-ed-locale="'+lang+'"]');
+    // The cover and two editor's picks already link to these entries.
+    const cover = document.getElementById('reading-hall');
+    if (cover && grid) {
+      const used = new Set([...cover.querySelectorAll('a.pick, .recs a')]
+        .map(a => keyOf(articleURL(a.getAttribute('href')))));
+      const rows = ranked.filter(([key,entry]) => entry[lang] && !used.has(key)).slice(0,3);
+      if (rows.length) {
+        const list = document.createElement('div');
+        list.className = 'issue-dates';
+        for (const [key,entry] of rows) {
+          const item = entry[lang];
+          const link = document.createElement('a');
+          link.href = item.url.href;
+          link.dataset.entry = key;
+          const date = document.createElement('time');
+          date.dateTime = item.date;
+          date.textContent = item.date.slice(5).replace('-', '.');
+          const label = document.createElement('span');
+          label.textContent = item.title;
+          link.append(date, label);
+          list.append(link);
+          used.add(key);
+        }
+        const more = grid.querySelector('details');
+        grid.replaceChildren(list);
+        if (more) {
+          for (const card of more.querySelectorAll('.ed-story')) {
+            if (used.has(keyOf(articleURL(card.getAttribute('href'))))) card.remove();
+          }
+          if (more.querySelector('.ed-story')) grid.append(more);
+        }
+        featuredKeys.push(used);
+        continue;
+      }
+    }
     const latest = ranked.filter(([,entry]) => entry[lang]).slice(0,3);
     if (!grid || latest.length < 3) continue;
     featuredKeys.push(new Set(latest.map(([key])=>key)));
