@@ -37,6 +37,32 @@ function gitDate(file) {
 const items = [
   ...[
     {
+      lang: "zh-Hant",
+      title: "兩個房間同時視訊，Wi-Fi 路由器放哪裡？",
+      description: "把路由器從門邊往圖上方移 12 公分，兩張書桌的訊號都變強了。再移 12 公分呢？先猜右桌的變化，再看 22 秒短片，打開同一張平面圖試試。這個模型只看直達訊號，實際通話品質仍要在兩處測試。",
+      category: "互動短片／無線網路",
+      alt: "路由器靠牆時，左桌訊號為 −37.6 dBm，右桌為 −63.7 dBm",
+      action: "看短片，動手移動路由器",
+    },
+    {
+      lang: "en",
+      title: "Two video calls, two rooms. Where should the Wi-Fi router go?",
+      description: "Move the router 12 cm up the map from the doorway and both desks get a stronger signal. What happens at the right desk if you move it another 12 cm? Make a prediction, watch the 22-second clip and try the same floor plan. The model follows direct paths only. Check call quality at both desks in real life.",
+      category: "Interactive video / Wi-Fi",
+      alt: "With the router by the wall, the left desk reads −37.6 dBm and the right reads −63.7 dBm.",
+      action: "Watch the clip and try moving the router",
+    },
+  ].map(entry => {
+    const page = SITE + "wifi-lab/watch-two-rooms" + (entry.lang === "en" ? "-en" : "");
+    return {
+      ...entry,
+      link: page + ".html",
+      thumbnail: page + ".jpg",
+      when: new Date("2026-12-26T11:13:33Z"),
+    };
+  }),
+  ...[
+    {
       lang: "en",
       title: "IPC Design Studio | Which video output is free when you remove the top screen?",
       description: "Open the cabinet in 3D and trace the cable from the industrial PC to the main display controller. In step 6, remove the top screen. Check which DisplayPort output still carries video, then put the screen back. This interactive preview shows a design example. Actual connectors and power requirements need verification.",
