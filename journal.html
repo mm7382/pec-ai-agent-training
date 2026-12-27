@@ -498,22 +498,38 @@ document.addEventListener('DOMContentLoaded', () => {
     link.prepend(img);
   }
 });
-</script></head>
+</script><style>
+#reading-hall .opening.capsule-pick{background:radial-gradient(ellipse at 76% 52%,#13404a 0%,#091d25 42%,#071218 78%);min-height:55cqw}
+#reading-hall .opening.capsule-pick .window::before{
+  inset:0 0 0 auto;width:65%;height:100%;aspect-ratio:auto;
+  background:url('./assets/journal/immortality-capsule/cover.webp') center/contain no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 14%),linear-gradient(180deg,transparent 12%,#000 24%,#000 76%,transparent 88%);
+  mask-composite:intersect;
+}
+@media(max-width:740px){
+  #reading-hall .opening.capsule-pick{min-height:0}
+  #reading-hall .opening.capsule-pick .window{top:17cqw;height:56.25cqw}
+  #reading-hall .opening.capsule-pick .window::before{width:100%;mask-image:none}
+  #reading-hall .capsule-pick .pick{margin-top:63cqw}
+  #reading-hall .capsule-pick .pick:after{height:56.25cqw}
+}
+</style>
+</head>
 <body class="journal-page atelier atelier-journal work-night"><header class="lab-header"><a href="index.html" class="lab-brand">未來實驗室</a><nav aria-label="主要分頁"><a href="index.html">首頁</a><a href="worlds.html">AI 世界</a><a href="works.html">作品</a><a href="learning.html">教學分享</a><a aria-current="page" href="journal.html">學習日誌</a><a href="about.html">關於本站</a><a href="services.html">合作服務</a></nav></header>
   <main class="journal-shell">
 <div class="folio-scene" id="reading-hall" data-user-content>
       <div class="layout">
-        <section class="opening" aria-labelledby="journal-title">
+        <section class="opening capsule-pick" aria-labelledby="journal-title">
           <div class="window" aria-hidden="true"></div>
           <div class="intro">
             <h1 id="journal-title"><span lang="zh-Hant">學習日誌</span><span lang="en">Learning Journal</span></h1>
-            <a data-fixed-home class="pick" lang="zh-Hant" href="journal-genesis-ai.html?lang=zh-Hant">
-              <small><time datetime="2026-12-23">12.23</time>　編輯選讀</small>
-              <h2>讀《創世記》，<br>我想到我們<br>正在造的 AI</h2><span class="read">翻開這篇　→</span>
+            <a data-fixed-home class="pick" lang="zh-Hant" href="./journal-immortality-capsule.html">
+              <small><time datetime="2026-12-27">12.27</time>　編輯選讀</small>
+              <h2>如果有一顆<br>永生膠囊，<br>你會吞下它嗎？</h2><span class="read">翻開這篇　→</span>
             </a>
-            <a data-fixed-home class="pick" lang="en" href="journal-genesis-ai.html?lang=zh-Hant">
-              <small><time datetime="2026-12-23">12.23</time>　Editor’s pick</small>
-              <h2>Reading Genesis, I Thought About the AI We’re Building</h2><span class="read">Read in Chinese　→</span>
+            <a data-fixed-home class="pick" lang="en" href="./journal-immortality-capsule.html">
+              <small><time datetime="2026-12-27">12.27</time>　Editor’s pick</small>
+              <h2>Would You Take a Pill That Lets You Live Forever?</h2><span class="read">Read in Chinese　→</span>
             </a>
           </div>
         </section>
