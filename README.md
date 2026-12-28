@@ -102,6 +102,26 @@ Choose **Python (Pyodide)** if prompted, then **Run → Run All Cells**. In the 
 
 </details>
 
+### Can both RJ45 jacks use the same panel? / 兩款 RJ45 能共用同一片面板嗎？
+
+Before opening the drawings, sketch the cutout you expect for each part. Then compare the opening shape, mounting holes and retention method. Which dimensions would you need before approving a substitution?
+
+先畫出你預想的開孔，再核對兩張圖的主孔形狀、固定孔和固定方式。換料前還缺哪些尺寸？
+
+1. [9134542J0069 snap-in jack](https://mm7382.github.io/pec-ai-agent-training/connector-panel-cutouts.html?lang=en&utm_source=github&utm_medium=referral&utm_campaign=repo_rj45_lesson#part-9134542j0069) · [9134542J0069 卡扣式](https://mm7382.github.io/pec-ai-agent-training/connector-panel-cutouts.html?lang=zh-Hant&utm_source=github&utm_medium=referral&utm_campaign=repo_rj45_lesson#part-9134542j0069)
+2. [NE8FDX-P6-W chassis connector](https://mm7382.github.io/pec-ai-agent-training/connector-panel-cutouts.html?lang=en&utm_source=github&utm_medium=referral&utm_campaign=repo_rj45_lesson#part-ne8fdx-p6-w) · [NE8FDX-P6-W 面板式](https://mm7382.github.io/pec-ai-agent-training/connector-panel-cutouts.html?lang=zh-Hant&utm_source=github&utm_medium=referral&utm_campaign=repo_rj45_lesson#part-ne8fdx-p6-w)
+
+<details>
+<summary>Check your answer / 核對答案</summary>
+
+The snap-in jack uses a rectangular cutout. The chassis connector uses a round opening and four mounting holes. The same mating interface tells you little about the panel. Check the manufacturer’s drawing for the exact variant before machining.
+
+第一款用矩形卡扣孔，第二款用圓孔與四個固定孔。即使插接介面相同，面板仍需分別設計。加工前請核對完整料號的原廠圖。
+
+</details>
+
+[Get new Future Lab tools by email](https://mm7382.github.io/pec-ai-agent-training/journal.html?lang=en&utm_source=github&utm_medium=referral&utm_campaign=repo_rj45_lesson#subscribe) · [免費訂閱未來實驗室電子報](https://mm7382.github.io/pec-ai-agent-training/journal.html?lang=zh-Hant&utm_source=github&utm_medium=referral&utm_campaign=repo_rj45_lesson#subscribe)
+
 ### Pythagorean theorem challenge
 
 **Will a round plug fit? · 圓孔與畢氏定理**
