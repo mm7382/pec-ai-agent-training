@@ -90,6 +90,17 @@ ul{max-width:74ch}li{margin:.3rem 0}
 #reach-out{display:block;margin-top:1rem}
 #reach-test[hidden]{display:none}
 @media(max-width:520px){#rj45-reach{padding:12px}#reach-list div{grid-template-columns:1fr 4em 6em;font-size:.84rem}}
+#part-lookup{padding:18px;margin:20px 0}
+#part-lookup label{font-weight:650}
+#part-choice,#part-copy,#part-message input{font:inherit;color:inherit;background:#172127;border:1px solid #51656d;border-radius:8px;padding:10px;max-width:100%;min-height:44px}
+#part-choice,#part-message input{display:block;width:100%;margin-top:8px}
+#part-result{overflow-wrap:anywhere}
+#part-result strong{display:block;color:var(--a);font-size:1.45rem;margin-top:14px}
+#part-result p{margin:4px 0}
+.part-actions{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:14px 0 0}
+#part-copy,#part-choice{cursor:pointer}
+#part-copy:hover{border-color:var(--a)}
+.part-news{display:block;border-top:1px solid var(--edge);padding-top:12px;margin-top:14px;font-size:.94rem}
 </style>
 </head>
 <body>
@@ -103,6 +114,17 @@ ul{max-width:74ch}li{margin:.3rem 0}
 
     <p class="lede" data-zh="用完整料號找面板開孔。先看主孔形狀和固定孔的位置，動工前再核對原廠圖。">Find the panel cutout for your exact connector part number. Check the shape of the opening and the mounting holes, then confirm against the manufacturer’s drawing before cutting.</p>
 
+    <section class="card" id="part-lookup" hidden>
+      <label for="part-choice" data-zh="按接頭與料號快速查找">Find a connector by part number</label>
+      <select id="part-choice"></select>
+      <div id="part-result" aria-live="polite"></div>
+      <div class="part-actions">
+        <button type="button" id="part-copy" data-zh="複製這筆資料的連結">Copy link to this part</button>
+        <a href="./connector-offset-clearance-calculator.html?lang=en&amp;utm_source=cutout_lookup&amp;utm_medium=internal&amp;utm_campaign=part_check" data-zh="用實測尺寸試算間隙 →">Check clearance with your measurements →</a>
+      </div>
+      <div role="status" id="part-message"></div>
+      <a class="part-news" href="./journal.html?lang=en&amp;utm_source=cutout_lookup&amp;utm_medium=internal&amp;utm_campaign=engineering_updates#subscribe" data-zh="免費訂閱未來實驗室電子報，收到新工具與文章 →">Get new tools and articles by email · Free subscription →</a>
+    </section>
     <div class="card warn">
       <p data-zh="先說最重要的一件事：沒有任何國際標準規定面板開孔尺寸。"><strong>The most important thing first: no international standard defines panel cutouts.</strong></p>
       <p data-zh="USB-IF、IEC 61076-2-101、MIL-DTL-24308 規範的是接頭本身與配合界面，不是你要在鈑金上開的那個孔。下表全部是廠商建議開孔，換一家廠商就可能換一組數字。最接近「業界事實標準」的只有 XLR 的 Ø24 mm 圓孔，HDMI 與 RJ45 的 D 型面板版都沿用它。">USB-IF, IEC 61076-2-101 and MIL-DTL-24308 specify the connector and its mating interface, not the hole you cut in sheet metal. Everything below is a vendor recommendation, and a different vendor may well want a different hole. The closest thing to a de facto standard is the XLR Ø24 mm hole, which the D-type HDMI and RJ45 panel parts reuse.</p>
@@ -157,19 +179,19 @@ ul{max-width:74ch}li{margin:.3rem 0}
         <th role="columnheader" data-zh="出處">Source</th>
       </tr></thead>
       <tbody role="rowgroup">
-        <tr role="row">
+        <tr role="row" data-part="musbr-a111">
           <td role="cell" data-zh="USB Type-A 母座（標準高度殼）">USB Type-A receptacle, standard-height shell</td>
           <td role="cell" class="num">16.55 × 14.55 mm</td>
           <td role="cell" data-zh="第 2 頁面板外側視圖。寬 16.55、高 14.55，典型圓角 R1.38 mm。兩個 Ø3.25 ±0.08 mm 固定孔，中心水平相距 24 mm、垂直相距 9 mm。">Sheet 2, outside view. Width 16.55, height 14.55, typical corner radius 1.38 mm. Two Ø3.25 ±0.08 mm mounting holes have centres 24 mm apart horizontally and 9 mm vertically.</td>
           <td role="cell" class="src"><a href="https://www.farnell.com/cad/1934556.pdf" rel="nofollow noopener" target="_blank">Amphenol Canada MUSBR-A111-3X, drawing P-MUSBR-A111-XX Rev C</a></td>
         </tr>
-        <tr role="row">
+        <tr role="row" data-part="db9">
           <td role="cell" data-zh="DB9 / D-sub 9 pin">DB9 / D-sub 9 pin</td>
           <td role="cell" class="num">19.74 × 11.18 mm</td>
           <td role="cell" data-zh="依圖中 9 (0) 列的 C、E 尺寸。固定孔中心距 A 為 24.99 mm。斜邊、圓角及公差請看完整圖。">See dimensions C and E in row 9 (0). Mounting pitch A is 24.99 mm. Use the full profile for slopes, corner radii and tolerances.</td>
           <td role="cell" class="src"><a href="https://spectrumcontrol.com/asset/d-sub-board-panel-cutouts.pdf" rel="nofollow noopener" target="_blank">Spectrum Control, Board &amp; Panel Cutouts</a></td>
         </tr>
-        <tr role="row">
+        <tr role="row" data-part="9134542j0069">
           <td role="cell" data-zh="RJ45 keystone 卡扣">RJ45 keystone snap-in</td>
           <td role="cell" class="num">14.7 × 19.2 mm</td>
           <td role="cell" data-zh="見該型號的建議開孔圖。更換卡扣前，請核對面板厚度與卡扣位置。">See the suggested mounting cutout for this jack. Check panel thickness and latch position before changing parts.</td>
@@ -189,43 +211,43 @@ ul{max-width:74ch}li{margin:.3rem 0}
         <th role="columnheader" data-zh="出處">Source</th>
       </tr></thead>
       <tbody role="rowgroup">
-        <tr role="row">
+        <tr role="row" data-part="xlr-top">
           <td role="cell" data-zh="XLR TOP 機座">XLR TOP chassis</td>
           <td role="cell" class="num">Ø24.0 ±0.1 mm</td>
           <td role="cell" data-zh="第 2 頁背視圖。兩個對角固定孔各 ≥ Ø3.2 mm，中心水平相距 19 mm、垂直相距 24 mm。">Page 2, rear view. Two diagonally opposed mounting holes, each ≥ Ø3.2 mm. Their centres are 19 mm apart horizontally and 24 mm vertically.</td>
           <td role="cell" class="src"><a href="https://www.neutrik.com/media/20398/download/BDA%20739%20%20V2%20-%20XLR%20TOP%20Chassis%20Connector.pdf" rel="nofollow noopener" target="_blank">Neutrik BDA 739 V2, XLR TOP chassis connector</a></td>
         </tr>
-        <tr role="row">
+        <tr role="row" data-part="ne8fdx-p6-w">
           <td role="cell" data-zh="RJ45（NE8FDX-P6-W）">RJ45 (NE8FDX-P6-W)</td>
           <td role="cell" class="num">&gt; Ø24.0 mm</td>
           <td role="cell" data-zh="背視圖。四個固定孔各 &gt; Ø3.2 mm。孔距水平 19.0 ±0.1 mm、垂直 24.0 ±0.1 mm。主孔直徑須大於 24.0 mm。">Rear view. Four mounting holes, each &gt; Ø3.2 mm. Horizontal pitch is 19.0 ±0.1 mm and vertical pitch is 24.0 ±0.1 mm. The main diameter must exceed 24.0 mm.</td>
           <td role="cell" class="src"><a href="https://www.neutrik.com/media/10580/download/bda-442-2---ethercon-c6a---ip-65-chassis-connector.pdf" rel="nofollow noopener" target="_blank">Neutrik etherCON CAT6A, BDA 442-2</a></td>
         </tr>
-        <tr role="row">
+        <tr role="row" data-part="cp30200g">
           <td role="cell" data-zh="HDMI Type-A（穿板件）">HDMI Type-A feedthrough</td>
           <td role="cell" class="num">Ø24 mm</td>
           <td role="cell" data-zh="Cliff 說明可裝入 Ø24 mm XLR 開孔。這份規格表未列開孔公差，請另查實際型號的安裝圖。">Cliff specifies compatibility with a Ø24 mm XLR cutout. This sheet gives no cutout tolerance. Check the mounting drawing for your exact variant.</td>
           <td role="cell" class="src"><a href="https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7157/Feedthrough-Connector-Datasheet.pdf" rel="nofollow noopener" target="_blank">Cliff CP30200G series</a></td>
         </tr>
-        <tr role="row">
+        <tr role="row" data-part="uc-00pmfy-sc7001">
           <td role="cell" data-zh="USB Type-C（面板件）">USB Type-C panel part</td>
           <td role="cell" class="num">Ø20.8 ±0.1 mm</td>
           <td role="cell" data-zh="含一側防轉平邊。平邊到對側圓弧為 19.4 ±0.1 mm，見第 35 頁。">One anti-rotation flat. Measure 19.4 ±0.1 mm from the flat to the opposite arc. See page 35.</td>
           <td role="cell" class="src"><a href="https://amphenol.co.jp/military/catalog/UCseries_SwiftGG.pdf" rel="nofollow noopener" target="_blank">Amphenol LTW Type-C SWIFT GG, UC-00PMFY-SC7001</a></td>
         </tr>
-        <tr role="row">
+        <tr role="row" data-part="nausb-w">
           <td role="cell" data-zh="USB Type-A（D 型面板件）">USB Type-A, D-type panel part</td>
           <td role="cell" class="num">≥ Ø23.6 mm</td>
           <td role="cell" data-zh="NAUSB-W 背視圖。兩個對角固定孔 Ø3.1 mm，水平距離 19 ±0.1 mm、垂直距離 24 ±0.1 mm。">NAUSB-W rear view. Two Ø3.1 mm mounting holes on opposite corners. Centre spacing is 19 ±0.1 mm horizontally and 24 ±0.1 mm vertically.</td>
           <td role="cell" class="src"><a href="https://www.neutrik.com/media/8974/download/nausb-w-2.pdf?v=1" rel="nofollow noopener" target="_blank">Neutrik NAUSB-W, ST-NAUSB-W</a></td>
         </tr>
-        <tr role="row">
+        <tr role="row" data-part="1693157">
           <td role="cell" data-zh="M12 A-code（Pg9 前裝）">M12 A-coded, Pg9 front mount</td>
           <td role="cell" class="num">Ø15.3 mm</td>
           <td role="cell" data-zh="Pg9 通孔版標示 Ø15.3（+0.1）mm。選用防轉平邊時，另核對圖上 13.5（+0.1）mm 的尺寸。攻牙版另有圖面。">The Pg9 through hole is Ø15.3 mm with a +0.1 mm allowance. For the optional flat, check the 13.5 mm dimension (+0.1 mm). A separate view covers the threaded panel.</td>
           <td role="cell" class="src"><a href="https://media.digikey.com/pdf/Data%20Sheets/Phoenix%20Contact%20PDFs/1693157.pdf" rel="nofollow noopener" target="_blank">Phoenix Contact SACC-E-M12FS-5CON-PG9 L180 (1693157)</a></td>
         </tr>
-        <tr role="row">
+        <tr role="row" data-part="audio-m9">
           <td role="cell" data-zh="3.5 mm 音源孔">3.5 mm audio jack</td>
           <td role="cell" class="num" data-zh="未標示">Unspecified</td>
           <td role="cell" data-zh="圖上 M9 × 0.8 是螺紋規格。3.5 mm 是插頭規格。這份文件未列建議面板孔徑。">The drawing gives an M9 × 0.8 thread. The 3.5 mm size describes the plug. This sheet gives no recommended panel hole diameter.</td>
@@ -400,6 +422,61 @@ ul{max-width:74ch}li{margin:.3rem 0}
     window.addEventListener('hashchange', openReachTarget);
     window.addEventListener('pageshow', () => setTimeout(updateReach, 0));
     document.querySelector('.reach-controls').hidden = false;
+    const parts = new Map();
+    const picker = document.getElementById('part-choice');
+    const feedback = document.getElementById('part-message');
+    const partResult = document.getElementById('part-result');
+    for (const row of document.querySelectorAll('tr[data-part]')) {
+      parts.set(row.dataset.part,row);
+      picker.add(new Option('',row.dataset.part));
+    }
+    function showPart(){
+      feedback.replaceChildren();
+      for(const option of picker.options){
+        const cells=parts.get(option.value).cells;
+        option.textContent=cells[0].textContent+' · '+cells[3].textContent;
+      }
+      const row=parts.get(picker.value);
+      if(!row)return;
+      const size=document.createElement('strong'), note=document.createElement('p');
+      size.textContent=row.cells[1].textContent;
+      note.textContent=row.cells[2].textContent;
+      const source=row.querySelector('.src a').cloneNode(true);
+      source.prepend(zh?'核對原廠資料 ↗ ':'Check source ↗ ');
+      partResult.replaceChildren(size,note,source);
+    }
+    function loadPart(){
+      const key=location.hash.slice(6);
+      picker.value=location.hash.startsWith('#part-') && parts.has(key)?key:picker.options[0].value;
+      showPart();
+      document.getElementById('part-lookup').hidden=false;
+      if(location.hash==='#part-'+picker.value)document.getElementById('part-lookup').scrollIntoView();
+    }
+    picker.addEventListener('change',()=>{
+      showPart();
+      if(location.protocol!=='file:')history.replaceState(history.state,'','#part-'+picker.value);
+      toggle.href='?lang='+toggle.lang+'#part-'+picker.value;
+    });
+    window.addEventListener('hashchange',loadPart);
+    document.getElementById('part-copy').addEventListener('click',async()=>{
+      const link=new URL('https://mm7382.github.io/pec-ai-agent-training/connector-panel-cutouts.html');
+      link.searchParams.set('lang',zh?'zh-Hant':'en');
+      link.searchParams.set('utm_source','reader_share');
+      link.searchParams.set('utm_medium','referral');
+      link.searchParams.set('utm_campaign','cutout_part');
+      link.hash='part-'+picker.value;
+      try{
+        await navigator.clipboard.writeText(link.href);
+        feedback.textContent=zh?'已複製這筆資料的連結。':'Part link copied.';
+      }catch{
+        const field=document.createElement('input');
+        field.readOnly=true;
+        field.value=link.href;
+        field.setAttribute('aria-label',zh?'手動複製連結':'Copy link manually');
+        feedback.replaceChildren(zh?'請手動複製下方連結。':'Copy the link below.',field);
+        field.select();
+      }
+    });
     function renderLanguage(lang = new URLSearchParams(location.search).get('lang')) {
       zh = lang === 'zh-Hant';
       document.documentElement.lang = zh ? 'zh-Hant' : 'en';
@@ -412,8 +489,10 @@ ul{max-width:74ch}li{margin:.3rem 0}
       toggle.lang = zh ? 'en' : 'zh-Hant';
       toggle.href = '?lang=' + toggle.lang + location.hash;
       updateReach();
+      showPart();
     }
     renderLanguage();
+    loadPart();
     toggle.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
