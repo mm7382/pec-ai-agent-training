@@ -3,7 +3,9 @@ import {RoundedBoxGeometry} from './vendor/RoundedBoxGeometry.js'
 export const vec=(x,y,z)=>new T.Vector3(x,y,z)
 export async function furnished(scene,update){
  const img=new Image(),garden=new Image()
- img.src='./interior.webp';garden.src='./garden.webp'
+ const mobile=matchMedia('(max-width: 700px)').matches
+ const suffix=mobile?'-mobile':''
+ img.src=`./interior${suffix}.webp`;garden.src=`./garden${suffix}.webp`
  await Promise.all([img.decode(),garden.decode()])
  const canvas=(w,h)=>{let c=document.createElement('canvas');c.width=w;c.height=h;return c.getContext('2d')}
  function texture(ctx,u=1,v=1){
