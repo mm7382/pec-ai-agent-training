@@ -220,11 +220,12 @@ body.home-issue:has(.lab-portfolio-dropdown[open]) main {filter:brightness(.56);
      const models=[
       ['拉霸機','Slot machine','進入 3D 導覽','Take the 3D tour','0%'],
       ['人形機器人','Humanoid robot','開發中','In development','50%'],
-      ['電動車','Electric vehicle','規劃中','Planned','100%']
+      ['電動車','Electric vehicle','開發中 · 預覽','In development · Preview','100%']
      ];
      models.forEach(([zh,en,status,statusEn,position],i)=>{
-      const row=el(i===0?'a':'div','fl-machine',el('li','',panel));
+      const row=el(i===0||i===2?'a':'div','fl-machine',el('li','',panel));
       if(i===0)links.push([row,'ipc-design-studio.html?tour=1']);
+      if(i===2)links.push([row,'/work/ev-design-studio.html','/work/ev-design-studio.html?lang=en']);
       const image=el('span','fl-model-art',row);
       image.setAttribute('aria-hidden','true');
       image.style.setProperty('--model',position);
