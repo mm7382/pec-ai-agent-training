@@ -1,11 +1,17 @@
 import * as T from './vendor/three.module.min.js'
 import {RoundedBoxGeometry} from './vendor/RoundedBoxGeometry.js'
 export const vec=(x,y,z)=>new T.Vector3(x,y,z)
-export async function furnished(scene,update){
- const img=new Image(),garden=new Image()
- const mobile=matchMedia('(max-width: 700px)').matches
- const suffix=mobile?'-mobile':''
- img.src=`./interior${suffix}.webp`;garden.src=`./garden${suffix}.webp`
+export async function furnished(scene,update,textures){
+ if(!textures){
+  // Older cached entry scripts can still load this module without prefetching.
+  const suffix=matchMedia('(max-width: 700px)').matches?'-mobile':''
+  textures=['interior','garden'].map(name=>{
+   const image=new Image()
+   image.src=`./${name}${suffix}.webp`
+   return image
+  })
+ }
+ const [img,garden]=textures
  await Promise.all([img.decode(),garden.decode()])
  const canvas=(w,h)=>{let c=document.createElement('canvas');c.width=w;c.height=h;return c.getContext('2d')}
  function texture(ctx,u=1,v=1){

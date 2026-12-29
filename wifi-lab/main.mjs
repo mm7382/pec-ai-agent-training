@@ -1,7 +1,19 @@
 async function loadGraphics(){
- const T=await import('./vendor/three.module.min.js')
- const {furnished,vec}=await import('./room.mjs')
+ // Start the engine's dependencies alongside the scene entry point.
+ const [T,{furnished,vec}]=await Promise.all([
+  import('./vendor/three.module.min.js'),
+  import('./room.mjs?v=20261229-parallel'),
+  import('./vendor/three.core.min.js')
+ ])
  return {T,furnished,vec}
+}
+function requestRoomTextures(){
+ const suffix=matchMedia('(max-width: 700px)').matches?'-mobile':''
+ return ['interior','garden'].map(name=>{
+  const image=new Image()
+  image.src=`./${name}${suffix}.webp`
+  return image
+ })
 }
 let T,vec,furnished,perspective,ortho,mapTex,floorMap
 import {samples,quality,slab,clamp,place,signal,defaults,dist,optimize,media,items,objects,wall,shift,moveable,contains,resetRoom,engine,freq,interaction,compare} from './radio.mjs'
@@ -884,6 +896,7 @@ async function initGraphics(){
   const c=$('scene')
   if(!c.getContext('webgl2',{alpha:true,antialias:true}))throw Error('WebGL2')
   step='module'
+  const textures=requestRoomTextures()
   const lib=await loadGraphics()
   if(my!==generation)return
   ;({T,furnished,vec}=lib)
@@ -897,7 +910,7 @@ mapTex=new T.CanvasTexture(heatCanvas);mapTex.colorSpace=T.SRGBColorSpace;mapTex
 floorMap=new T.Mesh(new T.PlaneGeometry(7.2,4.8),new T.MeshBasicMaterial({map:mapTex,transparent:true,opacity:.80,depthWrite:false,depthTest:true,toneMapped:false}))
 floorMap.renderOrder=90;floorMap.rotation.x=-Math.PI/2;floorMap.position.y=.04;scene.add(floorMap)
 
-  const loaded=await furnished(scene,schedule)
+  const loaded=await furnished(scene,schedule,textures)
   if(my!==generation)return
   world=loaded;flatMode=false;reason2d='';resize();update()
   // Keep optional photo overlays off the critical path of the timed 3D load.
