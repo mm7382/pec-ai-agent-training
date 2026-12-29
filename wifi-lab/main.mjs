@@ -444,7 +444,12 @@ let photo=false,mini=false,rotated=false
 const views=new Map()
 function canPhoto(){return !flatMode&&canReturn()}
 function canReturn(){
- return $('hardware').naturalWidth&&$('lounge').naturalWidth&&$('clean').naturalWidth&&wall.kind!=='none'&&![0,5,7,8,9].some(i=>items[i].dx||items[i].dz||items[i].kind!==items[i].initial)
+ // naturalWidth becomes available before a streamed photo is ready to draw.
+ const photosReady=['hardware','lounge','clean'].every(id=>{
+  const image=$(id)
+  return image.complete&&image.naturalWidth>0
+ })
+ return photosReady&&wall.kind!=='none'&&![0,5,7,8,9].some(i=>items[i].dx||items[i].dz||items[i].kind!==items[i].initial)
 }
 function syncMode(){
  $('front').hidden=!world||!canReturn()||(!rotated&&view===0&&!flatMode)
