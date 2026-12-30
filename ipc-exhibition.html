@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14120f">
 <title>工業電腦設計室｜從客戶需求到整機設計｜未來實驗室</title>
-<meta name="description" content="工業電腦設計室把客戶需求變成看得懂的整機方案。在 3D 看配置、追接線、比較用料變化；下一步是現貨估價、測試模擬與工程交付。">
-<meta property="og:title" content="工業電腦設計室｜設備還沒做，先看見整機">
-<meta property="og:description" content="從需求到可討論的整機方案。先在 3D 看配置、接線和用料怎麼變，再往成本試算、模擬和工程圖推進。">
-<meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/ipc-exhibition.webp">
+<meta name="description" content="從需求到成品，親手拆解工業電腦、機器人與電動車；不用懂工程也能看懂產品設計。AI 伺服器與智慧眼鏡開發中。">
+<meta property="og:title" content="工業電腦設計室｜從需求到成品，親手拆解科技">
+<meta property="og:description" content="從需求到成品，親手探索拉霸機、人形機器人、電動車、AI 伺服器與智慧眼鏡的工程架構。">
+<meta property="og:image" content="https://mm7382.github.io/pec-ai-agent-training/assets/ipc-exhibition-five.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://mm7382.github.io/pec-ai-agent-training/ipc-exhibition.html">
 <script>
 if(new URLSearchParams(location.search).get('lang')==='en'){
  document.documentElement.lang='en';
  document.title='IPC Design Studio: From Requirements to a System Design | Future Lab';
- document.querySelector('meta[name="description"]').content='See an industrial system before it is built. Explore the 3D layout, wiring and parts changes. Cost estimates, design simulation and engineering handoff are planned.';
+ document.querySelector('meta[name="description"]').content='Explore interactive 3D engineering exhibits: slot cabinet, humanoid robot and electric vehicle. AI server and smart glasses are in development.';
 }
 </script>
 <style>
@@ -55,56 +55,40 @@ header p{color:var(--quiet);font-size:clamp(.95rem,2vw,1.17rem);text-wrap:pretty
 .lesson p{color:var(--quiet);font-size:.94rem;max-width:72ch}
 footer{padding:24px 0 38px;color:var(--quiet);font-size:.81rem}
 @media(max-width:540px){.frame{width:calc(100% - 32px)}header{padding-bottom:18px}.number{font-size:.67rem}.exhibits p{display:none}.exhibits li{padding-inline:7px}.scene .cue{font-size:.72rem;padding:.23rem .35rem}}
+/* Unified five-exhibit entrance */
+.frame{width:min(1400px,100% - clamp(24px,5vw,72px))}
+nav{gap:16px;padding:12px 0;align-items:center}.nav-brand{display:flex;align-items:center;gap:clamp(10px,2vw,28px);min-width:0}.identity{display:flex;flex-direction:column;padding-right:clamp(10px,2vw,28px);border-right:1px solid var(--line);line-height:1.15;white-space:nowrap}.identity strong{font:600 clamp(1rem,2.2vw,1.65rem)/1.2 "Songti TC","Noto Serif TC",Georgia,serif;letter-spacing:.07em}.identity small{color:var(--accent);font-size:clamp(.57rem,1vw,.73rem);letter-spacing:.2em;margin-top:5px}.language{display:flex;align-items:center;gap:12px;flex-shrink:0;font-size:.84rem}.language span{color:var(--accent);border-bottom:1px solid var(--accent);font-weight:700;padding:7px 0}
+header{text-align:center;padding:clamp(20px,3vw,38px) 0 12px}h1{font-size:clamp(1.85rem,4.6vw,4.1rem);margin:0 0 6px;line-height:1.24;letter-spacing:.03em}header p{max-width:60ch;margin:0 auto;color:var(--paper)}
+.gallery{max-width:none;margin:auto}.scene{aspect-ratio:1487/449;overflow:hidden;border:0;border-bottom:1px solid var(--line);isolation:isolate}.scene img{position:absolute;left:0;top:0;width:100%;height:auto;transform:translateY(-16.54%);display:block}.scene a.hotspot{position:absolute;top:0;bottom:0;height:100%;display:block;border-radius:3px;text-decoration:none;z-index:2}.scene .slot-hotspot{left:0;width:23%}.scene .robot-hotspot{left:23%;width:17%}.scene .ev-hotspot{left:40%;width:27%}.scene a.hotspot:hover,.scene a.hotspot:focus-visible{background:#ffb96b12;outline:2px solid var(--accent);outline-offset:-3px}.sr-only{position:absolute;clip:rect(0,0,0,0);clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+.gallery-label{display:flex;align-items:center;justify-content:center;gap:24px;padding:14px 0 16px;letter-spacing:.26em;color:var(--accent);font:600 clamp(.57rem,1.2vw,.86rem)/1.4 Georgia,serif;text-align:center}.gallery-label::before,.gallery-label::after{content:"";height:1px;flex:1;background:var(--line)}
+.exhibits{grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;padding:0 0 12px;border-bottom:1px solid var(--line)}.exhibits li{padding:0 clamp(8px,1.2vw,20px) 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}.exhibits li+li{border-left:1px solid var(--line)}.exhibit-photo{display:block;aspect-ratio:250/148;width:100%;background:url('assets/ipc-exhibition-five.jpg') var(--thumb-x) 73.85%/594.8% auto no-repeat;margin-bottom:4px;border:1px solid #b7997438}.exhibit-photo.slot{--thumb-x:5.17%}.exhibit-photo.robot{--thumb-x:28.05%}.exhibit-photo.ev{--thumb-x:50.12%}.exhibit-photo.server{--thumb-x:72.35%}.exhibit-photo.glasses{--thumb-x:94.58%}.exhibits h2{font-size:clamp(1.02rem,2vw,1.52rem);margin:.24em 0 .1em;line-height:1.25}.exhibits .status{font-size:.76rem;padding:2px 12px;border:1px solid var(--line);border-radius:5px;line-height:1.5;display:inline-block}html:not([lang=en]) .exhibits .status[lang=en],html[lang=en] .exhibits .status[lang=zh-Hant]{display:none}.exhibits .live .status{border-color:var(--accent);color:var(--accent)}.exhibits p{font-size:clamp(.72rem,1vw,.86rem);margin:4px 0 0;line-height:1.4;max-width:24ch;min-height:2.8em}.exhibits .action{margin-top:auto;width:100%;justify-content:center;min-height:44px;border-radius:4px;font-size:clamp(.82rem,1.25vw,.98rem)}html:not([lang=en]) .exhibits .action[lang=en],html[lang=en] .exhibits .action[lang=zh-Hant],html:not([lang=en]) .scene .hotspot[lang=en],html[lang=en] .scene .hotspot[lang=zh-Hant]{display:none}
+.subscribe-cta{max-width:none!important;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:14px 0 24px!important;padding:0!important}.subscribe-cta p{max-width:60ch;color:var(--quiet);font-size:.9rem}.subscribe-cta .action{margin:0;min-height:44px;background:none;color:var(--accent);font-size:clamp(1rem,1.7vw,1.25rem);border-bottom:1px solid var(--line);border-radius:0;padding-inline:18px}.subscribe-cta .action:hover{background:#ffcd8e12}.lesson:not(.subscribe-cta){max-width:980px;margin:24px auto 0}html:not([lang=en]) .subscribe-cta [lang=en],html[lang=en] .subscribe-cta [lang=zh-Hant]{display:none}
+@media(max-width:1000px){.exhibits{grid-template-columns:repeat(3,minmax(0,1fr))}.exhibits li{padding:10px}.exhibits li+li{border-left:0}.exhibits li:nth-child(3n+2),.exhibits li:nth-child(3n+3){border-left:1px solid var(--line)}.exhibits li:nth-child(n+4){border-top:1px solid var(--line)}}
+@media(max-width:600px){.frame{width:calc(100% - 24px)}nav{flex-wrap:wrap;gap:5px;padding:9px 0}.nav-brand{gap:10px}.identity{padding-right:10px}.nav-brand>a{font-size:.72rem;letter-spacing:0}.language{margin-left:auto;gap:8px;font-size:.72rem}.language a{min-height:44px}header{padding:24px 0 14px}header p{font-size:.93rem;letter-spacing:0}.scene{aspect-ratio:1487/449}.gallery-label{gap:9px;padding:12px 0}.exhibits{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.exhibits li{padding:10px 7px 14px}.exhibits li:nth-child(n){border-left:0;border-top:0}.exhibits li:nth-child(even){border-left:1px solid var(--line)}.exhibits li:nth-child(n+3){border-top:1px solid var(--line)}.exhibits p{display:block;font-size:.8rem}.exhibits .action{font-size:.87rem}.scene a.hotspot{height:100%;min-height:44px}.subscribe-cta p{font-size:.84rem}.identity small{letter-spacing:.12em}html:not([lang=en]) .exhibits p[lang=en],html[lang=en] .exhibits p[lang=zh-Hant]{display:none}}
+
 </style>
 </head>
 <body>
 <nav class="frame" aria-label="Future Lab">
-  <a lang="zh-Hant" href="works.html?lang=zh-Hant">← 未來實驗室・作品</a>
-  <a lang="en" href="works.html?lang=en">← Future Lab · Works</a>
-  <a lang="zh-Hant" href="?lang=en">English</a>
-  <a lang="en" href="?lang=zh-Hant">繁體中文</a>
-</nav>
+<div class="nav-brand"><div class="identity"><strong lang="zh-Hant">工業電腦設計室</strong><strong lang="en">IPC Design Studio</strong><small>IPC DESIGN STUDIO</small></div>
+<a lang="zh-Hant" href="works.html?lang=zh-Hant">← 未來實驗室・作品</a><a lang="en" href="works.html?lang=en">← Future Lab · Works</a></div>
+<div class="language"><span lang="zh-Hant" aria-current="true">繁中</span><a lang="zh-Hant" href="?lang=en">English</a><a lang="en" href="?lang=zh-Hant">繁體中文</a><span lang="en" aria-current="true">English</span></div></nav>
 <main class="frame">
-<header>
-<div class="mark">FUTURE LAB / ENGINEERING GALLERY</div>
-<h1 lang="zh-Hant">工業電腦設計室</h1><h1 lang="en">IPC Design Studio</h1>
-<p lang="zh-Hant"><strong>一台拉霸機，裡面到底怎麼運作？</strong> 從你看得見的按鈕和螢幕開始，拆開看看主機、電源和零件怎麼配合。不用懂工程，也能看懂它為什麼這樣設計。</p>
-<p lang="en"><strong>How does a slot machine actually work?</strong> Start with the buttons and screens you can see, then look inside to see how the computer, power supply, and other parts work together. No engineering background needed.</p>
-<a lang="zh-Hant" class="action" href="#slot-cabinet">先看整機案例 ↓</a>
-<a lang="en" class="action" href="#slot-cabinet">See the whole machine ↓</a>
-</header>
-<section class="gallery" aria-label="Exhibits">
-<figure class="scene">
- <img src="assets/ipc-exhibition.webp" width="1086" height="824" alt="" fetchpriority="high">
- <a lang="zh-Hant" href="ipc-design-studio.html?lang=zh-Hant&amp;tour=1" aria-label="打開拉霸機 3D 導覽"><span class="cue">打開機台 ↗</span></a>
- <a lang="en" href="ipc-design-studio.html?lang=en&amp;tour=1" aria-label="Open the 3D slot cabinet tour"><span class="cue">Open in 3D ↗</span></a>
-</figure>
-<ol class="exhibits">
- <li class="live" id="slot-cabinet"><span class="number">01</span>
-  <h2 lang="zh-Hant">整機案例：拉霸機</h2><h2 lang="en">System example: Slot cabinet</h2>
-  <span class="status" lang="zh-Hant">● 可試用</span><span class="status" lang="en">● Open now</span>
-  <p lang="zh-Hant">用免費的瀏覽器 3D 教學模型打開機櫃背門，找出工業電腦，沿著 DP1 影像線追到主螢幕控制板，並分辨另一條觸控 USB。</p><p lang="en">Open the rear door of a free browser-based 3D cabinet, find the industrial PC, and trace its DP1 video cable to the main display controller. Compare that path with the separate touch USB connection.</p>
-  <a lang="zh-Hant" class="action" href="ipc-design-studio.html?lang=zh-Hant&amp;tour=1">深入探索：3D 拆解與追線</a>
-  <a lang="en" class="action" href="ipc-design-studio.html?lang=en&amp;tour=1">Go deeper: 3D teardown and wiring</a>
- </li>
- <li class="live"><span class="number">02</span>
-  <h2 lang="zh-Hant">人形機器人</h2><h2 lang="en">Humanoid robot</h2>
-  <span class="status" lang="zh-Hant">● 可試用</span><span class="status" lang="en">● Open now</span>
-  <p lang="zh-Hant">拆開 Optimus 教學模型，沿著訊號線看主控電腦如何指揮手臂。</p><p lang="en">Open the Optimus teaching model and trace signals from the computer to the arm.</p>
-  <a data-fixed-home lang="zh-Hant" class="action" href="/work/optimus-3d.html">拆解 Optimus 3D</a>
-  <a data-fixed-home lang="en" class="action" href="/work/optimus-3d.html?lang=en">Optimus in 3D</a>
- </li>
- <li><span class="number">03</span>
-  <h2 lang="zh-Hant">汽車</h2><h2 lang="en">Automotive</h2>
-  <span class="status" lang="zh-Hant">規劃中</span><span class="status" lang="en">Planned</span>
-  <p lang="zh-Hant">按下按鈕後，哪台電腦收到訊號？</p><p lang="en">When you press a button, which computer gets the signal?</p>
- </li>
-</ol>
-</section>
-<section class="lesson" id="case-subscribe" lang="zh-Hant" aria-label="訂閱新案例">
- <p>想看下一個案例怎麼從客戶需求變成整機？免費訂閱，新案例寄到你信箱。</p>
- <a class="action" href="journal.html?lang=zh-Hant#subscribe">免費訂閱新案例</a>
-</section>
+<header><h1 lang="zh-Hant">從需求到成品，親手拆解科技。</h1><h1 lang="en">From idea to product. Explore technology hands-on.</h1>
+<p lang="zh-Hant">不用懂工程，也能看懂產品為什麼這樣設計。</p><p lang="en">No engineering background needed to understand why products are designed this way.</p></header>
+<section class="gallery" aria-label="Exhibits"><figure class="scene"><img src="assets/ipc-exhibition-five.jpg" width="1487" height="1058" alt="" fetchpriority="high">
+<figcaption class="sr-only"><span lang="zh-Hant">拉霸機、人形機器人、電動車、AI 伺服器與智慧眼鏡的概念展廳。</span><span lang="en">Concept gallery of a slot cabinet, humanoid robot, electric vehicle, AI server and smart glasses.</span></figcaption>
+<a class="hotspot slot-hotspot" lang="zh-Hant" href="ipc-design-studio.html?lang=zh-Hant&amp;tour=1" aria-label="打開拉霸機3D教學"></a><a class="hotspot slot-hotspot" lang="en" href="ipc-design-studio.html?lang=en&amp;tour=1" aria-label="Open the 3D cabinet lesson"></a>
+<a class="hotspot robot-hotspot" lang="zh-Hant" href="/work/optimus-3d.html" aria-label="拆解人形機器人"></a><a class="hotspot robot-hotspot" lang="en" href="/work/optimus-3d.html?lang=en" aria-label="Explore the humanoid robot"></a>
+<a class="hotspot ev-hotspot" lang="zh-Hant" href="/work/ev-design-studio.html?lang=zh-Hant" aria-label="探索電動車"></a><a class="hotspot ev-hotspot" lang="en" href="/work/ev-design-studio.html?lang=en" aria-label="Explore the electric vehicle"></a></figure>
+<div class="gallery-label">FUTURE LAB / ENGINEERING GALLERY</div><ol class="exhibits" id="exhibits">
+<li id="slot-cabinet" class="live"><span class="exhibit-photo slot" aria-hidden="true"></span><h2 lang="zh-Hant">拉霸機</h2><h2 lang="en">Slot cabinet</h2><span class="status" lang="zh-Hant">可試用</span><span class="status" lang="en">Open now</span><p lang="zh-Hant">打開機櫃，認識主機與配線。</p><p lang="en">Open the cabinet and trace the computer and wiring.</p><a lang="zh-Hant" class="action" href="ipc-design-studio.html?lang=zh-Hant&amp;tour=1" aria-label="開始探索拉霸機">開始探索 →</a><a lang="en" class="action" href="ipc-design-studio.html?lang=en&amp;tour=1" aria-label="Explore Slot cabinet">Explore →</a></li>
+<li id="humanoid-robot" class="live"><span class="exhibit-photo robot" aria-hidden="true"></span><h2 lang="zh-Hant">人形機器人</h2><h2 lang="en">Humanoid robot</h2><span class="status" lang="zh-Hant">可試用</span><span class="status" lang="en">Open now</span><p lang="zh-Hant">拆開全身，看感測器與運動控制。</p><p lang="en">Explore the body, sensors and motion control.</p><a lang="zh-Hant" class="action" href="/work/optimus-3d.html" aria-label="開始探索人形機器人">開始探索 →</a><a lang="en" class="action" href="/work/optimus-3d.html?lang=en" aria-label="Explore Humanoid robot">Explore →</a></li>
+<li id="electric-vehicle" class="live"><span class="exhibit-photo ev" aria-hidden="true"></span><h2 lang="zh-Hant">電動車</h2><h2 lang="en">Electric vehicle</h2><span class="status" lang="zh-Hant">可試用</span><span class="status" lang="en">Open now</span><p lang="zh-Hant">探索動力、電池與駕駛輔助。</p><p lang="en">Discover propulsion, batteries and driver assistance.</p><a lang="zh-Hant" class="action" href="/work/ev-design-studio.html?lang=zh-Hant" aria-label="開始探索電動車">開始探索 →</a><a lang="en" class="action" href="/work/ev-design-studio.html?lang=en" aria-label="Explore Electric vehicle">Explore →</a></li>
+<li id="ai-server" class="planned"><span class="exhibit-photo server" aria-hidden="true"></span><h2 lang="zh-Hant">AI 伺服器</h2><h2 lang="en">AI server</h2><span class="status" lang="zh-Hant">開發中</span><span class="status" lang="en">In development</span><p lang="zh-Hant">從資料中心深入機櫃、GPU與冷卻。</p><p lang="en">From the data center to racks, GPUs and cooling.</p></li>
+<li id="smart-glasses" class="planned"><span class="exhibit-photo glasses" aria-hidden="true"></span><h2 lang="zh-Hant">智慧眼鏡</h2><h2 lang="en">Smart glasses</h2><span class="status" lang="zh-Hant">開發中</span><span class="status" lang="en">In development</span><p lang="zh-Hant">探索光學、收音、顯示與內部電路。</p><p lang="en">Explore optics, microphones, displays and circuitry.</p></li>
+</ol></section>
+<section class="lesson subscribe-cta" id="case-subscribe" aria-label="Subscribe to new exhibits"><a lang="zh-Hant" class="action" href="journal.html?lang=zh-Hant#subscribe">免費訂閱新作品 →</a><a lang="en" class="action" href="journal.html?lang=en#subscribe">Subscribe to new exhibits →</a><p lang="zh-Hant">想看下一個案例怎麼從需求變成整機？免費訂閱，新案例寄到你信箱。</p><p lang="en">Get new engineering exhibits delivered to your inbox.</p></section>
 <section class="lesson" id="design-scope" aria-label="Design workflow">
  <h2 lang="zh-Hant">從一句需求，到工程可以接手</h2>
  <h2 lang="en">From a customer brief to an engineering handoff</h2>
