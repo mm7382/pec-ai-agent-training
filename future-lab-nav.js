@@ -64,6 +64,16 @@ html body header.lab-header.future-lab-header .lab-main-nav #fl-gallery a {
 #fl-gallery .fl-machine{display:flex;align-items:center;gap:12px;padding:5px 12px;min-height:54px;color:#43201b;font:650 16px/1.3 -apple-system,"PingFang TC",sans-serif}
 #fl-gallery .fl-machine small{display:block;font:500 13px/1.4 -apple-system,sans-serif;color:#775448}
 #fl-gallery .fl-model-art{width:74px;height:44px;flex:none;border-radius:3px;background:url("/pec-ai-agent-training/assets/ipc-exhibition.webp") var(--model) var(--height) / 300% auto no-repeat #351916}
+#fl-gallery .art-slot{--model:0%;--height:35%}
+#fl-gallery .art-robot{--model:50%;--height:14%}
+#fl-gallery .art-ev{--model:100%;--height:83%}
+#fl-gallery .art-server,#fl-gallery .art-glasses{background-image:url("/pec-ai-agent-training/assets/ipc-exhibition-five.jpg");background-size:594.8% auto;background-position:var(--thumb-x) 73.85%}
+#fl-gallery .art-server{--thumb-x:72.35%}
+#fl-gallery .art-glasses{--thumb-x:94.58%}
+#fl-gallery .art-exo{background:url("/pec-ai-agent-training/assets/journal/exoskeleton-human-limits/cover.webp") center 45%/cover no-repeat #351916}
+#fl-gallery .art-projection{display:grid;place-items:center;background:linear-gradient(135deg,#1d1a2a,#422c20);color:#f9dba0;font:700 10px/1.2 system-ui;letter-spacing:.06em}
+#fl-gallery .fl-machine>div{min-width:0;overflow-wrap:anywhere}
+
 @media(max-width:700px){
  #fl-gallery .fl-machine{padding:5px 8px;gap:7px;font-size:15px}
  #fl-gallery .fl-studio{grid-column:1/-1}
@@ -218,19 +228,20 @@ body.home-issue:has(.lab-portfolio-dropdown[open]) main {filter:brightness(.56);
     if(category===studioCategory){
      tab.classList.add('fl-studio');
      const models=[
-      ['拉霸機','Slot machine','進入 3D 導覽','Take the 3D tour','0%'],
-      ['人形機器人','Humanoid robot','進入 Optimus 3D 拆解','Explore Optimus in 3D','50%'],
-      ['電動車','Electric vehicle','開發中 · 預覽','In development · Preview','100%']
+      ['拉霸機','Slot cabinet','可試用 · 3D 導覽','Open now · 3D tour','ipc-design-studio.html?tour=1',null,'slot'],
+      ['人形機器人','Humanoid robot','可試用 · 3D 拆解','Open now · 3D teardown','/work/optimus-3d.html?lang=zh-Hant','/work/optimus-3d.html?lang=en','robot'],
+      ['外骨骼機器人','Exoskeleton robot','研究中 · 研究介紹','In research · Read the introduction','ipc-exhibition.html#exoskeleton',null,'exo'],
+      ['電動車','Electric vehicle','可試用 · 互動預覽','Open now · Interactive preview','/work/ev-design-studio.html?lang=zh-Hant','/work/ev-design-studio.html?lang=en','ev'],
+      ['AI 伺服器','AI server','開發中','In development','ipc-exhibition.html#ai-server',null,'server'],
+      ['智慧眼鏡','Smart glasses','開發中','In development','ipc-exhibition.html#smart-glasses',null,'glasses'],
+      ['3D 立體投影','3D volumetric display','研究中','In research','ipc-exhibition.html#volumetric-projection',null,'projection']
      ];
-     models.forEach(([zh,en,status,statusEn,position],i)=>{
+     models.forEach(([zh,en,status,statusEn,path,englishPath,art])=>{
       const row=el('a','fl-machine',el('li','',panel));
-      if(i===0)links.push([row,'ipc-design-studio.html?tour=1']);
-      if(i===1)links.push([row,'/work/optimus-3d.html','/work/optimus-3d.html?lang=en']);
-      if(i===2)links.push([row,'/work/ev-design-studio.html','/work/ev-design-studio.html?lang=en']);
-      const image=el('span','fl-model-art',row);
+      links.push([row,path,englishPath]);
+      const image=el('span','fl-model-art art-'+art,row);
       image.setAttribute('aria-hidden','true');
-      image.style.setProperty('--model',position);
-      image.style.setProperty('--height',['35%','14%','83%'][i]);
+      if(art==='projection')image.textContent='RGB · 3D';
       const copy=el('div','',row);
       texts.push([el('span','',copy),zh,en],[el('small','',copy),status,statusEn]);
      });
