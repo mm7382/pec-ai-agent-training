@@ -8804,6 +8804,7 @@ function lightTray(){
 const nicCenters=[-.885,-.531,.531,.885];
 function osfpBezel(parent){
  const g=group(parent,0,.056,3.738),rim=metal(0xc7c6bb,.71,.28);
+ g.userData.guidePart='port';
  for(const x of nicCenters){
   box(g,graphite,x,0,.009,.348,.328,.016);
   box(g,dark,x,.008,.023,.283,.142,.012);
@@ -9670,6 +9671,7 @@ function addHarness(p){
   }
   const coil=mesh(sleeves,new T.LatheGeometry(profile,12),m.socket,u,.226,-3.327);
   coil.rotation.x=PI/2;
+  coil.userData.guidePart='sleeve';
   for(const z of [-3.337,.069]){
    disk(sleeves,m.alloy,u,.226,z,.089,.083,'z',8);
    disk(sleeves,m.trim,u,.226,z+.058,.077,.041,'z',14)
@@ -11414,12 +11416,15 @@ function pinchDistance(){
 }
 // A tray hit is not a chip selection. Use the frontmost visible surface
 // in tray coordinates so the guided task also works after orbiting.
-let chipCue=null;
-function tourChipAt(ray){
- const front=ray.intersectObject(tray,true).find(({object})=>{
+let chipCue=null,guidePart=null;
+function traySurface(ray){
+ return ray.intersectObject(tray,true).find(({object})=>{
   for(let n=object;n&&n!==tray;n=n.parent)if(!n.visible||n===focusFrame)return false;
   return true
  });
+}
+function tourChipAt(ray){
+ const front=traySurface(ray);
  if(!front)return null;
  const v=tray.worldToLocal(front.point.clone());
  if(v.y>.039&&v.y<.14&&Math.abs(v.z+2.33)<.429&&mapX.some(x=>Math.abs(x-v.x)<.397))return 'gpu';
@@ -11441,7 +11446,8 @@ function onDown(e){
  held.set(e.pointerId,{x:e.clientX,y:e.clientY});e.currentTarget.setPointerCapture(e.pointerId);
  if(held.size===2&&pointer){pointer.multi=true;pointer.pinch=pinchDistance();dragOffset=0;drawSoon();return}
  if(held.size!==1)return;
- const near=m!=='shelf'&&!overview&&focus&&Math.hypot(x-focus.x,y-focus.y)<36;
+ let near=m!=='shelf'&&!overview&&focus&&Math.hypot(x-focus.x,y-focus.y)<36;
+ let touchedPart=null;
  let bay=-1,psuChoice=-1,hit=false,shelfHit=false,netHit=-1,localPath=null,selectMap=-1,memoryHit=false,chipPick=null;
  const chipStep=m==='chips'&&document.body.dataset.trip==='chips'&&!state.reply&&!state.exploded&&!state.free;
  if(!isHot){
@@ -11452,7 +11458,7 @@ function onDown(e){
   }
   if(leakLab)bay=probeHit(ray);else if(opticLab)bay=opticHit(ray);else if(psuLab)bay=psuHit(ray);else if(driveLab)bay=driveHit(ray);
   if(m==='shelf'&&!psuLab)psuChoice=pickSupply(ray);
-  if(document.body.dataset.trip==='rack'&&tray.visible&&ray.intersectObject(tray,true).length>0)hit=true;
+  if(document.body.dataset.trip==='rack'&&tray.visible&&traySurface(ray))hit=true;
   if(m==='rack'&&!hit){
    const point=rackPick(ray,1.432);
    shelfHit=!!point&&Math.abs(point.x)<.87&&[2,3,4,5,33,34,35,36].some(i=>Math.abs(point.y-rackRowY(i))<.0785)
@@ -11482,13 +11488,24 @@ function onDown(e){
   const object={hall:rack,rack:drawer,cover,open:plates,chips:tray}[m];
   if(chipStep){
    chipPick=tourChipAt(ray);hit=chipPick==='gpu'
+  }else if((m==='cover'||m==='open')&&document.body.dataset.trip===m&&!state.rebuild){
+   // A touch halo may help over a gap, never through another visible part.
+   const surface=traySurface(ray);
+   if(surface){
+    for(let n=surface.object;n&&n!==tray;n=n.parent){
+     if(n===object)hit=true;
+     if(n.userData.guidePart)touchedPart=n.userData.guidePart
+    }
+    if(!hit)near=false;
+    if(touchedPart)localPath=null
+   }
   }else if(object&&!hit&&!state.exploded)hit=ray.intersectObject(object,true).length>0
  }
  const drive=(!state.exploded&&(
   m==='open'&&!state.rebuild&&(isHot||near||hit)||
   m==='chips'&&(state.rebuild||state.handsOn&&!state.free)&&(isHot||near)||
   m==='gpuMap'&&macroView&&selectMap===marked));
- pointer={bay,psuChoice,drive,chipPick,memoryHit,reverse:m==='chips'||m==='gpuMap'&&!showPlate,selectMap,shelfHit,netHit,localPath,x:e.clientX,y:e.clientY,id:e.pointerId,hot:isHot,start:{...angle},drag:drive||(isHot||near||hit&&m==='rack')&&['rack','cover','open'].includes(m)&&!state.rebuild,hit:isHot||(!chipStep&&near)||hit,dist:0}
+ pointer={bay,psuChoice,drive,touchedPart,chipPick,memoryHit,reverse:m==='chips'||m==='gpuMap'&&!showPlate,selectMap,shelfHit,netHit,localPath,x:e.clientX,y:e.clientY,id:e.pointerId,hot:isHot,start:{...angle},drag:drive||(isHot||near||hit&&m==='rack')&&['rack','cover','open'].includes(m)&&!state.rebuild,hit:isHot||(!chipStep&&near)||hit,dist:0}
 }
 function onMove(e){
  const p=pointer;if(!p||!held.has(e.pointerId))return;
@@ -11576,6 +11593,7 @@ function onUp(e){
  if(tap&&p.psuChoice>=0)psuScenario(p.psuChoice);else if(tap&&p.drive&&overview){if(p.memoryHit)selectMemory();else mapLayer(!showPlate)}else if(tap&&p.selectMap>=0){marked=p.selectMap;overviewUI()}else if(tap&&p.shelfHit)beginPower(2);
  else if(tap&&p.localPath)startFabric(p.localPath);
  else if(tap&&p.netHit>=0)startFabric('network',0,p.netHit);
+ else if(tap&&p.touchedPart){guidePart={key:mode(),part:p.touchedPart};updateSignalTrip()}
  else if(tap&&p.chipPick&&p.chipPick!=='gpu')pointOutGPU(p.chipPick);
  else if(commit)advance();dragStart=0;drawSoon()
 }
@@ -11852,6 +11870,7 @@ function startSignal(btn){
 }
 function updateSignalTrip(){
  const root=document.body;
+ if(guidePart&&(guidePart.key!==mode()||state.rebuild||state.free||state.route>=0||layoutView||!touringMessage))guidePart=null;
  if(mode()!=='chips'||state.reply||state.rebuild||state.free||state.route>=0||layoutView||overview||state.part!==0||!touringMessage)chipCue=null;
  if(root.dataset.poster||!state.sent)touringMessage=false;
  if(!touringMessage||state.route>=0||layoutView||state.free||overview||!root.dataset.quiet||state.part!==0){
@@ -11881,6 +11900,15 @@ function updateSignalTrip(){
  const eye=byId('eyebrow');
  eye.innerHTML='<span class="trip-progress" aria-hidden="true">'+Array.from({length:total},(_,i)=>'<i'+(i<n?' class="lit"':'')+'></i>').join('')+'</span><span>0'+n+' / 0'+total+'　'+names+'</span>';
  write('topic',text[0],text[1]);write('description',text[2],text[3]);write('advance-text',text[4],text[5]);
+ if(guidePart&&guidePart.key===key){
+  if(guidePart.part==='port'){
+   write('topic','這是網路埠','That’s a network port');
+   write('description','這個接口讓不同機櫃交換資料。要看 GPU，'+(m==='cover'?'請點金屬上蓋。':'請點銅色冷板。'),'This port carries data between racks. To find the GPU, tap the '+(m==='cover'?'metal lid.':'copper-colored cold plate.'))
+  }else{
+   write('topic','這是托盤邊的護管','That’s a protective sleeve');
+   write('description','護管會留在托盤上。請點銅色冷板，看看下面的 GPU。','The sleeve stays on the tray. Tap the copper-colored cold plate to see the GPU underneath.')
+  }
+ }
  if(key==='chips'&&chipCue){
   if(chipCue.which==='cpu'){
    write('topic','這顆是 Grace CPU','That’s the Grace CPU');
