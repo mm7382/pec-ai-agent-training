@@ -10932,7 +10932,17 @@ function render(now){
  air.visible=m==='air';liquid.visible=m==='water'||m==='supply';manifolds.visible=m==='rear';
  focusFrame.visible=m==='chips'&&!state.exploded&&state.part!==3;
  const bounds=[[-1.09,-1.934,2.108,2.63],[-1.60,-2.33,.831,.894],[0,2.241,4.318,2.737],[0,0,0,0]][state.part];
- focusFrame.position.set(bounds[0],.152,bounds[1]);focusFrame.scale.set(bounds[2],1,bounds[3]);
+ const guide=chipCue&&document.body.dataset.trip==='chips'&&m==='chips'&&!state.reply;
+ focusFrame.position.set(guide?chipCue.cx:bounds[0],.152,guide?-2.33:bounds[1]);
+ focusFrame.scale.set(guide?.866:bounds[2],1,guide?.927:bounds[3]);
+ if(!!guide!==!!focusFrame.userData.guiding){
+  focusFrame.userData.guiding=!!guide;
+  focusFrame.children.forEach((o,i)=>{
+   const w=guide?.041:.006;
+   if(i%2)o.scale.set(guide?w:.007,.006,guide?.183:.064);
+   else o.scale.set(guide?.19:.092,.006,w)
+  })
+ }
  const distance=Math.max(q.y,q.x/camera.aspect)/(2*Math.tan(PI*camera.fov/360))*angle.z;
  const az=q.a+angle.a,el=Math.max(-.48,Math.min(1.556,q.e+angle.e));
  const center=V(q.tx,q.ty,q.tz);
@@ -11402,6 +11412,28 @@ canvas.addEventListener('keydown',e=>{
 function pinchDistance(){
  const [a,b]=[...held.values()];return Math.hypot(a.x-b.x,a.y-b.y)
 }
+// A tray hit is not a chip selection. Use the frontmost visible surface
+// in tray coordinates so the guided task also works after orbiting.
+let chipCue=null;
+function tourChipAt(ray){
+ const front=ray.intersectObject(tray,true).find(({object})=>{
+  for(let n=object;n&&n!==tray;n=n.parent)if(!n.visible||n===focusFrame)return false;
+  return true
+ });
+ if(!front)return null;
+ const v=tray.worldToLocal(front.point.clone());
+ if(v.y>.039&&v.y<.14&&Math.abs(v.z+2.33)<.429&&mapX.some(x=>Math.abs(x-v.x)<.397))return 'gpu';
+ if(v.y>.039&&v.y<.14&&Math.abs(v.z-graceZ)<.399&&Math.abs(Math.abs(v.x)-1.09)<.39)return 'cpu';
+ return 'board'
+}
+function pointOutGPU(which){
+ let best=Infinity,cx=mapX[0];
+ for(const x of mapX){
+  const v=V(x,.116,-2.33).project(camera),d=v.x*v.x+v.y*v.y;
+  if(d<best){best=d;cx=x}
+ }
+ chipCue={which,cx};updateSignalTrip();drawSoon()
+}
 function onDown(e){
  if(e.button!==0||anim||!ready)return;
  const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,m=mode();
@@ -11410,7 +11442,8 @@ function onDown(e){
  if(held.size===2&&pointer){pointer.multi=true;pointer.pinch=pinchDistance();dragOffset=0;drawSoon();return}
  if(held.size!==1)return;
  const near=m!=='shelf'&&!overview&&focus&&Math.hypot(x-focus.x,y-focus.y)<36;
- let bay=-1,psuChoice=-1,hit=false,shelfHit=false,netHit=-1,localPath=null,selectMap=-1,memoryHit=false;
+ let bay=-1,psuChoice=-1,hit=false,shelfHit=false,netHit=-1,localPath=null,selectMap=-1,memoryHit=false,chipPick=null;
+ const chipStep=m==='chips'&&document.body.dataset.trip==='chips'&&!state.reply&&!state.exploded&&!state.free;
  if(!isHot){
   const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(2*x/dims.w-1,1-2*y/dims.h),camera);
   if(layoutView){
@@ -11439,12 +11472,7 @@ function onDown(e){
   if((m==='open'||m==='chips')&&!state.exploded&&!state.reply&&ray.ray.direction.y<0){
    const top=ray.ray.intersectPlane(new T.Plane(V(0,1,0),-.164),V());
    if(top&&Math.abs(top.x)<1.159&&top.z>2.505&&top.z<3.605)localPath='storage';
-   if(top&&m==='chips'&&state.part===0&&Math.abs(top.x)<2.077&&top.z< -1.786&&top.z> -2.9){
-    // Follow the visible lesson action on the four GPU packages only.
-    // Free exploration and the rest of the board retain their own targets.
-    if(document.body.dataset.trip==='chips'&&mapX.some(x=>Math.abs(top.x-x)<.505))hit=true;
-    else netHit=0
-   }
+   if(top&&!chipStep&&m==='chips'&&state.part===0&&Math.abs(top.x)<2.077&&top.z< -1.786&&top.z> -2.9)netHit=0;
   }
   if(m==='gpuMap'){
    const pt=ray.ray.intersectPlane(new T.Plane(V(0,1,0),showPlate?-.271:-.116),V());
@@ -11452,13 +11480,15 @@ function onDown(e){
    if(pt&&Math.abs(pt.z+2.33)<.589)selectMap=mapX.findIndex(x=>Math.abs(pt.x-x)<.505)
   }
   const object={hall:rack,rack:drawer,cover,open:plates,chips:tray}[m];
-  if(object&&!hit&&!state.exploded)hit=ray.intersectObject(object,true).length>0
+  if(chipStep){
+   chipPick=tourChipAt(ray);hit=chipPick==='gpu'
+  }else if(object&&!hit&&!state.exploded)hit=ray.intersectObject(object,true).length>0
  }
  const drive=(!state.exploded&&(
   m==='open'&&!state.rebuild&&(isHot||near||hit)||
   m==='chips'&&(state.rebuild||state.handsOn&&!state.free)&&(isHot||near)||
   m==='gpuMap'&&macroView&&selectMap===marked));
- pointer={bay,psuChoice,drive,memoryHit,reverse:m==='chips'||m==='gpuMap'&&!showPlate,selectMap,shelfHit,netHit,localPath,x:e.clientX,y:e.clientY,id:e.pointerId,hot:isHot,start:{...angle},drag:drive||(isHot||near||hit&&m==='rack')&&['rack','cover','open'].includes(m)&&!state.rebuild,hit:isHot||near||hit,dist:0}
+ pointer={bay,psuChoice,drive,chipPick,memoryHit,reverse:m==='chips'||m==='gpuMap'&&!showPlate,selectMap,shelfHit,netHit,localPath,x:e.clientX,y:e.clientY,id:e.pointerId,hot:isHot,start:{...angle},drag:drive||(isHot||near||hit&&m==='rack')&&['rack','cover','open'].includes(m)&&!state.rebuild,hit:isHot||(!chipStep&&near)||hit,dist:0}
 }
 function onMove(e){
  const p=pointer;if(!p||!held.has(e.pointerId))return;
@@ -11546,6 +11576,7 @@ function onUp(e){
  if(tap&&p.psuChoice>=0)psuScenario(p.psuChoice);else if(tap&&p.drive&&overview){if(p.memoryHit)selectMemory();else mapLayer(!showPlate)}else if(tap&&p.selectMap>=0){marked=p.selectMap;overviewUI()}else if(tap&&p.shelfHit)beginPower(2);
  else if(tap&&p.localPath)startFabric(p.localPath);
  else if(tap&&p.netHit>=0)startFabric('network',0,p.netHit);
+ else if(tap&&p.chipPick&&p.chipPick!=='gpu')pointOutGPU(p.chipPick);
  else if(commit)advance();dragStart=0;drawSoon()
 }
 for(const el of [hot,canvas]){
@@ -11821,6 +11852,7 @@ function startSignal(btn){
 }
 function updateSignalTrip(){
  const root=document.body;
+ if(mode()!=='chips'||state.reply||state.rebuild||state.free||state.route>=0||layoutView||overview||state.part!==0||!touringMessage)chipCue=null;
  if(root.dataset.poster||!state.sent)touringMessage=false;
  if(!touringMessage||state.route>=0||layoutView||state.free||overview||!root.dataset.quiet||state.part!==0){
   delete root.dataset.trip;return
@@ -11849,6 +11881,15 @@ function updateSignalTrip(){
  const eye=byId('eyebrow');
  eye.innerHTML='<span class="trip-progress" aria-hidden="true">'+Array.from({length:total},(_,i)=>'<i'+(i<n?' class="lit"':'')+'></i>').join('')+'</span><span>0'+n+' / 0'+total+'　'+names+'</span>';
  write('topic',text[0],text[1]);write('description',text[2],text[3]);write('advance-text',text[4],text[5]);
+ if(key==='chips'&&chipCue){
+  if(chipCue.which==='cpu'){
+   write('topic','這顆是 Grace CPU','That’s the Grace CPU');
+   write('description','網路送來問題，CPU 分派工作，GPU 算出接下來哪些字最可能出現。點橘框裡的 GPU 看回覆。','The network delivers your message. The CPU directs the work. GPUs score possible next words. Tap the GPU in orange.')
+  }else{
+   write('topic','找找橘框裡的 GPU','Find the GPU in orange');
+   write('description','你點到的是托盤上的其他零件。點橘框裡的晶片，看看 GPU 如何幫 AI 回答。','You tapped another part of the tray. Tap the chip in orange to see how a GPU helps AI answer.')
+  }
+ }
  if(text[6]&&!packing){write('hotspot',text[6],text[7]);byId('hotspot').ariaLabel=say(text[4],text[5])}
  const action=byId('advance'),arrow=action.querySelector('.arrow');if(arrow)arrow.textContent=reply||key==='fit-rack'?'✓':'→';
  byId('back').hidden=false;
@@ -11858,6 +11899,7 @@ function updateSignalTrip(){
  else if(key==='cover')write('back','推回機櫃','Slide the tray back in');
  else write('back',step===1?'回到首頁':'上一步',step===1?'Back to home':'Previous step');
  if(reply)write('evidence','開發預覽 · 兩段回覆均已預寫，不會送出訊息。','Development preview · Both replies are scripted. Nothing is sent online.');
+ else if(key==='chips'&&chipCue)write('evidence','晶片用電運算，冷板貼著晶片帶走熱。拆開只為觀察。','Electricity powers the chips. Cold plates must stay in contact to remove heat. Cutaway view only.');
  else if(m==='open'||m==='chips')write('evidence','拆開只為看內部。運算時冷板要貼合晶片並持續散熱。','Cutaway view only. During operation the plates stay in contact with the chips to remove heat.');
  else write('evidence','開發預覽 · 橘光代表請求，配線為示意。','Development preview · Orange traces the request. Wiring is illustrative.');
  const msg=byId('message');if(!reply)msg.hidden=true;
