@@ -1170,14 +1170,26 @@ const rooms=scenes.map(([id,zh,eng],i)=>{
 });
 
 let active=-1,choice=0,roomTime=0,playRoom=!reduced,oldCamera;
+let callCloseZoom=1;
 function restoreRoom(){
+ callCloseZoom=1;
  roomTime=0;model.reset();
  if(active!==-1){model.pitch=model.yaw=0;select(0)}
 }
 function select(i){
+ // Full length frames the whole caller. Preserve the close-up for the return trip.
+ if(active===4){
+  if(i===2){
+   if(choice!==2)callCloseZoom=model.zoom;
+   model.zoom=1;
+  }else if(choice===2)model.zoom=callCloseZoom;
+ }
  choice=i;roomCaption();const r=rooms[active];r.set(i);
  // Selecting the lamp while paused shows the complete gesture with no autoplay.
- roomTime=(active===2&&i===1&&!playRoom)?1.74:0;model.dirty=true;
+ // A call keeps the same gesture across laptop, phone and full-body views.
+ // restoreRoom still resets the clock on entry or explicit reset.
+ if(active!==4)roomTime=(active===2&&i===1&&!playRoom)?1.74:0;
+ model.dirty=true;
  $$('#roomActions button').forEach((el,j)=>setActive(el,j===choice))
 }
 const sceneNotes={
@@ -1432,9 +1444,24 @@ function renderLocation(i,aspect,time,dt,detail){
  const span=[1.56,.57,.44,.88,.66,1.02,1][i];
  // Keep the illuminated hand in frame as the viewer turns the bust in portrait mode.
  const profileFit=i===4&&preset!==2?1-( .048+.27*(1-Math.exp(-11*Math.sin(model.yaw)**2)))*clamp((1.05-aspect)/.39,0,1):1;
- const scale=Math.min(1,viewWidth*.89/span)*(i===4&&preset===1?.77:1)*profileFit;
+ let scale=Math.min(1,viewWidth*.89/span)*(i===4&&preset===1?.77:1)*profileFit;
  const mag=Math.min(1.65,model.zoom),reframe=clamp((mag-1)*1.4,0,1);
- const dy=up*scale+(i===4&&preset===2?.043:0);
+ // Keep the held gesture inside the new frame. Reserve the sweep, not just
+ // the current fingertip, so a moving hand cannot make the caller pulse in size.
+ const sidePad=i===4&&preset===1?clamp(.055*(1.4-viewWidth),0,.055):0;
+ if(i===4&&preset!==2){
+  const crop=Math.max(0,(ratio-viewWidth)*.49);
+  const offset=a-clamp(a,-crop,crop)+sidePad;
+  const c=Math.cos(model.yaw),s=Math.sin(model.yaw),edge=viewWidth*.48;
+  // Local bounds of Lucy's raised hand around the bust pivot, before zoom.
+  for(const x of [-.291,-.13])for(const z of [.255,.62]){
+   const dx=x*c+z*s,dz=z*c-x*s,depth=edge*dz/lensDistance;
+   if(dx+depth>0)scale=Math.min(scale,(edge-offset)/(dx+depth));
+   if(depth>dx)scale=Math.min(scale,(edge+offset)/(depth-dx))
+  }
+ }
+ // Keep the soles over the laptop while leaving room above a raised hand.
+ const dy=up*scale;
  const vertical=.5-hy;
  anchor.position.set(a,vertical,.012);
  turn.position.set(a,vertical+dy,0);
@@ -1458,7 +1485,7 @@ function renderLocation(i,aspect,time,dt,detail){
  // In portrait views, show more of the tabletop instead of the ceiling.
  const deskOffset=i>=5?Math.min(0,(aspect-1.14)*.25):0;
  const lookY=(vertical+dy)*reframe+deskOffset*(1-reframe);
- if(i===4&&preset===1&&viewWidth<1.4)turn.position.x+=Math.min(.055,.055*(1.4-viewWidth));
+ turn.position.x+=sidePad;
  viewCamera.position.set(pan,tilt,lensDistance);
  viewCamera.lookAt(follow,lookY,0);
  viewCamera.zoom=1/viewHeight;
@@ -2316,7 +2343,7 @@ function createPortrait(where,bust,height,roomID){
     const {d,origin,shoulder,elbow,hand,fingers,wristAlign}=arm;
     const from=entry?.arms[d<0?0:1];
     let wave=d<0?hello:0,ind=d<0?reach:0;
-    const lead=bust&&d<0?pulse(p,.20,1.24,3.46,4.75):0;
+    const lead=call&&d<0?pulse(p,.20,1.24,3.46,4.75):0;
     const bend=.052+.016*Math.sin(t*1.64+d)+wave*.353+ind*.55+.491*lead;
     shoulder.rotation.set(-bend,.043*d,d*(.023+.014*breath+.291*wave+.413*ind+.064*lead),'ZXY');
     if(from)shoulder.quaternion.slerp(from.shoulder,1-ss(elapsed,.015,.84));
