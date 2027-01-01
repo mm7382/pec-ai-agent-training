@@ -1175,7 +1175,9 @@ function restoreRoom(){
  if(active!==-1){model.pitch=model.yaw=0;select(0)}
 }
 function select(i){
- choice=i;roomCaption();const r=rooms[active];r.set(i);roomTime=0;model.dirty=true;
+ choice=i;roomCaption();const r=rooms[active];r.set(i);
+ // Selecting the lamp while paused shows the complete gesture with no autoplay.
+ roomTime=(active===2&&i===1&&!playRoom)?1.74:0;model.dirty=true;
  $$('#roomActions button').forEach((el,j)=>setActive(el,j===choice))
 }
 const sceneNotes={
@@ -1440,7 +1442,15 @@ function renderLocation(i,aspect,time,dt,detail){
  turn.rotation.order='YXZ';
  turn.rotation.set((i===0?.26:0)+model.pitch,model.yaw,0);
  const u=mat.uniforms;
- if(i===2){u.mood.value.set(...[[.88,.9,.96],[1.3,1.13,.92],[.28,.46,.7]][preset]);u.lit.value=preset===1?1:0}
+ if(i===2){
+  if(preset===1&&r.lightCue){
+   const cue=r.lightCue,timeMix=cue.mix;
+   u.mood.value.copy(cue.colour).lerp(cue.target,timeMix);
+   u.lit.value=cue.initial+(1-cue.initial)*timeMix
+  }else{
+   u.mood.value.set(...[[.88,.9,.96],[1.3,1.13,.92],[.28,.46,.7]][preset]);u.lit.value=preset===1?1:0
+  }
+ }
  const left=Math.max(0,(ratio-viewWidth)*.49);
  const follow=clamp(a,-left,left);
  const pan=follow+clamp(model.yaw*.041,-.042,.042);
@@ -2270,51 +2280,105 @@ function createPortrait(where,bust,height,roomID){
  const unitX=v3(1,0,0),unitY=v3(0,1,0),unitZ=v3(0,0,1);
  const q=(axis,a)=>new T.Quaternion().setFromAxisAngle(axis,a);
  const qi=new T.Matrix4();
- return function tick(t,mode){
+ // Remember the pose visible on the exact frame of the user's selection.
+ let lastGesture=null;
+ function tick(t,mode){
    const call=roomID===4,lights=!call&&mode===1,night=!call&&mode===2;
+   const elapsed=t,entry=lights?lastGesture:null;
+   const cue=entry?.cue;
+   if(entry){
+    t+=entry.time;
+    cue.mix=ss(elapsed,1.01,1.54)
+   }
    let p=t%10.7;
    let hello=pulse(p,.38,1.74,3.11,4.6)*(lights||night?0:1);
-   let look=lights?pulse(p,.21,1.29,3.15,4.22):night?.7:pulse(p,4.42,5.67,6.12,7.62);
+   let look=lights?pulse(elapsed,.04,.79,2.32,3.59):night?.7:pulse(p,4.42,5.67,6.12,7.62);
    let nod=pulse(p,.15,.65,.72,1.42)-.68*pulse(p,1.01,1.55,1.72,2.44)+.67*pulse(p,6.46,6.95,7.07,7.79);
-   let reach=lights?pulse(p,.46,1.56,2.95,4.31):0;
+   let reach=lights?pulse(elapsed,.09,.94,2.32,3.68):0;
    let shift=.5+.5*Math.sin(t*.86-1.38),breath=Math.sin(t*1.56-.31);
    let softBlink=pulse(p,1.04,1.128,1.158,1.29)+pulse(p,4.33,4.412,4.444,4.57)+pulse(p,7.7,7.8,7.828,7.96)+pulse(p,8.12,8.19,8.218,8.37)*.82;
-   common.time.value=t;common.lightLevel.value=lights?1:night?.05:call?.76:.66;
+   common.time.value=t;common.lightLevel.value=entry?entry.level+(1-entry.level)*cue.mix:lights?1:night?.05:call?.76:.66;
    common.emote.value=.18+.73*pulse(p,.3,1.4,2.99,4.57)+.32*pulse(p,6.3,7.24,8.14,9.57);
    common.blink.value=softBlink;
-   common.gaze.value=clamp(-3.4*(lights?pulse(p,.03,.25,2.89,3.52):pulse(p,4.13,4.4,5.92,6.42))+look*2.32+.62*Math.sin(t*2.72),-3.4,2.8);
+   common.gaze.value=clamp(-3.4*(lights?pulse(elapsed,0,.30,2.27,3.04):pulse(p,4.13,4.4,5.92,6.42))+look*2.32+.62*Math.sin(t*2.72),-3.4,2.8);
    where.rotation.y=0;
    spine.rotation.set(.012+.008*breath,(call?-.04:-.095)+.076*shift-.155*look+.075*hello,-.046+.029*shift+.024*hello,'YXZ');
    spine.position.y=-1170+3.15*breath;
    neck.rotation.set(.027+.087*nod+.015*breath+(night?.102:0),.065-.071*shift-.39*look+.037*Math.sin(t*1.86),-.083-.063*shift+.073*hello+.06*look,'YXZ');
-   for(const {d,origin,shoulder,elbow,hand,fingers,wristAlign} of arms){
+   if(entry){
+    const settle=ss(elapsed,0,.72),leadEye=ss(elapsed,0,.24);
+    spine.quaternion.slerp(entry.spine,1-settle);
+    neck.quaternion.slerp(entry.head,1-ss(elapsed,0,.53));
+    common.gaze.value+=(entry.gaze-common.gaze.value)*(1-leadEye);
+    common.emote.value+=(entry.smile-common.emote.value)*(1-settle)
+   }
+   for(const arm of arms){
+    const {d,origin,shoulder,elbow,hand,fingers,wristAlign}=arm;
+    const from=entry?.arms[d<0?0:1];
     let wave=d<0?hello:0,ind=d<0?reach:0;
     const lead=bust&&d<0?pulse(p,.20,1.24,3.46,4.75):0;
     const bend=.052+.016*Math.sin(t*1.64+d)+wave*.353+ind*.55+.491*lead;
     shoulder.rotation.set(-bend,.043*d,d*(.023+.014*breath+.291*wave+.413*ind+.064*lead),'ZXY');
+    if(from)shoulder.quaternion.slerp(from.shoulder,1-ss(elapsed,.015,.84));
     elbow.position.copy(origin).sub(shoulder.position).applyQuaternion(shoulder.quaternion).add(shoulder.position);
     const phase=p-1.49;
-    const sweep=(Math.sin(phase*5.85)+.106*Math.sin(phase*10.16-.13))*pulse(p,1.44,1.89,2.78,3.19);
-    const follow=Math.sin(phase*5.85-.54)*pulse(p,1.5,1.97,2.88,3.3);
+    const sweep=lights?0:(Math.sin(phase*5.85)+.106*Math.sin(phase*10.16-.13))*pulse(p,1.44,1.89,2.78,3.19);
+    const follow=lights?0:Math.sin(phase*5.85-.54)*pulse(p,1.5,1.97,2.88,3.3);
     const pitch=2.962+.039*Math.sin(t*1.17+d)-2.66*wave-.94*ind+.044*lead*wave;
     const out=d*(.02+.025*shift+.13*wave+.99*ind);
     elbow.quaternion.copy(q(unitZ,out*-1*Math.cos(pitch))).multiply(q(unitX,pitch)).multiply(q(unitY,-d*(1.46-.96*wave-.78*ind)));
+    // The shoulder moves first, then the elbow opens, then the palm rolls up.
+    // Blend in joint space so the forearm never detaches or changes length.
+    if(from){
+     if(d<0&&elapsed<3.62){
+      const end=elbow.quaternion.clone();
+      const towards=q(unitZ,1.78).multiply(q(unitX,.685)).multiply(q(unitY,1.08));
+      elbow.quaternion.copy(from.elbow).slerp(towards,ss(elapsed,.08,1.02)).slerp(end,ss(elapsed,2.28,3.62))
+     }else elbow.quaternion.slerp(from.elbow,1-ss(elapsed,.01,.64))
+    }
     hand.position.set(0,427,0).applyQuaternion(elbow.quaternion).add(elbow.position);
     hand.quaternion.copy(q(unitZ,.08*d+.148*sweep+.065*follow+.1*wave-.65*d*ind)).multiply(q(unitX,pitch-.133*wave+.06*Math.sin(1.94*t))).multiply(q(unitY,-d*(1.61-1.44*wave-.62*ind)+.157*sweep));
+    if(from){
+     if(d<0&&elapsed<3.56){
+      const end=hand.quaternion.clone();
+      const openPalm=q(unitZ,1.51+.045*Math.sin(elapsed*3)).multiply(q(unitX,.53)).multiply(q(unitY,1.21));
+      hand.quaternion.copy(from.hand).slerp(openPalm,ss(elapsed,.13,1.115)).slerp(end,ss(elapsed,2.20,3.56))
+     }else hand.quaternion.slerp(from.hand,1-ss(elapsed,.01,.64))
+    }
     wristAlign.setFromMatrix4(qi.makeRotationFromQuaternion(elbow.quaternion.clone().invert().multiply(hand.quaternion)));
-    fingers.pose(.035+.024*Math.sin(t*1.88+d)+(.666+.046*Math.sin(t*4.5)+.061*follow)*wave+.55*ind,t);
+    const neutral=.035+.024*Math.sin(t*1.88+d)+(.666+.046*Math.sin(t*4.5)+.061*follow)*wave;
+    let opened=neutral+.55*ind;
+    if(from){
+      opened=d<0?neutral+(.715+.019*Math.sin(t*3.2))*pulse(elapsed,.33,1.14,2.10,3.21):neutral;
+      opened+=(from.open-opened)*(1-ss(elapsed,.02,d<0?.91:.60))
+    }
+    arm.open=opened;fingers.pose(opened,t);
    }
    if(bust){const compact=1-ss(model.w/model.h,.68,1.13);rig.scale.setScalar(unit*(1-.098*compact));rig.position.y=height*(1-.052*compact)}
    rig.updateWorldMatrix(true,true);qi.copy(rig.matrixWorld).invert();
    for(const [o,m] of skeleton)m.multiplyMatrices(qi,o.matrixWorld);
  }
+ if(roomID===2)tick.beginLight=cue=>{
+   lastGesture={time:common.time.value,level:common.lightLevel.value,smile:common.emote.value,gaze:common.gaze.value,cue,
+    spine:spine.quaternion.clone(),head:neck.quaternion.clone(),
+    arms:arms.map(a=>({shoulder:a.shoulder.quaternion.clone(),elbow:a.elbow.quaternion.clone(),hand:a.hand.quaternion.clone(),open:a.open??.04}))}
+ };
+ return tick
 }
 const lounge=rooms[2],call=rooms[4];
 let pose=0,source=0;
 const atHome=createPortrait(lounge.focus,false,2.58,2),
  upperBody=createPortrait(call.focus.children[0],true,1.44,4),
  wholeBody=createPortrait(call.focus.children[1],false,1.75,4);
-lounge.set=i=>{pose=i};lounge.tick=t=>atHome(t,pose);
+lounge.set=i=>{
+ if(i===1){
+  const u=projections[2].mat.uniforms;
+  lounge.lightCue={colour:u.mood.value.clone(),initial:u.lit.value,target:new T.Vector3(1.3,1.13,.92),mix:0};
+  atHome.beginLight(lounge.lightCue)
+ }else lounge.lightCue=null;
+ pose=i
+};
+lounge.tick=t=>atHome(t,pose);
 const switchDesk=call.set;call.set=i=>{source=i;switchDesk(i)};
 call.tick=t=>source===2?wholeBody(t,0):upperBody(t,0);
 scenes[2][1]='Lucy · 居家 AI 助理';scenes[2][2]='Lucy · Home AI';
