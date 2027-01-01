@@ -1143,9 +1143,9 @@ const model=new Stage('#model',{label:'futureTitle',yaw:0,pitch:0,range:[-.114,.
 const scenes=[
  ['car','立體導航','Navigation','跟著光箭頭，看看不同路線如何通過交流道。','Follow the arrow through an interchange.'],
  ['heart','器官檢視','Anatomy','教學改作，血管與搏動為示意，不供診斷或治療規劃。','Vessels and motion are illustrative. Educational adaptation only, not for diagnosis or treatment planning.'],
- ['home','Lucy · 居家 AI 助理','Lucy · Home AI','Lucy 是虛構 AI 角色。真人大小的助理是未來構想，非實機或真人掃描；BYU 2021 年原型成像空間約 1 cm³。','Lucy is a fictional AI character. Life-size assistance is a future concept, not a real device or human scan. BYU’s 2021 prototype had about 1 cm³ of display space.'],
+ ['home','Lucy · 居家 AI 助理','Lucy · Home AI','Lucy 是虛構角色。真人大小的投影是未來構想，並非真人掃描或實機展示。','Lucy is fictional. Life-size projection is a concept, not a human scan or hardware demo.'],
  ['class','立體教學','Classroom','觀察日、地、月的位置。天體大小、距離與時間未按比例。','Compare the Sun, Earth and Moon. Sizes, distances and time are illustrative.'],
- ['call','Lucy · 立體視訊','Lucy · Video call','虛構 Lucy 角色的未來立體通話模擬，非實機或真人掃描，不開啟相機或麥克風。','A future video-call simulation with fictional Lucy, not real hardware or a human scan. No camera or microphone is used.'],
+ ['call','Lucy · 立體視訊','Lucy · Video call','虛構角色 Lucy 的視訊模擬，非實機或真人掃描。不啟用相機或麥克風。','Fictional Lucy in a simulated call. No human scan, live device, camera or microphone.'],
  ['house','建築看屋','Home tour','從露台往裡看，找出客廳的落地窗。','Look through the terrace windows into the living room.'],
  ['service','機械維修','Maintenance','紅圈標出異常的軸承。僅供示意。','The red ring marks a faulty bearing. Concept simulation only.']
 ];
@@ -1182,8 +1182,41 @@ const sceneNotes={
  house:[null,['移開上層，從上方看客廳、餐廳和露台。','With the upper floor removed, trace the path from the living room to the terrace.'],['從沙發的位置看窗景與室內動線。','Explore the seating and circulation around the sofa.']],
  service:[null,['機件停止轉動。抬起的軸承上可以看到損傷。','The rotor has stopped. Look for damage on the raised bearing.'],['換上新軸承後，觀察轉動是否平順。僅供示意。','Watch the rotor run with a new bearing. Illustrative only.']]
 };
+// The room and the camera stay put while an enlarged, synthetic trace replaces Lucy.
+const isLucyRoom=()=>active===2||active===4;
+let particleView=null,studyRig=null;
+function endParticleView(){
+ if(!particleView)return;
+ const saved=particleView;particleView=null;
+ model.yaw=saved.yaw;model.pitch=saved.pitch;model.zoom=saved.zoom;
+ playRoom=saved.play;
+ if(studyRig){studyRig.root.visible=false;studyRig.labels.remove()}
+ model.dirty=true;
+}
+function swapParticleView(){
+ if(!isLucyRoom())return;
+ if(particleView)endParticleView();
+ else particleView={yaw:model.yaw,pitch:model.pitch,zoom:model.zoom,play:playRoom,elapsed:0};
+ roomLabels();model.measure();model.draw(0);model.dirty=true;
+ $('#caption .volumeSwitch')?.focus({preventScroll:true})
+}
 function roomCaption(){
  const [key,,,zh,en]=scenes[active],caption=$('#caption');
+ caption.classList.toggle('hasStudy',isLucyRoom());
+ if(isLucyRoom()){
+  const hint=document.createElement('span'),link=document.createElement('a');
+  hint.className='studyText';link.className='volumeSwitch';link.href=particleView?'#room':'#byu-particle';
+  link.setAttribute('aria-controls','room');link.setAttribute('aria-expanded',String(!!particleView));
+  link.onclick=e=>{e.preventDefault();swapParticleView()};
+  if(particleView){
+   say(hint,'同速下，路徑加倍，更新率減半。真人投影亮度未驗證。','At equal speed, twice the path halves the redraw rate. Life-size brightness is unknown.');
+   say(link,'← 回到 Lucy','← Back to Lucy');
+  }else{
+   say(hint,zh,en);
+   say(link,'看 BYU 的 1 cm³ 實驗 →','See BYU’s 1 cm³ experiment →')
+  }
+  caption.replaceChildren(hint,link);return
+ }
  say(caption,...(sceneNotes[key]?.[choice]||[zh,en]));
  if(key!=='heart')return;
  for(const [title,url] of [['Browne & Schlehlein · HRA Heart, Male v1.3 (2024)','https://apps.humanatlas.io/kg-explorer/ref-organ/heart-male/v1.3'],['DOI 10.48539/HBM564.WKNG.249','https://doi.org/10.48539/HBM564.WKNG.249'],['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/']]){
@@ -1197,11 +1230,26 @@ function roomLabels(){
  setActive($('#roomPause'),playRoom);say($('#roomPause'),...playRoom?['暫停','Pause']:['播放','Play']);
  if(active===-1)return;
  const r=rooms[active],row=scenes[active];
- say($('#roomTitle'),row[1],row[2]);roomCaption();
+ const badge=$('#visit .sub span');
+ if(particleView){
+  say(badge,'原理模擬 · 放大慢放','Model · Enlarged & slowed');
+  say($('#roomTitle'),'微粒畫蝶，放大有多難？','Can the dot keep up?')
+ }else{
+  say(badge,'未來構想・模擬','Future concept · Simulation');
+  say($('#roomTitle'),row[1],row[2])
+ }
+ roomCaption();
  let bar=$('#roomActions');bar.replaceChildren();
+ if(particleView){
+  let paper=document.createElement('a');paper.className='studyRef';
+  paper.href='https://www.nature.com/articles/s41598-021-86495-6';paper.target='_blank';paper.rel='noreferrer';
+  say(paper,'BYU 2021 · 成像區約 1 cm³ · 視差示範 12 幅／秒 ↗','BYU 2021 · Volume ≈ 1 cm³ · Parallax: 12 fps ↗');
+  bar.append(paper);return
+ }
  r.actions.forEach(([zh,eng],i)=>{let el=document.createElement('button');say(el,zh,eng);setActive(el,i===choice);el.onclick=()=>select(i);bar.append(el)})
 }
 function enter(i){
+ endParticleView();
  if(active===-1){oldCamera=[model.yaw,model.pitch,model.zoom];
   visit.showModal();$('#room').append(model.host);model.canvas.setAttribute('aria-labelledby','roomTitle');model.measure()
  }
@@ -1210,6 +1258,7 @@ function enter(i){
  playRoom=!reduced;restoreRoom();roomLabels();model.dirty=true;model.measure();model.draw(0);
 }
 function leave(){
+ endParticleView();
  if(active===-1)return;
  projections.forEach(({gallery})=>gallery.visible=false);rooms.forEach(r=>{r.set(0);r.tick(0,0)});
  active=-1;model.opt.yawLimit=.58;model.opt.range=[-.114,.48];$('.world').prepend(model.host);model.canvas.setAttribute('aria-labelledby','futureTitle');model.measure();
@@ -1220,9 +1269,10 @@ visit.addEventListener('close',leave);
 $('#next').onclick=()=>enter((active+1)%rooms.length);
 $('#roomPause').onclick=()=>{playRoom=!playRoom;setActive($('#roomPause'),playRoom);say($('#roomPause'),...playRoom?['暫停','Pause']:['播放','Play']);model.dirty=true};
 $('#enlarge').onclick=()=>model.magnify(1.27);$('#shrink').onclick=()=>model.magnify(1/1.27);
-$('#roomReset').onclick=()=>{restoreRoom();roomLabels()};
+$('#roomReset').onclick=()=>{endParticleView();restoreRoom();roomLabels()};
 $('#modelHome').onclick=()=>model.reset();
 model.tap=(ray,x,y)=>{
+ if(particleView){$('#roomPause').click();return}
  if(active!==-1){
   const r=rooms[active];
   if(nearest(ray,[r.focus])!==-1)select((choice+1)%r.actions.length);
@@ -1289,6 +1339,84 @@ const projections=rooms.map((r,i)=>{
  return {gallery,turn,pivot,ratio,mat,anchor,limits:i===0?mapSupport(r.focus,vec(...r.target)):null}
 });
 const viewCamera=model.cam;
+// Original 3D drawing. The line is a record of positions, not simultaneous particles.
+// The corner marks suggest volume, without treating a room or desk as a calibrated ruler.
+function makeStudy(){
+ const root=group(model.scene),labels=document.createElement('div');
+ root.name='byu-particle';labels.className='pathStudy';
+ const note=document.createElement('div');note.className='traceNote';labels.append(note);
+ const frame=solid(root,new T.PlaneGeometry(16,12),new T.MeshBasicMaterial({transparent:true,color:0x070b13,opacity:.54,depthWrite:false,depthTest:false}),0,0,-.72);
+ frame.renderOrder=-4;
+ const wing=[[0,.05,.02],[.16,.24,.07],[.40,.29,.20],[.38,.16,.17],[.25,.021,.065],
+  [.19,-.015,.01],[.285,-.094,-.04],[.22,-.246,-.106],[.10,-.20,-.044],[0,-.04,0]];
+ const curve=new T.CatmullRomCurve3([...wing,...wing.slice(1,-1).reverse().map(([x,y,z])=>[-x,y,z])].map(a=>vec(...a)),true);
+ const N=384,coords=curve.getSpacedPoints(N),tints=[];
+ // Both examples use the same arc-length samples. Only relative distance matters.
+ // The untraced guide is neutral; colour records a visit, not an optical intensity.
+ for(let v of coords){
+  const hue=v.x<0?.05+v.y*.141:.556-v.y*.146;
+  tints.push(new T.Color().setHSL(hue,.98,.57))
+ }
+ function example(factor){
+  const drawing=group(root),label=document.createElement('div'),detail=document.createElement('strong');
+  label.className='traceLabel';const name=document.createTextNode('');
+  label.append(name,detail);labels.append(label);
+  const tube=new T.TubeGeometry(curve,N,.0052/factor,6,true);
+  const attr=new T.BufferAttribute(new Float32Array((N+1)*21),3);tube.setAttribute('color',attr);
+  const trail=new T.Mesh(tube,new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.98,depthWrite:false}));drawing.add(trail);
+  const dust=solid(drawing,new T.SphereGeometry(.022/factor,24,16),lightMat(0xfff4db),0,0,0);
+  const halo=glow(drawing,0,0,0,.23/factor,0xffaf58),core=glow(drawing,0,0,0,.11/factor,0xfff7d5);
+  halo.material.opacity=.88;core.material.opacity=.92;
+  const neutral=new T.Color(0x83888e),dot=new T.Color(0xfff8df);
+  let previous=-1,oldLabel='';
+  function draw(portion,x,y,ly,scale,aspect,height){
+   const f=portion/factor,along=f*N;
+   const n=Math.min(N-1,Math.floor(along));
+   drawing.position.set((x-.5)*aspect*height,(.5-y)*height,0);
+   drawing.scale.setScalar(scale*height*factor);
+   drawing.rotation.set(-.14+model.pitch-particleView.pitch,.23+model.yaw-particleView.yaw,-.06,'YXZ');
+   dust.position.lerpVectors(coords[n],coords[n+1],along-n);
+   core.position.copy(dust.position);halo.position.copy(dust.position);
+   halo.material.color.copy(tints[n]);dust.material.color.copy(tints[n]).lerp(dot,.88);
+   if(previous!==n){
+    for(let j=0;j<=N;j++){
+     const done=j<=along,c=done?tints[j]:neutral;
+     const k=done?.72+.28*Math.exp(-13*(along-j)/N):.41;
+     for(let u=0;u<=6;u++)attr.setXYZ(j*7+u,c.r*k,c.g*k,c.b*k)
+    }
+    attr.needsUpdate=true;previous=n
+   }
+   label.style.left=(x*100)+'%';label.style.top=(ly*100)+'%';
+   const done=portion>=1;
+   const text=factor===1?tr('小蝶','Small'):tr('蝶寬 2 倍','Twice as wide');
+   const tail=done?(factor===1?tr('  ·  一圈','  ·  One lap'):tr('  ·  半圈','  ·  Half a lap')):'';
+   if(oldLabel!==text+tail){name.textContent=text;detail.textContent=tail;oldLabel=text+tail}
+  }
+  return {drawing,dust,draw}
+ }
+ const first=example(1),second=example(2);
+ function show(aspect,height){
+  root.visible=true;root.position.set(0,0,-lensDistance).applyMatrix4(viewCamera.matrixWorld);
+  root.quaternion.copy(viewCamera.quaternion);
+  if(!labels.isConnected)$('#room').append(labels);
+  const message=playRoom?tr('微粒散射彩光  ·  同速、同時間','Scattered light  ·  Same speed and time'):tr('若每圈光量相同，大蝶每公分平均分到一半','Equal light per lap? Half as much per cm.');
+  if(note.textContent!==message)note.textContent=message;
+  const portrait=aspect<1.18;
+  const zoom=clamp(model.zoom/particleView.zoom,.65,1.25);
+  const unit=(portrait?Math.min(.236,aspect*.346):Math.min(.334,aspect*.18))*zoom;
+  const dx=Math.min(.217,.47/aspect);
+  // Hold at the end so the two positions can be compared without stopping the animation.
+  const portion=(reduced&&!playRoom&&particleView.elapsed===0)?1:Math.min(1,particleView.elapsed%5.1/2.72);
+  if(portrait){
+   first.draw(portion,.5,.222,.365,unit,aspect,height);
+   second.draw(portion,.5,.644,.896,unit,aspect,height)
+  }else{
+   first.draw(portion,.5-dx,.464,.856,unit,aspect,height);
+   second.draw(portion,.5+dx,.464,.856,unit,aspect,height)
+  }
+ }
+ return {root,show,labels,first,second}
+}
 function renderLocation(i,aspect,time,dt,detail){
  const r=rooms[i],{gallery,turn,pivot,ratio,mat,anchor}=projections[i];
  const [ax,ay,up,size]=places[i],preset=detail?choice:0;
@@ -1326,15 +1454,24 @@ function renderLocation(i,aspect,time,dt,detail){
  viewCamera.zoom=1/viewHeight;
  viewCamera.clearViewOffset();viewCamera.aspect=aspect;viewCamera.updateProjectionMatrix();viewCamera.updateMatrixWorld();
  if(i===0)seatMap(projections[i],viewCamera);
- gallery.visible=true;model.renderer.render(model.scene,viewCamera);gallery.visible=false
+ const inspecting=detail&&particleView&&isLucyRoom();
+ if(inspecting){
+  if(!studyRig)studyRig=makeStudy();
+  turn.visible=false;anchor.visible=false;
+  studyRig.show(aspect,viewHeight)
+ }
+ gallery.visible=true;model.renderer.render(model.scene,viewCamera);gallery.visible=false;
+ if(inspecting){studyRig.root.visible=false;turn.visible=true;anchor.visible=true}
 }
+// A stale gallery intersection event must not freeze the canvas after reparenting.
+model.opt.inRoom=()=>active>=0&&visit.open;
 model.live=()=>active>=0?playRoom:!reduced;
 model.draw=dt=>{
  if(!window.studioReady)return true;
  const {w,h,renderer}=model;
  renderer.setScissorTest(false);renderer.setViewport(0,0,w,h);renderer.clear();
  if(active!==-1){
-  if(playRoom)roomTime+=dt;
+  if(playRoom){if(particleView)particleView.elapsed+=dt;else roomTime+=dt}
   renderLocation(active,w/h,roomTime,dt,true);
   // Unlock ray picking for the active display only.
   projections[active].gallery.visible=true;

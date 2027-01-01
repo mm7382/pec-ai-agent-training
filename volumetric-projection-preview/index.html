@@ -343,7 +343,7 @@ body:has(#optics[open]){overflow:hidden}
 <main>
 <section class="stage hero">
 <div id="display" class="live"></div>
-<div class="copy"><div class="kick" data-en="3D Projection Studio · Development preview">3D 立體投影設計室 · 開發預覽</div><h1 id="headline" data-en="Freeze time">把時間停住</h1><p id="question"></p></div>
+<div class="copy"><div class="kick" data-en="3D Projection Studio · Research preview">3D 立體投影設計室 · 研究預覽</div><h1 id="headline" data-en="Freeze time">把時間停住</h1><p id="question"></p></div>
 <div class="action"><button id="pause"><span class="orb"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg></span><span></span></button><button id="explode" class="pill"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Z M2 12l10 5 10-5 M2 17l10 5 10-5"/></svg><span data-en="Take apart">拆解裝置</span></button></div>
 <div class="note"><i class="dot"></i><span id="scale"></span></div>
 <button class="reset" id="heroHome" aria-label="Reset"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg> <span data-en="Reset">復原</span></button>
@@ -518,7 +518,7 @@ class Stage{
   a.updateProjectionMatrix();a.updateMatrixWorld();
  }
  render(dt){
-  if(!this.visible||!this.draw||!this.w||this.host.offsetHeight===0)return;
+  if((!this.visible&&!this.opt.inRoom?.())||!this.draw||!this.w||this.host.offsetHeight===0)return;
   if(!this.dirty&&!this.live?.())return;
   this.dirty=false;this.clock+=dt;
   if(this.draw(dt)===true)return;
@@ -798,12 +798,12 @@ function refreshHero(){
  $('#inspector').hidden=!split;
  const heading=$('#headline'),question=$('#question'),scale=$('#scale'),topic=$('.hero .copy .kick');
  if(instant){
-  say(topic,'開發預覽 · BYU 2021 原理模擬','Development preview · BYU 2021 simulation');
+  say(topic,'研究預覽 · BYU 2021 原理模擬','Research preview · BYU 2021 simulation');
   say(heading,'一顆微粒','One particle');
   say(question,'微粒散射彩光，移動成蝶。','Scattered light traces the wings.');
   say(scale,'成像區約 1 cm³ · 真人大小仍是構想','Display volume ≈ 1 cm³ · Life-size is a concept')
  }else{
-  say(topic,'開發預覽 · 3D 立體投影','Development preview · 3D projection');
+  say(topic,'研究預覽 · 3D 立體投影','Research preview · 3D projection');
   say(heading,'把時間停住','Freeze time');
   say(question,'一個光點，怎麼畫出一整隻蝴蝶？','Can one point draw a butterfly?');
   say(scale,'原理模擬 ・ 放大示意','Principle simulation · Enlarged view')
@@ -1177,7 +1177,7 @@ function notes(){
 research.forEach((r,i)=>{const btn=document.createElement('button');btn.onclick=()=>{article=article===i?-1:i;notes();if(article>=0)$('#research').scrollIntoView({block:article===0?'start':'nearest'})};$('.eng').append(btn)});
 function preview(lesson){
  let el=$('#preview');say(el.querySelector('h2'),...lesson?['帶走這堂課','Save this lesson']:['實驗室電子報','Lab newsletter']);
- say(el.querySelector('p'),...lesson?['可儲存雙語實驗題和研究連結，在教室使用。開發預覽不會代你分享。','Download bilingual questions and references for class. This preview sends nothing.']:['這是開發預覽。訂閱功能尚未開放，不會收集電子郵件。','Development preview. Subscriptions are closed. No email address is collected.']);
+ say(el.querySelector('p'),...lesson?['可儲存雙語實驗題和研究連結，在教室使用。研究預覽不會代你分享。','Download bilingual questions and references for class. This preview sends nothing.']:['這是研究預覽。訂閱功能尚未開放，不會收集電子郵件。','Research preview. Subscriptions are closed. No email address is collected.']);
  $('#saveLesson').hidden=!lesson;el.showModal()
 }
 $('#share').onclick=()=>preview(true);$('#mail').onclick=()=>preview(false);$('#dismiss').onclick=()=>$('#preview').close();
@@ -1222,4 +1222,41 @@ near.observe($('#future'));
 document.querySelector('nav a[href="#future"]').addEventListener('click',loadGallery);
 if(location.hash.includes('future'))loadGallery();
 
-</script></body></html>
+</script>
+<style>
+#visit #caption .volumeSwitch{color:#ffb47e;font-weight:600;text-underline-offset:.24em;position:relative;display:inline-block;line-height:1.6}
+#visit #caption .volumeSwitch::after{content:"";position:absolute;inset:-7px 0}
+#visit .studyRef{display:inline-flex;gap:.45em;align-items:center;min-height:44px;color:#f7e8d4;font-size:clamp(13px,1.24vw,18px);text-decoration:underline;text-decoration-color:#ffc29391;text-underline-offset:.3em}
+#visit .studyRef:focus-visible,#visit .volumeSwitch:focus-visible{outline:2px solid #ffb47e;outline-offset:3px}
+#visit #caption.hasStudy{line-height:1.6;text-wrap:balance}
+#visit #caption.hasStudy .studyText{margin-right:.48em}
+@media(max-width:560px){
+ #visit .studyText{display:block;margin-right:0!important}
+ #visit #caption.hasStudy{min-height:3.35em;margin:4px auto 7px}
+ #visit #caption .volumeSwitch{line-height:1.9}
+ #visit .line .sub{letter-spacing:.024em}
+}
+@media(max-width:370px){
+ #visit .line .sub{font-size:11.5px}
+ #visit #roomTitle{font-size:21px}
+ #visit #caption.hasStudy{font-size:12px}
+ #visit .studyRef{font-size:12px}
+}
+#room .pathStudy{pointer-events:none;position:absolute;inset:0;z-index:1;white-space:nowrap;
+  text-shadow:0 1px 5px #000,0 1px 14px #000a;
+  background:linear-gradient(#0608097d,transparent 19%,transparent 74%,#0608099e)}
+#room .traceNote,#room .traceLabel{position:absolute;transform:translate(-50%,-50%);line-height:1.35;letter-spacing:.02em}
+#room .traceNote{top:7%;left:50%;font-size:clamp(13px,1.25vw,18px);color:#f7e6cd}
+#room .traceLabel{font-size:clamp(14px,1.35vw,20px);color:white;font-weight:500}
+#room .traceLabel strong{font-weight:600;color:#ffbe88}
+#visit .studyRef{font-variant-numeric:tabular-nums}
+@media(max-width:560px){
+ #visit .studyRef{font-size:clamp(11.6px,3.35vw,15px)}
+ #visit #caption.hasStudy .studyText{line-height:1.38}
+}
+@media(max-height:455px) and (orientation:landscape){
+ #room .traceNote{font-size:12px;top:8%}
+ #room .traceLabel{font-size:13px}
+}
+</style>
+</body></html>
