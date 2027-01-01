@@ -8174,18 +8174,30 @@ function populateAssembly(p,base){
    box(p,s<0?darkTin:tin,x,.011+h*.37,z+s*d*.50,w*.951,h*.74,d*.119);
   }
  };
+ // Separation of the facing pairs follows the exhibit crop.
+ const rowZ=j=>-2.33+j*.062+(j>0?.029:j===0?.0145:0);
  for(const sign of [-1,1]){
   const gx=base+sign*.51;
-  // Short pairs and lower terminations flank the two opposed windows.
+  // Geekerwan, COMPUTEX GB200, frame 07. Group by visible silhouette only.
+  // Two opposing pairs per edge. Lower parts sit between them, not on top.
+  const inner=base+sign*.070;
+  for(let j=-6;j<=6;j++){
+   const v=rowZ(j);
+   const pale=[-3,-2,1,2,4,6].includes(j);
+   const high=pale||j===-5;
+   const u=inner+sign*(high?0:.006);
+   const w=high?.073:.051,d=high?.052:.049,h=high?.059:.037;
+   box(p,under,u,.004,v,w+.008,.009,d+.006);
+   box(p,high?(pale?f.chalk:f.slate):f.umber,u,.009+h*.5,v,w,h,d);
+   for(const e of [-1,1])
+    box(p,darkTin,u+e*(w*.5-.003),.011+h*.33,v,.009,h*.68,d+.001);
+   if(!high){
+    box(p,f.slate,sign*.025+base,.024,v,.039,.033,.047);
+    for(const e of [-1,1])box(p,darkTin,sign*.025+base,.027,v+e*.023,.038,.034,.006)
+   }
+  }
   for(let j=0;j<10;j++){
    const v=-2.33+(j-4.5)*.085;
-   const pair=(sign===1?[1,2,5,6,8]:[1,2,4,5,8]).includes(j);
-   const cx=gx-sign*.435;
-   bank(cx,v,.059,.069,.056,pair?f.chalk:f.umber);
-   if(pair)box(p,f.nickel,cx,.0668,v,.054,.002,.056);
-   else for(const edge of [-1,1])box(p,f.trim,cx+edge*.024,.065,v,.006,.005,.055);
-   const bridge=gx-sign*.47;
-   if(j!==3&&j!==7)for(const a of [-1,1])pad(bridge,v+a*.015,.008,.011,.017,a<0?f.chalk:f.slate,PI/2);
    bank(gx+sign*.435,v,.057,.071,.050,j===3||j===7||j===9?f.umber:f.chalk);
   }
   // Low-profile strips on the exposed board side.
@@ -8196,16 +8208,15 @@ function populateAssembly(p,base){
   for(let i=-5;i<=5;i++){
    const u=gx+i*.071;
    if(Math.abs(i)<4){
-    bank(u,-1.862,.056,.069,.059,i%3?f.chalk:f.umber);
-    bank(u,-2.799,.055,.064,.051,i%2?f.chalk:f.slate)
+    const step=gx+i*.076;
+    bank(step,-1.862,.062,.052,i===2?.031:.057,i===2?f.slate:f.chalk);
+    bank(step,-2.799,.061,.047,i%3?.051:.029,i%3?f.chalk:f.umber)
    }
-   bank(u,-1.777,.056,.044,.028,i%4?f.umber:f.slate);
-   if(Math.abs(i)!==4){
-    const body=i===-1||i===3?f.umber:f.chalk;
-    box(p,body,u,.052,-1.779,.054,.032,.044);
-    box(p,i%4?f.nickel:f.chalk,u,.069,-1.779,.049,.003,.041)
-   }
-   for(const side of [-1,1])pad(u+side*.015,-1.732,.014,.017,.012,m.ceramic);
+   // Stagger the outer line. Keep the mounting ears and the CPU edge free.
+   const low=[-5,-4,-1,2,4,5].includes(i);
+   if(Math.abs(i)<4)bank(u,-1.788,.059,.046,low?.026:.056,low?f.umber:f.nickel);
+   else for(const e of [-1,1])pad(u+e*.013,-1.776,.016,.016,.011,f.slate);
+   for(const side of [-1,1])pad(u+side*.015,-1.738,.014,.017,.012,low?f.slate:m.ceramic);
    bank(u,-2.89,.058,.061,.033,i%4?f.umber:f.slate);
    if(i%3===0)box(p,f.chalk,u,.052,-2.89,.051,.016,.051);
    for(let j=-1;j<=1;j++)pad(u+j*.019,-2.946,.012,.029,.014,j?m.cap:m.ceramic)
@@ -8215,15 +8226,12 @@ function populateAssembly(p,base){
    pad(gx+a*.396,-2.824+.022*k,.012,.035,.012,k%3?m.cap:body,PI/2)
   }
  }
- for(let j=0;j<16;j++){
-  const v=-2.33+(j-7.5)*.055;
-  const high=[2,3,6,7,10,11,15].includes(j);
-  if(high){
-   bank(base,v,.057,.038,.045,f.slate);
-   box(p,j===6||j===11?f.chalk:f.nickel,base,.057,v,.052,.006,.032)
-  }else{
-   bank(base,v,.049,.04,.024,f.umber);
-   for(const a of [-1,1])box(p,darkTin,base+a*.017,.036,v,.01,.004,.025)
+ // Solder toes are visual details, not inferred routing.
+ for(const j of [-5,-3,-2,1,2,4,6]){
+  const z=rowZ(j);
+  for(const a of [-1,1]){
+   box(p,f.slate,base+a*.015,.021,z,.023,.026,.05);
+   for(const edge of [-1,1])box(p,darkTin,base+a*.015,.022,z+edge*.024,.022,.031,.006)
   }
  }
  // Exposed centre aisle between the two collars. Leave the shared
@@ -8658,23 +8666,31 @@ function polishedPackageFinish(){
     vec3 ray=inverseTransformDirection(reflect(-normalize(vViewPosition),normal),viewMatrix);
     if(ray.y>.15){
      vec2 at=ray.xz/ray.y;
-     // Broad glazing and a narrow luminaire, sampled in reflected ray space.
-     // No photograph, baked-in highlight or camera-facing geometry.
-     float frost=roughnessFactor*.061;
+     // Curved light sources inferred from the GB200 exhibit (Geekerwan 07, 09).
+     // A shared directional field for both dies and the outer stacks. No UV decal.
      float ripple=texture2D(roughnessMap,vRoughnessMapUv).g-.61;
-     vec2 uv=at-vec2(.410,-.265);
-     uv.x+=ripple*.024;
-     uv=mat2(.08,.997,-.997,.08)*uv;
-     vec2 d=abs(uv)-vec2(.028,.004);
-     float strip=1.-smoothstep(-frost,frost,max(d.x,d.y));
-     vec2 pane=at-vec2(.559,-.292);
-     pane.x+=.18*pane.y+ripple*.024;
-     float edge=length(vec2(pane.x,pane.y*.176));
-     float gloss=1.-smoothstep(.08,.36,roughnessFactor);
-     float baffle=smoothstep(.001,.011,abs(dot(at,vec2(-.46,.888))+.56));
-     outgoingLight*=(.55+.158*baffle)+.44*(1.-smoothstep(.456,.61,at.x));
-     outgoingLight+=vec3(.69,.84,1.)*gloss*(strip*2.9+
-        (1.-smoothstep(.001,.004+frost*.29,edge))*2.51+.062*exp(-640.*dot(pane,pane)));
+     vec2 q=at+vec2(.015,-.009)*ripple;
+     float sigma=.00085+.066*roughnessFactor*roughnessFactor+min(.00165,.18*length(fwidth(at)));
+     float coat=1.-smoothstep(.135,.405,roughnessFactor);
+     vec2 side=q-vec2(.526,-.270);
+     vec2 high=q-vec2(.255,-.416);
+     float edgeA=abs(length(side)-.054);
+     float edgeB=abs(length(high)-.121);
+     float a=smoothstep(.011,.039,side.x)*(1.-smoothstep(.003,.043,side.y));
+     float b=(1.-smoothstep(-.069,-.018,high.y))*smoothstep(-.123,-.062,high.x);
+     float arc=a*exp(-.76*pow(edgeA/sigma,2.))+
+               b*exp(-.64*pow(edgeB/sigma,2.));
+     float haze=a*exp(-edgeA*78.)+b*exp(-edgeB*56.);
+     // A wider, diffused return crossing the outer row at grazing angles.
+     vec2 pane=q-vec2(.422,-.281);
+     pane.x+=pane.y*.42;
+     vec2 rim=abs(pane)-vec2(.006,.018);
+     float strip=1.-smoothstep(-sigma*2.,sigma*2.,max(rim.x,rim.y));
+     float baffle=smoothstep(.001,.011,abs(dot(q,vec2(-.46,.888))+.56));
+     float wash=1.-smoothstep(.48,.644,q.x);
+     outgoingLight*=vec3(1.025,1.,.962)*(.58+.142*baffle+.393*wash);
+     outgoingLight+=vec3(.49,.70,1.)*coat*(
+       2.48*strip+arc*mix(2.72,1.22,b)+.123*haze);
     }
     #include <opaque_fragment>
    `);
@@ -8874,6 +8890,44 @@ function finishTrayCasting(chassis,chips){
   peg(p,nickel,x,y+.004,z,r*.89,.005);
   peg(p,inox,x,y+.009,z,r*.69,.006);
   for(let k=0;k<3;k++)box(p,recess,x,y+.012,z,r*.225,.0012,r*.86).rotation.y=k*PI/3+.22;
+ }
+ // GB200 exhibit, Geekerwan 06/09. The visible notched crosspiece stays
+ // with the tray. Its hidden supports and clearances are illustrative only.
+ {
+  const flange=new T.Shape();
+  flange.moveTo(-2.076,-.096);
+  flange.lineTo(-2.076,.096);
+  for(const x of [-1.55,-.46,.46,1.55]){
+   flange.lineTo(x-.024,.096);flange.lineTo(x-.021,.048);
+   flange.quadraticCurveTo(x,.026,x+.021,.048);flange.lineTo(x+.024,.096)
+  }
+  flange.lineTo(2.076,.096);flange.lineTo(2.076,-.096);flange.closePath();
+  for(const x of [-1.09,1.09]){
+   const hole=new T.Path();hole.absarc(x,.013,.014,0,2*PI,false);flange.holes.push(hole)
+  }
+  const g=new T.ExtrudeGeometry(flange,{depth:.018,bevelThickness:.003,bevelSize:.003,bevelSegments:2,curveSegments:6});
+  const pos=g.attributes.position,uv=g.attributes.uv;
+  for(let i=0;i<pos.count;i++)uv.setXY(i,pos.getX(i)/4.17+.5,pos.getY(i)*.27+.56);
+  const satin=metal(0xdddad0,.47,.385);satin.bumpMap=brushedLid.map;satin.bumpScale=.00028;
+  mesh(chassis,g,satin,0,.108,-3.311).rotation.x=-PI/2;
+  box(chassis,nickel,0,.084,-3.232,4.145,.042,.021);
+  box(chassis,inox,0,.119,-3.211,4.136,.009,.003);
+  for(const s of [-1,1]){
+   for(const x of [.101,.947,1.233,2.008])box(chassis,dark,s*x,.049,-3.269,.066,.112,.069);
+   // Raised return beside the existing jacket, clear of its round collar.
+   box(chassis,nickel,s*1.969,.204,-3.314,.171,.150,.178);
+   mill(chassis,satin,s*1.969,.2855,-3.314,.166,.013,.179,.012);
+   disk(chassis,dark,s*2.15,.226,-3.457,.062,.157,'z',14);
+   box(chassis,nickel,s*2.267,.275,-3.443,.038,.034,.086);
+   mill(chassis,satin,s*2.086,.298,-3.449,.402,.012,.104,.011);
+   for(const x of [1.943,2.09,2.243])screw(chassis,s*x,.304,-3.449,.021);
+   screw(chassis,s*.228,.173,-3.29,.025)
+  }
+  mill(chassis,satin,0,.151,-3.292,.553,.044,.158,.024);
+  box(chassis,nickel,0,.193,-3.493,.302,.04,.306);
+  mill(chassis,satin,0,.223,-3.436,.317,.02,.404,.021);
+  mill(chassis,nickel,0,.235,-3.435,.238,.004,.335,.012);
+  for(const s of [-1,1])for(const z of [-3.587,-3.362])screw(chassis,s*.138,.233,z,.015)
  }
  // Folded edges, captive hardware and cut-outs along the two runners.
  for(const side of [-1,1]){
