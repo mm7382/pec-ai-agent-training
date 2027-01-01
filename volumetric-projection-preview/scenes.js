@@ -1227,7 +1227,14 @@ function roomCaption(){
    say(link,'← 回到 Lucy','← Back to Lucy');
   }else{
    say(hint,zh,en);
-   say(link,'看 BYU 的 1 cm³ 實驗 →','See BYU’s 1 cm³ experiment →')
+   say(link,'BYU · 1 cm³ 實驗','BYU · 1 cm³ demo');
+   const routes=document.createElement('span'),inside=document.createElement('a');
+   routes.className='studyRoutes';
+   inside.className='deviceEntry';inside.href='#optics';
+   inside.setAttribute('aria-controls','optics');inside.setAttribute('aria-haspopup','dialog');
+   say(inside,'拆解光捕捉裝置 →','Inside the optics →');
+   inside.onclick=e=>{e.preventDefault();openBench()};
+   routes.append(link,inside);caption.replaceChildren(hint,routes);return
   }
   caption.replaceChildren(hint,link);return
  }

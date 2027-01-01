@@ -5700,8 +5700,15 @@ function fabricCopy(tr){
  const k=state.lang==='zh'?0:1;
  return {...tr,routeTitle:fabricTitles[state.path][0][k],routeSteps:activeRows().map(row=>[row[2+k],row[4+k],row[6+k]]),end:say('回到原來的視角','Return to my view')}
 }
-function startFabric(path,variant=0,i=0){
+// A physical pick needs a bridge to the existing first station. Menu entries keep their own intro.
+const fabricPartIntros={
+ management:["管理交換器傳什麼？","What does this switch carry?","管理交換器會把托盤控制器（BMC）的告警送到監控端。這次模擬漏液，先看冷板旁的感測器。","This management switch relays alerts from the tray controller (BMC) to the monitoring system. Trace a simulated alert from the leak sensor.","#top-of-rack-ethernet-switches"],
+ storage:["這顆 SSD 存什麼？","What’s on this SSD?","這顆 E1.S SSD 能暫存從共享儲存讀來的資料。下次若副本仍有效，伺服器就能直接從這裡讀取。","This E1.S SSD can cache data from shared storage. If the copy is still valid next time, the server can read it locally.","#compute-trays"]
+};
+let fabricPartIntro=null;
+function startFabric(path,variant=0,i=0,fromPart=false){
  if(state.route>=0&&state.path!==path)leaveTrace();
+ fabricPartIntro=fromPart?fabricPartIntros[path]:null;
  state.path=path;state.variant=variant;trace(i)
 }
 function routeEnd(){return state.route>=0&&state.route===t().routeSteps.length-1}
@@ -6668,7 +6675,11 @@ function fabricUI(put,hint,labels){
  diag.textContent=summaries[path][state.variant][k];if(row[0]!=='ib')section.append(diag);
  hint(row[8+k]);put('scene-meta',path==='management'?say('離線模擬','Offline simulation'):say('路線示意','Illustrative path'));
  labels(routeEnd()?t().end:say('下一站 · ','Next · ')+activeRows()[i+1][2+k],routeEnd()?say('回原位','Resume'):say('下一站','Next'));
- setLink(byId('scene-source'),say('查官方架構 ↗','See official reference ↗'),fabricRefs[row[1]]);
+ const intro=i===0&&state.variant===0&&fabricPartIntro;
+ if(intro){
+  put('topic',intro[k]);put('description',intro[2+k]);
+ }
+ setLink(byId('scene-source'),say('查官方架構 ↗','See official reference ↗'),intro?official+intro[4]:fabricRefs[row[1]]);
  put('evidence',row[0]==='nic'?say('數量與額定速率見 NVIDIA 運算托盤表。接頭外形、位置、走線及光點為教學示意。','NVIDIA lists the port count and rated speed. Connector shapes, positions, cabling and light pulse are illustrative.'):path==='management'?say('事件與位置僅供教學，沒有實機告警。','Example event and location. No live alerts.'):say('硬體依公開文件。連線與資料流為示意，未量測特定機房。','Hardware follows published references. Paths are illustrative. No site measurements.'));
 }
 
@@ -11276,6 +11287,7 @@ function trace(i){
  state.route=i;standard();refresh()
 }
 function leaveTrace(){
+ fabricPartIntro=null;
  exitProbe();opticExit();closePsuLab();quitDrive();
  clearPSU();
  state.route=-1;state.path='cooling';state.variant=0;state.backup=false;state.topic=0;angle=previousLab.angle;area=previousLab.area;previousLab=null;refresh()
@@ -11453,8 +11465,8 @@ function onDown(e){
  if(!isHot){
   const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(2*x/dims.w-1,1-2*y/dims.h),camera);
   if(layoutView){
-   const hits=(loomModel?.sets||[]).filter(({g,side})=>g.visible&&g.parent.visible&&(!side||!layoutView.rack||side===(layoutView.front?1:-1))).map(({g,k})=>[ray.intersectObject(g,true)[0]?.distance??Infinity,k]).sort((a,b)=>a[0]-b[0]);
-   pointer={id:e.pointerId,x:e.clientX,y:e.clientY,start:{...angle},dist:0,loomTarget:hits[0]?.[0]<Infinity?hits[0][1]:null,hot:false,drive:false,drag:false,hit:false,bay:-1};return
+   const hits=(loomModel?.sets||[]).filter(({g,side})=>g.visible&&g.parent.visible&&(!side||!layoutView.rack||side===(layoutView.front?1:-1))).map(({g,k,side})=>[ray.intersectObject(g,true)[0]?.distance??Infinity,k,side]).sort((a,b)=>a[0]-b[0]);
+   pointer={id:e.pointerId,x:e.clientX,y:e.clientY,start:{...angle},dist:0,loomTarget:hits[0]?.[0]<Infinity?hits[0][1]:null,loomSide:hits[0]?.[2],hot:false,drive:false,drag:false,hit:false,bay:-1};return
   }
   if(leakLab)bay=probeHit(ray);else if(opticLab)bay=opticHit(ray);else if(psuLab)bay=psuHit(ray);else if(driveLab)bay=driveHit(ray);
   if(m==='shelf'&&!psuLab)psuChoice=pickSupply(ray);
@@ -11589,9 +11601,9 @@ function onUp(e){
  const commit=e.type==='pointerup'&&!p.multi&&((p.hit&&p.dist<7)||(p.drag&&p.dist>=27));
  dragStart=commit&&p.drag?dragOffset:0;dragOffset=0;
  const tap=e.type==='pointerup'&&!p.multi&&p.dist<7;
- if(layoutView){if(tap&&p.loomTarget)selectLoom(p.loomTarget,layoutView.rack,!layoutView.rack&&layoutView.layer===0?p.loomTarget===3:layoutView.front);return}
+ if(layoutView){if(tap&&p.loomTarget)selectLoom(p.loomTarget,layoutView.rack,p.loomSide?p.loomSide>0:layoutView.front);return}
  if(tap&&p.psuChoice>=0)psuScenario(p.psuChoice);else if(tap&&p.drive&&overview){if(p.memoryHit)selectMemory();else mapLayer(!showPlate)}else if(tap&&p.selectMap>=0){marked=p.selectMap;overviewUI()}else if(tap&&p.shelfHit)beginPower(2);
- else if(tap&&p.localPath)startFabric(p.localPath);
+ else if(tap&&p.localPath)startFabric(p.localPath,0,0,true);
  else if(tap&&p.netHit>=0)startFabric('network',0,p.netHit);
  else if(tap&&p.touchedPart){guidePart={key:mode(),part:p.touchedPart};updateSignalTrip()}
  else if(tap&&p.chipPick&&p.chipPick!=='gpu')pointOutGPU(p.chipPick);
