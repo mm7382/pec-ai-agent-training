@@ -118,7 +118,16 @@ header{text-align:center;padding:clamp(20px,3vw,38px) 0 12px}h1{font-size:clamp(
 <footer>
  <span lang="zh-Hant">展廳為教學示意，非實機驗證。拉霸機免費體驗，不涉及真錢遊玩。</span>
  <span lang="en">Educational illustrations, not physical validation. The slot cabinet is free to explore, with no real-money play.</span>
+ <span class="mal-privacy-notice"><a lang="zh-Hant" href="/pec-ai-agent-training/privacy.html?lang=zh-Hant">匿名流量統計 · 隱私說明</a><a lang="en" href="/pec-ai-agent-training/privacy.html?lang=en">Anonymous analytics · Privacy</a></span>
 </footer>
 </main>
+<script>
+/* Ordinary top-level viewing only; existing analytics identity and opt-out are unchanged. */
+if (window.top === window.self) {
+  const s = document.createElement('script');
+  s.src = '/pec-ai-agent-training/assets/site-analytics.js';
+  document.head.append(s);
+}
+</script>
 </body>
 </html>
