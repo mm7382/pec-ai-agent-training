@@ -1589,29 +1589,57 @@ function buildLucy(){
  // Match the front to the story. The sagittal profile is constrained by the
  // side-view study, with continuous bridge, lips, chin and underside of the jaw.
  function head(u,v,z,q){
-  const a=Math.abs(u),front=clamp01(q*4);
-  z+=front*(bell(u,-1,21)*(15.2*bell(v,27,49)+21.6*bell(v,63,17.4))
-      +11.1*bell(a,17,13)*bell(v,68,13)-11*bell(a,54,32)*bell(v,0,18)
-      +7*bell(a,53,33)*bell(v,-26,17)+8*bell(a,59,33)*bell(v,33,36)
-      +bell(u,0,40)*(12.9*bell(v,102,9.9)+11.8*bell(v,118,9.3))+6*bell(u,0,37)*bell(v,154,18)-3.1*bell(u,0,28)*bell(v,134,7.5));
-  z+=front*(5*bell(a,54,17)*bell(v,0,10)-6*bell(a,42,12)*bell(v,94,15)+2*bell(a,17,9)*bell(v,117,9));return [1070+u*.964+v*.266,270-u*.266+v*.964,z]
+  // Register geometry to the eye line of the existing fictional portrait.
+  // Distances are texture coordinates. Curvature and ear placement are artistic estimates.
+  const a=Math.abs(u),f=clamp01(q*3.6),cheek=bell(a,69,37);
+  if(q>0){
+    const ridge=bell(u,0,20)*bell(v,28,44);
+    const tip=bell(u,0,19.2)*bell(v,60.2,18.3);
+    const alae=bell(a,18,12)*bell(v,66,11.5);
+    const orbit=bell(a,52,31)*bell(v,-1,18);
+    const lid=bell(a,52,19)*bell(v,1,11);
+    const lip=v+5*(u/50)**2;
+    z+=f*(16.2*ridge+20.7*tip+9.1*alae
+      +8.5*bell(u,0,23)*bell(v,84,18.7)+3.2*bell(u,0,35)*bell(v,90,26)
+      -8.2*orbit+5.7*lid+6.7*bell(a,54,36)*bell(v,-25,17)
+      +cheek*(6.9*bell(v,31,33)+5.1*bell(v,-4,65))
+      -6.2*bell(a,73,40)*bell(v,95,36)
+      +bell(u,0,38)*(8.9*bell(lip,104,10.4)+8.9*bell(lip,119,10.7))
+      +4.7*bell(u,0,34)*bell(v,154,17)-1.9*bell(u,0,26)*bell(v,134,9.6)
+      -4.5*bell(a,43,13)*bell(v,100,18));
+  }
+  const bias=clamp01((v+108)/88)*clamp01((191-v)/92);
+  const cx=u-bias*(q>0?8*(1-q*q):8);
+  return [1070+cx*.964+v*.266,270-cx*.266+v*.964,z]
  }
  loft([[-228,54,56,0,4,-2],[-218,14,95,0,56,-53],[-196,-40,128,0,100,-92],
   [-161,-80,147,-8,135,-128],[-115,-110,151,-12,155,-147],[-54,-127,147,-8,161,-150],
-  [-27,-125,145,-3,159,-150],[0,-122,144,1,153,-148],[32,-116,139,2,155,-134],
-  [55,-112,133,4,156,-113],[69,-108,130,8,156,-95],[84,-106,125,13,153,-77],
-  [103,-100,117,19,156,-59],[119,-89,107,29,155,-43],[133,-82,100,31,152,-27],
-  [148,-70,88,38,152,-12],[158,-59,77,46,148,-1],[170,-44,60,56,140,19],
-  [177,-32,45,71,129,37],[182,-21,30,82,116,61],[185,-4,8,93,98,87],[185.3,1,2,93,94,92]],
+  [-27,-125,145,-3,159,-150],[0,-122,144,1,153,-148],[32,-116,139,2,154,-134],
+  [55,-112,133,4,154,-113],[69,-108,130,8,154,-95],[84,-104,124,13,151,-77],
+  [103,-97,113,19,150,-59],[119,-88,102,28,149,-43],[133,-78,92,33,145,-27],
+  [148,-66,79,43,142,-12],[158,-57,69,51,138,-1],[170,-44,54,64,131,19],
+  [177,-34,41,70,121,37],[182,-23,27,78,109,61],[185,-4,7,88,93,82],[185.3,1,2,88,89,87]],
   (x,y,q,u,v)=>{
-    const d=Math.max(y-302,0);
-    const jaw=985+d*.13+d*d*.0049;
-    return [y>286?Math.max(x,jaw):x,Math.min(439,Math.max(y,33+Math.abs(x-1090)*.48))]
+    // The reference turns a few degrees. Keep nose, philtrum and chin centered on their relief.
+    const du=-9.5*bell(u,0,35)*bell(v,60,37)-2.8*bell(u,0,56)*bell(v,139,39);
+    const U=u+du,V=v+4.7*bell(u,0,35)*bell(v,68,27)+2.6*bell(u,0,53)*bell(v,112,16);
+    const px=1070+U*.964+V*.266,py=270-U*.266+V*.964;
+    // The silhouette of the lower cheek in the portrait curves inward at the jaw.
+    // Blend to the temple photograph before the source reaches its cutout.
+    const dy=Math.max(py-330,0),edge=998+.19*dy+.0067*dy*dy;
+    const dx=px-edge;
+    const mixX=clamp01((py-291)/34);
+    const safeX=px+.5*mixX*(Math.sqrt(dx*dx+55)-dx);
+    return [safeX,Math.min(437,Math.max(py,33+Math.abs(px-1090)*.48))]
    },(x,y,q,u,v,z)=>{
-   const cheek=clamp01((.65-q)*2.56),under=clamp01((v-158)/26);
-   const sideX=Math.max(670,Math.min(885,552+(194-z)*1.28));
+   const space=clamp01((Math.abs(u)-46)/27);
+    const t=clamp01((.851-q)/.35)*space;
+    const cheek=t*t*(3-2*t),under=clamp01((v-158)/26);
+   const sideX=Math.max(670,Math.min(885,557+(194-z)*1.18));
    const sideY=351+v*1.21;
-   return [sideX*(1-under)+under*713,sideY,Math.max(cheek,under*.84)]
+   const falloff=clamp01((v-126)/43);
+    const underJaw=clamp01((Math.abs(u)-26)/34)*falloff;
+    return [Math.min(764,sideX)*(1-under)+under*713,sideY,Math.max(cheek,under*.84,underJaw)]
   },0,1,148,head);
  // Shallow pinnae recessed between the temples and the hair. Profile UVs
  // follow the ear rather than stretching a strip from the front of the face.
@@ -2121,6 +2149,13 @@ vec3 sampleMap(vec2 px){return textureGrad(photo,island(px,frontSize),texDX*vec2
  float glint=0.;
  if(part<16.){
    vec3 a=sampleMap(source);
+   if(part==9.){
+    // Copy the empty pocket onto the opposite side, excluding the original tucked wrist.
+    float patchW=smoothstep(561.,576.,source.x)*smoothstep(519.,532.,source.y)*(1.-smoothstep(638.,704.,source.y));
+    float edge=smoothstep(598.,623.,source.x)*(1.-smoothstep(704.,788.,source.y));
+    vec2 denim=vec2(max(421.+max(0.,581.-source.y)*.53,1060.-source.x),source.y+2.);
+    a=mix(a,sampleMap(denim),max(edge,patchW));
+   }
    if(part==0.&&body.z>52.){
     vec2 lc=aligned(source);
     float x=abs(lc.x)-51.9;
@@ -2148,9 +2183,11 @@ vec3 sampleMap(vec2 px){return textureGrad(photo,island(px,frontSize),texDX*vec2
     // Blend only the exposed plane of the cheek. Lids follow the animated eye.
     vec2 face=aligned(source);
     float eyeLid=soft(face.y,0.,17.)*soft(abs(face.x),53.,26.);
-    float blend=profileWeight.x*profileWeight.y*(1.-blink*eyeLid);
+    float blend=profileWeight.x*profileWeight.y*(1.-blink*eyeLid)*(1.-smoothstep(.03,.41,vAlt.z));
     vec3 side=painted*vec3(.965,.931,.918);
-    base=mix(base,side,.88*blend);
+    // Keep the original eye and lip texture sharp as the head turns.
+    float cheekMask=smoothstep(33.,67.,abs(face.x))*(1.-.82*eyeLid);
+    base=mix(base,side,.61*blend*cheekMask);
    }
  }
  vec3 lamp=vec3(1.,.72,.48)*lightLevel;
@@ -2201,6 +2238,7 @@ vec3 sampleMap(vec2 px){return textureGrad(photo,island(px,frontSize),texDX*vec2
   lit+=glint*vec3(.26,.257,.233);
  }
  if(part==3.){
+    lit*=1.-.117*(1.-smoothstep(398.,508.,-body.y));
    float beneath=1.-smoothstep(325.,505.,-body.y);
    float lateral=pow(abs(n.x),1.5);
    vec3 warmth=vec3(.73,.505,.389);
@@ -2211,14 +2249,15 @@ vec3 sampleMap(vec2 px){return textureGrad(photo,island(px,frontSize),texDX*vec2
    float jaw=smoothstep(105.,161.,aligned(source).y)*smoothstep(.14,.77,-n.y);
    vec2 a=aligned(source);
    float along=abs(a.x);
-   float temple=smoothstep(77.,126.,along)*soft(a.y,5.,103.);
+   float temple=smoothstep(79.,124.,along)*soft(a.y,5.,101.);
    float underNose=soft(a.y,78.,6.9)*soft(along,5.,21.);
    float underLip=soft(a.y,130.,6.)*soft(along,4.,20.);
    float cheek=soft(along,61.,32.)*soft(a.y,45.,29.);
    float sheen=pow(max(0.,dot(n,normalize(V+vec3(-.48,.37,.70)))),23.);
-   lit*=1.-.146*temple-.12*underNose-.092*underLip;
+   lit*=1.-.092*temple-.068*underNose-.064*underLip;
+    lit*=.871+.129*key+.047*left;
    lit+=cheek*vec3(.016,-.002,-.004)+sheen*vec3(.035,.027,.018);
-   lit*=1.-.14*jaw;
+   lit*=1.-.175*jaw;
   }
  float fade=smoothstep(0.,baseY<1400.?187.:42.,height);
  float low=1.-smoothstep(.0,baseY*.38,height);
@@ -2338,7 +2377,7 @@ function createPortrait(where,bust,height,roomID){
    where.rotation.y=0;
    spine.rotation.set(.012+.008*breath,(call?-.04:-.095)+.076*shift-.155*look+.075*hello,-.046+.029*shift+.024*hello,'YXZ');
    spine.position.y=-1170+3.15*breath;
-   neck.rotation.set(.027+.087*nod+.015*breath+(night?.102:0),.065-.071*shift-.39*look+.037*Math.sin(t*1.86),-.083-.063*shift+.073*hello+.06*look,'YXZ');
+   neck.rotation.set(.027+.087*nod+.015*breath+(night?.102:0),.065-.071*shift-.39*look+.037*Math.sin(t*1.86),-.182-.042*shift+.035*hello-.018*look,'YXZ');
    if(entry){
     const settle=ss(elapsed,0,.72),leadEye=ss(elapsed,0,.24);
     spine.quaternion.slerp(entry.spine,1-settle);
