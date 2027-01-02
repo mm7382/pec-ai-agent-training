@@ -1560,7 +1560,28 @@ html[lang^="en"] #ram-night .walkcopy h2{font-size:clamp(28px,4.15vw,60px)}
  #ram-night .stars a:nth-child(n){flex-direction:column;text-align:center;align-items:center;gap:12px}
  #ram-night .stars .orbit-thumb{width:clamp(82px,24vw,112px)}
 }
-</style></head>
+</style><style id="ipc-home-feature-style">
+#ipc-home-feature{--gold:#ffdb96;color:#fff0d2;background:radial-gradient(ellipse at 50% 0,#551115 0,#260608 68%);border-bottom:1px solid #b7834c99;padding:clamp(22px,3.5vw,48px) 0 0;margin:0}
+#ipc-home-feature .ipc-home-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:clamp(16px,3vw,42px);padding:0 5.6% clamp(20px,2.4vw,32px)}
+#ipc-home-feature .ipc-home-eyebrow{margin:0 0 .45em;color:var(--gold);font:600 clamp(12px,1.05vw,16px) Georgia,"Songti TC",serif;letter-spacing:.14em;display:flex;align-items:center;gap:12px}
+#ipc-home-feature .ipc-home-eyebrow:before{content:"";width:2em;height:1px;background:currentColor}
+#ipc-home-feature h1{margin:0 0 .15em;color:#ffedc6;font:700 clamp(36px,4.9vw,76px)/1.15 Georgia,"Songti TC","Noto Serif TC",serif;letter-spacing:.035em;text-align:left}
+#ipc-home-feature p:not(.ipc-home-eyebrow){margin:0;font:normal clamp(15px,1.35vw,20px)/1.6 -apple-system,"PingFang TC",sans-serif;color:#ffebcf;max-width:45em;text-align:left}
+#ipc-home-feature .ipc-home-cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.78em 1.3em;gap:1em;border:1px solid #ffdf95;border-radius:3px;background:linear-gradient(105deg,#ffe2a6,#e9b66a);color:#50170d;text-decoration:none;font:700 clamp(16px,1.33vw,20px)/1.4 -apple-system,sans-serif;white-space:nowrap}
+#ipc-home-feature .ipc-home-cta:is(:hover,:focus-visible){background:#fff1cc;color:#420308;outline:3px solid #fff1a0;outline-offset:3px}
+#ipc-home-feature .ipc-home-scene{margin:0;display:block;aspect-ratio:1487/442;overflow:hidden;position:relative;background:#21170f;border-top:1px solid #b7834c80}
+#ipc-home-feature .ipc-home-scene img{display:block;width:100%;height:auto;position:absolute;top:-40.95%;left:0;max-width:none}
+#ipc-home-feature .ipc-home-caption{margin:0;padding:11px 5.6%;display:flex;justify-content:space-between;gap:12px;border-top:1px solid #b7834c66;color:#f8d69d;font:600 clamp(12px,1.15vw,16px)/1.4 -apple-system,"PingFang TC",sans-serif}
+#spring-2027 h2#atelier-title{font:700 clamp(42px,5.55vw,86px)/1.19 Georgia,"Songti TC","Noto Serif TC",serif;letter-spacing:.04em;margin:.35em 0 .28em;color:#ffedc6;text-align:left}
+@media(max-width:760px){
+#ipc-home-feature .ipc-home-copy{display:block;padding:0 5% 22px}
+#ipc-home-feature h1{font-size:clamp(32px,8.5vw,45px)}
+#ipc-home-feature .ipc-home-cta{margin-top:18px;width:100%;box-sizing:border-box}
+#ipc-home-feature .ipc-home-caption{display:block;font-size:12px}
+#ipc-home-feature .ipc-home-caption>span:not(:first-child){display:none!important}
+#spring-2027 h2#atelier-title{text-align:center;font-size:clamp(32px,8vw,42px);margin:10px 0}}
+</style>
+</head>
 <body class="cinema atelier atelier-index home-issue"><header class="lab-header street-header">
   <a href="index.html" class="lab-brand">未來實驗室</a>
   <button class="street-menu" type="button" aria-expanded="false" aria-controls="box-office-nav" hidden data-user-content>
@@ -1621,12 +1642,27 @@ html[lang^="en"] #ram-night .walkcopy h2{font-size:clamp(28px,4.15vw,60px)}
 
 <main>
 <div class="letter-story">
+<section id="ipc-home-feature" data-user-content aria-labelledby="ipc-home-title">
+  <div class="ipc-home-copy">
+    <div>
+      <div class="ipc-home-eyebrow"><span lang="zh-Hant">未來實驗室　／　主打作品</span><span lang="en">FUTURE LAB　/　FEATURED EXPERIENCE</span></div>
+      <h1 id="ipc-home-title"><span lang="zh-Hant">工業電腦設計室</span><span lang="en">IPC Design Studio</span></h1>
+      <p><span lang="zh-Hant">從需求到成品，親手拆解科技。看懂機器如何設計、組裝與運作。</span><span lang="en">From idea to product: explore how technology is designed, assembled and used through interactive 3D exhibits.</span></p>
+    </div>
+    <div>
+      <a class="ipc-home-cta" data-fixed-home href="ipc-exhibition.html?lang=zh-Hant" lang="zh-Hant">進入工業電腦設計室 <span aria-hidden="true">→</span></a>
+      <a class="ipc-home-cta" data-fixed-home href="ipc-exhibition.html?lang=en" lang="en">Enter IPC Design Studio <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <figure class="ipc-home-scene"><img src="assets/ipc-exhibition-five.jpg" width="1487" height="1058" fetchpriority="high" alt=""></figure>
+  <div class="ipc-home-caption"><span><span lang="zh-Hant">互動 3D 展覽　·　免費體驗</span><span lang="en">Interactive 3D exhibits　·　Free to explore</span></span><span lang="zh-Hant">探索工程、科技與未來生活</span><span lang="en">Engineering, technology and future life</span></div>
+</section>
 <section id="spring-2027" data-user-content aria-labelledby="atelier-title">
   <div class="spring-scene">
-    <img src="assets/campaign/taipei-ram-2027.webp" fetchpriority="high" alt="" width="1774" height="887">
+    <img src="assets/campaign/taipei-ram-2027.webp" loading="lazy" alt="" width="1774" height="887">
     <div class="spring-copy">
       <div class="spring-year"><span lang="zh-Hant">2027　丁未羊年　／　台北</span><span lang="en">2027　YEAR OF THE RAM　/　TAIPEI</span></div>
-      <h1 id="atelier-title"><span lang="zh-Hant">新年好，<br>未來見。</span><span lang="en">New year.<br>New futures.</span></h1>
+      <h2 id="atelier-title"><span lang="zh-Hant">新年好，<br>未來見。</span><span lang="en">New year.<br>New futures.</span></h2>
       <p><span lang="zh-Hant">一起看故事、玩 AI，動手做設計。</span><span lang="en">Explore stories, play with AI and build something.</span></p>
       <a class="spring-start" href="works.html?lang=zh-Hant" lang="zh-Hant">探索作品集 <span aria-hidden="true">→</span></a>
       <a class="spring-start" href="works.html?lang=en" lang="en">Explore projects <span aria-hidden="true">→</span></a>
