@@ -232,9 +232,9 @@ body.home-issue:has(.lab-portfolio-dropdown[open]) main {filter:brightness(.56);
       ['人形機器人','Humanoid robot','可試用 · 3D 拆解','Open now · 3D teardown','/work/optimus-3d.html?lang=zh-Hant','/work/optimus-3d.html?lang=en','robot'],
       ['外骨骼機器人','Exoskeleton robot','研究中 · 研究介紹','In research · Read the introduction','ipc-exhibition.html#exoskeleton',null,'exo'],
       ['電動車','Electric vehicle','可試用 · 互動預覽','Open now · Interactive preview','/work/ev-design-studio.html?lang=zh-Hant','/work/ev-design-studio.html?lang=en','ev'],
-      ['AI 伺服器','AI server','開發中','In development','ipc-exhibition.html#ai-server',null,'server'],
-      ['智慧眼鏡','Smart glasses','開發中','In development','ipc-exhibition.html#smart-glasses',null,'glasses'],
-      ['3D 立體投影','3D volumetric display','研究中','In research','ipc-exhibition.html#volumetric-projection',null,'projection']
+      ['AI 伺服器','AI server','可試用 · 開發預覽','Open now · Development preview','ipc-exhibition.html#ai-server',null,'server'],
+      ['智慧眼鏡','Smart glasses','可試用 · 開發預覽','Open now · Development preview','ipc-exhibition.html#smart-glasses',null,'glasses'],
+      ['3D 立體投影','3D volumetric display','可試用 · 研究預覽','Open now · Research preview','ipc-exhibition.html#volumetric-projection',null,'projection']
      ];
      models.forEach(([zh,en,status,statusEn,path,englishPath,art])=>{
       const row=el('a','fl-machine',el('li','',panel));
