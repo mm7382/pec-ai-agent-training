@@ -217,12 +217,18 @@ html body.work-night #journal-archive-footer .future-lab-traffic{display:block;c
 #studio-floor .studio-directory p{font:400 clamp(13px,1.3vw,16px)/1.5 system-ui;color:#e4c7a1;margin:8px 0 18px}
 #studio-floor .studio-directory ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 #studio-floor .studio-directory li{margin:0;padding:0;border-bottom:1px solid var(--line)}
-#studio-floor .studio-directory a{display:grid;grid-template-columns:2rem minmax(0,1fr) minmax(0,auto) 1.25rem;align-items:center;gap:clamp(9px,2vw,22px);padding:12px 5px;min-height:50px;line-height:1.35}
+#studio-floor .studio-directory a{display:grid;grid-template-columns:2rem clamp(116px,15vw,178px) minmax(0,1fr) minmax(0,auto) 1.25rem;align-items:center;gap:clamp(9px,2vw,22px);padding:12px 5px;min-height:76px;line-height:1.35}
 #studio-floor .studio-directory a:hover{background:#e4b05814;text-decoration:none}
+#studio-floor .studio-directory a:focus-visible{outline:2px solid #f3c77f;outline-offset:3px}
+#studio-floor .studio-directory .studio-thumb{display:block;width:100%;height:auto;aspect-ratio:250/148;object-fit:cover;border:1px solid #c4965a50;background:#170c09}
+#studio-floor .studio-directory li[data-studio="volumetric-projection"] .studio-thumb{object-fit:contain}
 #studio-floor .studio-no,#studio-floor .studio-arrow{font:600 .95rem/1.2 Georgia,serif;color:#e2b66e}
 #studio-floor .studio-directory strong{font:650 clamp(16px,1.65vw,21px)/1.35 system-ui;color:#ffedcb}
 #studio-floor .studio-directory small{font:500 clamp(11px,1.25vw,15px)/1.4 system-ui;color:#e6c295;text-align:right;overflow-wrap:anywhere}
 @media(max-width:600px){#studio-floor .studio-directory{width:88%;padding:22px 0}
- #studio-floor .studio-directory a{grid-template-columns:1.5rem minmax(0,1fr) 1rem;gap:5px 10px}
- #studio-floor .studio-directory small{grid-column:2;grid-row:2;text-align:left}
- #studio-floor .studio-arrow{grid-column:3;grid-row:1/3}}
+ #studio-floor .studio-directory a{grid-template-columns:1.5rem clamp(78px,26vw,110px) minmax(0,1fr) 1rem;gap:5px 10px;padding:10px 0}
+ #studio-floor .studio-directory .studio-thumb{grid-column:2;grid-row:1/3}
+ #studio-floor .studio-directory .studio-no{grid-row:1/3}
+ #studio-floor .studio-directory strong{grid-column:3;grid-row:1;align-self:end}
+ #studio-floor .studio-directory small{grid-column:3;grid-row:2;text-align:left;align-self:start}
+ #studio-floor .studio-arrow{grid-column:4;grid-row:1/3}}
