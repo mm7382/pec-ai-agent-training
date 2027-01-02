@@ -10891,7 +10891,7 @@ function targetPose(){
  if(m==='air')Object.assign(q,{a:-.19,e:.877,tz:1.825,x:6.98,y:6.06});
  if(under){
   let [x,z,w,h]=[[-.85,-1.72,4.65,4.95],[-1.589,-2.33,1.84,1.96],[0,1.93,6.83,6.27],[1.47,2.15,4.42,4.2]][state.part];
-  if(state.part===0&&!state.exploded)Object.assign(q,boardView);
+  if(state.part===0&&!state.exploded)Object.assign(q,touringMessage&&!state.free?{a:-.24,e:1.09,tx:0,ty:.116,tz:-1.92,x:5.26,y:3.56}:boardView);
   else Object.assign(q,{a:-.085,e:1.297,tx:x,tz:z,x:w,y:h})
  }
  if(isRig)Object.assign(q,{a:m==='outdoor'?.18:-.105,e:.194,x:11.64,y:6.71,ty:0,tz:.25});
@@ -10943,10 +10943,10 @@ function render(now){
  const cut=state.free&&m==='cover'&&!state.exploded?state.slice/100:0;
  cover.scale.z=1-cut;cover.position.z=-cut*3.667;cover.visible=cover.visible&&cut<.999;
  air.visible=m==='air';liquid.visible=m==='water'||m==='supply';manifolds.visible=m==='rear';
- focusFrame.visible=m==='chips'&&!state.exploded&&state.part!==3;
+ focusFrame.visible=m==='chips'&&!state.exploded&&state.part!==3&&(!touringMessage||(!plates.visible&&!state.reply));
  const bounds=[[-1.09,-1.934,2.108,2.63],[-1.60,-2.33,.831,.894],[0,2.241,4.318,2.737],[0,0,0,0]][state.part];
- const guide=chipCue&&document.body.dataset.trip==='chips'&&m==='chips'&&!state.reply;
- focusFrame.position.set(guide?chipCue.cx:bounds[0],.152,guide?-2.33:bounds[1]);
+ const guide=m==='chips'&&state.part===0&&!state.reply&&!state.rebuild&&!state.free&&document.body.dataset.trip==='chips';
+ focusFrame.position.set(guide?(chipCue?.cx??mapX[1]):bounds[0],.152,guide?-2.33:bounds[1]);
  focusFrame.scale.set(guide?.866:bounds[2],1,guide?.927:bounds[3]);
  if(!!guide!==!!focusFrame.userData.guiding){
   focusFrame.userData.guiding=!!guide;
@@ -11898,7 +11898,7 @@ function updateSignalTrip(){
   rack:['亮起的這台負責回答','Meet the server','A-01 有 18 台伺服器。一次請求用幾台，要看模型和工作量。這次跟著亮起的那台走。','A-01 has 18 servers. How many you need depends on the model and workload. Follow the one that lit up.','拉出這台伺服器','Pull out this server','拉出這台','Pull here'],
   cover:['GPU 看得懂字嗎？','Can a GPU read words?','軟體把「你好」切成小段，換成數字編號。打開上蓋，找找處理這些數字的晶片。','Software breaks the text into pieces and gives each one a number. Lift the lid to find the chips that work with those numbers.','掀開上蓋','Lift the lid','上蓋','Lid'],
   open:['為什麼有塊金屬板？','Why the metal plate?','GPU 運算時會發熱。冷卻液流過這塊冷板，把熱帶走。現在移開它，看看底下的晶片。','GPUs get hot. Coolant flows through the cold plate to carry heat away. Lift it to see the chips underneath.','移開冷板看 GPU','Reveal the GPUs','冷板','Cold plate'],
-  chips:['GPU 在算什麼？','What does a GPU do?','CPU 協調工作，GPU 同時計算許多種接法的可能性。點一顆 GPU 看回覆。','The CPU coordinates the work. GPUs help score many possible next words at once. Tap one to see the reply.','看「你好」的回覆','See the reply'],
+  chips:['GPU 在算什麼？','What does a GPU do?','藍色的 CPU 負責分派工作，GPU 幫 AI 算出下一個字詞的機率。點橘框裡的 GPU 看回覆。','The blue CPUs coordinate the work. GPUs help predict what comes next. Tap the GPU in orange to see the reply.','看「你好」的回覆','See the reply'],
   reply:['回覆是怎麼寫的？','How AI replies','模型根據前文，一段段產生回覆，再經網路傳回來。這叫推論。','The model uses the text so far to generate each new piece. The reply travels back over the network. That’s inference.','完成參觀','Finish the tour'],
   fit_open:['冷板已歸位','Cold plates fitted','晶片已蓋好，接著把上蓋裝回機殼。','The chips are covered. Close the server lid.','裝回上蓋','Close the lid'],
   fit_cover:['把伺服器送回去','Return the server','托盤已經合好。沿著滑軌，把它推回原來的位置。','The lid is on. Slide the tray back into the rack.','推回機櫃','Slide it back'],
